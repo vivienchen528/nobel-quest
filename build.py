@@ -11,6 +11,7 @@ Compiles src/platform_template.html + data/atlas_60.json + data/knowledge_base.j
 """
 import json
 import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -82,6 +83,10 @@ def build():
     (DIST / "zh" / "index.html").write_text(zh_html, encoding="utf-8")
     (DIST / "en" / "index.html").write_text(en_html, encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
+
+    proposals_src = ROOT / "proposals"
+    if proposals_src.exists():
+        shutil.copytree(proposals_src, DIST / "proposals", dirs_exist_ok=True)
 
     outputs = [DIST / "index.html", DIST / "zh" / "index.html", DIST / "en" / "index.html", WORKER_BUNDLE]
 

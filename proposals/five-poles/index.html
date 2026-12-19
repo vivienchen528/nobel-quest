@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>诺贝尔探索 · NOBEL QUEST — 五象限青少年空间美学架构</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<link rel="icon" href="../../favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --sans: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    --display: "Space Grotesk", "Noto Sans SC", "PingFang SC", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* POLE 1: AIRY DAYLIGHT (纯净极简) */
+    --bg: #f8f9fc;
+    --ink: #11141a;
+    --ink-soft: rgba(17, 20, 26, 0.66);
+    --ink-dim: rgba(17, 20, 26, 0.44);
+    --line: rgba(17, 20, 26, 0.10);
+    --line-strong: rgba(37, 99, 235, 0.36);
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.08);
+    --surface: rgba(255, 255, 255, 0.72);
+    --btn-bg: #11141a;
+    --btn-ink: #ffffff;
+    --body-font: var(--sans);
+
+    --d0: #2563eb; --d1: #0d9488; --d2: #d97706; --d3: #e11d48; --d4: #6366f1; --d5: #0284c7;
+  }
+
+  /* POLE 2: BOTANICAL CELADON MIST (山林青绿 / 自然治愈) */
+  body[data-world="botanical"] {
+    --bg: #eaf1ec;
+    --ink: #162b22;
+    --ink-soft: rgba(22, 43, 34, 0.70);
+    --ink-dim: rgba(22, 43, 34, 0.48);
+    --line: rgba(22, 43, 34, 0.13);
+    --line-strong: rgba(42, 108, 84, 0.44);
+    --accent: #266c55;
+    --accent-soft: rgba(38, 108, 85, 0.10);
+    --surface: rgba(248, 252, 249, 0.74);
+    --btn-bg: #1c4435;
+    --btn-ink: #f4faf6;
+    --body-font: var(--serif);
+
+    --d0: #2b5f7a; --d1: #236c53; --d2: #8c6a2b; --d3: #a4513d; --d4: #4c587a; --d5: #2c6d6b;
+  }
+
+  /* POLE 3: NOCTURNE ACADEMIA (暗夜书斋 / 古典学院) */
+  body[data-world="academia"] {
+    --bg: #0f0b08;
+    --ink: #f3e8d6;
+    --ink-soft: rgba(235, 218, 192, 0.72);
+    --ink-dim: rgba(196, 170, 136, 0.48);
+    --line: rgba(226, 184, 126, 0.16);
+    --line-strong: rgba(223, 164, 86, 0.48);
+    --accent: #dfa456;
+    --accent-soft: rgba(223, 164, 86, 0.14);
+    --surface: rgba(24, 17, 12, 0.72);
+    --btn-bg: #dfa456;
+    --btn-ink: #130d08;
+    --body-font: var(--serif);
+
+    --d0: #9eb7c9; --d1: #93b592; --d2: #e3af62; --d3: #d98d73; --d4: #b9a4c9; --d5: #8ab8b0;
+  }
+
+  /* POLE 4: COSMIC HORIZON (深空光室 / 宇宙前沿) */
+  body[data-world="cosmic"] {
+    --bg: #040914;
+    --ink: #ecf5fd;
+    --ink-soft: rgba(208, 228, 246, 0.72);
+    --ink-dim: rgba(146, 182, 214, 0.50);
+    --line: rgba(142, 212, 240, 0.15);
+    --line-strong: rgba(108, 236, 224, 0.46);
+    --accent: #72eae0;
+    --accent-soft: rgba(114, 234, 224, 0.12);
+    --surface: rgba(9, 20, 38, 0.54);
+    --btn-bg: #72eae0;
+    --btn-ink: #04101a;
+    --body-font: var(--sans);
+
+    --d0: #7ccbff; --d1: #62efc6; --d2: #f0cc82; --d3: #f29d8d; --d4: #b3a4ff; --d5: #70e8e2;
+  }
+
+  /* POLE 5: STUDIO RISO (先锋画报 / 孔版印刷张力) */
+  body[data-world="riso"] {
+    --bg: #f6f1e6;
+    --ink: #111111;
+    --ink-soft: rgba(17, 17, 17, 0.74);
+    --ink-dim: rgba(17, 17, 17, 0.48);
+    --line: rgba(17, 17, 17, 0.22);
+    --line-strong: #1738ff;
+    --accent: #1738ff;
+    --accent-soft: rgba(23, 56, 255, 0.09);
+    --surface: #fcf9f2;
+    --btn-bg: #1738ff;
+    --btn-ink: #ffffff;
+    --body-font: var(--sans);
+
+    /* Risograph Overprint Inks */
+    --d0: #1738ff; /* Cobalt Blue */
+    --d1: #008a5e; /* Risograph Emerald */
+    --d2: #e25822; /* Fluorescent Orange-Red */
+    --d3: #d92332; /* Vermilion */
+    --d4: #6a2cff; /* Electric Violet */
+    --d5: #0d7a8c; /* Teal Ink */
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body-font);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s ease;
+  }
+
+  /* LIVE ATMOSPHERE + SEASONAL WEATHER CANVAS */
+  #atmoCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* SUBTLE PAPER / PRINT GRAIN FOR TACTILE WORLDS */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    transition: opacity 0.5s ease;
+  }
+  body[data-world="botanical"] .grain { opacity: 0.06; mix-blend-mode: multiply; }
+  body[data-world="academia"] .grain { opacity: 0.085; mix-blend-mode: soft-light; }
+  body[data-world="riso"] .grain { opacity: 0.10; mix-blend-mode: multiply; }
+
+  /* OPEN VIEWPORT STAGE */
+  .stage {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 0 52px 26px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOP BAR */
+  header.topbar {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    transition: border-color 0.45s ease;
+  }
+  body[data-world="riso"] header.topbar {
+    border-bottom: 1.5px solid #111111;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .brand-svg { width: 28px; height: 28px; }
+  .brand-zh {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    display: block;
+    line-height: 1.1;
+  }
+  body[data-world="riso"] .brand-zh,
+  body[data-world="airy"] .brand-zh { font-family: var(--sans); font-weight: 700; letter-spacing: 0.06em; }
+  .brand-en {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--ink-dim);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* 5-POLE SKIN SWITCHER */
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pill-group {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  body[data-world="riso"] .pill-group {
+    border-radius: 4px;
+    border: 1.5px solid #111111;
+    box-shadow: 2px 2px 0 #111111;
+    backdrop-filter: none;
+  }
+
+  .pole-btn, .wx-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body[data-world="riso"] .pole-btn,
+  body[data-world="riso"] .wx-btn { border-radius: 2px; }
+  .pole-btn:hover, .wx-btn:hover { color: var(--ink); }
+  .pole-btn.active {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    font-weight: 500;
+  }
+  .pole-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+  }
+  .pole-btn.active .pole-dot {
+    background: var(--btn-ink) !important;
+    opacity: 0.7;
+  }
+
+  .wx-btn {
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
+  .wx-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* SHARED PRIMITIVES */
+  .world-view {
+    display: none;
+    flex: 1;
+    animation: reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .world-view.active { display: flex; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.7;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border: none;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.25s ease;
+  }
+  .cta-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  }
+
+  /* =========================================================
+     POLE 1: AIRY DAYLIGHT — SWISS APPLE GLASS CLARITY
+     ========================================================= */
+  .view-airy {
+    align-items: center;
+    justify-content: space-between;
+    gap: 54px;
+    padding: 28px 0 16px;
+  }
+  .airy-left {
+    flex: 0 0 42%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .airy-title {
+    font-family: var(--sans);
+    font-size: clamp(34px, 3.8vw, 50px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .airy-sub {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+  .airy-focus-card {
+    margin-top: 6px;
+    padding: 20px 22px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(17, 20, 26, 0.08);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 12px 34px -16px rgba(30, 50, 90, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .airy-focus-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+  }
+  .airy-focus-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .airy-focus-hook {
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+
+  .airy-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .airy-tile {
+    padding: 22px 20px 20px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.74);
+    border: 1px solid rgba(17, 20, 26, 0.08);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 10px 28px -18px rgba(17, 30, 60, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.3s ease,
+                box-shadow 0.35s ease,
+                background 0.3s ease;
+  }
+  .airy-tile:hover, .airy-tile.active {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.96);
+    border-color: var(--c);
+    box-shadow: 0 22px 40px -20px rgba(24, 52, 110, 0.22);
+  }
+  .airy-tile-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .airy-icon-box {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--c) 9%, white);
+    color: var(--c);
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+  }
+  .airy-icon-box svg { width: 100%; height: 100%; }
+  .airy-num {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-dim);
+  }
+  .airy-tile-disc {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .airy-tile-short {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* =========================================================
+     POLE 2: BOTANICAL CELADON MIST — LIVING NATURE & SCROLL RHYTHM
+     ========================================================= */
+  .view-botanical {
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+    padding: 26px 0 14px;
+  }
+  .bot-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .bot-hero-left {
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bot-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.6vw, 46px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+  .bot-hero-right {
+    max-width: 390px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .bot-sub {
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  /* Staggered Botanical Stepping Stones (Organic rhythmic elevation!) */
+  .bot-stones {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 12px 0 6px;
+  }
+  .bot-stone {
+    background: rgba(251, 254, 251, 0.78);
+    border: 1px solid rgba(38, 108, 85, 0.16);
+    border-radius: 26px 26px 14px 14px;
+    padding: 18px 16px 20px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 18px 34px -22px rgba(20, 52, 38, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.35s ease,
+                background 0.35s ease;
+  }
+  .bot-stone:nth-child(even) { margin-top: 22px; }
+  .bot-stone:hover, .bot-stone.active {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 253, 0.96);
+    border-color: var(--c);
+  }
+  .bot-stone-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--ink-dim);
+  }
+  .bot-stone-art {
+    height: 112px;
+    border-radius: 18px;
+    background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c) 10%, transparent), rgba(232, 241, 235, 0.45));
+    color: var(--c);
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px;
+  }
+  .bot-stone-art svg { width: 84px; height: 84px; }
+  .bot-stone-disc {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .bot-stone-short {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .bot-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px 24px;
+    border-radius: 16px;
+    background: rgba(251, 254, 251, 0.62);
+    border: 1px solid rgba(38, 108, 85, 0.15);
+    backdrop-filter: blur(14px);
+  }
+  .bot-note-left {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex: 1;
+  }
+  .bot-note-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .bot-note-hook {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  /* =========================================================
+     POLE 3: NOCTURNE ACADEMIA — WARM TUNGSTEN FOLIO DESK
+     ========================================================= */
+  .view-academia {
+    align-items: center;
+    justify-content: space-between;
+    gap: 54px;
+    padding: 24px 0 14px;
+  }
+  .acad-left {
+    flex: 0 0 44%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .acad-title {
+    font-family: var(--serif);
+    font-size: clamp(34px, 3.7vw, 48px);
+    font-weight: 400;
+    line-height: 1.18;
+  }
+  .acad-sub {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+  .acad-index {
+    margin-top: 4px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+  }
+  .acad-row {
+    display: grid;
+    grid-template-columns: 34px 112px 1fr 18px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.28s ease;
+  }
+  .acad-row:hover, .acad-row.active {
+    color: var(--ink);
+    padding-left: 16px;
+    background: linear-gradient(90deg, rgba(223, 164, 86, 0.13), transparent);
+  }
+  .acad-row-num { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+  .acad-row-disc { font-family: var(--serif); font-size: 15px; white-space: nowrap; }
+  .acad-row-sub { font-size: 12.5px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acad-row.active .acad-row-sub { color: var(--ink-soft); }
+
+  .acad-folio-wrap { flex: 1; display: flex; justify-content: center; }
+  .acad-folio {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    min-height: 486px;
+    padding: 38px 42px 34px;
+    background:
+      radial-gradient(circle at 86% 12%, rgba(255, 206, 134, 0.17), transparent 56%),
+      linear-gradient(155deg, rgba(35, 25, 17, 0.92), rgba(18, 13, 9, 0.96));
+    border: 1px solid rgba(223, 164, 86, 0.28);
+    box-shadow: 0 34px 70px -20px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 214, 152, 0.14);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .acad-folio::before {
+    content: "";
+    position: absolute; left: 16px; top: 22px; bottom: 22px; width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(223, 164, 86, 0.30) 15%, rgba(223, 164, 86, 0.30) 85%, transparent);
+  }
+  .folio-top {
+    padding-left: 12px;
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--accent);
+  }
+  .folio-art { height: 158px; display: flex; align-items: center; justify-content: center; padding-left: 12px; }
+  .folio-art svg { width: 148px; height: 148px; }
+  .folio-body { padding-left: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .folio-title { font-family: var(--serif); font-size: 25px; font-weight: 500; }
+  .folio-hook { font-family: var(--serif); font-size: 15.5px; line-height: 1.82; color: var(--ink-soft); }
+  .folio-foot {
+    padding-left: 12px; padding-top: 16px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .folio-seal { font-family: var(--mono); font-size: 10.5px; color: var(--ink-dim); }
+
+  /* =========================================================
+     POLE 4: COSMIC HORIZON — OPEN FLOATING ASTROLABE & AURORA
+     ========================================================= */
+  .view-cosmic {
+    align-items: center;
+    justify-content: space-between;
+    gap: 44px;
+    padding: 20px 0 12px;
+  }
+  .cos-left {
+    flex: 0 0 43%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .cos-title {
+    font-family: var(--sans);
+    font-size: clamp(34px, 3.8vw, 50px);
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 1.16;
+  }
+  .cos-title strong {
+    font-weight: 500;
+    background: linear-gradient(95deg, #ffffff 10%, #8bf5e8 60%, #8bc6ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .cos-sub { font-size: 14.5px; line-height: 1.82; color: var(--ink-soft); }
+  .cos-readout {
+    margin-top: 6px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(10, 22, 42, 0.56);
+    border: 1px solid rgba(132, 224, 238, 0.20);
+    backdrop-filter: blur(22px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cos-meta {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--accent);
+  }
+  .cos-readout-title { font-size: 18px; font-weight: 500; color: var(--ink); }
+  .cos-readout-hook { font-size: 13.5px; line-height: 1.72; color: var(--ink-soft); }
+
+  .cos-sky {
+    flex: 1;
+    height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .astro-svg { width: 100%; max-width: 560px; height: auto; overflow: visible; }
+  .spin-cw { transform-origin: 280px 270px; animation: spinCw 95s linear infinite; }
+  .spin-ccw { transform-origin: 280px 270px; animation: spinCcw 130s linear infinite; }
+  @keyframes spinCw { to { transform: rotate(360deg); } }
+  @keyframes spinCcw { to { transform: rotate(-360deg); } }
+  .star-node { cursor: pointer; }
+  .star-label-zh { font-family: var(--sans); font-size: 12.5px; font-weight: 500; fill: var(--ink); pointer-events: none; }
+  .star-label-code { font-family: var(--mono); font-size: 9.5px; fill: var(--ink-dim); pointer-events: none; }
+  #cosReticle { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* =========================================================
+     POLE 5: STUDIO RISO — BOLD SWISS GRAPHIC & RISOGRAPH ZINE
+     ========================================================= */
+  .view-riso {
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding: 24px 0 12px;
+  }
+  .riso-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid #111111;
+  }
+  .riso-headline-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .riso-kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+  }
+  .riso-badge {
+    background: #d92332;
+    color: #fff;
+    padding: 3px 8px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  .riso-title {
+    font-family: var(--display);
+    font-size: clamp(32px, 3.8vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: #111111;
+  }
+  .riso-title mark {
+    background: #1738ff;
+    color: #ffffff;
+    padding: 0 10px 2px;
+  }
+  .riso-top-right {
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    text-align: right;
+  }
+  .riso-top-right p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .riso-spread {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  /* Left: Risograph Overprint Feature Poster */
+  .riso-poster {
+    position: relative;
+    background: #fcf9f2;
+    border: 1.5px solid #111111;
+    box-shadow: 6px 6px 0 #111111;
+    padding: 26px 28px;
+    display: grid;
+    grid-template-columns: 196px 1fr;
+    gap: 26px;
+    align-items: center;
+  }
+  .riso-plate-box {
+    position: relative;
+    height: 230px;
+    border: 1.5px solid #111111;
+    background:
+      radial-gradient(circle at 26% 26%, rgba(23, 56, 255, 0.16), transparent 58%),
+      radial-gradient(circle at 76% 74%, rgba(217, 35, 50, 0.15), transparent 56%),
+      #f6f1e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  /* Risograph dual-channel misregistration offset shadow! */
+  .riso-art-layer {
+    position: relative;
+    width: 136px;
+    height: 136px;
+  }
+  .riso-art-ghost {
+    position: absolute;
+    inset: 0;
+    transform: translate(4px, 3px);
+    color: #d92332;
+    opacity: 0.48;
+    mix-blend-mode: multiply;
+  }
+  .riso-art-main {
+    position: relative;
+    z-index: 1;
+    color: #1738ff;
+    mix-blend-mode: multiply;
+  }
+  .riso-art-layer svg { width: 100%; height: 100%; }
+
+  .riso-poster-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .riso-issue-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: #1738ff;
+    letter-spacing: 0.12em;
+  }
+  .riso-poster-title {
+    font-family: var(--sans);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #111111;
+  }
+  .riso-poster-hook {
+    font-size: 14px;
+    line-height: 1.75;
+    color: rgba(17, 17, 17, 0.78);
+  }
+  .riso-btn {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 11px 20px;
+    background: #1738ff;
+    color: #ffffff;
+    border: 1.5px solid #111111;
+    box-shadow: 3px 3px 0 #111111;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .riso-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 #111111;
+  }
+
+  /* Right: 2x3 Bold Graphic Index Cards */
+  .riso-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .riso-card {
+    background: #fcf9f2;
+    border: 1.5px solid #111111;
+    padding: 14px 16px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  .riso-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 #111111;
+  }
+  .riso-card.active {
+    background: var(--c);
+    color: #ffffff;
+    box-shadow: 4px 4px 0 #111111;
+  }
+  .riso-card-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    opacity: 0.78;
+  }
+  .riso-card-disc {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .riso-card-short {
+    font-size: 12px;
+    opacity: 0.82;
+  }
+
+  /* FOOTER + UNLOCKABLE DISCOVERY SKINS TRIGGER */
+  footer.stage-foot {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+  }
+  body[data-world="riso"] footer.stage-foot { border-top: 1.5px solid #111111; }
+
+  .vault-trigger {
+    border: 1px solid var(--line-strong);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  body[data-world="riso"] .vault-trigger {
+    border-radius: 3px;
+    border: 1.5px solid #111111;
+    background: #f0b90b;
+    color: #111111;
+    box-shadow: 2px 2px 0 #111111;
+    font-weight: 700;
+  }
+  .vault-trigger:hover { transform: translateY(-1px); }
+
+  /* UNLOCKABLE DISCOVERY SKINS VAULT MODAL */
+  .vault-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(5, 10, 18, 0.56);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .vault-backdrop.open { display: flex; }
+  .vault-modal {
+    width: 100%;
+    max-width: 780px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 22px;
+    padding: 28px 32px;
+    box-shadow: 0 36px 80px -20px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  body[data-world="riso"] .vault-modal {
+    border-radius: 4px;
+    border: 2px solid #111111;
+    box-shadow: 8px 8px 0 #111111;
+  }
+  .vault-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .vault-head h3 { font-size: 20px; font-weight: 600; margin-top: 6px; }
+  .vault-head p { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+  .vault-close {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .vault-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .vault-slot {
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px dashed var(--line-strong);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .vault-swatch {
+    height: 44px;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .vault-swatch::after {
+    content: "SEALED";
+    position: absolute;
+    right: 8px; bottom: 6px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+  }
+  .vault-slot strong { font-size: 14px; font-weight: 600; }
+  .vault-slot span { font-size: 12px; color: var(--ink-soft); }
+
+  @media (max-width: 1180px) {
+    .stage { padding: 0 24px 20px; }
+    .view-airy, .view-academia, .view-cosmic { flex-direction: column; align-items: stretch; }
+    .bot-stones { grid-template-columns: repeat(3, 1fr); }
+    .bot-stone:nth-child(even) { margin-top: 0; }
+    .riso-spread { grid-template-columns: 1fr; }
+    .cos-sky { height: 420px; }
+  }
+</style>
+</head>
+<body data-world="airy" data-weather="calm">
+
+<canvas id="atmoCanvas"></canvas>
+<div class="grain"></div>
+
+<div class="stage">
+  <!-- TOP BAR: BRAND + 5 ORTHOGONAL POLES + INDEPENDENT SEASONAL WEATHER LAYER -->
+  <header class="topbar">
+    <a class="brand" href="#top" onclick="return false;">
+      <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-label="Nobel Quest Q1-1">
+        <circle cx="30" cy="30" r="21" stroke="currentColor" stroke-width="2.6" />
+        <circle cx="30" cy="30" r="13.5" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.45" />
+        <path d="M22.5 22.5 L49.5 49.5" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M30 14 L33.2 26.8 L46 30 L33.2 33.2 L30 46 L26.8 33.2 L14 30 L26.8 26.8 Z" fill="currentColor" fill-opacity="0.92" />
+        <circle cx="30" cy="30" r="2.6" fill="var(--bg)" />
+      </svg>
+      <span>
+        <span class="brand-zh">诺贝尔探索</span>
+        <span class="brand-en">NOBEL QUEST</span>
+      </span>
+    </a>
+
+    <div class="controls-bar">
+      <!-- 5 Research-Backed Youth Aesthetic Poles -->
+      <div class="pill-group" role="tablist" aria-label="五大审美象限">
+        <button class="pole-btn active" data-target="airy" role="tab" aria-selected="true"><span class="pole-dot" style="background:#2563eb"></span>晴日极简</button>
+        <button class="pole-btn" data-target="botanical" role="tab" aria-selected="false"><span class="pole-dot" style="background:#266c55"></span>山林青绿</button>
+        <button class="pole-btn" data-target="academia" role="tab" aria-selected="false"><span class="pole-dot" style="background:#dfa456"></span>暗夜书斋</button>
+        <button class="pole-btn" data-target="cosmic" role="tab" aria-selected="false"><span class="pole-dot" style="background:#72eae0"></span>深空光室</button>
+        <button class="pole-btn" data-target="riso" role="tab" aria-selected="false"><span class="pole-dot" style="background:#d92332"></span>先锋画报</button>
+      </div>
+
+      <!-- Decoupled Seasonal Micro-Weather Layer -->
+      <div class="pill-group" role="group" aria-label="四季微天气叠加">
+        <button class="wx-btn active" data-wx="calm">静谧</button>
+        <button class="wx-btn" data-wx="snow">冬雪</button>
+        <button class="wx-btn" data-wx="rain">微雨</button>
+        <button class="wx-btn" data-wx="mist">流云</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       POLE 1: AIRY DAYLIGHT (纯净极简 / 日间空气感)
+       ========================================================= -->
+  <main class="world-view view-airy active" id="view-airy">
+    <section class="airy-left">
+      <span class="eyebrow">POLE 01 · 纯净极简 / 日间空气感</span>
+      <h1 class="airy-title">清透视野里，<br>只留真正值得追问的谜题</h1>
+      <p class="airy-sub">
+        为白天高频思考、喜欢零干扰清透界面的探索者设计。柔和日间呼吸光晕搭配玻璃模块，一眼直达六大未解档案。
+      </p>
+      <div>
+        <button class="cta-btn" id="airyOpenBtn">进入第 01 号迷雾档案 <span>→</span></button>
+      </div>
+
+      <div class="airy-focus-card">
+        <div class="airy-focus-meta">
+          <span id="airyMeta">01 · PHYSICS</span>
+          <span>迷雾未揭晓</span>
+        </div>
+        <div class="airy-focus-title" id="airyTitle"></div>
+        <p class="airy-focus-hook" id="airyHook"></p>
+      </div>
+    </section>
+
+    <section class="airy-grid" id="airyGrid" aria-label="六大极简探索模块"></section>
+  </main>
+
+  <!-- =========================================================
+       POLE 2: BOTANICAL CELADON MIST (山林青绿 / 自然治愈)
+       ========================================================= -->
+  <main class="world-view view-botanical" id="view-botanical">
+    <section class="bot-hero">
+      <div class="bot-hero-left">
+        <span class="eyebrow">POLE 02 · 自然治愈 / 山林青绿</span>
+        <h1 class="bot-title">像走进晨雾未散的山谷，<br>慢慢推演世界的规律</h1>
+      </div>
+      <div class="bot-hero-right">
+        <p class="bot-sub">把焦虑留在门外。青绿远山、晨岚浮云与错落汀步展石，让思考本身变成一次深呼吸。</p>
+        <button class="cta-btn" id="botOpenBtn">拾起第 01 号线索 <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="bot-stones" id="botStones" aria-label="六块青绿探索展石"></section>
+
+    <section class="bot-note">
+      <div class="bot-note-left">
+        <span class="bot-note-tag" id="botTag">NODE I · 物理学</span>
+        <span class="bot-note-hook" id="botHook"></span>
+      </div>
+      <button class="cta-btn" style="padding:9px 18px;font-size:12.5px;" id="botNextBtn">下一块展石 →</button>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       POLE 3: NOCTURNE ACADEMIA (暗夜书斋 / 古典学院)
+       ========================================================= -->
+  <main class="world-view view-academia" id="view-academia">
+    <section class="acad-left">
+      <span class="eyebrow">POLE 03 · 古典学院 / 暗夜书斋</span>
+      <h1 class="acad-title">留一盏灯，<br>和真正的问题独处一会儿</h1>
+      <p class="acad-sub">
+        融合自然史铜版图鉴与深夜书房光影。选一份尚未写完的实验卷宗，在暖钨灯光下慢慢拆解线索。
+      </p>
+      <div class="acad-index" id="acadIndex"></div>
+    </section>
+
+    <section class="acad-folio-wrap">
+      <article class="acad-folio">
+        <div class="folio-top">
+          <span id="folioNo">DOSSIER NO. 01 · PHYSICS</span>
+          <span>UNSEALED CLUE</span>
+        </div>
+        <div class="folio-art" id="folioArt"></div>
+        <div class="folio-body">
+          <h2 class="folio-title" id="folioTitle"></h2>
+          <p class="folio-hook" id="folioHook"></p>
+        </div>
+        <div class="folio-foot">
+          <span class="folio-seal">预计探索 8 分钟 · 无剧透</span>
+          <button class="cta-btn" id="folioOpenBtn">在灯下翻开这一页 <span>→</span></button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       POLE 4: COSMIC HORIZON (深空光室 / 宇宙与前沿光学)
+       ========================================================= -->
+  <main class="world-view view-cosmic" id="view-cosmic">
+    <section class="cos-left">
+      <span class="eyebrow">POLE 04 · 深空光室 / 宇宙前沿</span>
+      <h1 class="cos-title">在<strong>星盘与极光</strong>之间，<br>捕捉尚未命名的信号</h1>
+      <p class="cos-sub">
+        拆掉一切封闭边框，将天文台星图与流动极光融为一体。点击星域中的任意坐标，锁定它的光学蚀刻波谱。
+      </p>
+      <div>
+        <button class="cta-btn" id="cosOpenBtn">进入第 01 号星域坐标 <span>→</span></button>
+      </div>
+      <div class="cos-readout">
+        <div class="cos-meta">
+          <span id="cosMeta">SECTOR I · RA 04h 18m</span>
+          <span id="cosWl">λ 472 nm</span>
+        </div>
+        <div class="cos-readout-title" id="cosTitle"></div>
+        <p class="cos-readout-hook" id="cosHook"></p>
+      </div>
+    </section>
+
+    <section class="cos-sky" aria-label="开放深空互动星盘">
+      <svg class="astro-svg" viewBox="0 0 560 540" fill="none">
+        <defs>
+          <radialGradient id="cGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#76ece0" stop-opacity="0.16" />
+            <stop offset="55%" stop-color="#5a76d4" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#040914" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="280" cy="270" r="245" fill="url(#cGlow)" />
+        <g class="spin-cw" opacity="0.54">
+          <circle cx="280" cy="270" r="236" stroke="rgba(114,234,224,0.28)" stroke-width="0.8" stroke-dasharray="2 8" />
+          <circle cx="280" cy="270" r="220" stroke="rgba(190,220,248,0.14)" stroke-width="0.7" />
+        </g>
+        <g class="spin-ccw" opacity="0.65">
+          <circle cx="280" cy="270" r="168" stroke="rgba(190,220,248,0.16)" stroke-width="0.8" />
+          <ellipse cx="280" cy="270" rx="205" ry="90" transform="rotate(-24 280 270)" stroke="rgba(223,193,130,0.22)" stroke-width="0.8" />
+        </g>
+        <polygon points="280,98 432,184 416,356 280,440 132,348 148,180" stroke="rgba(170,225,245,0.14)" stroke-width="0.9" fill="none" />
+        <g id="cosCenterArt" transform="translate(222, 212)"></g>
+        <g id="cosReticle" transform="translate(280, 98)">
+          <circle r="24" stroke="#72eae0" stroke-width="1" stroke-dasharray="6 5" opacity="0.88" />
+          <circle r="31" stroke="#72eae0" stroke-width="0.6" opacity="0.34" />
+          <line x1="-38" y1="0" x2="-27" y2="0" stroke="#72eae0" stroke-width="0.9" />
+          <line x1="27" y1="0" x2="38" y2="0" stroke="#72eae0" stroke-width="0.9" />
+          <line x1="0" y1="-38" x2="0" y2="-27" stroke="#72eae0" stroke-width="0.9" />
+          <line x1="0" y1="27" x2="0" y2="38" stroke="#72eae0" stroke-width="0.9" />
+        </g>
+        <g id="cosNodes"></g>
+      </svg>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       POLE 5: STUDIO RISO (先锋画报 / 高反差艺术印刷)
+       ========================================================= -->
+  <main class="world-view view-riso" id="view-riso">
+    <section class="riso-top">
+      <div class="riso-headline-wrap">
+        <div class="riso-kicker">
+          <span class="riso-badge">ISSUE 2026</span>
+          <span>POLE 05 · 先锋画报 / RISOGRAPH PRINT</span>
+        </div>
+        <h1 class="riso-title">科学从不无聊——<br>把六个 <mark>诺奖级悬念</mark> 搬上画报封面</h1>
+      </div>
+      <div class="riso-top-right">
+        <p>为拒绝千篇一律"莫兰迪冷淡风"的创意少年打造：孔版叠印油墨、高反差排版张力与瑞士海报节奏。</p>
+      </div>
+    </section>
+
+    <section class="riso-spread">
+      <article class="riso-poster">
+        <div class="riso-plate-box">
+          <div class="riso-art-layer">
+            <div class="riso-art-ghost" id="risoArtGhost"></div>
+            <div class="riso-art-main" id="risoArtMain"></div>
+          </div>
+        </div>
+        <div class="riso-poster-copy">
+          <span class="riso-issue-tag" id="risoTag">NO. 01 // PHYSICS</span>
+          <h2 class="riso-poster-title" id="risoTitle"></h2>
+          <p class="riso-poster-hook" id="risoHook"></p>
+          <button class="riso-btn" id="risoOpenBtn">拆开第 01 号档案 →</button>
+        </div>
+      </article>
+
+      <div class="riso-grid" id="risoGrid" aria-label="六大先锋画报索引"></div>
+    </section>
+  </main>
+
+  <!-- QUIET FOOTER + UNLOCKABLE DISCOVERY SKINS VAULT TRIGGER -->
+  <footer class="stage-foot">
+    <span id="footDesc">五大正交审美象限 × 独立四季微天气层 · 线上 v2.3 未改动</span>
+    <button class="vault-trigger" id="openVaultBtn">
+      <span>破案解锁 · 6 套隐藏诺奖现场皮肤</span>
+      <span>↗</span>
+    </button>
+  </footer>
+</div>
+
+<!-- UNLOCKABLE MYSTERY SKINS VAULT MODAL -->
+<div class="vault-backdrop" id="vaultBackdrop" role="dialog" aria-modal="true" aria-label="破案解锁隐藏皮肤库">
+  <div class="vault-modal">
+    <div class="vault-head">
+      <div>
+        <span class="eyebrow">DISCOVERY REWARDS · 探索解锁皮肤库</span>
+        <h3>解开一道诺贝尔迷雾，带走一座真实科学现场</h3>
+        <p>除了默认开放的 5 大审美象限，每次独立破案都会解锁 1 套对应诺奖发现地点的限定皮肤——把"未知与期待感"真正融进换肤系统。</p>
+      </div>
+      <button class="vault-close" id="closeVaultBtn" aria-label="关闭">×</button>
+    </div>
+    <div class="vault-grid">
+      <div class="vault-slot">
+        <div class="vault-swatch" style="background:linear-gradient(135deg,#071a34,#1d6fa5,#85e3ff)"></div>
+        <strong>南极冰下蓝光站</strong>
+        <span>破译物理学「幽灵粒子」后解锁</span>
+      </div>
+      <div class="vault-slot">
+        <div class="vault-swatch" style="background:linear-gradient(135deg,#061c22,#0f6b64,#7cf2cc)"></div>
+        <strong>毫秒蓝光微镜</strong>
+        <span>破译医学「神经开关」后解锁</span>
+      </div>
+      <div class="vault-slot">
+        <div class="vault-swatch" style="background:linear-gradient(135deg,#2a1f10,#a8782d,#f4da9c)"></div>
+        <strong>手性晶体实验室</strong>
+        <span>破译化学「镜像分子」后解锁</span>
+      </div>
+      <div class="vault-slot">
+        <div class="vault-swatch" style="background:linear-gradient(135deg,#f4e8d2,#c98c63,#36648b)"></div>
+        <strong>爱琴海莎草海岸</strong>
+        <span>破译文学「古希腊残片」后解锁</span>
+      </div>
+      <div class="vault-slot">
+        <div class="vault-swatch" style="background:linear-gradient(135deg,#1d243b,#586592,#d7ddf2)"></div>
+        <strong>海牙和平圆厅</strong>
+        <span>破译和平「跨国条约」后解锁</span>
+      </div>
+      <div class="vault-slot">
+        <div class="vault-swatch" style="background:linear-gradient(135deg,#1b140d,#8c6626,#f0cf85)"></div>
+        <strong>斯德哥尔摩金厅</strong>
+        <span>集齐六大迷雾档案后解锁</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const MYSTERIES = [
+    {
+      id: 0, roman: 'I', num: '01', disc: '物理学', en: 'PHYSICS',
+      coord: 'RA 04h 18m · -89°S', wl: 'λ 472 nm · Cherenkov',
+      title: '南极冰下两公里的幽灵信号',
+      short: '南极深冰 · 幽灵粒子',
+      hook: '每秒有数万亿颗几乎不带质量的粒子穿过你的指尖，却从不撞上任何原子。如果让你在全黑的南极深冰里捕捉它，你会怎么设计探测器？',
+      pos: [280, 98], labelOffset: [0, -52], anchor: 'middle', colorVar: '--d0',
+      svg: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="14" y1="28" x2="106" y2="28" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="14" y1="92" x2="106" y2="92" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 4"/>
+        <path d="M60 18 L24 96 L96 96 Z" stroke-width="1.25" stroke-opacity="0.82" fill="currentColor" fill-opacity="0.06"/>
+        <ellipse cx="60" cy="96" rx="36" ry="9" stroke-width="1.3"/>
+        <ellipse cx="60" cy="70" rx="24" ry="6" stroke-width="1" stroke-opacity="0.55"/>
+        <ellipse cx="60" cy="46" rx="13" ry="3.5" stroke-width="0.9" stroke-opacity="0.45"/>
+        <line x1="60" y1="10" x2="60" y2="108" stroke-width="1.1" stroke-dasharray="2 3"/>
+        <circle cx="60" cy="18" r="3.6" fill="currentColor"/>
+      </svg>`
+    },
+    {
+      id: 1, roman: 'II', num: '02', disc: '生理学或医学', en: 'MEDICINE',
+      coord: 'RA 09h 42m · +22°N', wl: 'λ 488 nm · Optogenetics',
+      title: '一束毫秒蓝光如何改写神经回路',
+      short: '毫秒蓝光 · 神经开关',
+      hook: '为什么极短的一束特定波长蓝光，能像精准的微米开关一样，只唤醒大脑里某一类神经元，而旁边的细胞纹丝不动？',
+      pos: [432, 184], labelOffset: [40, -6], anchor: 'start', colorVar: '--d1',
+      svg: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="60" cy="60" r="10" stroke-width="1.35" fill="currentColor" fill-opacity="0.09"/>
+        <circle cx="60" cy="60" r="24" stroke-width="0.9" stroke-opacity="0.38" stroke-dasharray="2 4"/>
+        <circle cx="60" cy="60" r="39" stroke-width="0.8" stroke-opacity="0.24"/>
+        <path d="M60 50 L60 18 M60 32 L46 20 M60 36 L74 24" stroke-width="1.2"/>
+        <path d="M69 55 L98 38 M82 47 L94 52" stroke-width="1.2"/>
+        <path d="M68 66 L94 88 M80 76 L76 94" stroke-width="1.2"/>
+        <path d="M51 65 L24 84 M38 74 L24 68" stroke-width="1.2"/>
+        <path d="M51 54 L26 36 M40 46 L42 28" stroke-width="1.2"/>
+        <circle cx="60" cy="60" r="3.2" fill="currentColor"/>
+      </svg>`
+    },
+    {
+      id: 2, roman: 'III', num: '03', disc: '化学', en: 'CHEMISTRY',
+      coord: 'RA 13h 05m · -14°S', wl: 'λ 560 nm · Chirality',
+      title: '镜像分子为什么气味截然不同',
+      short: '镜像手性 · 分子筛',
+      hook: '两组原子数量与连接顺序完全一致的分子，只是互为左右手镜像，一个闻起来像柠檬，另一个却像松节油——如何只合成你想要的那一只手？',
+      pos: [416, 356], labelOffset: [40, 6], anchor: 'start', colorVar: '--d2',
+      svg: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="60" y1="16" x2="60" y2="104" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.55"/>
+        <polygon points="36,34 18,62 36,88 50,62" stroke-width="1.25" fill="currentColor" fill-opacity="0.06"/>
+        <line x1="36" y1="34" x2="36" y2="88" stroke-width="0.9" stroke-opacity="0.5"/>
+        <polygon points="84,34 102,62 84,88 70,62" stroke-width="1.25" fill="currentColor" fill-opacity="0.06"/>
+        <line x1="84" y1="34" x2="84" y2="88" stroke-width="0.9" stroke-opacity="0.5"/>
+        <circle cx="36" cy="34" r="3" fill="currentColor"/>
+        <circle cx="84" cy="34" r="3" fill="currentColor"/>
+      </svg>`
+    },
+    {
+      id: 3, roman: 'IV', num: '04', disc: '文学', en: 'LITERATURE',
+      coord: 'RA 17h 50m · +08°N', wl: 'λ 612 nm · Fragment',
+      title: '古希腊残片里的留白如何说话',
+      short: '莎草残片 · 留白诗学',
+      hook: '两千六百年前的莎草纸在风沙里碎成断句，纸页上大片空白处什么也没写——为什么删去词句，反而让情绪比完整叙述更锋利？',
+      pos: [280, 440], labelOffset: [0, 50], anchor: 'middle', colorVar: '--d3',
+      svg: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round">
+        <rect x="24" y="18" width="72" height="84" stroke-width="1" stroke-opacity="0.38"/>
+        <line x1="34" y1="36" x2="84" y2="36" stroke-width="1.4"/>
+        <line x1="34" y1="49" x2="54" y2="49" stroke-width="1.4"/>
+        <line x1="68" y1="49" x2="86" y2="49" stroke-width="1.4" stroke-opacity="0.55"/>
+        <path d="M58 46 L56 46 L56 52 L58 52 M64 46 L66 46 L66 52 L64 52" stroke-width="1"/>
+        <line x1="34" y1="63" x2="78" y2="63" stroke-width="1.4"/>
+        <line x1="34" y1="76" x2="48" y2="76" stroke-width="1.4"/>
+        <line x1="34" y1="88" x2="66" y2="88" stroke-width="1" stroke-opacity="0.5" stroke-dasharray="2 4"/>
+      </svg>`
+    },
+    {
+      id: 4, roman: 'V', num: '05', disc: '和平', en: 'PEACE',
+      coord: 'RA 21h 12m · -31°S', wl: 'λ 440 nm · Equilibrium',
+      title: '互不信任的对手怎样签下第一份条约',
+      short: '跨国调停 · 信任机制',
+      hook: '当谈判桌两侧都担心对方违约时，光靠口头承诺几乎注定破裂。什么样的可核查结构，能让对手在理性计算后选择共同克制？',
+      pos: [132, 348], labelOffset: [-40, 6], anchor: 'end', colorVar: '--d4',
+      svg: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="46" cy="60" r="28" stroke-width="1.25" fill="currentColor" fill-opacity="0.05"/>
+        <circle cx="74" cy="60" r="28" stroke-width="1.25" fill="currentColor" fill-opacity="0.05"/>
+        <line x1="60" y1="22" x2="60" y2="98" stroke-width="0.95" stroke-opacity="0.45" stroke-dasharray="2 3"/>
+        <circle cx="60" cy="60" r="3.6" fill="currentColor"/>
+      </svg>`
+    },
+    {
+      id: 5, roman: 'VI', num: '06', disc: '经济学', en: 'ECONOMICS',
+      coord: 'RA 01h 09m · +41°N', wl: 'λ 506 nm · Game Field',
+      title: '为什么规则微调 1% 能改变整座城市',
+      short: '预期博弈 · 机制设计',
+      hook: '当所有人都在猜测别人会怎么做时，微小的制度激励会被无限放大。如果由你设计一条防止资源挤兑的清晰规则，你会把支点放在哪里？',
+      pos: [148, 180], labelOffset: [-40, -6], anchor: 'end', colorVar: '--d5',
+      svg: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M18 82 Q60 22 102 82" stroke-width="1.35"/>
+        <path d="M18 42 Q60 98 102 42" stroke-width="1.35" stroke-opacity="0.68"/>
+        <path d="M24 68 Q60 40 96 68" stroke-width="0.9" stroke-opacity="0.4"/>
+        <path d="M24 54 Q60 82 96 54" stroke-width="0.9" stroke-opacity="0.4"/>
+        <circle cx="60" cy="62" r="3.8" fill="currentColor"/>
+      </svg>`
+    }
+  ];
+
+  let world = 'airy';
+  let weather = 'calm';
+  let activeIdx = 0;
+
+  const airyGrid = document.getElementById('airyGrid');
+  const botStones = document.getElementById('botStones');
+  const acadIndex = document.getElementById('acadIndex');
+  const cosNodes = document.getElementById('cosNodes');
+  const cosReticle = document.getElementById('cosReticle');
+  const cosCenterArt = document.getElementById('cosCenterArt');
+  const risoGrid = document.getElementById('risoGrid');
+
+  function getCol(m) {
+    return getComputedStyle(document.body).getPropertyValue(m.colorVar).trim() || '#2563eb';
+  }
+
+  function buildAll() {
+    // 1. Airy Daylight
+    airyGrid.innerHTML = MYSTERIES.map(m => `
+      <button class="airy-tile" data-idx="${m.id}" style="--c:var(${m.colorVar})">
+        <div class="airy-tile-head">
+          <div class="airy-icon-box">${m.svg}</div>
+          <span class="airy-num">${m.num}</span>
+        </div>
+        <div class="airy-tile-disc">${m.disc}</div>
+        <div class="airy-tile-short">${m.short}</div>
+      </button>
+    `).join('');
+
+    // 2. Botanical Celadon
+    botStones.innerHTML = MYSTERIES.map(m => `
+      <button class="bot-stone" data-idx="${m.id}" style="--c:var(${m.colorVar})">
+        <div class="bot-stone-top"><span>NO.${m.num}</span><span>${m.roman}</span></div>
+        <div class="bot-stone-art">${m.svg}</div>
+        <div class="bot-stone-disc">${m.disc}</div>
+        <div class="bot-stone-short">${m.short}</div>
+      </button>
+    `).join('');
+
+    // 3. Nocturne Academia
+    acadIndex.innerHTML = MYSTERIES.map(m => `
+      <button class="acad-row" data-idx="${m.id}">
+        <span class="acad-row-num">${m.num}</span>
+        <span class="acad-row-disc">${m.disc}</span>
+        <span class="acad-row-sub">${m.title}</span>
+        <span style="font-family:var(--mono);font-size:12px;color:var(--accent)">→</span>
+      </button>
+    `).join('');
+
+    // 4. Cosmic Horizon
+    cosNodes.innerHTML = MYSTERIES.map(m => {
+      const [x, y] = m.pos;
+      const [ox, oy] = m.labelOffset;
+      return `
+        <g class="star-node" data-idx="${m.id}" transform="translate(${x}, ${y})">
+          <circle r="18" fill="var(${m.colorVar})" opacity="0.16" />
+          <circle r="11" fill="transparent" stroke="var(${m.colorVar})" stroke-width="0.95" stroke-opacity="0.6" />
+          <circle r="4.2" fill="var(${m.colorVar})" />
+          <circle r="1.6" fill="#ffffff" />
+          <text class="star-label-zh" x="${ox}" y="${oy}" text-anchor="${m.anchor}">${m.roman} · ${m.disc}</text>
+          <text class="star-label-code" x="${ox}" y="${oy + 15}" text-anchor="${m.anchor}">${m.short}</text>
+        </g>
+      `;
+    }).join('');
+
+    // 5. Studio Risograph
+    risoGrid.innerHTML = MYSTERIES.map(m => `
+      <button class="riso-card" data-idx="${m.id}" style="--c:var(${m.colorVar})">
+        <div class="riso-card-top"><span>NO.${m.num}</span><span>${m.en}</span></div>
+        <div class="riso-card-disc">${m.disc}</div>
+        <div class="riso-card-short">${m.short}</div>
+      </button>
+    `).join('');
+
+    document.querySelectorAll('[data-idx]').forEach(el => {
+      const idx = Number(el.dataset.idx);
+      el.addEventListener('mouseenter', () => selectMystery(idx));
+      el.addEventListener('click', () => selectMystery(idx));
+    });
+  }
+
+  function selectMystery(idx) {
+    activeIdx = (idx + MYSTERIES.length) % MYSTERIES.length;
+    const m = MYSTERIES[activeIdx];
+    const col = getCol(m);
+
+    // 1. Airy
+    document.getElementById('airyMeta').textContent = `${m.num} · ${m.en}`;
+    document.getElementById('airyTitle').textContent = `${m.disc} · ${m.title}`;
+    document.getElementById('airyHook').textContent = m.hook;
+    document.getElementById('airyOpenBtn').innerHTML = `进入第 ${m.num} 号迷雾档案 <span>→</span>`;
+
+    // 2. Botanical
+    document.getElementById('botTag').textContent = `NODE ${m.roman} · ${m.disc}`;
+    document.getElementById('botHook').textContent = m.hook;
+    document.getElementById('botOpenBtn').innerHTML = `拾起第 ${m.num} 号线索 <span>→</span>`;
+
+    // 3. Academia
+    document.getElementById('folioNo').textContent = `DOSSIER NO. ${m.num} · ${m.en}`;
+    document.getElementById('folioArt').innerHTML = m.svg.replace('<svg ', `<svg style="color:${col}" `);
+    document.getElementById('folioTitle').textContent = m.title;
+    document.getElementById('folioHook').textContent = m.hook;
+
+    // 4. Cosmic
+    const [x, y] = m.pos;
+    cosReticle.setAttribute('transform', `translate(${x}, ${y})`);
+    cosCenterArt.innerHTML = m.svg.replace('<svg ', `<svg width="116" height="116" style="color:${col};opacity:0.9" `);
+    document.getElementById('cosMeta').textContent = `SECTOR ${m.roman} · ${m.coord}`;
+    document.getElementById('cosWl').textContent = m.wl;
+    document.getElementById('cosTitle').textContent = `${m.disc} · ${m.title}`;
+    document.getElementById('cosHook').textContent = m.hook;
+    document.getElementById('cosOpenBtn').innerHTML = `进入第 ${m.num} 号星域坐标 <span>→</span>`;
+
+    // 5. Riso
+    document.getElementById('risoArtGhost').innerHTML = m.svg;
+    document.getElementById('risoArtMain').innerHTML = m.svg;
+    document.getElementById('risoTag').textContent = `NO. ${m.num} // ${m.en}`;
+    document.getElementById('risoTitle').textContent = m.title;
+    document.getElementById('risoHook').textContent = m.hook;
+    document.getElementById('risoOpenBtn').textContent = `拆开第 ${m.num} 号档案 →`;
+
+    document.querySelectorAll('[data-idx]').forEach(el => {
+      el.classList.toggle('active', Number(el.dataset.idx) === activeIdx);
+    });
+  }
+
+  function switchWorld(w) {
+    world = w;
+    document.body.setAttribute('data-world', w);
+    document.querySelectorAll('.pole-btn').forEach(b => {
+      const on = b.dataset.target === w;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.world-view').forEach(v => {
+      v.classList.toggle('active', v.id === `view-${w}`);
+    });
+    requestAnimationFrame(() => selectMystery(activeIdx));
+  }
+
+  document.querySelectorAll('.pole-btn').forEach(b => b.addEventListener('click', () => switchWorld(b.dataset.target)));
+  document.querySelectorAll('.wx-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      weather = b.dataset.wx;
+      document.body.setAttribute('data-weather', weather);
+      document.querySelectorAll('.wx-btn').forEach(x => x.classList.toggle('active', x === b));
+    });
+  });
+  document.getElementById('botNextBtn').addEventListener('click', () => selectMystery(activeIdx + 1));
+
+  // Vault Modal
+  const vault = document.getElementById('vaultBackdrop');
+  document.getElementById('openVaultBtn').addEventListener('click', () => vault.classList.add('open'));
+  document.getElementById('closeVaultBtn').addEventListener('click', () => vault.classList.remove('open'));
+  vault.addEventListener('click', e => { if (e.target === vault) vault.classList.remove('open'); });
+
+  /* =====================================================================
+     REAL-TIME 5-POLE ATMOSPHERE + DECOUPLED SEASONAL WEATHER ENGINE
+     ===================================================================== */
+  const canvas = document.getElementById('atmoCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, mx = 0.5, my = 0.5, sx = 0.5, sy = 0.5;
+
+  window.addEventListener('mousemove', e => {
+    mx = e.clientX / Math.max(1, window.innerWidth);
+    my = e.clientY / Math.max(1, window.innerHeight);
+  }, { passive: true });
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const stars = Array.from({ length: 145 }, (_, i) => ({
+    x: ((i * 73.13) % 100) / 100, y: ((i * 41.79) % 100) / 100,
+    r: i % 7 === 0 ? 1.5 : (i % 3 === 0 ? 1.0 : 0.65), p: i * 0.7,
+    hue: i % 9 === 0 ? '#f6d89e' : '#dcf2ff'
+  }));
+  const snowFlakes = Array.from({ length: 82 }, (_, i) => ({
+    x: ((i * 31.7) % 100) / 100, y: ((i * 59.3) % 100) / 100,
+    r: 1.2 + (i % 4) * 0.9, vy: 0.00009 + (i % 5) * 0.000035, drift: 0.0006 + (i % 3) * 0.0003, p: i * 1.4
+  }));
+  const rainDrops = Array.from({ length: 68 }, (_, i) => ({
+    x: ((i * 23.9) % 100) / 100, y: ((i * 47.3) % 100) / 100,
+    len: 20 + (i % 4) * 12, vy: 0.0007 + (i % 4) * 0.00024
+  }));
+  const dust = Array.from({ length: 48 }, (_, i) => ({
+    x: ((i * 29.7) % 100) / 100, y: ((i * 61.3) % 100) / 100,
+    r: 0.8 + (i % 3) * 0.55, vx: 0.00003 + (i % 4) * 0.00001, vy: -0.00002 + (i % 3) * 0.000015, p: i
+  }));
+
+  function cloud(cx, cy, rx, ry, stops, rot = 0) {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(1, ry / rx);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+    for (const [k, v] of stops) g.addColorStop(k, v);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function renderAiry(t) {
+    ctx.fillStyle = '#f8f9fc'; ctx.fillRect(0, 0, W, H);
+    const px = (sx - 0.5) * 26, py = (sy - 0.5) * 18;
+    // Soft luminous daylight breathing aura clouds (Sky Blue × Pale Mint × Warm Daylight Peach)
+    cloud(W * 0.22 + Math.sin(t * 0.0002) * 52 - px, H * 0.28 + Math.cos(t * 0.00016) * 28 - py,
+      W * 0.44, H * 0.36, [[0, 'rgba(148, 200, 255, 0.34)'], [0.55, 'rgba(186, 220, 255, 0.12)'], [1, 'rgba(255,255,255,0)']]);
+    cloud(W * 0.78 + Math.cos(t * 0.00018) * 58 + px * 0.5, H * 0.64 + Math.sin(t * 0.00015) * 32,
+      W * 0.42, H * 0.34, [[0, 'rgba(150, 234, 214, 0.28)'], [0.55, 'rgba(182, 240, 228, 0.09)'], [1, 'rgba(255,255,255,0)']]);
+    cloud(W * 0.56 + Math.sin(t * 0.00014 + 2) * 44, H * 0.18,
+      W * 0.34, H * 0.26, [[0, 'rgba(255, 214, 182, 0.26)'], [0.6, 'rgba(255, 226, 204, 0.08)'], [1, 'rgba(255,255,255,0)']]);
+  }
+
+  function renderBotanical(t) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#f3f7f2'); g.addColorStop(0.55, '#e7f0ea'); g.addColorStop(1, '#dce8e0');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    const px = (sx - 0.5) * 22;
+    // Layered Celadon Ink-Wash Mountain Ridges (Subtle architectural/landscape depth)
+    const ridges = [
+      { y: 0.74, amp: 48, f: 0.0022, col: 'rgba(66, 124, 102, 0.085)', shift: 0.25 },
+      { y: 0.82, amp: 36, f: 0.0030, col: 'rgba(38, 102, 82, 0.095)', shift: 0.45 },
+      { y: 0.90, amp: 24, f: 0.0040, col: 'rgba(26, 72, 56, 0.08)', shift: 0.7 }
+    ];
+    for (const r of ridges) {
+      ctx.beginPath();
+      for (let x = 0; x <= W + 24; x += 24) {
+        const y = H * r.y - Math.sin(x * r.f + r.shift * 4) * r.amp - Math.cos(x * r.f * 0.55) * (r.amp * 0.5);
+        if (x === 0) ctx.moveTo(x - px * r.shift, y);
+        else ctx.lineTo(x - px * r.shift, y);
+      }
+      ctx.lineTo(W + 40, H); ctx.lineTo(-40, H); ctx.closePath();
+      ctx.fillStyle = r.col; ctx.fill();
+    }
+
+    // Drifting Morning Valley Mist Clouds (Celadon × Sunlit Warm Cream × Soft Teal)
+    cloud(W * 0.30 + Math.sin(t * 0.00018) * 58, H * 0.32, W * 0.48, H * 0.28,
+      [[0, 'rgba(255, 252, 240, 0.62)'], [0.6, 'rgba(255, 252, 240, 0.16)'], [1, 'rgba(255,255,255,0)']]);
+    cloud(W * 0.74 + Math.cos(t * 0.00015) * 48, H * 0.68, W * 0.44, H * 0.26,
+      [[0, 'rgba(130, 192, 166, 0.22)'], [0.6, 'rgba(130, 192, 166, 0.05)'], [1, 'rgba(255,255,255,0)']]);
+    cloud(W * 0.18 + Math.sin(t * 0.00012 + 1) * 42, H * 0.76, W * 0.38, H * 0.22,
+      [[0, 'rgba(226, 206, 152, 0.20)'], [0.6, 'rgba(226, 206, 152, 0.04)'], [1, 'rgba(255,255,255,0)']]);
+  }
+
+  function renderAcademia(t) {
+    const bg = ctx.createRadialGradient(W * 0.78, H * 0.12, 30, W * 0.55, H * 0.52, Math.max(W, H) * 0.92);
+    bg.addColorStop(0, '#2a1c10'); bg.addColorStop(0.42, '#140e09'); bg.addColorStop(1, '#090604');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    const px = (sx - 0.5) * 20, py = (sy - 0.5) * 14;
+    const pulse = 0.96 + 0.04 * Math.sin(t * 0.0009);
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    const beam = ctx.createRadialGradient(W * 0.78 - px * 0.5, H * 0.08 - py * 0.4, 18, W * 0.72 - px * 0.4, H * 0.34 - py * 0.3, Math.max(W, H) * 0.66);
+    beam.addColorStop(0, `rgba(255, 206, 130, ${0.34 * pulse})`);
+    beam.addColorStop(0.30, `rgba(226, 154, 72, ${0.15 * pulse})`);
+    beam.addColorStop(0.65, `rgba(148, 86, 34, ${0.05 * pulse})`);
+    beam.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = beam; ctx.fillRect(0, 0, W, H);
+    cloud(W * 0.68 + Math.sin(t * 0.00016) * 44, H * 0.36, W * 0.36, H * 0.28,
+      [[0, 'rgba(232, 162, 82, 0.14)'], [0.6, 'rgba(176, 108, 46, 0.04)'], [1, 'rgba(0,0,0,0)']], -0.25);
+    ctx.restore();
+
+    for (const d of dust) {
+      const dx = ((d.x + t * d.vx) % 1) * W, dy = ((d.y + t * d.vy + 1) % 1) * H;
+      const dist = Math.hypot((dx - W * 0.74) / (W * 0.55), (dy - H * 0.30) / (H * 0.62));
+      const inL = Math.max(0, 1 - dist);
+      if (inL <= 0.05) continue;
+      ctx.fillStyle = `rgba(252, 212, 146, ${inL * 0.34})`;
+      ctx.beginPath(); ctx.arc(dx, dy, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function renderCosmic(t) {
+    const bg = ctx.createRadialGradient(W * 0.62, H * 0.36, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.9);
+    bg.addColorStop(0, '#0a1934'); bg.addColorStop(0.55, '#050b19'); bg.addColorStop(1, '#02060e');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    const px = (sx - 0.5) * 26, py = (sy - 0.5) * 16;
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    // Feathered Silk Aurora Ribbon across upper sky
+    ctx.filter = 'blur(30px)';
+    ctx.beginPath();
+    for (let x = -60; x <= W + 60; x += 32) {
+      const y = H * 0.25 + Math.sin(x * 0.0024 + t * 0.0003) * 48 + Math.cos(x * 0.0014 - t * 0.00022) * 22;
+      if (x === -60) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.lineTo(W + 60, -40); ctx.lineTo(-60, -40); ctx.closePath();
+    const ag = ctx.createLinearGradient(0, H * 0.34, 0, 0);
+    ag.addColorStop(0, 'rgba(84, 240, 216, 0.28)'); ag.addColorStop(0.5, 'rgba(86, 152, 248, 0.11)'); ag.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = ag; ctx.fill();
+    ctx.filter = 'none';
+
+    // 3-Hue Diffusing Nebula Clouds
+    cloud(W * 0.66 + Math.sin(t * 0.00018) * 52 - px, H * 0.46 - py, W * 0.44, H * 0.34,
+      [[0, 'rgba(66, 134, 228, 0.28)'], [0.5, 'rgba(38, 72, 154, 0.09)'], [1, 'rgba(0,0,0,0)']], -0.2);
+    cloud(W * 0.26 + Math.cos(t * 0.00015) * 56 + px * 0.5, H * 0.72, W * 0.42, H * 0.28,
+      [[0, 'rgba(118, 92, 212, 0.22)'], [0.55, 'rgba(54, 44, 122, 0.06)'], [1, 'rgba(0,0,0,0)']], 0.25);
+    ctx.restore();
+
+    for (const s of stars) {
+      const a = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.0011 + s.p));
+      ctx.fillStyle = s.hue; ctx.globalAlpha = a;
+      ctx.beginPath(); ctx.arc(s.x * W - px * 0.4 * s.r, s.y * H - py * 0.4 * s.r, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function renderRiso(t) {
+    ctx.fillStyle = '#f6f1e6'; ctx.fillRect(0, 0, W, H);
+    const px = (sx - 0.5) * 18;
+    // Translucent Risograph Ink Clouds drifting quietly under the graphic grid
+    cloud(W * 0.84 + Math.sin(t * 0.00018) * 42 - px, H * 0.22, W * 0.32, H * 0.26,
+      [[0, 'rgba(23, 56, 255, 0.11)'], [0.6, 'rgba(23, 56, 255, 0.03)'], [1, 'rgba(246,241,230,0)']]);
+    cloud(W * 0.14 + Math.cos(t * 0.00016) * 38 + px * 0.5, H * 0.78, W * 0.30, H * 0.24,
+      [[0, 'rgba(217, 35, 50, 0.10)'], [0.6, 'rgba(217, 35, 50, 0.025)'], [1, 'rgba(246,241,230,0)']]);
+    cloud(W * 0.52 + Math.sin(t * 0.00014) * 30, H * 0.84, W * 0.28, H * 0.20,
+      [[0, 'rgba(240, 185, 11, 0.14)'], [0.6, 'rgba(240, 185, 11, 0.03)'], [1, 'rgba(246,241,230,0)']]);
+
+    // Ultra-subtle printmaker registration grid dots
+    ctx.fillStyle = 'rgba(17, 17, 17, 0.075)';
+    const step = 36;
+    for (let x = 24; x < W; x += step) {
+      for (let y = 24; y < H; y += step) {
+        ctx.fillRect(x, y, 1.2, 1.2);
+      }
+    }
+  }
+
+  function renderWeatherOverlay(t) {
+    if (weather === 'calm') return;
+    const isLight = (world === 'airy' || world === 'botanical' || world === 'riso');
+
+    if (weather === 'snow') {
+      for (const f of snowFlakes) {
+        const y = ((f.y + t * f.vy) % 1.08 - 0.04) * H;
+        const x = ((f.x + Math.sin(t * f.drift + f.p) * 0.025 + 1) % 1) * W;
+        ctx.fillStyle = isLight ? 'rgba(92, 134, 176, 0.34)' : 'rgba(232, 244, 255, 0.58)';
+        ctx.beginPath(); ctx.arc(x, y, f.r, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (weather === 'rain') {
+      ctx.strokeStyle = isLight ? 'rgba(48, 86, 118, 0.22)' : 'rgba(196, 224, 248, 0.24)';
+      ctx.lineWidth = 1;
+      for (const r of rainDrops) {
+        const x = r.x * W;
+        const y = ((r.y + t * r.vy) % 1.15 - 0.1) * H;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 4, y + r.len); ctx.stroke();
+      }
+    } else if (weather === 'mist') {
+      ctx.save();
+      const c = isLight ? 'rgba(255, 255, 255, 0.55)' : 'rgba(176, 210, 240, 0.14)';
+      const c0 = isLight ? 'rgba(255, 255, 255, 0)' : 'rgba(0, 0, 0, 0)';
+      cloud(((t * 0.018) % (W + 600)) - 300, H * 0.35, 360, 140, [[0, c], [1, c0]]);
+      cloud(W - (((t * 0.014 + 400) % (W + 600)) - 300), H * 0.72, 420, 160, [[0, c], [1, c0]]);
+      ctx.restore();
+    }
+  }
+
+  function frame(t) {
+    sx += (mx - sx) * 0.04; sy += (my - sy) * 0.04;
+    if (world === 'airy') renderAiry(t);
+    else if (world === 'botanical') renderBotanical(t);
+    else if (world === 'academia') renderAcademia(t);
+    else if (world === 'cosmic') renderCosmic(t);
+    else renderRiso(t);
+
+    renderWeatherOverlay(t);
+    requestAnimationFrame(frame);
+  }
+
+  buildAll();
+  selectMystery(0);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
