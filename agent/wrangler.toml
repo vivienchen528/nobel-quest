@@ -1,0 +1,11 @@
+name = "nobel-quest-kb-agent"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"
+
+# Optional Constrained RAG upgrade:
+# Run `wrangler secret put GEMINI_API_KEY` to enable constrained LLM synthesis
+# on top of the verified 48-term Knowledge Base. Without it, the Worker runs
+# 100% deterministically at $0 cost with zero hallucination.

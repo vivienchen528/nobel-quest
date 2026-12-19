@@ -1,0 +1,184 @@
+{
+  "sparks": [
+    {
+      "id": "spark-physics",
+      "lab_id": "physics-2026",
+      "cat": "physics",
+      "cat_zh": "物理直觉",
+      "cat_en": "Physics Spark",
+      "q_zh": "想捕捉来自遥远宇宙的高能中微子，物理学家把望远镜建在了哪里？",
+      "q_en": "Where did physicists build a giant telescope to catch cosmic neutrinos?",
+      "options": [
+        { "zh": "架在海拔 5,000 米的干燥高原山顶", "en": "Atop a 5,000 m dry mountain peak", "correct": false },
+        { "zh": "埋在南极 1,450–2,450 米深层透明古冰下面", "en": "Buried 1,450–2,450 m under clear Antarctic ice", "correct": true },
+        { "zh": "发射到靠近太阳的金属空间站上", "en": "On a metal satellite close to the Sun", "correct": false }
+      ],
+      "explain_zh": "中微子几乎不与物质碰撞，需要整整 1 立方公里极度清澈且远离地面噪音的介质。弗朗西斯·哈尔岑把南极深层古冰变成了天然望远镜（IceCube），拿下 2026 诺贝尔物理学奖。",
+      "explain_en": "Neutrinos interact so rarely that detectors need a whole cubic kilometer of clear, noise-shielded medium. Francis Halzen turned deep South Pole glacial ice into IceCube—winning the 2026 Physics Prize."
+    },
+    {
+      "id": "spark-chemistry",
+      "lab_id": "chemistry-2026",
+      "cat": "chemistry",
+      "cat_zh": "化学直觉",
+      "cat_en": "Chemistry Spark",
+      "q_zh": "橘子皮（清甜）和松木针叶（凛冽）的关键香气分子，原子种类和数量完全一样，鼻子凭什么分出来？",
+      "q_en": "Orange peel and pine needles share the exact same molecular formula—how can your nose tell them apart instantly?",
+      "options": [
+        { "zh": "它们互为左右镜像，而鼻腔里的嗅觉受体像立体「手套」", "en": "They are left/right mirror twins fitting chiral 'gloves' in your nose", "correct": true },
+        { "zh": "橘子分子的温度总是比松木分子高", "en": "Orange molecules are always warmer than pine molecules", "correct": false },
+        { "zh": "松木分子在空气里飞得更快", "en": "Pine molecules fly faster through the air", "correct": false }
+      ],
+      "explain_zh": "这就是手性（Chirality）！2026 化学奖得主卡根与硖合宪三进一步解开了百年谜题：怎么让试管里的微小左右偏差，通过非线性效应和自催化滚雪球放大成几乎 100% 单一手性。",
+      "explain_en": "That's chirality! 2026 Chemistry laureates Henri Kagan and Kenso Soai solved an even deeper puzzle: how a tiny mirror imbalance can self-amplify to near-100% single-handedness."
+    },
+    {
+      "id": "spark-medicine",
+      "lab_id": "medicine-2026",
+      "cat": "medicine",
+      "cat_zh": "医学直觉",
+      "cat_en": "Medicine Spark",
+      "q_zh": "2026 诺贝尔医学奖「用一束蓝光精准开关单个脑细胞」，最初的灵感竟然来自什么生物？",
+      "q_en": "The 2026 Medicine Prize lets scientists switch specific brain cells with blue light—what organism inspired it?",
+      "options": [
+        { "zh": "深海里会自己发光的灯笼鱼", "en": "Glow-in-the-dark deep-sea anglerfish", "correct": false },
+        { "zh": "池塘里向阳光游动的单细胞绿藻（衣藻）", "en": "Single-celled green pond algae swimming toward sunlight", "correct": true },
+        { "zh": "视力极佳的草原老鹰视网膜", "en": "Eagle retinas with razor-sharp vision", "correct": false }
+      ],
+      "explain_zh": "彼得·黑格曼和格奥尔格·纳格尔在衣藻身上发现了遇蓝光就打开的离子通道蛋白，卡尔·戴瑟罗斯把它装进神经元，缔造了改写脑科学的光遗传学。",
+      "explain_en": "Peter Hegemann and Georg Nagel discovered a blue-light-gated ion channel in pond algae, and Karl Deisseroth turned it into an optogenetic switch for living neurons."
+    },
+    {
+      "id": "spark-economics",
+      "lab_id": "economics-2026",
+      "cat": "economics",
+      "cat_zh": "经济直觉",
+      "cat_en": "Economics Spark",
+      "q_zh": "家庭手头存款一分没少，为什么央行一次含糊摇摆的表态，就可能让很多人推迟买新冰箱？",
+      "q_en": "Why can a vague central bank statement make families postpone buying a fridge even when their paycheck hasn't changed?",
+      "options": [
+        { "zh": "冰箱工厂当天立刻停产了", "en": "Fridge factories immediately shut down that afternoon", "correct": false },
+        { "zh": "家庭做消费决策会「向前看」，政策不可信会立刻改变未来预期", "en": "Households are forward-looking—losing policy credibility shifts expectations immediately", "correct": true },
+        { "zh": "大家都只看去年的物价表决定今天花多少钱", "en": "People only look at last year's prices when spending", "correct": false }
+      ],
+      "explain_zh": "2026 经济学奖得主霍尔与伍德福德把「前瞻性的家庭与企业」装回宏观模型底座，证明透明可信的政策沟通本身就是稳定经济的关键力量。",
+      "explain_en": "2026 Economics laureates Robert Hall and Michael Woodford built forward-looking household and firm expectations into macroeconomic models, showing why credible guidance stabilizes economies."
+    },
+    {
+      "id": "spark-literature",
+      "lab_id": "literature-2026",
+      "cat": "literature",
+      "cat_zh": "文学直觉",
+      "cat_en": "Literature Spark",
+      "q_zh": "翻译残缺了两千年的古希腊诗稿时，2026 诺贝尔文学奖得主安妮·卡森对缺失文字怎么处理？",
+      "q_en": "When translating torn 2,500-year-old Greek poetry scraps, what did 2026 Literature laureate Anne Carson do with missing words?",
+      "options": [
+        { "zh": "把残缺符号 [ ] 原样留白在纸上，让缺口本身成为诗歌的呼吸", "en": "Kept empty brackets [ ] right on the page so silence itself speaks", "correct": true },
+        { "zh": "用现代韵律全部补写完整，不留一点破损痕迹", "en": "Rewrote every missing line seamlessly to hide any damage", "correct": false },
+        { "zh": "只保留完整句子，把所有残缺诗行直接删掉", "en": "Deleted every damaged line and kept only intact sentences", "correct": false }
+      ],
+      "explain_zh": "安妮·卡森把古典学功底与大胆跨文体实验结合起来，用留白、方括号和手风琴折页书证明：缺口与沉默也能创造极具力量的当代文学形式。",
+      "explain_en": "Anne Carson combines classical scholarship with bold hybrid book forms—showing that brackets, gaps, and playful dialogue with antiquity can invent new literary language."
+    },
+    {
+      "id": "spark-peace",
+      "lab_id": "peace-2026",
+      "cat": "peace",
+      "cat_zh": "和平直觉",
+      "cat_en": "Peace Spark",
+      "q_zh": "2026 诺贝尔和平奖得主纳维·皮莱在卢旺达国际刑事法庭参与推动了哪项改写国际法的先例？",
+      "q_en": "Which watershed international-law precedent did 2026 Peace laureate Navi Pillay help establish at the Rwanda Tribunal?",
+      "options": [
+        { "zh": "确立战时系统性性暴力与仇恨宣传煽动均可构成国际法可追责重罪", "en": "Establishing wartime sexual violence and hate-propaganda incitement as prosecutable international crimes", "correct": true },
+        { "zh": "废除所有国家之间的关税协定", "en": "Abolishing trade tariffs between neighboring countries", "correct": false },
+        { "zh": "规定国际争议必须由抽签决定胜负", "en": "Requiring international disputes to be settled by lottery", "correct": false }
+      ],
+      "explain_zh": "哪怕国际法庭没有自己的军队，把证词变成严谨的法律先例，也在持续为约束强权、保护平民筑起长期的法治底线。",
+      "explain_en": "Even without an international police force, turning rigorous testimony into binding legal precedents slowly strengthens the rule of law against wartime impunity."
+    }
+  ],
+  "teacher_pack": {
+    "lessons": [
+      {
+        "num": "01",
+        "duration": { "zh": "45 分钟 · 破冰课", "en": "45 min · Kickoff" },
+        "title": { "zh": "打破「孤胆天才」神话：科学是一场几十年接力", "en": "Breaking the Lone-Genius Myth: Science as a Multi-Decade Relay" },
+        "goal": {
+          "zh": "让学生看清诺奖背后平均 15–35 年的协作、试错与失败，不再把科研当作遥不可及的天赋竞赛。",
+          "en": "Help students see the 15–35 years of collaboration, dead ends, and persistence behind Nobel breakthroughs."
+        },
+        "flow": [
+          { "min": "0–10'", "zh": "全班同玩首页 2 道「30 秒科学直觉挑战」，收集最意外的直觉翻车瞬间。", "en": "Run two 30-second Curiosity Sparks together and capture surprising misconceptions." },
+          { "min": "10–25'", "zh": "分组读 2026 物理（南极 38 年）或医学（池塘绿藻到大脑开关）四棒科学接力。", "en": "In small groups, trace the 4-leg scientific relay in Physics 2026 or Medicine 2026." },
+          { "min": "25–40'", "zh": "每组找出一个「如果当时没跨过去就会彻底放弃的卡点」，上台用 1 分钟讲清。", "en": "Each group identifies one critical bottleneck and explains in 60 seconds how researchers got around it." },
+          { "min": "40–45'", "zh": "每位同学在探究单写下 1 个「我今天最想继续追问的为什么」。", "en": "Each student writes one genuine follow-up question on their inquiry sheet." }
+        ]
+      },
+      {
+        "num": "02",
+        "duration": { "zh": "45 分钟 · 动手实验课", "en": "45 min · Hands-On Lab" },
+        "title": { "zh": "走进实验台：自己调参数，看见因果怎么成立", "en": "Inside the Lab: Manipulate Variables to See Causality" },
+        "goal": {
+          "zh": "通过操作网站内置互动模拟器，掌握「控制变量」「区分相关与因果」「记录异常现象」。",
+          "en": "Use the site's interactive simulators to practice controlling variables and separating correlation from causality."
+        },
+        "flow": [
+          { "min": "0–8'", "zh": "教师投影演示「光遗传学 470nm 示波器」或「Soai 手性放大器」，先让学生猜结果再点按钮。", "en": "Project the Optogenetics or Soai lab—ask students to predict outcomes BEFORE pressing run." },
+          { "min": "8–28'", "zh": "学生两人一组，用实验台做对照测试（如蓝光 vs 红光、50.00% vs 50.05%），填好 6 栏观察表。", "en": "In pairs, run controlled comparisons (e.g., 470 nm vs 620 nm; 50.00% vs 50.05%) and log observations." },
+          { "min": "28–40'", "zh": "讨论：「如果我们把模拟器当成教学模型，它和真实南极冰层/真实神经元还差哪些复杂因素？」", "en": "Discuss: 'What real-world complexities does this teaching simulation leave out?'" },
+          { "min": "40–45'", "zh": "用自己的一句话总结「这项发现最巧妙的一步绕过了什么困难」。", "en": "Summarize the cleverest workaround in one plain-language sentence." }
+        ]
+      },
+      {
+        "num": "03",
+        "duration": { "zh": "45 分钟 · 跨学科思辨课", "en": "45 min · Evidence & Limits" },
+        "title": { "zh": "像科学家和法官一样：找证据、划边界、认「不知道」", "en": "Think Like a Scientist & Jurist: Evidence, Limits, and Saying 'We Don't Know Yet'" },
+        "goal": {
+          "zh": "打通理科与人文社科（文学/和平/经济），训练学生区分「已知事实」「合理解释」与「尚未解决」。",
+          "en": "Bridge STEM and humanities (Literature, Peace, Economics) by separating verified facts, interpretations, and open frontiers."
+        },
+        "flow": [
+          { "min": "0–12'", "zh": "选取 2026 经济学「家庭冰箱预期沙盘」或和平奖「从证言到判例」，观察不同假设下结果如何变化。", "en": "Run the Economics 2026 credibility scenarios or Peace 2026 evidence timeline." },
+          { "min": "12–30'", "zh": "小组抽选 2 张课堂讨论卡（可翻转看引导提示），开展 10 分钟无标准答案讨论。", "en": "Draw two Discussion Cards per group for a 10-minute open evidence-based debate." },
+          { "min": "30–40'", "zh": "每组列出 2 条「这个结论目前不能外推到哪里（边界）」。", "en": "Each group names two limits where the finding cannot be over-generalized." },
+          { "min": "40–45'", "zh": "对照 4 维自评量规（探索、证据、解释、协作）完成同行互评。", "en": "Peer-reflect using the 4-dimension inquiry rubric." }
+        ]
+      },
+      {
+        "num": "04",
+        "duration": { "zh": "45 分钟 · 提案共创课", "en": "45 min · Research Proposal" },
+        "title": { "zh": "写出人生第一份「一页纸少年研究提案」", "en": "Drafting Your First One-Page Youth Research Proposal" },
+        "goal": {
+          "zh": "把好奇心变成可执行的一页纸探究问题与实验设想，并生成「少年提问明信片」提交季度百问池。",
+          "en": "Turn curiosity into a clear one-page inquiry proposal and a shareable question postcard."
+        },
+        "flow": [
+          { "min": "0–10'", "zh": "使用「好问题教练」对比什么是宽泛的「百科问句」vs 可探究的「真问题」。", "en": "Compare vague encyclopedia prompts against testable, stuck-point questions in the Inquiry Workbench." },
+          { "min": "10–30'", "zh": "学生独立或 2 人合作，在网站填完「一页纸研究提案」并导出打印或 Markdown。", "en": "Draft and export a one-page proposal locally (zero login required)." },
+          { "min": "30–40'", "zh": "画廊漫步（Gallery Walk）：互相在同伴提案下写一条「我帮你想到一个反例或延伸实验」。", "en": "Gallery walk: classmates add one constructive counter-example or follow-up check." },
+          { "min": "40–45'", "zh": "导出匿名化提问明信片，经教师与家长同意后精选投递至季度学者问题诊所。", "en": "Export anonymized postcards; with teacher/guardian consent, submit standout questions to the quarterly Question Clinic." }
+        ]
+      }
+    ],
+    "cards": [
+      { "cat": "physics", "front_zh": "为什么 IceCube 要看「穿过地球脚底」飞上来的中微子，而不是只看头顶天空？", "back_zh": "引导提示：地球挡住了几乎所有大气层产生的杂散 μ 子，却挡不住中微子——把整个地球当成了一块巨型滤镜。", "front_en": "Why does IceCube look DOWN through Earth for neutrinos instead of only up at the sky?", "back_en": "Prompt: Earth filters out atmospheric muons while letting neutrinos pass right through—turning our whole planet into a shield." },
+      { "cat": "physics", "front_zh": "一个项目从 1988 年构想到 2011 年建成再到 2026 年获奖花了 38 年，换作你愿意接力吗？", "back_zh": "引导提示：讨论大科学工程中的分工、阶段性成果与「为什么基础研究需要耐心」。", "front_en": "IceCube took 38 years from 1988 vision to 2026 Prize—what keeps teams going across decades?", "back_en": "Prompt: Explore incremental milestones, international teamwork, and patience in basic science." },
+      { "cat": "chemistry", "front_zh": "既然普通烧瓶天生五五开，制药厂如果不管分子的「左右手」，可能发生什么后果？", "back_zh": "引导提示：引导联想到鼻腔的「手性手套」——人体里的受体本身是手性的，镜像分子效果可能截然不同。", "front_en": "If a factory ignores left- vs. right-handed molecules when making medicine, what can go wrong?", "back_en": "Prompt: Connect to chiral receptors ('molecular gloves') inside the human body." },
+      { "cat": "chemistry", "front_zh": "为什么「混搭的左+右催化剂互相卡死」反而能让剩下的纯右手大获全胜？", "back_zh": "引导提示：用生活比喻「淘汰配对」解释卡根非线性效应，再用「滚雪球」区分硖合宪三的自催化。", "front_en": "How can mixed left+right catalysts locking each other out actually INCREASE final chiral purity?", "back_en": "Prompt: Distinguish Kagan's non-linear lock-out from Soai's self-multiplying snowball." },
+      { "cat": "medicine", "front_zh": "如果当年评审认为「研究池塘绿藻向光游动太冷门、不治病」，今天脑科学会失去什么？", "back_zh": "引导提示：讨论基础科研的「意外跨界价值」，区分实用导向与好奇心导向。", "front_en": "If funders had dismissed pond-algae research as 'irrelevant to medicine,' what would neuroscience have lost?", "back_en": "Prompt: Discuss unexpected cross-disciplinary breakthroughs born from pure curiosity." },
+      { "cat": "medicine", "front_zh": "在小鼠身上用光开关神经元成功了，为什么不能立刻宣称「明年就能治愈所有人类脑疾病」？", "back_zh": "引导提示：训练区分「机制研究工具」与「安全临床疗法」，关注递送、伦理与长期安全性。", "front_en": "Optogenetics works brilliantly in mice—why doesn't that mean an instant cure for human brain disorders?", "back_en": "Prompt: Separate a foundational research tool from safe, ethical clinical treatments." },
+      { "cat": "literature", "front_zh": "把古诗里的残缺故意留白 [ ]，和把它补写完整相比，读者大脑的参与感有什么不同？", "back_zh": "引导提示：让学生试着朗读带停顿与空白的句子，感受「未说完」激发的想象空间。", "front_en": "How does your brain react differently when a translator keeps empty [ ] brackets instead of filling them in?", "back_en": "Prompt: Read a bracketed line aloud and feel how silence invites the reader's imagination." },
+      { "cat": "literature", "front_zh": "如果 AI 三秒钟能续写一首工整押韵的古风诗，为什么人类还需要安妮·卡森这样打破文体的人？", "back_zh": "引导提示：对比「顺滑统计拼接」与「带着真实生命体验去创造新表达形式」。", "front_en": "If AI can rhyme in three seconds, why do humans still need writers like Anne Carson inventing new forms?", "back_en": "Prompt: Contrast statistical fluency with lived experience reshaping language itself." },
+      { "cat": "peace", "front_zh": "在法庭上，「我亲眼看到」「我听说」「我推测他有动机」这三句话的证据效力有什么区别？", "back_zh": "引导提示：用证据分级训练批判性阅读，理解国际法庭为何要花数年核查证言。", "front_en": "In court, how do 'I witnessed,' 'I heard,' and 'I assume' differ as evidence?", "back_en": "Prompt: Practice distinguishing verified primary facts from inference." },
+      { "cat": "peace", "front_zh": "国际法有时执行不完美，那它还有存在的必要吗？", "back_zh": "引导提示：引用挪威诺贝尔委员会原话，比较「有不完美规则的世界」与「完全没有规则的世界」。", "front_en": "If international law is enforced unevenly, why does it still matter?", "back_en": "Prompt: Compare an imperfect rules-based order against a world governed purely by force." },
+      { "cat": "economics", "front_zh": "如果你听说学校食堂下周起要涨价，但其实还没涨，你这周会怎么做？全校两千人同时这么做呢？", "back_zh": "引导提示：用校园日常瞬间把「微观个体前瞻预期 → 宏观集体波动」讲透。", "front_en": "If rumor says the school cafeteria raises prices next week, how does your choice today—multiplied by 2,000 students—change today's lines?", "back_en": "Prompt: Bridge micro household/student expectations directly to macro swings." },
+      { "cat": "economics", "front_zh": "为什么老师或央行「言而有信」本身就能省掉很多激烈的临时补救措施？", "back_zh": "引导提示：关联伍德福德的可信政策承诺，讨论信任如何降低整个系统的运行摩擦。", "front_en": "Why does credibility—keeping promises—save a teacher or central bank from harsh emergency measures?", "back_en": "Prompt: Connect Woodford's credible guidance to everyday trust and stability." }
+    ],
+    "rubric": [
+      { "dim_zh": "提出好问题", "dim_en": "Questioning", "l1": "只复述标题或问「是什么」", "l2": "能指出一个让我困惑的具体现象", "l3": "能说清前人卡点与我自己查过的线索", "l4": "能提出可验证、有边界意识的延伸追问" },
+      { "dim_zh": "辨别证据", "dim_en": "Evidence", "l1": "凭直觉或单句结论直接下判断", "l2": "能引用站内 1 处数字或实验观察", "l3": "能区分原始事实、模型模拟与个人推测", "l4": "能主动寻找反例并标出结论适用边界" },
+      { "dim_zh": "讲清因果", "dim_en": "Explanation", "l1": "只记住获奖者名字或奖项口号", "l2": "能说出解决了什么问题", "l3": "能用自己的话讲清「怎么绕过难题」", "l4": "能迁移到身边生活或另一学科做类比" },
+      { "dim_zh": "真人协作", "dim_en": "Collaboration", "l1": "全程单独完成、未听取同伴观点", "l2": "能分工查资料并汇报各自部分", "l3": "能互相核查漏洞、修正彼此误解", "l4": "能整合不同意见产出更严谨的共同提案" }
+    ]
+  }
+}

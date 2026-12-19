@@ -1,0 +1,600 @@
+[
+  {
+    "id": "physics-2026",
+    "category": "physics",
+    "year": 2026,
+    "announcement_date": "2026-10-06",
+    "world_img": "assets/img/worlds/physics-2026.webp",
+    "prize_sek": "12 million SEK",
+    "source_url": "https://www.nobelprize.org/prizes/physics/2026/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/physics/2026/popular-information/",
+    "illustration_license": "Official press release illustrations free for non-commercial use with attribution © Johan Jarnestad / The Royal Swedish Academy of Sciences; world banner artwork is original to Curiosity Quest.",
+    "laureates": [
+      {
+        "name": "Francis Halzen",
+        "name_zh": "弗朗西斯·哈尔岑",
+        "born": "1944 · Tienen, Belgium",
+        "phd": "PhD 1969, KU Leuven",
+        "affiliation": "University of Wisconsin–Madison, USA",
+        "affiliation_zh": "美国威斯康星大学麦迪逊分校",
+        "role_zh": "1988 年提出在南极冰层建中微子望远镜构想，领导国际团队建成 IceCube 并首次捕获宇宙高能中微子。",
+        "role_en": "First proposed using Antarctic ice as a neutrino detector in 1988 and led the international team that built IceCube and detected astrophysical high-energy neutrinos."
+      }
+    ],
+    "citation": {
+      "zh": "表彰其对冰立方中微子观测站（IceCube）的决定性贡献，以及发现来自天体物理起源的高能中微子。",
+      "en": "for decisive contributions to the IceCube Neutrino Observatory and the discovery of high-energy neutrinos of astrophysical origin"
+    },
+    "cat_label": { "zh": "物理学", "en": "Physics" },
+    "title": {
+      "zh": "南极 2,500 米冰层下，为什么藏着一座宇宙望远镜？",
+      "en": "Why bury a cosmic telescope 2,500 meters under Antarctic ice?"
+    },
+    "subtitle": {
+      "zh": "每 1 秒都有数千亿个「幽灵粒子」穿过你的指尖，科学家如何用 1 立方公里南极冰抓住它们的蓝光指纹",
+      "en": "Trillions of ghost particles pass through your fingertips every second—see how scientists turned a cubic kilometer of ice into a light trap"
+    },
+    "read_meta": { "zh": "互动实验台 + 慢读 · 8 分钟", "en": "Interactive Lab + Slow Read · 8 min" },
+    "lab_title": {
+      "zh": "IceCube 南极冰下中微子探测沙盘",
+      "en": "IceCube Antarctic Neutrino Detector Lab"
+    },
+    "lab_hint": {
+      "zh": "调节冰层探测深度、切换粒子来源，发射粒子观察切伦科夫蓝光锥如何被 5,160 个光学球捕获",
+      "en": "Adjust sensor depth, switch between cosmic neutrinos and atmospheric muons, and fire particles to watch Cherenkov light cones reconstruct tracks"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 身边谜题", "en": "01 · The Puzzle" },
+        "heading": { "zh": "每秒钟穿过你身体的幽灵信使", "en": "Ghost messengers passing through you right now" },
+        "body": {
+          "zh": "就在你读完这句话的 1 秒钟里，数千亿个叫「中微子」的微小粒子已经毫无阻拦地穿过了你的身体、地板和整颗地球。它们几乎不带电、质量极小，能笔直穿越厚重星云与强磁场——如果能抓住它们，人类就能直接「看见」遥远宇宙中超新星爆发和黑洞喷流的真实位置。",
+          "en": "In the single second it took to read this sentence, hundreds of billions of neutrinos sailed cleanly through your body and straight through Earth. Because they carry no electric charge and almost never collide, they travel in straight lines across the universe—carrying direct clues from cosmic particle accelerators."
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 前人卡点", "en": "02 · The Bottleneck" },
+        "heading": { "zh": "太难撞上，也太容易被噪音淹没", "en": "Too elusive to catch, too noisy at the surface" },
+        "body": {
+          "zh": "中微子几乎不与普通物质互动。想在一年内撞见几个来自太阳系之外的高能中微子，普通实验室的水箱远远不够大——你需要整整 1 立方公里（约 40 万个标准泳池）极度透明的介质，还得把来自地球大气层的无数杂散宇宙线噪音屏蔽掉。",
+          "en": "High-energy cosmic neutrinos interact so rarely that a normal lab tank might wait centuries. You need an entire cubic kilometer of crystal-clear medium shielded from surface cosmic-ray noise—and building a glass tank that large was impossible."
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 核心突破", "en": "03 · The Breakthrough" },
+        "heading": { "zh": "把整个南极冰盖变成现成的探测器", "en": "Turning Antarctica's ancient ice into a natural lens" },
+        "body": {
+          "zh": "1988 年，弗朗西斯·哈尔岑提出了一个大胆设想：既然造不出 1 立方公里的透明水箱，为什么不直接用南极大陆天然存在、地质极度稳定且没有地震的深层古冰？团队用高压热水钻穿 2.5 公里冰层，垂下 86 根缆绳、布设 5,160 个篮球大小的光学传感器（DOM）。当极少数中微子撞击冰中的原子核，会产生以超越冰中光速飞行的带电粒子，激发出微弱的蓝色「切伦科夫光锥」。传感器记录每个光子到达的纳秒级时间差，就能反推出这颗中微子从宇宙哪一处飞来。",
+          "en": "In 1988, Francis Halzen realized nature had already built the tank: Antarctica's ancient, earthquake-free glacial sheet. Engineers melted 86 vertical shafts deep into the ice and lowered 5,160 basketball-sized optical sensors between 1,450 m and 2,450 m deep. When a rare neutrino strikes an atomic nucleus in the clear ice, the resulting fast charged particle emits a faint blue Cherenkov light cone. Timing those light hits to nanoseconds reconstructs where in the sky the neutrino came from."
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "开启「中微子天文学」新窗口", "en": "Opening a brand-new window on the cosmos" },
+        "body": {
+          "zh": "诺贝尔物理学委员会主席马克·皮尔斯在 2026 年 10 月 6 日指出，哈尔岑带领庞大的国际科学家与工程师团队坚持数十年，建成 IceCube 并在 2011 年完工后首次证实了来自太阳系之外的高能天体物理中微子。此前人类仰望宇宙主要靠电磁波（光）和引力波，如今中微子成为第三种穿透宇宙迷雾的全新感官。",
+          "en": "On 6 October 2026, Nobel Physics Committee Chair Mark Pearce highlighted Halzen's decades-long tenacity and leadership of an international collaboration. After IceCube's completion in 2011, the observatory confirmed high-energy astrophysical neutrinos originating far beyond our solar system—establishing neutrino astronomy alongside light and gravitational waves."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "1988", "who": { "zh": "概念提出", "en": "First Vision" }, "what": { "zh": "哈尔岑首次提出利用南极深层冰盖捕捉宇宙高能中微子。", "en": "Francis Halzen presents the idea of using South Pole ice to track cosmic neutrinos." } },
+      { "year": "1993–2000", "who": { "zh": "AMANDA 试钻", "en": "AMANDA Prototype" }, "what": { "zh": "国际团队在南极试探浅层冰气泡散射问题，确认 1,450 米以下深冰极其澄澈。", "en": "Early prototypes reveal shallow bubbles scatter light, proving deep ice below 1,450 m is optically clear." } },
+      { "year": "2011", "who": { "zh": "1 立方公里竣工", "en": "1 km³ Completed" }, "what": { "zh": "历经七个南极极昼施工季，86 根探测弦、5,160 个光学模块正式投入运行。", "en": "After seven austral drilling seasons, 86 strings and 5,160 digital optical modules go live." } },
+      { "year": "2013 → 2026", "who": { "zh": "发现与新纪元", "en": "Discovery to Prize" }, "what": { "zh": "IceCube 证实太阳系外高能宇宙中微子并持续追踪遥远星系源头，2026 年获诺贝尔物理学奖。", "en": "IceCube confirms extraterrestrial high-energy neutrinos and launches neutrino astronomy, awarded the 2026 Prize." } }
+    ],
+    "limits": {
+      "zh": "IceCube 虽能捕获天体物理中微子，但绝大多数高能中微子的精确宇宙起源天体仍未完全查明；下一代 IceCube-Gen2 计划把探测体积再扩大近 8 倍。",
+      "en": "Even with a full cubic kilometer of ice, pinpointing the exact cosmic accelerators behind most high-energy neutrinos remains an open frontier—driving designs for the even larger IceCube-Gen2."
+    },
+    "open_question": {
+      "zh": "如果地球本身可以挡住大气层的杂散粒子、却挡不住宇宙中微子，你觉得把探测器朝「脚下的地球另一端」看，是不是比朝头顶的天空看更聪明？为什么？",
+      "en": "Since Earth blocks atmospheric muons from below while letting neutrinos pass right through, why is looking downward through the planet often smarter than looking straight up at the sky?"
+    }
+  },
+  {
+    "id": "chemistry-2026",
+    "category": "chemistry",
+    "year": 2026,
+    "announcement_date": "2026-10-07",
+    "world_img": "assets/img/worlds/chemistry-2026.webp",
+    "prize_sek": "12 million SEK (shared equally)",
+    "source_url": "https://www.nobelprize.org/prizes/chemistry/2026/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/chemistry/2026/popular-information/",
+    "illustration_license": "Official press release illustrations free for non-commercial use with attribution © Johan Jarnestad / The Royal Swedish Academy of Sciences; world banner artwork is original to Curiosity Quest.",
+    "laureates": [
+      {
+        "name": "Henri B. Kagan",
+        "name_zh": "亨利·B·卡根",
+        "born": "1930 · Boulogne-Billancourt, France",
+        "phd": "PhD 1960, Collège de France",
+        "affiliation": "Université Paris-Sud, France",
+        "affiliation_zh": "法国巴黎第十一大学（荣休教授）",
+        "role_zh": "1986 年发现不对称合成中的「非线性效应」，打破手性催化纯度与产物线性对应的旧假设。",
+        "role_en": "Discovered non-linear effects in asymmetric catalysis in 1986, showing a catalyst can yield far higher chiral purity than expected."
+      },
+      {
+        "name": "Kenso Soai",
+        "name_zh": "硖合宪三",
+        "born": "1950 · Hiroshima, Japan",
+        "phd": "PhD 1979, University of Tokyo",
+        "affiliation": "Tokyo University of Science, Japan",
+        "affiliation_zh": "日本东京理科大学（荣休教授）",
+        "role_zh": "1995 年设计不对称自催化反应，2003 年首次在试管中实现从极微偏差自发放大出单一手性分子。",
+        "role_en": "Designed asymmetric autocatalysis in 1995 and achieved spontaneous homochiral amplification in a test tube in 2003."
+      }
+    ],
+    "citation": {
+      "zh": "表彰他们在不对称有机合成中发现非线性效应与自催化反应。",
+      "en": "for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis"
+    },
+    "cat_label": { "zh": "化学", "en": "Chemistry" },
+    "title": {
+      "zh": "为什么地球上的生命分子，几乎只偏爱「一只手」？",
+      "en": "Why does chemistry inside living things choose only one mirror image?"
+    },
+    "subtitle": {
+      "zh": "伸出你的双手就能懂手性——再亲手把 50.05% 的微小偏差，滚雪球放大到 99.9% 纯净单手",
+      "en": "Compare your left and right hands, then run the Soai autocatalytic amplifier to turn a 0.1% imbalance into >99.5% purity"
+    },
+    "read_meta": { "zh": "双互动实验台 + 慢读 · 8 分钟", "en": "Dual Lab + Slow Read · 8 min" },
+    "lab_title": {
+      "zh": "手性镜像手套 × Soai 三轮自催化放大台",
+      "en": "Chiral Mirror Glove × Soai Autocatalytic Amplifier"
+    },
+    "lab_hint": {
+      "zh": "先测为什么左右镜像分子无法重合，再设定微小初始偏差，点击运行反应看纯度如何滚雪球飙升",
+      "en": "Test why mirror molecules refuse to overlap, then seed a tiny excess and run amplification rounds to watch homochirality emerge"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 身边谜题", "en": "01 · The Puzzle" },
+        "heading": { "zh": "一颗橘子和一枝松针，原子完全一样", "en": "An orange peel and pine needles share the exact same atoms" },
+        "body": {
+          "zh": "剥开橘子闻到的清甜香气（R-柠檬烯）和松木的凛冽气息（S-柠檬烯），原子种类、数量和连接顺序完全相同，唯一区别是它们像你的左右手一样互为镜像、无法在空间里重合——这叫「手性（Chirality）」。奇妙的是，地球所有生物体内的氨基酸几乎全选同一只手（同手性 Homochirality）。",
+          "en": "R-limonene smells like sweet orange peel while its mirror twin S-limonene smells sharp like pine—yet both contain the exact same atoms connected in the same order. Just like your left and right hands, they cannot be superimposed. Remarkably, proteins in every living organism on Earth use almost exclusively one mirrored version of amino acids."
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 前人卡点", "en": "02 · The Bottleneck" },
+        "heading": { "zh": "普通烧瓶天生「五五开」", "en": "Ordinary test tubes stubbornly produce 50:50" },
+        "body": {
+          "zh": "一百多年来化学家面临一个棘手悖论：在没有生命参与的普通烧瓶里合成手性分子，左手和右手版总是严格 50:50 混合。可制药时，一只手治病、另一只手可能失效甚至有毒；而且，在最早生命诞生前的原始地球上，第一批「纯单手」分子到底是怎么从五五开里冒出来的？",
+          "en": "For over a century, chemists ran into a stubborn wall: ordinary reactions make equal 50:50 mixtures of left- and right-handed molecules. In pharmaceuticals, one mirror twin can heal while the other fails or harms. Worse still, how could pure single-handed molecules ever arise before life already existed?"
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 核心突破", "en": "03 · The Breakthrough" },
+        "heading": { "zh": "先让混搭「卡死」，再让产物自己当催化剂滚雪球", "en": "Lock out the mixed pairs, then let the product catalyze itself" },
+        "body": {
+          "zh": "1986 年，亨利·卡根发现「非线性效应」：当不纯的手性催化剂里同时混着左手和右手分子时，左+右异手配对有时会互相抱团失活，把多余的「纯单手」催化剂留下来干活，使产物纯度远高于催化剂本身纯度。接着，硖合宪三在 1995 年设计出「不对称自催化反应」——反应生成的产物自己就是下一轮反应的催化剂！2003 年，他让极微小的初始偏差一路自发滚雪球，在试管里首次造出几乎 100% 单一手性的产物。",
+          "en": "In 1986, Henri Kagan discovered non-linear effects: mixed left-and-right catalyst pairs can lock each other out of action, leaving the surplus single-handed catalyst to drive surprisingly high product purity. Kenso Soai took the next leap in 1995 with asymmetric autocatalysis—a reaction where the chiral product acts as its own catalyst. By 2003, Soai demonstrated spontaneous amplification from microscopic imbalances to virtually single-handed homochirality in a flask."
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "解开百年同手性谜题，并推动现代手性制药", "en": "Solving a century-old origin puzzle while guiding drug synthesis" },
+        "body": {
+          "zh": "诺贝尔化学委员会主席海纳·林克评价说，卡根与硖合宪三解开了一个困扰化学界逾百年的谜团：单一手性如何能够自发涌现。除生命本身之外，这是人类首次在试管里复现从接近对称走向极端单一手性的放大过程，也为医药不对称合成提供了深远理论工具。",
+          "en": "Nobel Chemistry Committee Chair Heiner Linke called their discoveries a spectacular solution to a mystery over a century old: how homochirality can emerge spontaneously. Outside living cells, nobody had achieved this feat before—and their insights now guide modern pharmaceutical chemistry."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "1848", "who": { "zh": "巴斯德手挑晶体", "en": "Louis Pasteur" }, "what": { "zh": "巴斯德用镊子在显微镜下挑出左右镜像酒石酸晶体，首次发现分子手性。", "en": "Pasteur separates left- and right-handed tartrate crystals under a microscope, revealing molecular chirality." } },
+      { "year": "1986", "who": { "zh": "卡根 · 非线性效应", "en": "Henri B. Kagan" }, "what": { "zh": "发现催化剂纯度与产物纯度可以非线性放大，改写不对称催化认知。", "en": "Shows catalyst purity and product purity can amplify non-linearly." } },
+      { "year": "1995 → 2003", "who": { "zh": "硖合宪三 · Soai 反应", "en": "Kenso Soai" }, "what": { "zh": "提出自催化体系并于 2003 年实现从微小扰动自发演进出极纯单手产物。", "en": "Designs asymmetric autocatalysis (1995) and achieves near-complete homochirality in a flask (2003)." } },
+      { "year": "2026", "who": { "zh": "诺贝尔化学奖", "en": "2026 Nobel Prize" }, "what": { "zh": "两位科学家共同获奖，串联起 2001 与 2021 两届手性催化诺奖的完整拼图。", "en": "Kagan and Soai share the 2026 Chemistry Prize, completing a decades-long arc of asymmetric chemistry." } }
+    ],
+    "limits": {
+      "zh": "Soai 反应证明了化学体系可以自发把微小不对称放大成单一手性，但 40 亿年前原始地球上究竟是哪一种具体物理/宇宙触发源（如偏振星光或手性矿物晶体）给出了最初那一点点偏差，以及当时发生的是哪一条生物前体反应，仍是科学界正在探索的前沿问题。",
+      "en": "The Soai reaction proves chemistry can amplify a tiny imbalance into homochirality—yet exactly what sparked the very first bias on early Earth 4 billion years ago, and which prebiotic molecules amplified it, remain active open questions."
+    },
+    "open_question": {
+      "zh": "既然极微小的偏差都能被自催化放大成 99.9%，如果我们在实验桌上故意放一粒左旋石英微粒，你猜整瓶反应会倒向哪一边？这个机制能不能帮人类寻找地外生命痕迹？",
+      "en": "If even a microscopic speck of chiral mineral can tip an autocatalytic flask all the way to one hand, could measuring chiral imbalance on Mars or meteorites help detect extraterrestrial life?"
+    }
+  },
+  {
+    "id": "medicine-2026",
+    "category": "medicine",
+    "year": 2026,
+    "announcement_date": "2026-10-05",
+    "world_img": "assets/img/worlds/medicine-2026.webp",
+    "prize_sek": "12 million SEK (shared equally)",
+    "source_url": "https://www.nobelprize.org/prizes/medicine/2026/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/medicine/2026/popular-information/",
+    "illustration_license": "Official press release illustrations free for non-commercial use with attribution © The Nobel Committee for Physiology or Medicine. Ill. Mattias Karlén; world banner artwork is original to Curiosity Quest.",
+    "laureates": [
+      {
+        "name": "Karl Deisseroth",
+        "name_zh": "卡尔·戴瑟罗斯",
+        "born": "1971",
+        "phd": "PhD 1998 & MD 2000, Stanford University",
+        "affiliation": "HHMI & Stanford University, USA",
+        "affiliation_zh": "美国斯坦福大学 / 霍华德·休斯医学研究所",
+        "role_zh": "2005 年将绿藻光敏蛋白基因导入神经元、2007 年在活体小鼠脑内实现光控神经开关，奠定光遗传学。",
+        "role_en": "Introduced channelrhodopsin into rat neurons (2005) and demonstrated light-controlled nerve switches in living mice (2007)."
+      },
+      {
+        "name": "Peter Hegemann",
+        "name_zh": "彼得·黑格曼",
+        "born": "1954",
+        "phd": "PhD 1984, MPI for Biochemistry",
+        "affiliation": "Humboldt University of Berlin, Germany",
+        "affiliation_zh": "德国柏林洪堡大学",
+        "role_zh": "因好奇单细胞绿藻为何会向光游动，与纳格尔共同发现蓝光门控离子通道蛋白（视紫红质通道蛋白）。",
+        "role_en": "Driven by curiosity about how single-celled green algae swim toward light, co-discovered light-gated channelrhodopsin."
+      },
+      {
+        "name": "Georg Nagel",
+        "name_zh": "格奥尔格·纳格尔",
+        "born": "1953",
+        "phd": "PhD 1988, University of Frankfurt",
+        "affiliation": "University of Würzburg, Germany",
+        "affiliation_zh": "德国维尔茨堡大学",
+        "role_zh": "在法兰克福马普生物物理所证实该绿藻蛋白是直接由蓝光开启的离子通道，移植到其他细胞即可感光放电。",
+        "role_en": "Demonstrated channelrhodopsin acts as a direct blue-light-gated ion channel that confers light sensitivity to other cells."
+      }
+    ],
+    "citation": {
+      "zh": "表彰他们关于光门控离子通道和光遗传学的发现。",
+      "en": "for their discoveries concerning light-gated ion channels and optogenetics"
+    },
+    "cat_label": { "zh": "生理学或医学", "en": "Physiology or Medicine" },
+    "title": {
+      "zh": "池塘里的单细胞绿藻，怎么变成了大脑神经元的「光控开关」？",
+      "en": "How did pond-water algae become a light switch for brain cells?"
+    },
+    "subtitle": {
+      "zh": "调节蓝光波长与脉冲频率，亲手打开 ChR2 离子通道，在示波器上点亮精确到毫秒的神经电信号",
+      "en": "Tune light wavelength and pulse frequency to open Channelrhodopsin-2 gates and trigger millisecond-precise nerve spikes"
+    },
+    "read_meta": { "zh": "光控示波器实验台 + 慢读 · 8 分钟", "en": "Optogenetics Lab + Slow Read · 8 min" },
+    "lab_title": {
+      "zh": "光遗传学 470nm 神经元光控示波器",
+      "en": "Optogenetics 470 nm Neural Oscilloscope Lab"
+    },
+    "lab_hint": {
+      "zh": "尝试关闭或开启 ChR2 基因、把光色从蓝光（470nm）拖向红光（620nm），观察细胞膜电位如何响应",
+      "en": "Toggle ChR2 gene expression and sweep the laser from blue (470 nm) toward red (620 nm) to watch ion flow and live spikes"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 身边谜题", "en": "01 · The Puzzle" },
+        "heading": { "zh": "一个看起来「没什么用」的池塘小问题", "en": "A seemingly tiny pond-water curiosity" },
+        "body": {
+          "zh": "故事起点离医院和大脑非常遥远：彼得·黑格曼只是很好奇，池塘里一种没有眼睛、只有单个细胞的微小绿藻（衣藻 Chlamydomonas），为什么总能精准地朝着有阳光的方向游去？答案藏在它细胞膜上一种被蓝光一照就会瞬间张开的蛋白质「微阀门」里。",
+          "en": "This medical revolution started far from any hospital: Peter Hegemann simply wondered how Chlamydomonas—a single-celled pond alga with no eyes or brain—swims toward sunlight. The secret was a single surface protein that flips open like a microscopic gate the instant blue light hits it."
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 前人卡点", "en": "02 · The Bottleneck" },
+        "heading": { "zh": "想看懂大脑因果，电极和药物都太「粗糙」", "en": "Electrodes and drugs couldn't isolate one cell type" },
+        "body": {
+          "zh": "人脑里有数百亿个紧密缠绕的神经元。过去科学家想弄清「究竟是哪一群细胞负责某段记忆或情绪」，插微电极会把周围所有细胞一股脑全电醒，吃药又太慢太广——只能画出模糊的「草图」，很难证明因果关系。",
+          "en": "Billions of different neuron types are tangled together inside a living brain. Classic metal electrodes jolted every neighbor indiscriminately, while chemical drugs acted too slowly—leaving neuroscientists with correlation sketches instead of causal proof."
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 核心突破", "en": "03 · The Breakthrough" },
+        "heading": { "zh": "给指定神经元装上绿藻蓝光开关", "en": "Installing the algal light switch inside targeted neurons" },
+        "body": {
+          "zh": "2000 年代初，黑格曼与纳格尔共同发现并验证了视紫红质通道蛋白（Channelrhodopsin）：无论把它移植到哪种细胞膜上，只要 470 纳米蓝光一照，通道就会立刻打开让带正电离子涌入，引发电脉冲。2005 年，卡尔·戴瑟罗斯将它的基因精准导入大鼠神经元，用蓝光瞬间「按亮」了神经信号；2007 年，他进一步让这套光控开关在自由活动的活体小鼠大脑中精准运转——「光遗传学（Optogenetics）」由此诞生。",
+          "en": "In the early 2000s, Hegemann and Nagel proved that channelrhodopsin directly opens an ion pore under blue light—and works even when placed in completely different cells. In 2005, Karl Deisseroth inserted the gene into rat neurons to trigger crisp electrical spikes with blue light; by 2007, it worked inside living mice. Optogenetics let researchers switch chosen neural circuits on or off with millisecond precision."
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "基础好奇心怎样改写全球脑科学", "en": "How pure curiosity transformed global neuroscience" },
+        "body": {
+          "zh": "2026 年 10 月 5 日，卡罗林斯卡医学院诺贝尔大会将生理学或医学奖授予三人。如今全球实验室都在使用光遗传学绘制控制记忆、恐惧、睡眠与运动的神经环路；在临床探索中，研究者也正尝试用它帮助部分视网膜退化患者恢复视觉感知。（需注意：绝大多数临床治疗仍处于研究与早期试验阶段，不可将基础科研工具直接等同于已普及疗法。）",
+          "en": "Awarded on 5 October 2026, optogenetics is now used in laboratories worldwide to map circuits behind memory, emotion, and movement, while clinical researchers explore its potential to help restore partial sight in visual impairment—though most human therapies remain under careful clinical study."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "1980s–2002", "who": { "zh": "黑格曼 & 纳格尔", "en": "Hegemann & Nagel" }, "what": { "zh": "持续追踪衣藻趋光机制，发现并证实蓝光门控离子通道 Channelrhodopsin。", "en": "Track algal phototaxis and identify channelrhodopsin as a direct blue-light-gated ion channel." } },
+      { "year": "2005", "who": { "zh": "戴瑟罗斯团队", "en": "Deisseroth Lab" }, "what": { "zh": "首次在体外神经元中用蓝光毫秒级精准触发动作电位。", "en": "Demonstrates millisecond-accurate blue-light control of action potentials in rat neurons." } },
+      { "year": "2007", "who": { "zh": "活体脑环路控制", "en": "In Vivo Breakthrough" }, "what": { "zh": "实现活体哺乳动物大脑内特定神经回路的光控开关。", "en": "Achieves targeted optical circuit switching inside living mice." } },
+      { "year": "2026", "who": { "zh": "诺贝尔生理学或医学奖", "en": "2026 Nobel Prize" }, "what": { "zh": "三位跨学科科学家因共同缔造光遗传学荣获 2026 年医学奖。", "en": "Deisseroth, Hegemann, and Nagel share the 2026 Medicine Prize." } }
+    ],
+    "limits": {
+      "zh": "光遗传学目前主要作为探索大脑机制的革命性研究工具：将外源基因和光纤安全递送进人脑深处仍面临极高的生物安全与伦理门槛，目前临床试验主要集中在表层较易照射的视网膜等领域。",
+      "en": "Optogenetics is primarily a transformative research tool: safely delivering light and genes deep into human brains faces major medical and ethical hurdles, so current human clinical trials focus mainly on accessible tissues like the retina."
+    },
+    "open_question": {
+      "zh": "彼得·黑格曼当年研究池塘绿藻时，完全不知道它二十年后会彻底改变脑科学。在人人都问「学这个有什么用」的今天，这个故事让你怎么看待那些看似「冷门」的基础好奇？",
+      "en": "When Peter Hegemann studied pond algae, nobody imagined it would revolutionize brain science twenty years later. What does this tell us about protecting seemingly 'useless' curiosity?"
+    }
+  },
+  {
+    "id": "literature-2026",
+    "category": "literature",
+    "year": 2026,
+    "announcement_date": "2026-10-08",
+    "world_img": "assets/img/worlds/literature-2026.webp",
+    "prize_sek": "12 million SEK",
+    "source_url": "https://www.nobelprize.org/prizes/literature/2026/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/literature/2026/summary/",
+    "illustration_license": "Official press release cited from NobelPrize.org; world banner artwork is original to Curiosity Quest.",
+    "laureates": [
+      {
+        "name": "Anne Carson",
+        "name_zh": "安妮·卡森",
+        "born": "1950 · Toronto, Canada",
+        "phd": "PhD 1981, University of Toronto (Classics)",
+        "affiliation": "Canadian poet, essayist, translator & classicist",
+        "affiliation_zh": "加拿大诗人、散文家、翻译家与古典学者",
+        "role_zh": "以古典希腊文献功底与大胆跨文体实验，在诗歌、随笔、戏剧与折叠书之间创造全新的当代文学形式。",
+        "role_en": "Classicist and poet who fuses ancient Greek fragments with contemporary verse, essays, and book-art forms."
+      }
+    ],
+    "citation": {
+      "zh": "表彰她大胆而富有创造力的作品，在与古典传统充满机锋的对话中，为当代文学开辟了崭新的形式。",
+      "en": "for her bold and inventive oeuvre that, in playful dialogue with the classical tradition, has created new forms for contemporary literature"
+    },
+    "cat_label": { "zh": "文学", "en": "Literature" },
+    "title": {
+      "zh": "残缺了两千年的古希腊碎片，怎样长出今天的文学新形式？",
+      "en": "How do 2,500-year-old fragments spark brand-new forms of modern writing?"
+    },
+    "subtitle": {
+      "zh": "切换「残片结构 / 留白节奏 / 跨文体对话」三个透视层，体验安妮·卡森怎样把缺口变成表达的力量",
+      "en": "Toggle structural layers—fragmentation, silence, and cross-genre dialogue—to see how Anne Carson turns gaps into literary energy"
+    },
+    "read_meta": { "zh": "细读工作台 + 慢读 · 7 分钟", "en": "Close-Reading Studio + Slow Read · 7 min" },
+    "lab_title": {
+      "zh": "古典碎片 × 当代形式细读工作台",
+      "en": "Classical Fragment × Contemporary Form Studio"
+    },
+    "lab_hint": {
+      "zh": "点击下方三种文学技法透镜，观察同一段创作素材如何在保留缺口与跨文体对话中彻底改变阅读体感",
+      "en": "Switch between three craft lenses to explore how preserving brackets, white space, and genre shifts transforms meaning"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 身边谜题", "en": "01 · The Puzzle" },
+        "heading": { "zh": "当一张纸被撕碎了一半，你要补全它，还是让缺口说话？", "en": "When a 2,500-year-old page is torn, do you patch it—or let the tear speak?" },
+        "body": {
+          "zh": "博物馆里许多古希腊莎草纸诗稿早已残缺不全。传统译者常习惯把缺失的字脑补成完整流畅的句子；而加拿大古典学者兼诗人安妮·卡森偏偏反其道而行——她在翻译萨福残诗（《若非，冬》）时把代表缺损的方括号 [ ] 原样留在了纸上，让读者的目光在空白处停顿、呼吸、想象。",
+          "en": "Ancient Greek papyrus poems often survive only in torn scraps. While many translators smooth over missing words, Canadian poet and classicist Anne Carson deliberately leaves empty brackets [ ] standing on the page—inviting readers to feel the silence and historical distance directly."
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 创作卡点", "en": "02 · The Creative Tension" },
+        "heading": { "zh": "古典神话离现代人太远，学院论文又太冷", "en": "Ancient myths felt distant; academic notes felt cold" },
+        "body": {
+          "zh": "当代世界满是快节奏的屏幕语言，古典文本很容易被锁在图书馆书架上；另一方面，传统小说、诗歌、论文和视觉艺术各自守着边界。怎样让两千多年前的悲剧、神话与哲学，真正与今天少年的孤独、爱与失落发生碰撞？",
+          "en": "In a fast digital age, ancient epics risk becoming dusty museum relics—while essays, poetry, novels, and visual art often stay trapped inside separate shelves. How can antiquity converse vividly with modern emotion?"
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 形式突破", "en": "03 · The Breakthrough" },
+        "heading": { "zh": "打破所有文体围墙：诗体小说、风琴折页书与机智对话", "en": "Breaking genre walls: verse-novels, accordion books, and playful dialogue" },
+        "body": {
+          "zh": "在代表作《红的自传》（Autobiography of Red）中，她把古希腊诗人斯特西科罗斯笔下长着红翅膀的怪物革律翁，改写成一位背着相机、敏感又笨拙的现代少年；在纪念兄长的《夜》（Nox）中，她干脆把整本书做成一个装着手写笔记、旧照片、词典条目与邮票的连续手风琴折页盒——书的物理形态本身就成了哀悼与拼凑记忆的过程。",
+          "en": "In Autobiography of Red, Carson reimagines a winged red monster from ancient Greek lyric as a quiet, camera-carrying modern teenager. In Nox, written after her brother's death, the book itself becomes an unnumbered accordion-fold box of dictionary entries, letters, and torn photographs—turning physical book form into the act of piecing together memory."
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "瑞典文学院为什么在全世界作家中选了她？", "en": "Why the Swedish Academy honored Carson in 2026" },
+        "body": {
+          "zh": "2026 年 10 月 8 日，瑞典文学院的官方授奖理由精准落在两个词：「与古典传统充满机锋的对话」与「为当代文学创造新形式」。她既不把古典当作沉重说教，也不为标新立异而牺牲语言的精确与情感重量——她证明了最古老的文本和最前卫的表达之间，其实只隔着一次诚实而大胆的提问。",
+          "en": "On 8 October 2026, the Swedish Academy honored Carson 'for her bold and inventive oeuvre that, in playful dialogue with the classical tradition, has created new forms for contemporary literature.' She bridges scholarship and lyric surprise without ever losing precision or emotional depth."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "约公元前 600 年", "who": { "zh": "萨福与斯特西科罗斯", "en": "Sappho & Stesichorus" }, "what": { "zh": "古希腊抒情诗在莎草纸残片中穿越两千多年留存至今。", "en": "Ancient Greek lyric poets leave haunting fragments across papyrus and quotation." } },
+      { "year": "1986 → 1998", "who": { "zh": "《爱欲的苦甜》→《红的自传》", "en": "Eros the Bittersweet → Autobiography of Red" }, "what": { "zh": "将古典学研究融进诗歌与跨文体写作，确立独特声音。", "en": "Fuses classical scholarship with bold verse-novel storytelling." } },
+      { "year": "2002 → 2010", "who": { "zh": "《若非，冬》与《夜》", "en": "If Not, Winter & Nox" }, "what": { "zh": "以保留缺口的翻译与手风琴折页书拓展「一本书可以长什么样」。", "en": "Expands translation and book-object design through brackets and accordion-fold craft." } },
+      { "year": "2026", "who": { "zh": "诺贝尔文学奖", "en": "2026 Nobel Prize" }, "what": { "zh": "瑞典文学院授予安妮·卡森 2026 年诺贝尔文学奖。", "en": "Awarded the 2026 Nobel Prize in Literature by the Swedish Academy." } }
+    ],
+    "limits": {
+      "zh": "跨文体与高度凝练的古典互文，有时会让初次接触的读者感到陌生或跳跃；文学价值也没有实验室里的单一数值指标，最好的进入方式是从一两段具体意象出发，感受她为什么偏要「停在这里」。",
+      "en": "Carson's dense classical allusions and hybrid structures can feel elliptical on a first read; rather than chasing a single 'correct summary,' start by asking why a line stops where it stops."
+    },
+    "open_question": {
+      "zh": "如果你用手机记录一个重要的人或一段童年记忆，但故意只留下 5 件残缺的碎片（一张车票、半句对话、一个词典释义、一张模糊照片、一段空白），这些「没说完的地方」会不会比一篇完整日记更有力量？",
+      "en": "If you told a true memory using only five incomplete artifacts—a stub, half a conversation, a dictionary word, a photo, and one blank page—what could the missing pieces say that a full essay couldn't?"
+    }
+  },
+  {
+    "id": "peace-2026",
+    "category": "peace",
+    "year": 2026,
+    "announcement_date": "2026-10-09",
+    "world_img": "assets/img/worlds/peace-2026.webp",
+    "prize_sek": "12 million SEK",
+    "source_url": "https://www.nobelprize.org/prizes/peace/2026/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/peace/2026/summary/",
+    "illustration_license": "Official press release cited from NobelPrize.org; world banner artwork is original to Curiosity Quest.",
+    "laureates": [
+      {
+        "name": "Navanethem \"Navi\" Pillay",
+        "name_zh": "纳瓦内特姆·“纳维”·皮莱",
+        "born": "1941 · Durban, South Africa",
+        "phd": "LLB (Natal), LLM & SJD (Harvard Law School)",
+        "affiliation": "South African jurist; former UN High Commissioner for Human Rights; ICJ ad hoc Judge",
+        "affiliation_zh": "南非法学家；前联合国人权事务高级专员；前 ICTR / ICC 法官",
+        "role_zh": "跨越半个世纪，从南非反种族隔离辩护律师一路走到国际刑事法庭与联合国，推动以国际法约束冲突中的暴行。",
+        "role_en": "Spent over half a century strengthening international law across South Africa, the ICTR, ICC, UN, and ICJ."
+      }
+    ],
+    "citation": {
+      "zh": "表彰她为促进和平与国际法所作出的努力。",
+      "en": "for her efforts to promote peace and international law"
+    },
+    "cat_label": { "zh": "和平", "en": "Peace" },
+    "title": {
+      "zh": "当冲突升级时，法律凭什么成为约束强者的底线？",
+      "en": "How can international law constrain power when conflict escalates?"
+    },
+    "subtitle": {
+      "zh": "沿着 1967 到 2026 的历史脉络，拆解法庭证据、证人证言与判例怎样一点点重塑全球规则",
+      "en": "Trace five decades of legal milestones and examine how verified evidence and court precedents slowly reshape global rules"
+    },
+    "read_meta": { "zh": "历史脉络沙盘 + 慢读 · 7 分钟", "en": "Legal Precedent Lab + Slow Read · 7 min" },
+    "lab_title": {
+      "zh": "从证言到国际法先例 · 时间脉络与证据沙盘",
+      "en": "From Testimony to Precedent · Interactive Timeline & Evidence Lab"
+    },
+    "lab_hint": {
+      "zh": "依次点击历史节点，观察个案证言如何突破旧法律盲区，并尝试区分法庭里的「已核实事实」与「待证推论」",
+      "en": "Step through verified legal milestones to see how courtroom testimony expanded international law, then practice weighing evidence"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 历史背景", "en": "01 · Historical Context" },
+        "heading": { "zh": "从 125 年前第一届和平奖就在追问的问题", "en": "A question spanning 125 years of Peace Prizes" },
+        "body": {
+          "zh": "如果没有规则，世界就会退回「谁拳头大谁说了算」。1901 年首届诺贝尔和平奖起，挪威诺贝尔委员会就持续关注一个根本命题：国与国之间、强权与平民之间的冲突，能不能用法律、条约与独立法庭来约束，而不是单靠武力平衡？",
+          "en": "Since the very first Nobel Peace Prize 125 years ago, the Norwegian Nobel Committee has asked a core question: can disputes and wartime abuses be governed by impartial law and treaties instead of raw force?"
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 现实卡点", "en": "02 · The Real-World Gap" },
+        "heading": { "zh": "国际法一直存在空白与双重标准", "en": "Legal blind spots and uneven enforcement" },
+        "body": {
+          "zh": "二战后联合国体系建立了国际法框架，但在很长一段时间里，两条难题始终卡着现实：第一，许多战时暴行（例如针对平民的系统性性暴力或靠广播煽动屠杀）在国际法庭上缺乏明确判例，导致施暴者逃脱追责；第二，国际法庭本身没有军队，大国常常规避责任，法官甚至会面临制裁与威胁。",
+          "en": "Post-WWII institutions built international law, yet huge gaps persisted: many wartime atrocities lacked courtroom precedent, enforcement remained uneven when powerful actors resisted, and judges themselves faced pressure or sanctions."
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 关键工作", "en": "03 · Landmark Legal Work" },
+        "heading": { "zh": "用具体案件与严谨证据，一点点拓宽国际法边界", "en": "Expanding the boundaries of international law case by case" },
+        "body": {
+          "zh": "纳维·皮莱出生于南非德班种族隔离时期的印度裔泰米尔家庭，年轻时便作为辩护律师为反种族隔离人士（包括曼德拉的同伴）争取正当法律程序。此后她先后出任南非高等法院法官、卢旺达国际刑事法庭（ICTR）法官、国际刑事法院（ICC）法官、联合国人权事务高级专员，并担任国际法院（ICJ）案件法官。在 1998 年卢旺达法庭历史性案件中，她推动确立了两项载入国际法史的先例：系统性性暴力可构成危害人类罪与灭绝种族罪，以及纯粹通过散播仇恨宣传煽动灭绝种族亦可被刑事定罪。",
+          "en": "Born under apartheid in Durban, South Africa, Navi Pillay defended anti-apartheid activists before serving on South Africa's High Court, the International Criminal Tribunal for Rwanda (ICTR), the International Criminal Court (ICC), as UN High Commissioner for Human Rights, and as a judge at the ICJ. At the ICTR, she was instrumental in landmark rulings establishing that wartime rape and sexual violence can constitute crimes against humanity and genocide—and that spreading propaganda to incite genocide is itself a prosecutable crime."
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "在冲突频发的时代重申「法治是和平的基石」", "en": "Reaffirming the rule of law in a turbulent world" },
+        "body": {
+          "zh": "2026 年 10 月 9 日，挪威诺贝尔委员会指出，在当下冲突增多、强权政治抬头、国际司法机构承受巨大压力的背景下，授予皮莱和平奖是为了提醒世界：持久的和平不能建立在强者的意志上，必须扎根于经得起核查的法律原则、独立审判与人类尊严。",
+          "en": "On 9 October 2026, the Norwegian Nobel Committee emphasized that at a time of rising conflicts and pressure on international courts, honoring Pillay underscores Alfred Nobel's enduring vision: lasting peace requires justice and a rules-based legal order."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "1967–1995", "who": { "zh": "南非辩护律师与高院法官", "en": "South Africa Legal Pioneer" }, "what": { "zh": "在种族隔离制度下坚持以法律程序为被捕者辩护，后成为南非高等法院首位非白人女法官。", "en": "Defends anti-apartheid activists under structural discrimination and later serves on South Africa's High Court." } },
+      { "year": "1995–2003", "who": { "zh": "卢旺达国际刑事法庭（ICTR）", "en": "ICTR Landmark Rulings" }, "what": { "zh": "推动确立战时性暴力入罪与仇恨宣传煽动灭绝种族罪两大国际法先例。", "en": "Helps establish watershed international precedents on wartime sexual violence and incitement via propaganda." } },
+      { "year": "2003–2014", "who": { "zh": "ICC 法官与联合国人权高专", "en": "ICC & UN High Commissioner" }, "what": { "zh": "持续完善国际刑事司法机制与全球人权事实调查体系。", "en": "Strengthens international criminal institutions and UN human-rights investigations." } },
+      { "year": "2026", "who": { "zh": "诺贝尔和平奖", "en": "2026 Nobel Peace Prize" }, "what": { "zh": "以半个多世纪对国际法治的坚守荣获 2026 年诺贝尔和平奖。", "en": "Awarded the 2026 Nobel Peace Prize for promoting peace and international law." } }
+    ],
+    "limits": {
+      "zh": "挪威诺贝尔委员会在新闻稿中也坦承：以规则为基础的国际秩序从来不是完美的，强国规避责任、不同冲突间执法不均仍是现实困境。理解这些真实局限，恰恰是学习国际关系与法治思维的起点。",
+      "en": "Even the Nobel Committee's own press release notes candidly that the rules-based international order has never been perfect and enforcement remains uneven—recognizing that real-world tension is essential to honest civic thinking."
+    },
+    "open_question": {
+      "zh": "国际法庭自己并没有一支警察部队，为什么许多国家和组织依然要花十几年去收集证词、保留档案、写下判例？在没有即时强制力的情况下，「把证据写进历史和判例」怎样产生长期约束力？",
+      "en": "International courts have no police force of their own—so why do jurists spend decades gathering testimony and writing precedents? How does documented law still shape behavior over the long run?"
+    }
+  },
+  {
+    "id": "economics-2026",
+    "category": "economics",
+    "year": 2026,
+    "announcement_date": "2026-10-12",
+    "world_img": "assets/img/worlds/economics-2026.webp",
+    "prize_sek": "12 million SEK (shared equally)",
+    "source_url": "https://www.nobelprize.org/prizes/economic-sciences/2026/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/economic-sciences/2026/popular-information/",
+    "illustration_license": "Official press release illustrations free for non-commercial use with attribution © Johan Jarnestad / The Royal Swedish Academy of Sciences; world banner artwork is original to Curiosity Quest.",
+    "laureates": [
+      {
+        "name": "Robert E. Hall",
+        "name_zh": "罗伯特·E·霍尔",
+        "born": "1943 · Palo Alto, USA",
+        "phd": "PhD 1967, MIT",
+        "affiliation": "Stanford University, USA",
+        "affiliation_zh": "美国斯坦福大学",
+        "role_zh": "提出消费「随机游走」洞见：家庭今天花多少钱，取决于对未来整个生命周期收入的前瞻预期，而非只看今天钱包。",
+        "role_en": "Showed that forward-looking households adjust spending based on unexpected news about future income—providing microfoundations for consumption."
+      },
+      {
+        "name": "Michael Woodford",
+        "name_zh": "迈克尔·伍德福德",
+        "born": "1955 · Chicopee, USA",
+        "phd": "PhD 1983, MIT",
+        "affiliation": "Columbia University, USA",
+        "affiliation_zh": "美国哥伦比亚大学",
+        "role_zh": "建立现代新凯恩斯宏观稳定理论框架，揭示央行清晰可信的前瞻沟通本身就能引导家庭与企业预期、熨平经济剧烈波动。",
+        "role_en": "Built the modern New Keynesian framework showing how credible, transparent central bank communication guides expectations to stabilize the economy."
+      }
+    ],
+    "citation": {
+      "zh": "表彰他们为宏观经济稳定政策奠定了微观经济基础。",
+      "en": "for microeconomic foundations of macroeconomic stabilisation"
+    },
+    "cat_label": { "zh": "经济学", "en": "Economic Sciences" },
+    "title": {
+      "zh": "你家今天买不买一台新冰箱，为什么取决于对「明年」的预期？",
+      "en": "Why does buying a fridge today depend on what your family expects next year?"
+    },
+    "subtitle": {
+      "zh": "切换三种政策情景，看千家万户对未来的预期如何一层层传到卖场库存、工厂排班与宏观大盘",
+      "en": "Switch between three policy credibility scenarios and watch household expectations ripple through stores, factories, and inflation"
+    },
+    "read_meta": { "zh": "预期传导沙盘 + 慢读 · 8 分钟", "en": "Expectations Ripple Lab + Slow Read · 8 min" },
+    "lab_title": {
+      "zh": "从家庭冰箱到宏观稳盘 · 预期传导互动模拟器",
+      "en": "From Household Fridge to Macro Stability · Expectations Lab"
+    },
+    "lab_hint": {
+      "zh": "选择「可信政策承诺 / 不可信摇摆政策 / 可信但家庭借贷受限」三种场景，拖动冲击滑块对比宏观波动幅度",
+      "en": "Pick a credibility scenario and adjust an economic shock slider to compare how household spending ripples through the economy"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 身边谜题", "en": "01 · The Puzzle" },
+        "heading": { "zh": "决定花钱的不只是今天的余额，更是对明天的把握", "en": "Spending isn't just about today's wallet—it's about tomorrow's outlook" },
+        "body": {
+          "zh": "想象你家里的旧冰箱有点吵，本来打算年底换一台 4,500 元的新冰箱。如果爸爸妈妈觉得明年工作稳定、物价温和，大概率现在就买；可如果听说行业可能动荡、政策朝令夕改，即便今天账上钱没少，全家也会立刻把买冰箱推迟半年。当几千万个家庭同时做出这个「向前看」的小决定，卖场库存就会堆积、工厂订单会骤降，整个国家经济就会剧烈颠簸。",
+          "en": "Imagine your family plans to replace an aging fridge. Even if today's paycheck hasn't dropped a cent, worrying about next year's job or unpredictable prices makes millions of households postpone purchases at once. Instantly, store inventories pile up, factory orders fall, and the entire macroeconomy swings."
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 前人卡点", "en": "02 · The Bottleneck" },
+        "heading": { "zh": "1970 年代滞胀危机：旧宏观公式突然失灵", "en": "The 1970s stagflation shock broke old macro equations" },
+        "body": {
+          "zh": "凯恩斯之后，各国曾习惯用大号宏观统计公式调节经济：衰退就降息加支出，过热就收紧。但 1970 年代石油危机爆发时，旧模型彻底失灵——西方同时出现高失业、低增长与失控的恶性通胀（滞胀）。当时许多经济学家甚至怀疑：宏观稳定政策是不是干脆该退休了？",
+          "en": "For decades after Keynes, policymakers relied on aggregate statistical curves linking inflation and unemployment. During the 1970s oil crises, those old equations failed dramatically—producing simultaneous stagnation and runaway inflation—leading many to argue stabilisation policy did more harm than good."
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 核心突破", "en": "03 · The Breakthrough" },
+        "heading": { "zh": "把「活生生的家庭与企业预期」装回宏观模型底座", "en": "Rebuilding macro policy from forward-looking households and firms" },
+        "body": {
+          "zh": "罗伯特·霍尔与迈克尔·伍德福德没有抛弃稳定政策，而是从微观底座重建它：人不是被动的台球，家庭存钱花钱、企业给商品定价，都会盯着未来做判断。霍尔揭示，只有「出乎意料的新消息」才会突然改变家庭消费轨迹；伍德福德进一步构建了现代新凯恩斯框架，证明央行和政府如果能建立透明、可信的政策承诺与前瞻沟通，无需等危机恶化就能稳住全社会的预期，大幅削平经济的剧烈波峰与深谷。",
+          "en": "Robert E. Hall and Michael Woodford reconstructed stabilisation policy from microeconomic foundations: households and firms are forward-looking decision-makers. Hall showed that consumption responds mainly to genuine surprises about future income; Woodford built the modern New Keynesian framework demonstrating that clear, credible central bank policy plans shape public expectations directly—smoothing economic booms and busts."
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "今天全球央行政策桌上的通用理论底座", "en": "The theoretical engine used by central banks worldwide" },
+        "body": {
+          "zh": "2026 年 10 月 12 日，瑞典皇家科学院经济学奖委员会主席约翰·哈斯勒表示，霍尔与伍德福德的工作为当今世界各地央行与政府应对能源冲击、消费骤变和经济衰退提供了稳固理论基础——从「宏观盯数字」升级为「读懂千家万户如何看未来」。",
+          "en": "On 12 October 2026, Economic Sciences Committee Chair John Hassler noted that Hall and Woodford provided the solid theoretical backbone behind the models central banks and governments worldwide now rely on during recessions and energy shocks."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "1936", "who": { "zh": "凯恩斯", "en": "John Maynard Keynes" }, "what": { "zh": "提出政府可通过财政与货币逆周期调节宏观波动。", "en": "Introduces macroeconomic stabilisation policy to counter downturns." } },
+      { "year": "1970s", "who": { "zh": "石油危机与滞胀", "en": "1970s Stagflation" }, "what": { "zh": "旧统计模型失灵，经济学界迫切需要从微观行为重新推导宏观规律。", "en": "Old aggregate correlations fail under stagflation, exposing the missing role of expectations." } },
+      { "year": "1978 → 2003", "who": { "zh": "霍尔 & 伍德福德", "en": "Hall & Woodford" }, "what": { "zh": "霍尔确立前瞻消费理论；伍德福德奠定新凯恩斯货币政策与预期管理体系。", "en": "Hall establishes forward-looking consumption theory; Woodford codifies New Keynesian interest-rate and expectation policy." } },
+      { "year": "2026", "who": { "zh": "诺贝尔经济学奖", "en": "2026 Economic Sciences Prize" }, "what": { "zh": "共同荣获 2026 年瑞典中央银行纪念阿尔弗雷德·诺贝尔经济学奖。", "en": "Awarded the 2026 Prize in Economic Sciences." } }
+    ],
+    "limits": {
+      "zh": "现实中并非所有家庭都能像理想模型里那样自由借贷「平滑消费」——很多低收入家庭受限于现金流（手头紧、借不到低息钱），面对冲击时只能立刻削减支出；此外，预期本身也受心理偏差影响。这正是当代行为宏观与异质性家庭模型（HANK）正在继续攻克的新前沿。",
+      "en": "In real life, not every household can borrow smoothly when income dips—credit-constrained families must cut spending immediately, and real people aren't purely mechanical calculators. Addressing borrowing limits and inequality is a major active frontier in economics today."
+    },
+    "open_question": {
+      "zh": "如果一家店铺今天宣布「下个月全场涨价 20%」，和它什么都不说突然涨价，你在今天的消费决定会有什么不同？这对理解央行「为什么非常在意自己说出去的话算不算数」有什么启发？",
+      "en": "How differently do you act if a store credibly announces a 20% price rise next month versus raising prices by surprise—and why do central banks guard their credibility so fiercely?"
+    }
+  }
+]
