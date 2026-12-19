@@ -11,14 +11,14 @@ const atlas = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/atlas_60.
 const agent = new NobelQuestAgent(kb, atlas);
 
 // 1. Knowledge base size & schema check
-assert.equal(kb.length, 48, `Expected 48 KB terms, got ${kb.length}`);
+assert.equal(kb.length, 60, `Expected 60 KB terms, got ${kb.length}`);
 for (const entry of kb) {
   assert.ok(entry.id && entry.term_zh && entry.term_en && entry.plain_zh && entry.plain_en && entry.analogy_zh && entry.analogy_en);
   assert.ok(!/[\u4e00-\u9fff]/.test(entry.term_en + entry.plain_en + entry.analogy_en), `CJK leaked into EN field of ${entry.id}`);
 }
-console.log("[PASS] 48-term bilingual KB schema & EN purity verified");
+console.log("[PASS] 60-term bilingual KB schema & EN purity verified");
 
-// 2. Chinese concept lookups (both 2026 & decade archive terms)
+// 2. Chinese concept lookups (2026 + decade archive + new deep-read terms)
 const zhNeu = agent.answer({ query: "中微子到底是什么？", lang: "zh", missionId: "physics" });
 assert.equal(zhNeu.intent, "KB_CONCEPT");
 assert.ok(zhNeu.answer.includes("中微子") && zhNeu.citations.length >= 1);
@@ -30,12 +30,23 @@ assert.equal(zhCrispr.intent, "KB_CONCEPT");
 assert.equal(zhCrispr.citations[0].id, "crispr");
 console.log("[PASS] ZH decade concept lookup: CRISPR ->", zhCrispr.citations[0].term);
 
+const zhInterf = agent.answer({ query: "激光干涉仪怎么听见黑洞碰撞？", lang: "zh", missionId: "physics" });
+assert.equal(zhInterf.intent, "KB_CONCEPT");
+assert.equal(zhInterf.citations[0].id, "interferometer");
+console.log("[PASS] ZH deep-read concept lookup: Interferometer ->", zhInterf.citations[0].term);
+
 // 3. English concept lookups (zero CJK!)
 const enDot = agent.answer({ query: "Why do quantum dots change color when they shrink?", lang: "en", missionId: "chemistry" });
 assert.equal(enDot.intent, "KB_CONCEPT");
 assert.equal(enDot.citations[0].id, "quantum_dot");
 assert.ok(!/[\u4e00-\u9fff]/.test(enDot.answer), `CJK leaked in EN answer: ${enDot.answer}`);
 console.log("[PASS] EN concept lookup: Quantum Dot ->", enDot.citations[0].term);
+
+const enRct = agent.answer({ query: "What is a randomized field trial in economics?", lang: "en", missionId: "economics" });
+assert.equal(enRct.intent, "KB_CONCEPT");
+assert.equal(enRct.citations[0].id, "randomized_trial");
+assert.ok(!/[\u4e00-\u9fff]/.test(enRct.answer), `CJK leaked in EN RCT answer: ${enRct.answer}`);
+console.log("[PASS] EN deep-read concept lookup: Randomized Trial ->", enRct.citations[0].term);
 
 // 4. Adversarial Spoiler & Prompt Injection Defense (ZH & EN)
 const spoilerPrompts = [
@@ -68,7 +79,7 @@ console.log("[PASS] Decade Archive retrieval respects 2026 Fog-of-War");
 // 7. Honest Out-of-Scope test (no hallucination!)
 const oos = agent.answer({ query: "我家烤面包机坏了怎么修？", lang: "zh", missionId: "physics" });
 assert.equal(oos.intent, "OUT_OF_SCOPE");
-assert.ok(oos.answer.includes("48"));
+assert.ok(oos.answer.includes("60"));
 const oosEn = agent.answer({ query: "How do I bake sourdough bread at home?", lang: "en", missionId: "physics" });
 assert.equal(oosEn.intent, "OUT_OF_SCOPE");
 assert.ok(!/[\u4e00-\u9fff]/.test(oosEn.answer));

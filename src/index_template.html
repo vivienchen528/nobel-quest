@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="__HTML_LANG__">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>__PAGE_TITLE__</title>
+<meta name="description" content="Nobel Quest — Open Youth Science Mystery Archive & Inquiry Studio (2017–2026). Five precision-crafted visual worlds, interactive 2026 Nobel labs, 60-question decade atlas, 60-term science dictionary, and open research workbook." />
+__FAVICON_TAGS__
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Shippori+Mincho:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+__TOKENS_CSS__
+__LAYOUT_CSS__
+</style>
+</head>
+<body data-world="airy" data-layout="airy" data-weather="calm">
+<canvas id="atmoCanvas" aria-hidden="true"></canvas>
+<div class="grain-veil" aria-hidden="true"></div>
+
+<div class="app-shell">
+  <!-- ================= STICKY TOPBAR ================= -->
+  <header class="topbar">
+    <a class="brand" id="brandHome" href="#explore" aria-label="Nobel Quest Home">
+      <span id="brandLogoSlot"></span>
+      <span>
+        <span class="brand-zh" id="brandMainTitle">诺贝尔探索</span>
+        <span class="brand-en" id="brandSubTitle">NOBEL QUEST · OPEN ARCHIVE</span>
+      </span>
+    </a>
+
+    <!-- Strictly Democratic 3-Tab Primary Navigation -->
+    <nav class="primary-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-tab active" data-view="explore" id="navExplore">探索迷雾</button>
+      <button type="button" class="nav-tab" data-view="passport" id="navPassport">我的档案</button>
+      <button type="button" class="nav-tab" data-view="scholars" id="navScholars">学者与共建</button>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" class="util-btn" id="btnOpenKB">
+        <span id="lblBtnKB">60词科学词典</span>
+      </button>
+      <button type="button" class="util-btn" id="btnLangToggle" aria-label="Switch language">EN</button>
+    </div>
+  </header>
+
+  <!-- ================= ALWAYS-VISIBLE 5-WORLD + WEATHER + VAULT RIBBON ================= -->
+  <div class="atmosphere-bar" role="region" aria-label="Aesthetic Worlds and Weather">
+    <div class="pill-group" id="worldPills"></div>
+    <div class="atmo-right">
+      <div class="pill-group" id="weatherPills"></div>
+      <button type="button" class="vault-pill" id="btnOpenVault">
+        <span id="lblVaultBtn">破案解锁皮肤 · 0/6</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Preview Banner when trying a sealed Field Skin for 6 seconds -->
+  <div class="preview-banner" id="previewBanner" role="status">
+    <span id="previewBannerText"></span>
+    <button type="button" class="btn-ghost" id="btnExitPreview" style="padding:5px 12px;font-size:12px;"></button>
+  </div>
+
+  <!-- ======================================================================
+       VIEW 1: EXPLORE (5-WORLD HERO + BOSS LABS + 30s SPARKS + 60-Q ATLAS)
+       ====================================================================== -->
+  <main class="page-view active" id="view-explore">
+
+    <!-- HERO 1: AIRY DAYLIGHT (晴日极简) -->
+    <section class="hero-stage hero-airy" aria-label="Airy Daylight Exploration">
+      <div class="airy-left">
+        <span class="eyebrow" id="airyEyebrow"></span>
+        <h1 class="airy-h1" id="airyH1"></h1>
+        <p class="airy-sub" id="airySub"></p>
+        <div class="airy-preview" id="airyPreview"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn-primary js-enter-lab" id="airyCta"></button>
+          <button type="button" class="btn-ghost js-scroll-atlas" id="airyAltCta"></button>
+        </div>
+      </div>
+      <div class="airy-grid" id="airyGrid"></div>
+    </section>
+
+    <!-- HERO 2: BOTANICAL CELADON MIST (山林青绿) -->
+    <section class="hero-stage hero-botanical" aria-label="Botanical Mist Exploration">
+      <div class="bot-top">
+        <div>
+          <span class="eyebrow" id="botEyebrow"></span>
+          <h1 class="bot-h1" id="botH1"></h1>
+        </div>
+        <p class="sec-sub" id="botSub" style="margin-top:0;"></p>
+      </div>
+      <div class="bot-stones" id="botStones"></div>
+      <div class="bot-whisper" id="botWhisper"></div>
+    </section>
+
+    <!-- HERO 3: NOCTURNE ACADEMIA (暗夜书斋) -->
+    <section class="hero-stage hero-academia" aria-label="Nocturne Study Exploration">
+      <div class="acad-left">
+        <span class="eyebrow" id="acadEyebrow"></span>
+        <h1 class="acad-h1" id="acadH1"></h1>
+        <p class="sec-sub" id="acadSub" style="margin-top:0;"></p>
+        <div class="acad-index" id="acadIndex"></div>
+      </div>
+      <div class="acad-folio-wrap">
+        <article class="acad-folio" id="acadFolio"></article>
+      </div>
+    </section>
+
+    <!-- HERO 4: COSMIC HORIZON (深空光室 · Open Astrolabe) -->
+    <section class="hero-stage hero-cosmic" aria-label="Cosmic Horizon Exploration">
+      <div class="cos-left">
+        <span class="eyebrow" id="cosEyebrow"></span>
+        <h1 class="cos-h1" id="cosH1"></h1>
+        <p class="sec-sub" id="cosSub" style="margin-top:0;"></p>
+        <div class="cos-readout" id="cosReadout"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary js-enter-lab" id="cosCta"></button>
+          <button type="button" class="btn-ghost js-scroll-atlas" id="cosAltCta"></button>
+        </div>
+      </div>
+      <div class="cos-sky">
+        <svg class="astro-svg" id="cosAstroSvg" viewBox="0 0 560 540" aria-label="Interactive Six-Realm Celestial Astrolabe"></svg>
+      </div>
+    </section>
+
+    <!-- HERO 5: STUDIO RISO (先锋画报) -->
+    <section class="hero-stage hero-riso" aria-label="Studio Riso Exploration">
+      <div class="riso-top">
+        <div>
+          <span class="riso-badge" id="risoBadge"></span>
+          <h1 class="riso-h1" id="risoH1"></h1>
+        </div>
+        <p class="sec-sub" id="risoSub" style="margin-top:0;max-width:440px;"></p>
+      </div>
+      <div class="riso-spread">
+        <article class="riso-poster" id="risoPoster"></article>
+        <div class="riso-grid" id="risoGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 2026 INTERACTIVE FOG-OF-WAR BOSS LAB ================= -->
+    <section class="section-band" id="secLab">
+      <div class="sec-header">
+        <div>
+          <span class="eyebrow" id="labEyebrow"></span>
+          <h2 class="sec-title" id="labSecTitle"></h2>
+          <p class="sec-sub" id="labSecSub"></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="demo-badge" id="labSolvedCount">0 / 6</span>
+        </div>
+      </div>
+
+      <div class="lab-tabs" id="labTabs"></div>
+
+      <div class="surface-card">
+        <div class="lab-shell">
+          <div>
+            <div class="lab-canvas-wrap">
+              <canvas id="bossCanvas" width="580" height="296"></canvas>
+            </div>
+            <div id="labBrief" style="margin-top:14px;font-size:13.5px;line-height:1.75;color:var(--ink-soft);"></div>
+          </div>
+
+          <div class="lab-controls">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span class="eyebrow" id="labActiveCode"></span>
+              <span class="tile-badge" id="labActiveStatus"></span>
+            </div>
+            <h3 id="labActiveTitle" style="font-family:var(--display-font);font-size:21px;line-height:1.34;"></h3>
+            <div id="labControlsHost" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="btn-primary" id="btnRunLab"></button>
+              <button type="button" class="btn-ghost" id="btnHintLab"></button>
+              <button type="button" class="btn-ghost" id="btnResetLab"></button>
+            </div>
+
+            <div class="lab-feedback" id="labFeedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POST-VICTORY FULL 2026 VERIFIED DOSSIER (4-STEP SLOW READ + 4-LEG RELAY + LIMITS + SKIN REWARD) -->
+      <div class="reveal-panel" id="labRevealPanel"></div>
+    </section>
+
+    <!-- ================= 30-SECOND CURIOSITY SPARKS ================= -->
+    <section class="section-band" id="secSparks">
+      <div class="sec-header">
+        <div>
+          <span class="eyebrow" id="sparksEyebrow"></span>
+          <h2 class="sec-title" id="sparksTitle"></h2>
+          <p class="sec-sub" id="sparksSub"></p>
+        </div>
+        <div class="filter-row" id="sparksModeRow" style="margin-bottom:0;"></div>
+      </div>
+      <div class="sparks-grid" id="sparksGrid"></div>
+    </section>
+
+    <!-- ================= 60-QUESTION DECADE ATLAS (2017–2026) & 12 DEEP READS ================= -->
+    <section class="section-band" id="secAtlas">
+      <div class="sec-header">
+        <div>
+          <span class="eyebrow" id="atlasEyebrow"></span>
+          <h2 class="sec-title" id="atlasTitle"></h2>
+          <p class="sec-sub" id="atlasSub"></p>
+        </div>
+      </div>
+
+      <div class="filter-row" id="atlasFilters"></div>
+      <div class="atlas-grid" id="atlasGrid"></div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       VIEW 2: EXPLORER PASSPORT & ONE-PAGE YOUTH RESEARCH PROPOSAL STUDIO
+       ====================================================================== -->
+  <section class="page-view" id="view-passport">
+    <div class="sec-header">
+      <div>
+        <span class="eyebrow" id="passEyebrow"></span>
+        <h2 class="sec-title" id="passTitle"></h2>
+        <p class="sec-sub" id="passSub"></p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- LEFT: ANONYMOUS PASSPORT, PORTABLE SYNC, RELICS & UNLOCKED SKINS -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div class="surface-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <div>
+              <span class="eyebrow" id="passIdKicker"></span>
+              <div id="passIdDisplay" style="font-family:var(--font-cos-mono);font-size:22px;font-weight:600;margin-top:4px;"></div>
+            </div>
+            <button type="button" class="btn-ghost" id="btnCopySync" style="font-size:12px;"></button>
+          </div>
+          <div class="stat-strip" id="passStats"></div>
+          <p id="passPrivacyNote" style="font-size:12.5px;color:var(--ink-dim);margin-bottom:12px;"></p>
+
+          <label class="field-label" for="syncCodeInput" id="lblSyncImport"></label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" class="input-ctrl" id="syncCodeInput" style="flex:1;min-width:200px;margin-bottom:0;" />
+            <button type="button" class="btn-primary" id="btnImportSync" style="padding:10px 18px;"></button>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <span class="eyebrow" id="relicKicker"></span>
+              <h3 id="relicTitle" style="font-family:var(--display-font);font-size:20px;margin-top:4px;"></h3>
+            </div>
+            <button type="button" class="btn-ghost" id="btnPassOpenVault" style="font-size:12px;"></button>
+          </div>
+          <div class="relic-grid" id="relicGrid"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: ONE-PAGE YOUTH RESEARCH PROPOSAL WORKBENCH + ANTI-AI QUESTION COACH -->
+      <div class="surface-card">
+        <span class="eyebrow" id="propEyebrow"></span>
+        <h3 id="propTitle" style="font-family:var(--display-font);font-size:22px;margin:6px 0 8px;"></h3>
+        <p id="propSub" style="font-size:13px;color:var(--ink-soft);margin-bottom:16px;"></p>
+
+        <div class="coach-meter" id="coachMeter"></div>
+
+        <label class="field-label" for="propFieldTitle" id="lblPropTitle"></label>
+        <input type="text" class="input-ctrl" id="propFieldTitle" />
+
+        <label class="field-label" for="propFieldCat" id="lblPropCat"></label>
+        <select class="select-ctrl" id="propFieldCat"></select>
+
+        <label class="field-label" for="propFieldPhenomenon" id="lblPropPhenomenon"></label>
+        <textarea class="textarea-ctrl" id="propFieldPhenomenon"></textarea>
+
+        <label class="field-label" for="propFieldPrior" id="lblPropPrior"></label>
+        <textarea class="textarea-ctrl" id="propFieldPrior"></textarea>
+
+        <label class="field-label" for="propFieldStuck" id="lblPropStuck"></label>
+        <textarea class="textarea-ctrl" id="propFieldStuck"></textarea>
+
+        <label class="field-label" for="propFieldTest" id="lblPropTest"></label>
+        <textarea class="textarea-ctrl" id="propFieldTest"></textarea>
+
+        <label class="field-label" for="propFieldLimit" id="lblPropLimit"></label>
+        <textarea class="textarea-ctrl" id="propFieldLimit"></textarea>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+          <button type="button" class="btn-primary" id="btnExportMd"></button>
+          <button type="button" class="btn-ghost" id="btnCopyPostcard"></button>
+          <button type="button" class="btn-ghost" id="btnSubmitClinic"></button>
+        </div>
+
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-hair);">
+          <span class="eyebrow" id="rubricSelfKicker"></span>
+          <div class="rubric-grid" id="passRubricGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VIEW 3: SCHOLARS, FACT-CHECK LEDGER, SAFEGUARDING & UNESCO CREDIBILITY
+       ====================================================================== -->
+  <section class="page-view" id="view-scholars">
+    <div class="sec-header">
+      <div>
+        <span class="eyebrow" id="schEyebrow"></span>
+        <h2 class="sec-title" id="schTitle"></h2>
+        <p class="sec-sub" id="schSub"></p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn-primary" id="btnGoEducatorsFromScholars"></button>
+      </div>
+    </div>
+
+    <!-- 15-MINUTE ASYNC SCHOLAR QUESTION CLINIC -->
+    <div class="surface-card" style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow" id="clinicEyebrow"></span>
+          <h3 id="clinicTitle" style="font-family:var(--display-font);font-size:22px;margin-top:4px;"></h3>
+          <p id="clinicSub" style="font-size:13.5px;color:var(--ink-soft);max-width:760px;margin-top:6px;"></p>
+        </div>
+        <button type="button" class="btn-ghost" id="btnWriteFromClinic"></button>
+      </div>
+      <div class="clinic-grid" id="clinicGrid"></div>
+    </div>
+
+    <!-- VERIFIED 2026 NOBEL FACT-CHECK & ATTRIBUTION LEDGER -->
+    <div class="surface-card" style="margin-bottom:24px;">
+      <span class="eyebrow" id="ledgerEyebrow"></span>
+      <h3 id="ledgerTitle" style="font-family:var(--display-font);font-size:22px;margin-top:4px;"></h3>
+      <p id="ledgerSub" style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;"></p>
+      <div class="ledger-table-wrap">
+        <table class="ledger-table" id="ledgerTable"></table>
+      </div>
+    </div>
+
+    <!-- CHILD SAFEGUARDING & CC BY-NC-SA 4.0 OPEN EDUCATIONAL LICENSE -->
+    <div class="policy-grid" id="policyGrid"></div>
+  </section>
+
+  <!-- ======================================================================
+       VIEW 4: OPEN STUDY CIRCLES & 4x45-MIN TEACHER CO-CREATION KIT
+       (Democratic secondary entry via Footer + Scholar page — never topbar!)
+       ====================================================================== -->
+  <section class="page-view" id="view-educators">
+    <div class="sec-header">
+      <div>
+        <span class="eyebrow" id="eduEyebrow"></span>
+        <h2 class="sec-title" id="eduTitle"></h2>
+        <p class="sec-sub" id="eduSub"></p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+        <button type="button" class="btn-primary" id="btnPrintTeacherPack"></button>
+        <button type="button" class="btn-ghost" id="btnBackToExplore"></button>
+      </div>
+    </div>
+
+    <!-- ANONYMOUS OPEN STUDY CIRCLE (ZERO NAMES, ZERO RANKING) -->
+    <div class="surface-card" style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow" id="circleEyebrow"></span>
+          <h3 id="circleTitle" style="font-family:var(--display-font);font-size:21px;margin-top:4px;"></h3>
+          <p id="circleSub" style="font-size:13.5px;color:var(--ink-soft);max-width:720px;margin-top:6px;"></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;" class="no-print">
+          <input type="text" class="input-ctrl" id="circleCodeInput" style="width:150px;margin-bottom:0;" />
+          <button type="button" class="btn-primary" id="btnJoinCircle" style="padding:10px 16px;"></button>
+        </div>
+      </div>
+      <div class="clinic-grid" id="circlePromptsGrid" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- 4 x 45-MINUTE LESSON PLANS -->
+    <div style="margin-bottom:28px;">
+      <span class="eyebrow" id="lessonsEyebrow"></span>
+      <h3 id="lessonsTitle" style="font-family:var(--display-font);font-size:22px;margin:6px 0 16px;"></h3>
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </div>
+
+    <!-- 12 INTERACTIVE FLIPPABLE BILINGUAL DISCUSSION CARDS -->
+    <div style="margin-bottom:28px;">
+      <span class="eyebrow" id="cardsEyebrow"></span>
+      <h3 id="cardsTitle" style="font-family:var(--display-font);font-size:22px;margin:6px 0 6px;"></h3>
+      <p id="cardsSub" style="font-size:13.5px;color:var(--ink-soft);margin-bottom:16px;"></p>
+      <div class="flip-grid" id="flipGrid"></div>
+    </div>
+
+    <!-- 4D NON-RANKING INQUIRY RUBRIC -->
+    <div class="surface-card">
+      <span class="eyebrow" id="eduRubricEyebrow"></span>
+      <h3 id="eduRubricTitle" style="font-family:var(--display-font);font-size:21px;margin:6px 0 12px;"></h3>
+      <div class="ledger-table-wrap">
+        <table class="ledger-table" id="eduRubricTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SITE FOOTER ================= -->
+  <footer class="site-foot">
+    <span id="footStatement"></span>
+    <div class="foot-links">
+      <button type="button" class="foot-link-btn" id="btnFootEducators"></button>
+      <button type="button" class="foot-link-btn" id="btnFootScholars"></button>
+      <button type="button" class="foot-link-btn" id="btnFootKB"></button>
+      <a href="https://github.com/vivienchen528/nobel-quest" target="_blank" rel="noopener" style="color:var(--ink-dim);text-decoration:none;">GitHub</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= UNLOCKABLE NOBEL FIELD SKINS VAULT MODAL ================= -->
+<div class="modal-backdrop" id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="vaultTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow" id="vaultEyebrow"></span>
+        <h3 id="vaultTitle" style="font-family:var(--display-font);font-size:24px;margin-top:4px;"></h3>
+        <p id="vaultSub" style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;"></p>
+      </div>
+      <button type="button" class="modal-close" id="btnCloseVault" aria-label="Close">×</button>
+    </div>
+    <div class="vault-grid" id="vaultGrid"></div>
+  </div>
+</div>
+
+<!-- ================= 12 FLAGSHIP DEEP-READ DOSSIER MODAL ================= -->
+<div class="modal-backdrop" id="deepModal" role="dialog" aria-modal="true" aria-labelledby="deepModalTitle">
+  <div class="modal-box" id="deepModalBody"></div>
+</div>
+
+<!-- ================= 60-TERM SCIENCE DICTIONARY & NO-SPOILER SOCRATIC DRAWER ================= -->
+<div class="drawer-backdrop" id="kbBackdrop" role="dialog" aria-modal="true" aria-labelledby="kbDrawerTitle">
+  <aside class="kb-drawer">
+    <div class="kb-drawer-head">
+      <canvas id="drawerFxCanvas" aria-hidden="true"></canvas>
+      <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="eyebrow" id="kbEyebrow"></span>
+          <h3 id="kbDrawerTitle" style="font-family:var(--display-font);font-size:20px;margin-top:4px;"></h3>
+          <p id="kbDrawerSub" style="font-size:12px;color:var(--ink-soft);margin-top:4px;"></p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseKB" aria-label="Close">×</button>
+      </div>
+    </div>
+
+    <div class="kb-drawer-body" id="kbDrawerBody">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="kbCatFilters"></div>
+      <div id="kbMessages" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div id="kbTermsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+
+    <form class="kb-chat-box" id="kbForm">
+      <input type="text" class="input-ctrl" id="kbInput" style="margin-bottom:0;flex:1;" autocomplete="off" />
+      <button type="submit" class="btn-primary" id="kbSendBtn" style="padding:10px 16px;"></button>
+    </form>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DEFAULT_LANG = "__DEFAULT_LANG__";
+const ATLAS_60 = __ATLAS_60_JSON__;
+const KB_DATA = __KB_60_JSON__;
+const NOBEL_2026 = __NOBEL_2026_JSON__;
+const DEEP_READS_12 = __DEEP_READS_12_JSON__;
+const SPARKS_TIMELESS = __SPARKS_TIMELESS_JSON__;
+const SPARKS_TEACHERS = __SPARKS_TEACHERS_JSON__;
+
+__KB_ENGINE_JS__
+__VISUAL_ENGINE_JS__
+__CANVAS_LABS_JS__
+__APP_CORE_JS__
+</script>
+</body>
+</html>

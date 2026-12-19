@@ -10,12 +10,23 @@
 
 const UNSOLVED_LAUREATE_GUARD = {
   physics: ["francis halzen", "halzen", "哈尔岑", "弗朗西斯"],
-  medicine: ["karl deisseroth", "deisseroth", "hegemann", "nagel", "戴瑟罗斯", "赫格曼", "纳格尔"],
-  chemistry: ["henri kagan", "kagan", "kenso soai", "soai", "卡甘", "硖合", "宪三"],
+  medicine: ["karl deisseroth", "deisseroth", "hegemann", "nagel", "戴瑟罗斯", "赫格曼", "黑格曼", "纳格尔"],
+  chemistry: ["henri kagan", "kagan", "kenso soai", "soai", "卡甘", "卡根", "硖合", "宪三"],
   literature: ["anne carson", "carson", "安妮·卡森", "卡森"],
   peace: ["navi pillay", "navanethem", "pillay", "皮莱", "纳维"],
   economics: ["robert hall", "michael woodford", "woodford", "霍尔", "伍德福德"]
 };
+
+function detectMentionedMission(query) {
+  const low = String(query || "").toLowerCase();
+  if (/物理|中微子|南极|冰立方|physics|neutrino|icecube/.test(low)) return "physics";
+  if (/医学|生理|脑细胞|神经元|绿藻|光遗传|medicine|physiology|neuron|optogenetics/.test(low)) return "medicine";
+  if (/化学|手性|自催化|镜像分子|chemistry|chiral|autocatal/.test(low)) return "chemistry";
+  if (/文学|残诗|纸莎草|萨福|方括号|literature|sappho|papyrus/.test(low)) return "literature";
+  if (/和平|法庭|判例|证人|国际法|peace|tribunal|precedent/.test(low)) return "peace";
+  if (/经济|物价|央行|通胀|预期|economics|inflation|central bank/.test(low)) return "economics";
+  return null;
+}
 
 const MISSION_CLUES = {
   physics: {
@@ -292,7 +303,8 @@ export class NobelQuestAgent {
     const cleanQ = String(query || "").trim();
     const safeLang = lang === "en" ? "en" : "zh";
     const solvedSet = new Set(solvedMissions || []);
-    const activeMission = MISSION_CLUES[missionId] ? missionId : "physics";
+    const mentioned = detectMentionedMission(cleanQ);
+    const activeMission = mentioned || (MISSION_CLUES[missionId] ? missionId : "physics");
     const clueIdx = Math.min(Math.max(0, Number(hintStep) || 0), 1);
     const clueText = MISSION_CLUES[activeMission][safeLang][clueIdx];
 
@@ -429,8 +441,8 @@ export class NobelQuestAgent {
       .map(k => ({ id: k.id, term: safeLang === "zh" ? k.term_zh : k.term_en }));
 
     const fallback = safeLang === "zh"
-      ? `这个具体问题暂时超出我当前 48 词核验知识库的范围——为了不乱编，我先不瞎猜！你可以点下方相关词条查原理，或者破译这一关后，带着这个超棒的问题去「学者与共建」直接向真实科学家发问！`
-      : `That goes beyond my 48-term verified science knowledge base—and I'd rather be honest than guess! Tap a related term below, or crack this mystery to send that awesome question straight to a real scientist!`;
+      ? `这个具体问题暂时超出我当前 ${this.kb.length} 词核验知识库的范围——为了不乱编，我先不瞎猜！你可以点下方相关词条查原理，或者破译这一关后，带着这个超棒的问题去「学者与共建」直接向真实科学家发问！`
+      : `That goes beyond my ${this.kb.length}-term verified science knowledge base—and I'd rather be honest than guess! Tap a related term below, or crack this mystery to send that awesome question straight to a real scientist!`;
 
     return {
       intent: "OUT_OF_SCOPE",

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "spark-attosecond",
+    "atlas_id": "physics-2023",
+    "cat": "physics",
+    "cat_zh": "物理直觉",
+    "cat_en": "Physics Spark",
+    "q_zh": "想拍清原子里飞速跳动的电子，需要「阿秒」级闪光。1 阿秒之于 1 秒，大约相当于 1 秒之于多久？",
+    "q_en": "Capturing electrons in motion takes an 'attosecond' flash. One attosecond is to 1 second roughly what 1 second is to...?",
+    "options": [
+      { "zh": "大约 1 年（地球绕太阳一圈）", "en": "About 1 year", "correct": false },
+      { "zh": "大约 1 万年（人类农业文明史）", "en": "About 10,000 years", "correct": false },
+      { "zh": "大约 138 亿年（宇宙诞生至今的整个年龄）", "en": "About 13.8 billion years — the entire age of the universe", "correct": true }
+    ],
+    "explain_zh": "1 阿秒是 10⁻¹⁸ 秒（百亿亿分之一秒）！2023 诺贝尔物理学奖得主用激光在稀有气体里叠出超短脉冲，人类第一次给电子的动作拍下了快照。",
+    "explain_en": "One attosecond is 10⁻¹⁸ seconds! The 2023 Physics laureates stacked laser overtones inside noble gas to craft flashes fast enough to freeze moving electrons."
+  },
+  {
+    "id": "spark-crispr",
+    "atlas_id": "chemistry-2020",
+    "cat": "chemistry",
+    "cat_zh": "化学直觉",
+    "cat_en": "Chemistry Spark",
+    "q_zh": "能精准剪开 DNA 的革命性「CRISPR 基因剪刀」，科学家最初是在哪里发现它的？",
+    "q_en": "Where did scientists originally discover the revolutionary CRISPR 'gene scissors'?",
+    "options": [
+      { "zh": "在超级计算机的纯数学公式里推出来的", "en": "Derived purely from supercomputer math", "correct": false },
+      { "zh": "在普通细菌用来对抗病毒入侵的天然防御系统里", "en": "Inside ordinary bacteria's natural defense against viruses", "correct": true },
+      { "zh": "在火星陨石的矿石结晶里挖出来的", "en": "Extracted from a Martian meteorite crystal", "correct": false }
+    ],
+    "explain_zh": "细菌早就发明了「把病毒片段存档 + 用 RNA 导航剪碎来犯病毒」的绝技！2020 化学奖得主把它改造成只需改写 20 个字母就能指哪剪哪的通用工具。",
+    "explain_en": "Bacteria invented it first—saving viral DNA snippets as a GPS guide to slice returning invaders. The 2020 Chemistry laureates turned it into a programmable editing tool."
+  },
+  {
+    "id": "spark-brake",
+    "atlas_id": "medicine-2018",
+    "cat": "medicine",
+    "cat_zh": "医学直觉",
+    "cat_en": "Medicine Spark",
+    "q_zh": "面对躲在体内的肿瘤，2018 诺贝尔医学奖开创的免疫疗法并没有直接去「毒杀癌细胞」，它靠什么逆转局势？",
+    "q_en": "The 2018 Medicine Prize didn't poison tumors directly—what unexpected switch let the body's own immune cells fight back?",
+    "options": [
+      { "zh": "临时挡住免疫细胞表面被癌细胞利用的「安全刹车」", "en": "Temporarily blocking the 'safety brakes' cancer cells hijack on T cells", "correct": true },
+      { "zh": "让体温连续三天升高到 42℃ 把细胞烫熟", "en": "Raising body temperature to 42°C for three days", "correct": false },
+      { "zh": "把红细胞全部替换成金属微球", "en": "Replacing red blood cells with tiny metal beads", "correct": false }
+    ],
+    "explain_zh": "艾利森与本庶佑发现，狡猾的癌细胞会猛按 T 细胞表面的安全刹车（CTLA-4 / PD-1）让巡逻警卫动弹不得——松开刹车，免疫系统自己就会反击！",
+    "explain_en": "Allison and Honjo discovered tumors survive by slamming the safety brakes (CTLA-4 / PD-1) on T cells. Blocking that brake switch wakes up the body's own defense."
+  },
+  {
+    "id": "spark-ishiguro",
+    "atlas_id": "literature-2017",
+    "cat": "literature",
+    "cat_zh": "文学直觉",
+    "cat_en": "Literature Spark",
+    "q_zh": "在诺奖作家石黑一雄的代表作里，主角明明礼貌又诚实，读者却越读越心碎——作家用了什么叙事秘密？",
+    "q_en": "In Nobel novelist Kazuo Ishiguro's classics, a polite, earnest narrator slowly breaks the reader's heart—what storytelling craft drives that?",
+    "options": [
+      { "zh": "每章结尾都用粗体字直接公布主角的隐藏动机", "en": "Printing the narrator's hidden motive in bold at every chapter's end", "correct": false },
+      { "zh": "「不可靠叙述」：让主角在反复轻描淡写的改口里，无意暴露出自我安慰与遗憾", "en": "'Unreliable narration'—tiny polite self-corrections that reveal what the narrator can't bear to admit", "correct": true },
+      { "zh": "完全不写任何人物对话，只列日期清单", "en": "Removing all human voices and listing only calendar dates", "correct": false }
+    ],
+    "explain_zh": "比起直接说「我好后悔」，让一个体面人一遍遍替自己的错过找借口、留给读者自己看穿真相，情感穿透力会强十倍。",
+    "explain_en": "Watching someone politely defend a lifelong mistake—and letting the reader spot the hidden sorrow between the lines—hits far deeper than spelling out the emotion."
+  },
+  {
+    "id": "spark-taboo",
+    "atlas_id": "peace-2024",
+    "cat": "peace",
+    "cat_zh": "和平直觉",
+    "cat_en": "Peace Spark",
+    "q_zh": "冷战后全球核武库曾高达数万枚，但 1945 年后再未用于实战。2024 诺贝尔和平奖表彰的普通幸存者组织靠什么守住底线？",
+    "q_en": "Global nuclear arsenals once numbered in the tens of thousands, yet none were used in war after 1945. How did the 2024 Peace Prize survivor group help guard that line?",
+    "options": [
+      { "zh": "靠近七十年面对面的真实口述见证，把抽象武器数字还原成无法回避的人类代价", "en": "Seven decades of firsthand witness testimony turning abstract weapon math back into human reality", "correct": true },
+      { "zh": "依靠一支独立的跨国维和舰队强行拆毁武器", "en": "Operating an independent naval fleet to seize weapons", "correct": false },
+      { "zh": "用密码黑进全球军事数据库删除了发射指令", "en": "Hacking military servers to erase launch codes", "correct": false }
+    ],
+    "explain_zh": "Nihon Hidankyo 证明：即便没有军队与否决权，真实、持续的人类亲历证言也能在全世界筑起一道极其珍贵的道德规范——「核禁忌」。",
+    "explain_en": "Nihon Hidankyo proved that even without armies or vetoes, steady human testimony can build a real global norm—the 'nuclear taboo'—that restrains power."
+  },
+  {
+    "id": "spark-textbooks",
+    "atlas_id": "economics-2019",
+    "cat": "economics",
+    "cat_zh": "经济直觉",
+    "cat_en": "Economics Spark",
+    "q_zh": "2019 诺奖经济学家在肯尼亚乡村学校做实验，免费多发了大批新课本，结果全校平均成绩竟然几乎没涨！真正的原因是？",
+    "q_en": "When 2019 Economics laureates ran a field test handing out free textbooks to rural Kenyan schools, average scores barely moved! Why?",
+    "options": [
+      { "zh": "新课本用高难度英文编排，基础薄弱的多数学生根本看不懂，只有最顶尖的学生受益", "en": "The books were written in advanced English far above most students' current reading level", "correct": true },
+      { "zh": "学校把新课本全部锁进仓库一直没拆封", "en": "Every single school locked the boxes away unopened", "correct": false },
+      { "zh": "多发课本让纸张变重，学生背不动书包就翘课了", "en": "Heavier backpacks caused kids to skip school", "correct": false }
+    ],
+    "explain_zh": "好心不等于有效！靠真实田野随机对照实验找出真正卡点后，把资金改投向「按孩子当前水平分层教学」，成绩立刻明显跃升。",
+    "explain_en": "Good intentions aren't enough—field experiments caught the exact mismatch! Redirecting funds to teaching at each student's real starting level lifted learning right away."
+  }
+]

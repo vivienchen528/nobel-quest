@@ -99,7 +99,7 @@ export default {
       const q = url.searchParams.get("q") || "";
       const cat = url.searchParams.get("cat") || "all";
       const lang = url.searchParams.get("lang") === "en" ? "en" : "zh";
-      const limit = Math.min(48, Math.max(1, Number(url.searchParams.get("limit") || 20)));
+      const limit = Math.min(knowledgeBase.length, Math.max(1, Number(url.searchParams.get("limit") || 20)));
       const hits = agent.searchGlossary(q, { cat, lang, limit });
       return jsonResponse({
         query: q,

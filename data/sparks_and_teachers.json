@@ -175,10 +175,26 @@
       { "cat": "economics", "front_zh": "为什么老师或央行「言而有信」本身就能省掉很多激烈的临时补救措施？", "back_zh": "引导提示：关联伍德福德的可信政策承诺，讨论信任如何降低整个系统的运行摩擦。", "front_en": "Why does credibility—keeping promises—save a teacher or central bank from harsh emergency measures?", "back_en": "Prompt: Connect Woodford's credible guidance to everyday trust and stability." }
     ],
     "rubric": [
-      { "dim_zh": "提出好问题", "dim_en": "Questioning", "l1": "只复述标题或问「是什么」", "l2": "能指出一个让我困惑的具体现象", "l3": "能说清前人卡点与我自己查过的线索", "l4": "能提出可验证、有边界意识的延伸追问" },
-      { "dim_zh": "辨别证据", "dim_en": "Evidence", "l1": "凭直觉或单句结论直接下判断", "l2": "能引用站内 1 处数字或实验观察", "l3": "能区分原始事实、模型模拟与个人推测", "l4": "能主动寻找反例并标出结论适用边界" },
-      { "dim_zh": "讲清因果", "dim_en": "Explanation", "l1": "只记住获奖者名字或奖项口号", "l2": "能说出解决了什么问题", "l3": "能用自己的话讲清「怎么绕过难题」", "l4": "能迁移到身边生活或另一学科做类比" },
-      { "dim_zh": "真人协作", "dim_en": "Collaboration", "l1": "全程单独完成、未听取同伴观点", "l2": "能分工查资料并汇报各自部分", "l3": "能互相核查漏洞、修正彼此误解", "l4": "能整合不同意见产出更严谨的共同提案" }
+      {
+        "dim_zh": "提出好问题", "dim_en": "Questioning",
+        "l1": "只复述标题或问「是什么」", "l2": "能指出一个让我困惑的具体现象", "l3": "能说清前人卡点与我自己查过的线索", "l4": "能提出可验证、有边界意识的延伸追问",
+        "l1_en": "Repeats a headline or asks a basic 'what is' query", "l2_en": "Spots a concrete phenomenon that genuinely puzzles them", "l3_en": "Explains the prior bottleneck and clues already checked", "l4_en": "Poses a testable follow-up question with clear limits"
+      },
+      {
+        "dim_zh": "辨别证据", "dim_en": "Evidence",
+        "l1": "凭直觉或单句结论直接下判断", "l2": "能引用站内 1 处数字或实验观察", "l3": "能区分原始事实、模型模拟与个人推测", "l4": "能主动寻找反例并标出结论适用边界",
+        "l1_en": "Jumps to conclusions from intuition or a single headline", "l2_en": "Cites at least one number or lab observation from the archive", "l3_en": "Separates primary facts, teaching models, and hypotheses", "l4_en": "Actively seeks counterexamples and states where conclusions stop"
+      },
+      {
+        "dim_zh": "讲清因果", "dim_en": "Explanation",
+        "l1": "只记住获奖者名字或奖项口号", "l2": "能说出解决了什么问题", "l3": "能用自己的话讲清「怎么绕过难题」", "l4": "能迁移到身边生活或另一学科做类比",
+        "l1_en": "Only memorizes laureate names or prize slogans", "l2_en": "Names the core problem that needed solving", "l3_en": "Explains in plain own words how the clever workaround works", "l4_en": "Connects the mechanism to everyday life or another field"
+      },
+      {
+        "dim_zh": "真人协作", "dim_en": "Collaboration",
+        "l1": "全程单独完成、未听取同伴观点", "l2": "能分工查资料并汇报各自部分", "l3": "能互相核查漏洞、修正彼此误解", "l4": "能整合不同意见产出更严谨的共同提案",
+        "l1_en": "Works alone without testing ideas with peers", "l2_en": "Splits research tasks and shares findings clearly", "l3_en": "Stress-tests each other's reasoning and spots blind spots", "l4_en": "Synthesizes diverse views into a sharper shared proposal"
+      }
     ]
   }
 }
