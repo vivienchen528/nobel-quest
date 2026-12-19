@@ -71,10 +71,10 @@ const ENGRAVINGS = {
 
 // 5 STARTER WORLDS + 6 UNLOCKABLE NOBEL FIELD SKINS METADATA
 const STARTER_WORLDS = [
+  { id: "cosmic",    layout: "cosmic",    dot: "#72eae0", isLight: false, zh: "深空光室", en: "Cosmic Horizon",  moodZh: "默认旗舰 · 光学星盘", moodEn: "Flagship · Astrolabe" },
   { id: "airy",      layout: "airy",      dot: "#2c64d8", isLight: true,  zh: "晴日极简", en: "Airy Daylight",   moodZh: "白天高效推演", moodEn: "Crisp Daylight Focus" },
   { id: "botanical", layout: "botanical", dot: "#256b53", isLight: true,  zh: "山林青绿", en: "Botanical Mist",  moodZh: "松弛解压探索", moodEn: "Calm Valley Breath" },
   { id: "academia",  layout: "academia",  dot: "#e0a658", isLight: false, zh: "暗夜书斋", en: "Nocturne Study",  moodZh: "深夜沉浸精读", moodEn: "Lamp-Lit Deep Read" },
-  { id: "cosmic",    layout: "cosmic",    dot: "#72eae0", isLight: false, zh: "深空光室", en: "Cosmic Horizon",  moodZh: "理科硬核观测", moodEn: "Deep-Sky Precision" },
   { id: "riso",      layout: "riso",      dot: "#c64b36", isLight: true,  zh: "先锋画报", en: "Studio Riso",     moodZh: "艺术灵感破壁", moodEn: "Soy-Ink Editorial" }
 ];
 

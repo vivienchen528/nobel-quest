@@ -1022,6 +1022,112 @@ footer.site-foot {
 .coach-pill { font-size: 11px; padding: 3px 9px; border-radius: var(--radius-pill); border: 1px solid var(--border-hair); color: var(--ink-dim); }
 .coach-pill.ok { border-color: #169084; color: #169084; background: rgba(22, 144, 132, 0.10); font-weight: 600; }
 
+/* ================= v3.5 TACTILE INSTRUMENTS, DIAGRAMS & POSTCARD STUDIO ================= */
+.lab-hud {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin-bottom: 12px;
+}
+.hud-cell {
+  padding: 9px 11px; border-radius: calc(var(--radius-card) - 8px);
+  border: 1px solid var(--border-hair); background: var(--surface);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.hud-lbl { font-family: var(--label-font); font-size: 9.5px; letter-spacing: 0.1em; color: var(--ink-dim); text-transform: uppercase; }
+.hud-val { font-family: var(--font-cos-mono); font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.hud-val.good { color: #169084; }
+.hud-val.warn { color: #d6942a; }
+.hud-val.err { color: #d8524c; }
+body[data-world="cosmic"] .hud-val.good,
+body[data-world="field-physics"] .hud-val.good,
+body[data-world="field-medicine"] .hud-val.good { color: #4ae8c6; }
+body[data-world="cosmic"] .hud-val.err,
+body[data-world="field-physics"] .hud-val.err { color: #ff857c; }
+
+.lab-canvas-wrap.interactive { cursor: crosshair; }
+.lab-canvas-cue {
+  position: absolute; bottom: 10px; right: 12px;
+  padding: 4px 10px; border-radius: var(--radius-pill);
+  font-family: var(--label-font); font-size: 10.5px; font-weight: 600;
+  background: rgba(6, 14, 28, 0.78); color: #72eae0;
+  border: 1px solid rgba(114, 234, 224, 0.42);
+  pointer-events: none; backdrop-filter: blur(8px);
+}
+
+.slider-row { display: flex; flex-direction: column; gap: 6px; }
+.slider-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.slider-readout {
+  font-family: var(--font-cos-mono); font-size: 12px; font-weight: 600;
+  color: var(--accent); padding: 2px 8px; border-radius: 6px;
+  background: var(--accent-soft);
+}
+input[type="range"].nq-slider {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 7px;
+  border-radius: 999px; background: var(--border-card); outline: none; cursor: pointer;
+}
+input[type="range"].nq-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-solid);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); cursor: pointer;
+}
+.spectrum-bar {
+  height: 6px; border-radius: 999px; width: 100%; opacity: 0.9;
+  background: linear-gradient(90deg, #6d28d9 0%, #2563eb 24%, #06b6d4 35%, #22c55e 56%, #eab308 74%, #ef4444 100%);
+}
+.slider-scale { display: flex; justify-content: space-between; font-family: var(--font-cos-mono); font-size: 10px; color: var(--ink-dim); }
+
+.evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.evidence-item {
+  padding: 10px 12px; border-radius: calc(var(--radius-card) - 8px);
+  border: 1px solid var(--border-card); background: var(--surface);
+  text-align: left; cursor: pointer; color: var(--ink);
+  display: flex; flex-direction: column; gap: 4px; transition: all 0.2s ease;
+}
+.evidence-item.admitted { border-color: var(--accent); background: var(--accent-soft); }
+.evidence-tag { font-family: var(--label-font); font-size: 10px; font-weight: 600; color: var(--accent); }
+
+.ticker-box {
+  padding: 10px 13px; border-radius: calc(var(--radius-card) - 8px);
+  border: 1px solid var(--border-hair); background: var(--surface);
+  font-size: 12.5px; color: var(--ink-soft);
+}
+
+/* SCIENTIFIC PRINCIPLE SVG PLATE FRAME */
+.diagram-frame {
+  padding: 16px 18px; border-radius: calc(var(--radius-card) - 4px);
+  border: 1px solid var(--border-card); background: var(--surface);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.diagram-frame svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.diagram-caption { font-size: 12px; color: var(--ink-dim); text-align: center; }
+
+/* STAGE 2 FRONTIER CHALLENGE BOX */
+.stage2-box {
+  padding: 18px 20px; border-radius: calc(var(--radius-card) - 4px);
+  border: 1px solid var(--border-strong); background: var(--accent-soft);
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+/* ERRATA & PEER REVIEW BAR */
+.errata-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 14px; border-radius: calc(var(--radius-card) - 8px);
+  border: 1px dashed var(--border-card); background: var(--surface);
+  font-size: 12px; color: var(--ink-soft);
+}
+
+/* ATLAS SHOW MORE */
+.atlas-more-wrap { display: flex; justify-content: center; margin-top: 22px; }
+
+/* POSTCARD PNG PREVIEW */
+.postcard-preview-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.postcard-preview-img {
+  width: 100%; max-width: 420px; height: auto;
+  border-radius: 14px; border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
 @media print {
   #atmoCanvas, .grain-veil, header.topbar, .atmosphere-bar, .drawer-backdrop, .modal-backdrop, .toast, .no-print { display: none !important; }
   body, .surface-card, .flip-card { background: #fff !important; color: #111 !important; box-shadow: none !important; border-color: #bbb !important; }
@@ -1046,7 +1152,7 @@ footer.site-foot {
   nav.primary-nav { order: 3; width: 100%; overflow-x: auto; padding-bottom: 2px; }
   .atmosphere-bar { gap: 8px; }
   .pill-group { overflow-x: auto; max-width: 100%; }
-  .airy-grid, .bot-stones, .riso-grid, .sparks-grid, .atlas-grid, .flip-grid, .vault-grid, .reveal-steps, .relay-strip, .rubric-grid, .stat-strip, .relic-grid, .clinic-grid, .policy-grid {
+  .airy-grid, .bot-stones, .riso-grid, .sparks-grid, .atlas-grid, .flip-grid, .vault-grid, .reveal-steps, .relay-strip, .rubric-grid, .stat-strip, .relic-grid, .clinic-grid, .policy-grid, .evidence-grid {
     grid-template-columns: 1fr;
   }
   .riso-poster { grid-template-columns: 1fr; }

@@ -1,15 +1,19 @@
 /**
- * Nobel Quest — Deployable Cloudflare Worker for Curated Knowledge-Base & Constrained RAG Agent
+ * Nobel Quest v3.5 — Deployable Cloudflare Worker for:
+ *  1) 60-Term Curated Knowledge-Base & Constrained No-Spoiler RAG Agent
+ *  2) Zero-PII Youth Inquiry Clinic Pipe -> Feishu/WeChat Bitable Webhook + Dedicated Email
  *
  * Endpoints:
  *   GET  /api/health
  *   GET  /api/glossary?q=...&cat=all&lang=zh|en
- *   POST /api/guide    { query, lang, missionId, solvedMissions, hintStep }
+ *   POST /api/guide           { query, lang, missionId, solvedMissions, hintStep }
+ *   POST /api/submit-inquiry  { passId, lang, cat, title, phenomenon, prior, stuck, test, limit }
  *
- * Modes:
- *   - Default (Zero-Cost Verified Mode): runs 100% deterministically on data/knowledge_base.json + data/atlas_60.json via kb_engine.js.
- *   - Optional Constrained RAG Upgrade: if GEMINI_API_KEY is bound in Cloudflare Workers Secrets, uses ONLY the retrieved
- *     spoiler-scrubbed KB chunks to synthesize an ultra-natural 12+ answer, followed by a hard anti-spoiler output filter.
+ * Optional Secrets (bound in Cloudflare Workers Settings -> Variables & Secrets):
+ *   - FEISHU_WEBHOOK_URL : Feishu Custom Bot or Feishu Bitable Automation Webhook URL
+ *   - CLINIC_EMAIL       : Dedicated inbox email receiving anonymized youth inquiries
+ *   - RESEND_API_KEY     : Optional Resend API key to send structured emails directly to CLINIC_EMAIL
+ *   - GEMINI_API_KEY     : Optional constrained RAG synthesizer (strictly grounded + spoiler-scrubbed)
  */
 
 import knowledgeBase from "../data/knowledge_base.json";
@@ -23,6 +27,18 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type"
 };
+
+const WORKER_PII_PHONE = /(?:\+?86[-\s]?)?1[3-9]\d{9}|\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b/g;
+const WORKER_PII_EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+
+function scrubPiiText(str, maxLen = 600) {
+  const raw = String(str || "").trim().slice(0, maxLen);
+  const hadPii = WORKER_PII_PHONE.test(raw) || WORKER_PII_EMAIL.test(raw);
+  WORKER_PII_PHONE.lastIndex = 0;
+  WORKER_PII_EMAIL.lastIndex = 0;
+  const clean = raw.replace(WORKER_PII_PHONE, "[REDACTED]").replace(WORKER_PII_EMAIL, "[REDACTED]");
+  return { clean, hadPii };
+}
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -44,8 +60,8 @@ async function maybeRefineWithConstrainedRag(baseResult, reqBody, env) {
   }).join("\n");
 
   const systemPrompt = lang === "zh"
-    ? "你是「诺贝尔探索」面向 12–16 岁青少年的防剧透科学小助教。硬性规则：1）只能基于下方提供的核验词条作答，绝不编造；2）绝不泄露任何 2026 年诺奖得主姓名或关卡按钮组合答案；3）全篇用 12 岁能秒懂的纯地道中文，不超过 120 字，附一个生活比喻。"
-    : "You are Nobel Quest's No-Spoiler Science Guide for ages 12–16. Hard rules: 1) Answer ONLY from the verified knowledge snippets below; 2) NEVER reveal any 2026 Nobel laureate name or puzzle answer; 3) Use crisp, friendly Grade 7–8 native English under 80 words with one everyday analogy.";
+    ? "你是「诺贝尔探索」面向 11–18 岁青少年的防剧透科学小助教。硬性规则：1）只能基于下方提供的核验词条作答，绝不编造；2）绝不泄露任何 2026 年诺奖得主姓名或关卡答案；3）全篇用 12 岁能秒懂的纯地道中文，不超过 120 字，附一个生活比喻。"
+    : "You are Nobel Quest's No-Spoiler Science Guide for ages 11–18. Hard rules: 1) Answer ONLY from the verified knowledge snippets below; 2) NEVER reveal any 2026 Nobel laureate name or puzzle answer; 3) Use crisp, friendly Grade 6–8 native English under 80 words with one everyday analogy.";
 
   const userPrompt = `Student question: ${reqBody.query}\n\nVerified knowledge snippets:\n${contextBlock || "(None matched — honestly say it is outside our curated library and encourage asking a real scientist after solving a lab.)"}`;
 
@@ -77,6 +93,118 @@ async function maybeRefineWithConstrainedRag(baseResult, reqBody, env) {
   }
 }
 
+async function handleInquirySubmission(body, env) {
+  const passId = String(body.passId || "NQ-ANON").replace(/[^A-Z0-9-]/gi, "").slice(0, 20) || "NQ-ANON";
+  const cat = ["physics", "medicine", "chemistry", "literature", "peace", "economics"].includes(body.cat) ? body.cat : "physics";
+  const lang = body.lang === "en" ? "en" : "zh";
+
+  const fTitle = scrubPiiText(body.title, 180);
+  const fPhen = scrubPiiText(body.phenomenon, 700);
+  const fPrior = scrubPiiText(body.prior, 600);
+  const fStuck = scrubPiiText(body.stuck, 600);
+  const fTest = scrubPiiText(body.test, 600);
+  const fLimit = scrubPiiText(body.limit, 500);
+
+  if (!fTitle.clean || !fPhen.clean) {
+    return jsonResponse({ ok: false, error: "Title and observed phenomenon are required." }, 400);
+  }
+
+  const piiScrubbed = fTitle.hadPii || fPhen.hadPii || fPrior.hadPii || fStuck.hadPii || fTest.hadPii || fLimit.hadPii;
+  const submissionId = `INQ-${Date.now().toString(36).toUpperCase()}`;
+  const submittedAt = new Date().toISOString();
+
+  const cleanRecord = {
+    submissionId,
+    submittedAt,
+    passId,
+    lang,
+    cat,
+    title: fTitle.clean,
+    phenomenon: fPhen.clean,
+    prior: fPrior.clean,
+    stuck: fStuck.clean,
+    test: fTest.clean,
+    limit: fLimit.clean,
+    piiScrubbed
+  };
+
+  const delivered = { feishu: false, email: false };
+
+  // Channel 1: Feishu / Lark Custom Bot OR Feishu Bitable Automation Webhook
+  if (env && env.FEISHU_WEBHOOK_URL) {
+    try {
+      const feishuPayload = {
+        msg_type: "text",
+        content: {
+          text: [
+            `【诺贝尔探索 · 少年真问题投递】${submissionId}`,
+            `匿名编号：${passId} | 学科：${cat} | 语言：${lang}`,
+            `提问标题：${fTitle.clean}`,
+            `观察现象：${fPhen.clean}`,
+            `已查线索：${fPrior.clean || "—"}`,
+            `核心卡点：${fStuck.clean || "—"}`,
+            `对照设想：${fTest.clean || "—"}`,
+            `边界意识：${fLimit.clean || "—"}`
+          ].join("\n")
+        },
+        // Flat structured fields for Feishu Bitable / 飞书多维表格自动化直接映射写入各列!
+        record: cleanRecord
+      };
+      const r = await fetch(env.FEISHU_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(feishuPayload)
+      });
+      delivered.feishu = r.ok;
+    } catch {
+      delivered.feishu = false;
+    }
+  }
+
+  // Channel 2: Dedicated Receiving Email via Resend API (when configured)
+  if (env && env.CLINIC_EMAIL && env.RESEND_API_KEY) {
+    try {
+      const emailText = [
+        `Submission ID: ${submissionId}`,
+        `Anonymous Explorer ID: ${passId}`,
+        `Field: ${cat} | Language: ${lang}`,
+        `Submitted: ${submittedAt}`,
+        ``,
+        `Question Title: ${fTitle.clean}`,
+        `1. Observed Phenomenon:\n${fPhen.clean}`,
+        `2. Prior Clues Checked:\n${fPrior.clean || "-"}`,
+        `3. Exact Stuck Point:\n${fStuck.clean || "-"}`,
+        `4. Controlled Test Plan:\n${fTest.clean || "-"}`,
+        `5. Honest Limits:\n${fLimit.clean || "-"}`
+      ].join("\n\n");
+      const r = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${env.RESEND_API_KEY}`
+        },
+        body: JSON.stringify({
+          from: env.RESEND_FROM || "Nobel Quest Clinic <onboarding@resend.dev>",
+          to: [env.CLINIC_EMAIL],
+          subject: `[Nobel Quest Inquiry] [${cat}] ${fTitle.clean} (${passId})`,
+          text: emailText
+        })
+      });
+      delivered.email = r.ok;
+    } catch {
+      delivered.email = false;
+    }
+  }
+
+  return jsonResponse({
+    ok: true,
+    submissionId,
+    piiScrubbed,
+    delivered,
+    record: cleanRecord
+  });
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -89,9 +217,12 @@ export default {
       return jsonResponse({
         ok: true,
         service: "nobel-quest-kb-agent",
+        version: "3.5",
         glossaryEntries: knowledgeBase.length,
         decadePuzzles: decadeAtlas.length,
-        ragEnabled: Boolean(env && env.GEMINI_API_KEY)
+        ragEnabled: Boolean(env && env.GEMINI_API_KEY),
+        feishuWebhookConfigured: Boolean(env && env.FEISHU_WEBHOOK_URL),
+        clinicEmailConfigured: Boolean(env && env.CLINIC_EMAIL)
       });
     }
 
@@ -125,6 +256,16 @@ export default {
       });
       const finalResult = await maybeRefineWithConstrainedRag(base, body, env);
       return jsonResponse(finalResult);
+    }
+
+    if (url.pathname === "/api/submit-inquiry" && request.method === "POST") {
+      let body = {};
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse({ ok: false, error: "Invalid JSON body" }, 400);
+      }
+      return handleInquirySubmission(body, env);
     }
 
     return jsonResponse({ error: "Not found" }, 404);

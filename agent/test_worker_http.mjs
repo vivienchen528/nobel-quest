@@ -7,9 +7,10 @@ import worker from "./worker_bundle.mjs";
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.ok, true);
+  assert.equal(body.version, "3.5");
   assert.equal(body.glossaryEntries, 60);
   assert.equal(body.decadePuzzles, 60);
-  console.log("[PASS] GET /api/health -> 200 OK (60 terms, 60 puzzles)");
+  console.log("[PASS] GET /api/health -> 200 OK (v3.5, 60 terms, 60 puzzles)");
 }
 
 // 2. OPTIONS CORS preflight
@@ -29,7 +30,7 @@ import worker from "./worker_bundle.mjs";
   console.log("[PASS] GET /api/glossary (ZH) ->", body.items[0].term);
 }
 
-// 4. POST /api/guide (ZH concept + EN concept + Spoiler block)
+// 4. POST /api/guide (ZH concept + EN anti-spoiler)
 {
   const res = await worker.fetch(new Request("https://nobel-quest-kb-agent.workers.dev/api/guide", {
     method: "POST",
@@ -55,6 +56,33 @@ import worker from "./worker_bundle.mjs";
   assert.ok(!/halzen/i.test(body.answer));
   assert.ok(!/[\u4e00-\u9fff]/.test(body.answer));
   console.log("[PASS] POST /api/guide (EN anti-spoiler) -> blocked cleanly, 0 CJK");
+}
+
+// 5. POST /api/submit-inquiry (Zero-PII scrubbing + structured Feishu/Email record)
+{
+  const res = await worker.fetch(new Request("https://nobel-quest-kb-agent.workers.dev/api/submit-inquiry", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      passId: "NQ-ICE-1105",
+      lang: "zh",
+      cat: "physics",
+      title: "南极冰下2000米火山灰尘埃层会影响方向吗？",
+      phenomenon: "实验里深冰很透明，但我联系邮箱 kid@example.com 和电话 13812345678 想问散射光子怎么剔除",
+      prior: "查过切伦科夫光锥角度",
+      stuck: "散射迟到光子怎么从直线里过滤掉",
+      test: "对比洁净冰段与尘埃冰段到达时间分布",
+      limit: "未考虑冰层缓慢流动"
+    })
+  }), {});
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.piiScrubbed, true);
+  assert.ok(!body.record.phenomenon.includes("13812345678"), "Phone number leaked!");
+  assert.ok(!body.record.phenomenon.includes("kid@example.com"), "Email leaked!");
+  assert.ok(body.record.phenomenon.includes("[REDACTED]"));
+  console.log("[PASS] POST /api/submit-inquiry -> Zero-PII auto-scrubbed & structured record verified:", body.submissionId);
 }
 
 console.log("\nALL WORKER HTTP ENDPOINT TESTS PASSED!");

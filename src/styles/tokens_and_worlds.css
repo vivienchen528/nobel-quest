@@ -5,21 +5,21 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* Five Distinct Typographic Voices */
-  --font-airy-display: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, sans-serif;
-  --font-airy-body: "Inter", "Noto Sans SC", "PingFang SC", -apple-system, sans-serif;
+  /* Five Distinct Zero-Blocking Native Typographic Voices (China & Global Sub-100ms Instant Render) */
+  --font-airy-display: "SF Pro Display", "Segoe UI Variable", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+  --font-airy-body: "SF Pro Text", "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
 
-  --font-bot-display: "Shippori Mincho", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --font-bot-latin: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  --font-bot-display: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "Kaiti SC", "Baskerville", Georgia, serif;
+  --font-bot-latin: "Baskerville", "Palatino Linotype", "Book Antiqua", "Songti SC", Georgia, serif;
 
-  --font-acad-display: "Playfair Display", "Noto Serif SC", "Songti SC", Georgia, serif;
-  --font-acad-body: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-acad-display: "Iowan Old Style", "Palatino Linotype", "Baskerville", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-acad-body: "Georgia", "Charter", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
 
-  --font-cos-display: "Space Grotesk", "Noto Sans SC", "PingFang SC", sans-serif;
-  --font-cos-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-cos-display: "Avenir Next", "SF Pro Display", "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", sans-serif;
+  --font-cos-mono: "SF Mono", "Menlo", "Cascadia Mono", "Consolas", ui-monospace, monospace;
 
-  --font-riso-display: "Fraunces", "Noto Sans SC", "PingFang SC", sans-serif;
-  --font-riso-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-riso-display: "Didot", "Bodoni 72", "Georgia", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif;
+  --font-riso-mono: "Menlo", "Consolas", "Courier New", ui-monospace, monospace;
 
   /* ============================================================
      POLE 1: AIRY DAYLIGHT (晴日极简 · Swiss Apple Glass)
