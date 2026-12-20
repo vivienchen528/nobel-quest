@@ -8,12 +8,25 @@
     "q_zh": "想拍清原子里飞速跳动的电子，需要「阿秒」级闪光。1 阿秒之于 1 秒，大约相当于 1 秒之于多久？",
     "q_en": "Capturing electrons in motion takes an 'attosecond' flash. One attosecond is to 1 second roughly what 1 second is to...?",
     "options": [
-      { "zh": "大约 1 年（地球绕太阳一圈）", "en": "About 1 year", "correct": false },
-      { "zh": "大约 1 万年（人类农业文明史）", "en": "About 10,000 years", "correct": false },
-      { "zh": "大约 138 亿年（宇宙诞生至今的整个年龄）", "en": "About 13.8 billion years — the entire age of the universe", "correct": true }
+      {
+        "zh": "大约 1 年（地球绕太阳一圈）",
+        "en": "About 1 year",
+        "correct": false
+      },
+      {
+        "zh": "大约 1 万年（人类农业文明史）",
+        "en": "About 10,000 years",
+        "correct": false
+      },
+      {
+        "zh": "大约 138 亿年（宇宙诞生至今的整个年龄）",
+        "en": "About 13.8 billion years — the entire age of the universe",
+        "correct": true
+      }
     ],
     "explain_zh": "1 阿秒是 10⁻¹⁸ 秒（百亿亿分之一秒）！2023 诺贝尔物理学奖得主用激光在稀有气体里叠出超短脉冲，人类第一次给电子的动作拍下了快照。",
-    "explain_en": "One attosecond is 10⁻¹⁸ seconds! The 2023 Physics laureates stacked laser overtones inside noble gas to craft flashes fast enough to freeze moving electrons."
+    "explain_en": "One attosecond is 10⁻¹⁸ seconds! The 2023 Physics laureates stacked laser overtones inside noble gas to craft flashes fast enough to freeze moving electrons.",
+    "theme": "cosmos_quantum"
   },
   {
     "id": "spark-crispr",
@@ -24,12 +37,25 @@
     "q_zh": "能精准剪开 DNA 的革命性「CRISPR 基因剪刀」，科学家最初是在哪里发现它的？",
     "q_en": "Where did scientists originally discover the revolutionary CRISPR 'gene scissors'?",
     "options": [
-      { "zh": "在超级计算机的纯数学公式里推出来的", "en": "Derived purely from supercomputer math", "correct": false },
-      { "zh": "在普通细菌用来对抗病毒入侵的天然防御系统里", "en": "Inside ordinary bacteria's natural defense against viruses", "correct": true },
-      { "zh": "在火星陨石的矿石结晶里挖出来的", "en": "Extracted from a Martian meteorite crystal", "correct": false }
+      {
+        "zh": "在超级计算机的纯数学公式里推出来的",
+        "en": "Derived purely from supercomputer math",
+        "correct": false
+      },
+      {
+        "zh": "在普通细菌用来对抗病毒入侵的天然防御系统里",
+        "en": "Inside ordinary bacteria's natural defense against viruses",
+        "correct": true
+      },
+      {
+        "zh": "在火星陨石的矿石结晶里挖出来的",
+        "en": "Extracted from a Martian meteorite crystal",
+        "correct": false
+      }
     ],
     "explain_zh": "细菌早就发明了「把病毒片段存档 + 用 RNA 导航剪碎来犯病毒」的绝技！2020 化学奖得主把它改造成只需改写 20 个字母就能指哪剪哪的通用工具。",
-    "explain_en": "Bacteria invented it first—saving viral DNA snippets as a GPS guide to slice returning invaders. The 2020 Chemistry laureates turned it into a programmable editing tool."
+    "explain_en": "Bacteria invented it first—saving viral DNA snippets as a GPS guide to slice returning invaders. The 2020 Chemistry laureates turned it into a programmable editing tool.",
+    "theme": "life_medicine"
   },
   {
     "id": "spark-brake",
@@ -40,12 +66,25 @@
     "q_zh": "面对躲在体内的肿瘤，2018 诺贝尔医学奖开创的免疫疗法并没有直接去「毒杀癌细胞」，它靠什么逆转局势？",
     "q_en": "The 2018 Medicine Prize didn't poison tumors directly—what unexpected switch let the body's own immune cells fight back?",
     "options": [
-      { "zh": "临时挡住免疫细胞表面被癌细胞利用的「安全刹车」", "en": "Temporarily blocking the 'safety brakes' cancer cells hijack on T cells", "correct": true },
-      { "zh": "让体温连续三天升高到 42℃ 把细胞烫熟", "en": "Raising body temperature to 42°C for three days", "correct": false },
-      { "zh": "把红细胞全部替换成金属微球", "en": "Replacing red blood cells with tiny metal beads", "correct": false }
+      {
+        "zh": "临时挡住免疫细胞表面被癌细胞利用的「安全刹车」",
+        "en": "Temporarily blocking the 'safety brakes' cancer cells hijack on T cells",
+        "correct": true
+      },
+      {
+        "zh": "让体温连续三天升高到 42℃ 把细胞烫熟",
+        "en": "Raising body temperature to 42°C for three days",
+        "correct": false
+      },
+      {
+        "zh": "把红细胞全部替换成金属微球",
+        "en": "Replacing red blood cells with tiny metal beads",
+        "correct": false
+      }
     ],
     "explain_zh": "艾利森与本庶佑发现，狡猾的癌细胞会猛按 T 细胞表面的安全刹车（CTLA-4 / PD-1）让巡逻警卫动弹不得——松开刹车，免疫系统自己就会反击！",
-    "explain_en": "Allison and Honjo discovered tumors survive by slamming the safety brakes (CTLA-4 / PD-1) on T cells. Blocking that brake switch wakes up the body's own defense."
+    "explain_en": "Allison and Honjo discovered tumors survive by slamming the safety brakes (CTLA-4 / PD-1) on T cells. Blocking that brake switch wakes up the body's own defense.",
+    "theme": "life_medicine"
   },
   {
     "id": "spark-ishiguro",
@@ -56,12 +95,25 @@
     "q_zh": "在诺奖作家石黑一雄的代表作里，主角明明礼貌又诚实，读者却越读越心碎——作家用了什么叙事秘密？",
     "q_en": "In Nobel novelist Kazuo Ishiguro's classics, a polite, earnest narrator slowly breaks the reader's heart—what storytelling craft drives that?",
     "options": [
-      { "zh": "每章结尾都用粗体字直接公布主角的隐藏动机", "en": "Printing the narrator's hidden motive in bold at every chapter's end", "correct": false },
-      { "zh": "「不可靠叙述」：让主角在反复轻描淡写的改口里，无意暴露出自我安慰与遗憾", "en": "'Unreliable narration'—tiny polite self-corrections that reveal what the narrator can't bear to admit", "correct": true },
-      { "zh": "完全不写任何人物对话，只列日期清单", "en": "Removing all human voices and listing only calendar dates", "correct": false }
+      {
+        "zh": "每章结尾都用粗体字直接公布主角的隐藏动机",
+        "en": "Printing the narrator's hidden motive in bold at every chapter's end",
+        "correct": false
+      },
+      {
+        "zh": "「不可靠叙述」：让主角在反复轻描淡写的改口里，无意暴露出自我安慰与遗憾",
+        "en": "'Unreliable narration'—tiny polite self-corrections that reveal what the narrator can't bear to admit",
+        "correct": true
+      },
+      {
+        "zh": "完全不写任何人物对话，只列日期清单",
+        "en": "Removing all human voices and listing only calendar dates",
+        "correct": false
+      }
     ],
     "explain_zh": "比起直接说「我好后悔」，让一个体面人一遍遍替自己的错过找借口、留给读者自己看穿真相，情感穿透力会强十倍。",
-    "explain_en": "Watching someone politely defend a lifelong mistake—and letting the reader spot the hidden sorrow between the lines—hits far deeper than spelling out the emotion."
+    "explain_en": "Watching someone politely defend a lifelong mistake—and letting the reader spot the hidden sorrow between the lines—hits far deeper than spelling out the emotion.",
+    "theme": "tech_society"
   },
   {
     "id": "spark-taboo",
@@ -72,12 +124,25 @@
     "q_zh": "冷战后全球核武库曾高达数万枚，但 1945 年后再未用于实战。2024 诺贝尔和平奖表彰的普通幸存者组织靠什么守住底线？",
     "q_en": "Global nuclear arsenals once numbered in the tens of thousands, yet none were used in war after 1945. How did the 2024 Peace Prize survivor group help guard that line?",
     "options": [
-      { "zh": "靠近七十年面对面的真实口述见证，把抽象武器数字还原成无法回避的人类代价", "en": "Seven decades of firsthand witness testimony turning abstract weapon math back into human reality", "correct": true },
-      { "zh": "依靠一支独立的跨国维和舰队强行拆毁武器", "en": "Operating an independent naval fleet to seize weapons", "correct": false },
-      { "zh": "用密码黑进全球军事数据库删除了发射指令", "en": "Hacking military servers to erase launch codes", "correct": false }
+      {
+        "zh": "靠近七十年面对面的真实口述见证，把抽象武器数字还原成无法回避的人类代价",
+        "en": "Seven decades of firsthand witness testimony turning abstract weapon math back into human reality",
+        "correct": true
+      },
+      {
+        "zh": "依靠一支独立的跨国维和舰队强行拆毁武器",
+        "en": "Operating an independent naval fleet to seize weapons",
+        "correct": false
+      },
+      {
+        "zh": "用密码黑进全球军事数据库删除了发射指令",
+        "en": "Hacking military servers to erase launch codes",
+        "correct": false
+      }
     ],
     "explain_zh": "Nihon Hidankyo 证明：即便没有军队与否决权，真实、持续的人类亲历证言也能在全世界筑起一道极其珍贵的道德规范——「核禁忌」。",
-    "explain_en": "Nihon Hidankyo proved that even without armies or vetoes, steady human testimony can build a real global norm—the 'nuclear taboo'—that restrains power."
+    "explain_en": "Nihon Hidankyo proved that even without armies or vetoes, steady human testimony can build a real global norm—the 'nuclear taboo'—that restrains power.",
+    "theme": "tech_society"
   },
   {
     "id": "spark-textbooks",
@@ -88,11 +153,372 @@
     "q_zh": "2019 诺奖经济学家在肯尼亚乡村学校做实验，免费多发了大批新课本，结果全校平均成绩竟然几乎没涨！真正的原因是？",
     "q_en": "When 2019 Economics laureates ran a field test handing out free textbooks to rural Kenyan schools, average scores barely moved! Why?",
     "options": [
-      { "zh": "新课本用高难度英文编排，基础薄弱的多数学生根本看不懂，只有最顶尖的学生受益", "en": "The books were written in advanced English far above most students' current reading level", "correct": true },
-      { "zh": "学校把新课本全部锁进仓库一直没拆封", "en": "Every single school locked the boxes away unopened", "correct": false },
-      { "zh": "多发课本让纸张变重，学生背不动书包就翘课了", "en": "Heavier backpacks caused kids to skip school", "correct": false }
+      {
+        "zh": "新课本用高难度英文编排，基础薄弱的多数学生根本看不懂，只有最顶尖的学生受益",
+        "en": "The books were written in advanced English far above most students' current reading level",
+        "correct": true
+      },
+      {
+        "zh": "学校把新课本全部锁进仓库一直没拆封",
+        "en": "Every single school locked the boxes away unopened",
+        "correct": false
+      },
+      {
+        "zh": "多发课本让纸张变重，学生背不动书包就翘课了",
+        "en": "Heavier backpacks caused kids to skip school",
+        "correct": false
+      }
     ],
     "explain_zh": "好心不等于有效！靠真实田野随机对照实验找出真正卡点后，把资金改投向「按孩子当前水平分层教学」，成绩立刻明显跃升。",
-    "explain_en": "Good intentions aren't enough—field experiments caught the exact mismatch! Redirecting funds to teaching at each student's real starting level lifted learning right away."
+    "explain_en": "Good intentions aren't enough—field experiments caught the exact mismatch! Redirecting funds to teaching at each student's real starting level lifted learning right away.",
+    "theme": "tech_society"
+  },
+  {
+    "id": "spark-josephson-2025",
+    "atlas_id": "physics-2025",
+    "theme": "cosmos_quantum",
+    "cat": "physics",
+    "cat_zh": "2025 物理直觉",
+    "cat_en": "2025 Physics Spark",
+    "q_zh": "2025 诺奖物理证明整个宏观超导电路也能「量子穿墙」！但为什么必须先把它冻到比太空还冷的 0.02 K（约 -273.13℃）？",
+    "q_en": "The 2025 Physics Prize showed an entire superconducting circuit can quantum-tunnel through a barrier! Why must it be cooled to 0.02 K (-273.13°C) first?",
+    "options": [
+      {
+        "zh": "让热噪声彻底安静下来，否则电路会靠热量直接「翻墙」，掩盖掉真正的量子穿墙",
+        "en": "To silence thermal jiggling—otherwise heat kicks the state over the hill instead of quantum-tunnelling through it",
+        "correct": true
+      },
+      {
+        "zh": "因为超导导线在室温下会立刻融化成液体",
+        "en": "Because superconducting wire melts into liquid at room temperature",
+        "correct": false
+      },
+      {
+        "zh": "为了让手机蓝牙信号在极低温下跑得更快",
+        "en": "To make Bluetooth radio signals travel faster in the cold",
+        "correct": false
+      }
+    ],
+    "explain_zh": "在极低温下，数十亿库珀对步调一致像一个巨型「人造原子」，热扰动彻底归零——这时电压表突然跳变，铁证就是宏观量子隧穿！点下方直接去玩 2025 超导穿墙实验台！",
+    "explain_en": "Near absolute zero, billions of Cooper pairs lock into one giant 'artificial atom' with zero thermal hopping—so a sudden voltage jump proves macroscopic quantum tunnelling! Try the 2025 lab below!"
+  },
+  {
+    "id": "spark-bell-2022",
+    "atlas_id": "physics-2022",
+    "theme": "cosmos_quantum",
+    "cat": "physics",
+    "cat_zh": "量子直觉",
+    "cat_en": "Quantum Spark",
+    "q_zh": "爱因斯坦曾怀疑：两颗相隔很远的纠缠光子，会不会像一双手套分装进两只盒子，其实早在出发时就偷偷藏好了答案？2022 诺奖物理实验的结果是？",
+    "q_en": "Einstein wondered if entangled photons were just like a pair of gloves mailed in two boxes—already carrying hidden preset answers. What did the 2022 Physics Prize experiments prove?",
+    "options": [
+      {
+        "zh": "实验测出的关联值突破了经典上限（S ≈ 2.82 > 2），证明根本不存在预先写死的「隐藏手套答案」",
+        "en": "Measured correlations shattered the classical limit (S ≈ 2.82 > 2), ruling out pre-written local hidden gloves",
+        "correct": true
+      },
+      {
+        "zh": "光子真的用超光速秘密发了短信互相通气",
+        "en": "Photons secretly text-messaged each other faster than light",
+        "correct": false
+      },
+      {
+        "zh": "两颗光子其实永远呈现完全相反的颜色，没有任何量子奇异之处",
+        "en": "Nothing unusual happened—classical glove math matched every measurement",
+        "correct": false
+      }
+    ],
+    "explain_zh": "阿斯佩、克劳泽与塞林格实测打破了贝尔不等式，证明量子纠缠比「提前装盒的左右手套」更深刻——不过它依然无法用来超光速传消息！",
+    "explain_en": "Aspect, Clauser, and Zeilinger violated Bell's inequality in real labs—proving entanglement is genuinely deeper than pre-boxed gloves (yet still cannot send faster-than-light messages)!"
+  },
+  {
+    "id": "spark-ligo-2017",
+    "atlas_id": "physics-2017",
+    "theme": "cosmos_quantum",
+    "cat": "physics",
+    "cat_zh": "宇宙直觉",
+    "cat_en": "Cosmos Spark",
+    "q_zh": "2015 年 LIGO 首次捕捉到 13 亿光年外双黑洞相撞发出的引力波时，那条 4 公里长的激光隧道到底被时空涟漪拉长/压缩了多少？",
+    "q_en": "When LIGO caught the first gravitational wave from two colliding black holes 1.3 billion light-years away, by how much did its 4-km tunnel actually stretch?",
+    "options": [
+      {
+        "zh": "大约一根头发丝的宽度（约 0.1 毫米）",
+        "en": "About the width of a human hair (~0.1 mm)",
+        "correct": false
+      },
+      {
+        "zh": "比单个质子直径还要小一万倍（约 10⁻¹⁸ 米）",
+        "en": "Ten thousand times smaller than a single proton (~10⁻¹⁸ meters)",
+        "correct": true
+      },
+      {
+        "zh": "整整拉伸了一米多，肉眼都能看见墙壁晃动",
+        "en": "Over a full meter—visible to the naked eye",
+        "correct": false
+      }
+    ],
+    "explain_zh": "引力波微弱到把 4 公里只晃动了质子直径的万分之一！LIGO 靠超高真空、多层隔震与激光干涉相消做到了人类测量史上的巅峰精度。",
+    "explain_en": "The cosmic ripple shifted 4 km by 1/10,000th of a proton's width! LIGO achieved this through ultra-high vacuum, seismic isolation, and laser phase cancellation."
+  },
+  {
+    "id": "spark-blackhole-2020",
+    "atlas_id": "physics-2020",
+    "theme": "cosmos_quantum",
+    "cat": "physics",
+    "cat_zh": "宇宙直觉",
+    "cat_en": "Cosmos Spark",
+    "q_zh": "银河系中心的超大质量黑洞自己几乎不发光，2020 诺奖天文学家耗时近三十年，是靠什么「称」出它重达 400 万个太阳的？",
+    "q_en": "The supermassive black hole at the Milky Way's center emits no light itself—how did 2020 Physics laureates weigh it at 4 million Suns?",
+    "options": [
+      {
+        "zh": "透过厚重尘埃持续追踪绕着那片「黑暗空地」高速狂飙的恒星（如 S2）轨道",
+        "en": "Tracking stars like S2 whipping at extreme speeds around an invisible point through infrared telescopes",
+        "correct": true
+      },
+      {
+        "zh": "向银河系中心发射了一艘探测飞船称重后发回信号",
+        "en": "Sending a spacecraft 26,000 light-years to weigh it directly",
+        "correct": false
+      },
+      {
+        "zh": "根据地球潮汐涨落的高度直接反推出来的",
+        "en": "Measuring ocean tides on Earth",
+        "correct": false
+      }
+    ],
+    "explain_zh": "根泽尔与盖兹用红外自适应光学穿透银心尘埃，看到恒星 S2 绕着一处看不见的极小空间狂飙到光速的 2.5%——牛顿与爱因斯坦的引力定律瞬间算出了它的惊人质量！",
+    "explain_en": "Using adaptive-optics infrared telescopes, Genzel and Ghez tracked star S2 whipping around an invisible pinpoint at ~2.5% the speed of light—exposing a 4-million-solar-mass giant!"
+  },
+  {
+    "id": "spark-tweezers-2018",
+    "atlas_id": "physics-2018",
+    "theme": "cosmos_quantum",
+    "cat": "physics",
+    "cat_zh": "光学直觉",
+    "cat_en": "Optics Spark",
+    "q_zh": "普通光照在尘埃上通常会把它往前推走，为什么 2018 诺奖的「激光光镊」反而能把一颗活细菌稳稳往光束中心吸住？",
+    "q_en": "Light normally pushes tiny particles away—so how do 2018 Nobel 'optical tweezers' pull a living bacterium stably into the beam's center?",
+    "options": [
+      {
+        "zh": "激光被极度聚焦后，光线穿过微粒折射产生的「向内梯度力」反超了向后推力",
+        "en": "Tightly focused light refracts through the particle, creating an inward 'gradient force' stronger than forward push",
+        "correct": true
+      },
+      {
+        "zh": "激光把微粒表面烧化，粘在了玻璃镜片上",
+        "en": "The laser melts the cell onto a microscope slide",
+        "correct": false
+      },
+      {
+        "zh": "激光自带极强的磁性把细菌吸了过去",
+        "en": "Laser beams carry strong magnetic attraction",
+        "correct": false
+      }
+    ],
+    "explain_zh": "阿什金证明只要透镜聚焦足够陡峭，折射光子交换的动量就会形成温柔的「三维光学陷阱」——点下方直接去玩激光光镊实验台！",
+    "explain_en": "Ashkin proved a steeply focused beam creates a gentle 3D momentum trap via refraction—try catching a live cell in our Optical Tweezers lab!"
+  },
+  {
+    "id": "spark-chili-2021",
+    "atlas_id": "medicine-2021",
+    "theme": "life_medicine",
+    "cat": "medicine",
+    "cat_zh": "人体直觉",
+    "cat_en": "Body Spark",
+    "q_zh": "一口冰镇凉拌辣椒放进嘴里，明明是凉的，为什么大脑却尖叫「好烫！着火了！」？",
+    "q_en": "Bite into a refrigerator-cold chili pepper and your mouth feels on fire—why does your brain sound a heat alarm?",
+    "options": [
+      {
+        "zh": "辣椒素偷偷拧开了舌头神经上原本只在 >43℃ 才开启的热痛离子门（TRPV1）",
+        "en": "Capsaicin picks the molecular lock on TRPV1—the exact ion gate meant to warn you above 43°C",
+        "correct": true
+      },
+      {
+        "zh": "辣椒素和口水发生剧烈化学放热，真的把舌头加热到了 50℃",
+        "en": "Capsaicin chemically heats your saliva up to 50°C",
+        "correct": false
+      },
+      {
+        "zh": "辣椒里的红色素让大脑产生了视觉错觉",
+        "en": "The red color of chili tricks your eyes into feeling warm",
+        "correct": false
+      }
+    ],
+    "explain_zh": "2021 医学奖得主戴维·朱利叶斯正是顺着「辣椒为什么辣」这个生活谜题，挖出了人类感知高温的核心蛋白 TRPV1！点下方亲自去操作辣椒热痛与触觉实验台！",
+    "explain_en": "David Julius followed the chili puzzle straight to TRPV1—the heat sensor inside sensory nerves! Try tricking TRPV1 yourself in our Classic Lab!"
+  },
+  {
+    "id": "spark-neanderthal-2022",
+    "atlas_id": "medicine-2022",
+    "theme": "life_medicine",
+    "cat": "medicine",
+    "cat_zh": "演化直觉",
+    "cat_en": "Evolution Spark",
+    "q_zh": "科学家在西伯利亚一个山洞里只找到了一小块四万年前的「小指骨头渣」，2022 医学奖得主帕博团队却靠它震惊了全世界——他们发现了什么？",
+    "q_en": "From just one tiny 40,000-year-old pinky-bone fragment found in a Siberian cave, 2022 Medicine laureate Svante Pääbo stunned the world. What did its DNA reveal?",
+    "options": [
+      {
+        "zh": "发现了一个此前从未见过的全新古人类分支「丹尼索瓦人」，且现代青藏高原抗低氧基因就来自他们",
+        "en": "An unknown extinct human group (Denisovans) who passed a high-altitude gene variant to modern Tibetans",
+        "correct": true
+      },
+      {
+        "zh": "证明了恐龙曾和现代人类生活在同一时期",
+        "en": "Proof that dinosaurs lived alongside modern humans",
+        "correct": false
+      },
+      {
+        "zh": "证明所有古人类在走出非洲后从未和智人相遇过",
+        "en": "Proof that extinct hominins never met modern humans",
+        "correct": false
+      }
+    ],
+    "explain_zh": "哪怕只有半颗豌豆大小的骨头渣，超洁净古基因组测序也能改写全人类的家族树！",
+    "explain_en": "Even a pea-sized bone sliver unlocked a whole new branch on the human family tree through ultra-clean paleogenomics!"
+  },
+  {
+    "id": "spark-clock-2017",
+    "atlas_id": "medicine-2017",
+    "theme": "life_medicine",
+    "cat": "medicine",
+    "cat_zh": "生命直觉",
+    "cat_en": "Biology Spark",
+    "q_zh": "把一株含羞草关进完全不见阳光的暗柜里，它的叶子还会按白天展开、晚上合拢的 24 小时节奏运动吗？",
+    "q_en": "Put a mimosa plant inside a pitch-black closet with zero sunlight. Do its leaves still open by day and fold by night?",
+    "options": [
+      {
+        "zh": "会！因为细胞内部有自己嘀嗒运转的「基因—蛋白负反馈 24 小时生物钟」",
+        "en": "Yes! Inside each cell, a built-in gene–protein feedback loop ticks along a ~24-hour cycle",
+        "correct": true
+      },
+      {
+        "zh": "不会，一关进暗室不到一小时叶子就彻底乱套了",
+        "en": "No—without sunlight, the rhythm stops within an hour",
+        "correct": false
+      },
+      {
+        "zh": "只会跟着室内空调开关的震动节奏摆动",
+        "en": "Only if an air conditioner vibrates nearby",
+        "correct": false
+      }
+    ],
+    "explain_zh": "2017 医学奖解开了这套分子发条：PER 蛋白夜间累积后关掉自己的基因，白天分解后开关重新弹开，刚好一圈 24 小时！",
+    "explain_en": "2017 Medicine laureates cracked the molecular gears: PER protein builds up at night to switch its own gene off, then degrades by day—repeating every 24 hours!"
+  },
+  {
+    "id": "spark-treg-2025",
+    "atlas_id": "medicine-2025",
+    "theme": "life_medicine",
+    "cat": "medicine",
+    "cat_zh": "2025 医学直觉",
+    "cat_en": "2025 Medicine Spark",
+    "q_zh": "你的免疫细胞连细菌和病毒都能轻松消灭，为什么平时却不会把你自己的心脏和大脑误当敌人攻击？",
+    "q_en": "Your immune cells can destroy tough viruses and bacteria—so why don't they normally attack your own heart and brain?",
+    "options": [
+      {
+        "zh": "除了早期淘汰，体内还有一支由 FOXP3 基因指挥的「调节性 T 细胞（Treg）」维和部队巡逻喊停",
+        "en": "A dedicated peacekeeping squad—FOXP3-guided Regulatory T cells (Tregs)—actively patrols and calms over-eager attackers",
+        "correct": true
+      },
+      {
+        "zh": "因为免疫细胞完全看不见人体自己的器官",
+        "en": "Because immune cells are completely blind to human organs",
+        "correct": false
+      },
+      {
+        "zh": "因为血液只流经皮肤表面，从不经过内脏",
+        "en": "Because blood never circulates near internal organs",
+        "correct": false
+      }
+    ],
+    "explain_zh": "2025 医学奖证实，没有 Treg 免疫维和部队，失控的免疫系统会立刻反噬自身器官；不过癌细胞有时也会冒充好人雇佣 Treg 保护自己，因此平衡至关重要！",
+    "explain_en": "The 2025 Medicine Prize proved peripheral immune tolerance relies on FOXP3-driven Treg peacekeepers—essential to stop autoimmunity, yet tricky when tumors hijack them!"
+  },
+  {
+    "id": "spark-battery-2019",
+    "atlas_id": "chemistry-2019",
+    "theme": "tech_society",
+    "cat": "chemistry",
+    "cat_zh": "材料直觉",
+    "cat_en": "Materials Spark",
+    "q_zh": "早期的可充电锂电池能量惊人，却总在充几次电后突然起火爆炸！2019 诺奖化学家吉野彰用什么神操作彻底驯服了它？",
+    "q_en": "Early rechargeable lithium batteries packed huge energy—but kept catching fire! What breakthrough by 2019 Chemistry laureate Akira Yoshino made them safe for phones?",
+    "options": [
+      {
+        "zh": "把容易长出尖刺短路起火的纯金属锂负极，换成能让锂离子安全入住的层状「碳材料（石墨类）」",
+        "en": "Replacing reactive metallic lithium anodes with layered carbon so Li⁺ ions slide in gently without spiky short-circuit dendrites",
+        "correct": true
+      },
+      {
+        "zh": "往电池内部灌满普通自来水给它降温",
+        "en": "Filling the inside of the battery with ordinary tap water",
+        "correct": false
+      },
+      {
+        "zh": "把电池外壳全部改成三厘米厚的纯铅板",
+        "en": "Wrapping every phone battery in 3-cm-thick solid lead",
+        "correct": false
+      }
+    ],
+    "explain_zh": "把危险纯锂换成碳层状旅馆后，充电不再长出致命「锂枝晶」，锂离子像坐摇椅一样来回穿梭上千次！点下方直接去玩 2019 锂电池防起火沙盒！",
+    "explain_en": "Swapping pure metal for layered carbon stopped deadly lithium dendrites—letting Li⁺ rock back and forth for thousands of cycles! Play our 2019 Battery Lab below!"
+  },
+  {
+    "id": "spark-mof-2025",
+    "atlas_id": "chemistry-2025",
+    "theme": "tech_society",
+    "cat": "chemistry",
+    "cat_zh": "2025 化学直觉",
+    "cat_en": "2025 Chemistry Spark",
+    "q_zh": "2025 诺奖化学的「金属有机框架（MOF）」粉末看起来只像一小勺白糖，可把 1 克 MOF 内部所有纳米房间墙壁摊平，总表面积有多大？",
+    "q_en": "One gram of a 2025 Nobel Metal–Organic Framework (MOF) looks like a tiny pinch of salt—yet if you unfolded all the walls of its nanopores flat, how big an area would it cover?",
+    "options": [
+      {
+        "zh": "大概和一张邮票差不多大",
+        "en": "Roughly the size of a postage stamp",
+        "correct": false
+      },
+      {
+        "zh": "可以铺满整整一个甚至数个标准足球场！",
+        "en": "An entire soccer field—or even more!",
+        "correct": true
+      },
+      {
+        "zh": "差不多等于一本初中课本的封面大小",
+        "en": "About the cover of a school textbook",
+        "correct": false
+      }
+    ],
+    "explain_zh": "惊人的超高比表面积让 MOF 变成可精准定制孔径的「分子旅馆」，能直接从干燥沙漠夜风里吸水、或专挑二氧化碳抓捕！点下方体验 2025 MOF 分子旅馆！",
+    "explain_en": "Its staggering internal surface area turns MOFs into custom molecular hotels able to harvest drinking water from desert air or trap CO₂! Try the 2025 MOF lab!"
+  },
+  {
+    "id": "spark-auction-2020",
+    "atlas_id": "economics-2020",
+    "theme": "tech_society",
+    "cat": "economics",
+    "cat_zh": "博弈直觉",
+    "cat_en": "Game Theory Spark",
+    "q_zh": "老师拿来一罐装满硬币的透明罐让大家暗拍出价，总金额其实固定但没人知道准确数字。为什么最终拍赢的同学，事后十有八九会亏本？",
+    "q_en": "Your teacher auctions off a sealed jar of coins whose exact value nobody knows. Everyone writes a secret bid—why does the winning bidder almost always lose money?",
+    "options": [
+      {
+        "zh": "「赢家诅咒」：你能赢过全班，恰恰说明你的猜测是所有人里高估得最离谱的那一个！",
+        "en": "The 'winner's curse': beating everyone else usually means your guess was the single biggest overestimate in the room!",
+        "correct": true
+      },
+      {
+        "zh": "因为硬币在罐子里会随着竞拍时间自动变轻",
+        "en": "Because coins lose weight during the auction",
+        "correct": false
+      },
+      {
+        "zh": "因为全班每个人都会故意猜成 0 元",
+        "en": "Because everyone secretly guesses zero",
+        "correct": false
+      }
+    ],
+    "explain_zh": "2020 经济学奖得主威尔逊和米尔格罗姆破解了「赢家诅咒」，并用公开多轮拍卖帮助全球高效透明地分配 4G/5G 通信频谱！",
+    "explain_en": "Wilson and Milgrom cracked the winner's curse and designed open multi-round auctions that transformed how nations allocate wireless spectrum!"
   }
 ]

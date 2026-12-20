@@ -8,7 +8,12 @@
     "zh": "南极 2,500 米冰层下，为什么藏着一座宇宙望远镜？",
     "en": "Why bury a cosmic telescope 2,500 meters under Antarctic ice?",
     "hook_zh": "利用 1 立方公里南极古冰捕获来自遥远宇宙的高能中微子。",
-    "hook_en": "Capturing astrophysical high-energy neutrinos inside a cubic kilometer of South Pole ice."
+    "hook_en": "Capturing astrophysical high-energy neutrinos inside a cubic kilometer of South Pole ice.",
+    "themes": [
+      "cosmos",
+      "quantum"
+    ],
+    "lab_deck": "2026"
   },
   {
     "id": "medicine-2026",
@@ -19,7 +24,11 @@
     "zh": "池塘里的单细胞绿藻，怎么变成了大脑神经元的「光控开关」？",
     "en": "How did pond-water algae become a light switch for brain cells?",
     "hook_zh": "在池塘绿藻里找到遇蓝光就开门的蛋白质，放进大脑后，科学家第一次能用光精准开关特定脑细胞。",
-    "hook_en": "Borrowed a blue-light-sensing protein from pond algae so scientists can switch specific brain cells on and off with a flash of light."
+    "hook_en": "Borrowed a blue-light-sensing protein from pond algae so scientists can switch specific brain cells on and off with a flash of light.",
+    "themes": [
+      "life_brain"
+    ],
+    "lab_deck": "2026"
   },
   {
     "id": "chemistry-2026",
@@ -30,7 +39,12 @@
     "zh": "为什么地球上的生命分子，几乎只偏爱「一只手」？",
     "en": "Why does chemistry inside living things choose only one mirror image?",
     "hook_zh": "发现微小的「左右手」偏向能在反应里滚雪球放大，首次在试管中复现生命分子为何几乎只偏爱一只手。",
-    "hook_en": "Showed how a tiny tilt toward one mirror-image molecule can snowball into 100% one-sided life chemistry."
+    "hook_en": "Showed how a tiny tilt toward one mirror-image molecule can snowball into 100% one-sided life chemistry.",
+    "themes": [
+      "molecules",
+      "life_brain"
+    ],
+    "lab_deck": "2026"
   },
   {
     "id": "literature-2026",
@@ -41,7 +55,11 @@
     "zh": "残缺了两千年的古希腊碎片，怎样长出今天的文学新形式？",
     "en": "How do 2,500-year-old fragments spark brand-new forms of modern writing?",
     "hook_zh": "在与古典传统充满机锋的对话中，以跨文体实验创造当代文学新形态。",
-    "hook_en": "Blended poetry, essays, and ancient scraps with playful wit to invent bold new forms of modern literature."
+    "hook_en": "Blended poetry, essays, and ancient scraps with playful wit to invent bold new forms of modern literature.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": "2026"
   },
   {
     "id": "peace-2026",
@@ -52,7 +70,11 @@
     "zh": "当冲突升级时，法律凭什么成为约束强者的底线？",
     "en": "How can international law constrain power when conflict escalates?",
     "hook_zh": "半个多世纪投身国际司法与法治建设，推动以国际法庭判例追责战争暴行。",
-    "hook_en": "Spent over fifty years building international courts and landmark rulings that hold power accountable under law."
+    "hook_en": "Spent over fifty years building international courts and landmark rulings that hold power accountable under law.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": "2026"
   },
   {
     "id": "economics-2026",
@@ -63,7 +85,11 @@
     "zh": "你家今天买不买一台新冰箱，为什么取决于对「明年」的预期？",
     "en": "Why does buying a fridge today depend on what your family expects next year?",
     "hook_zh": "用家庭怎么花钱、企业怎么定价的日常逻辑，解释为什么大家对明天的信心能左右整个国家的经济稳定。",
-    "hook_en": "Showed how everyday choices by families and businesses—shaped by what they expect next—help central banks keep economies steady."
+    "hook_en": "Showed how everyday choices by families and businesses—shaped by what they expect next—help central banks keep economies steady.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": "2026"
   },
   {
     "id": "physics-2025",
@@ -74,7 +100,12 @@
     "zh": "整个电路，怎么也能穿过量子屏障？",
     "en": "How can a whole circuit tunnel through a barrier?",
     "hook_zh": "宏观超导电路中展现量子隧穿与能量量子化，奠基超导量子计算硬件。",
-    "hook_en": "Macroscopic quantum tunneling in superconducting electrical circuits."
+    "hook_en": "Macroscopic quantum tunneling in superconducting electrical circuits.",
+    "themes": [
+      "quantum",
+      "ai_tech"
+    ],
+    "lab_deck": "2025"
   },
   {
     "id": "medicine-2025",
@@ -85,7 +116,11 @@
     "zh": "免疫系统为什么通常不攻击自己？",
     "en": "Why does the immune system usually spare the body itself?",
     "hook_zh": "揭示外周免疫耐受与调节性 T 细胞机制，解答免疫系统识别敌我的关键刹车。",
-    "hook_en": "Uncovered the peacekeeper cells that brake the immune system so it does not attack the body itself."
+    "hook_en": "Uncovered the peacekeeper cells that brake the immune system so it does not attack the body itself.",
+    "themes": [
+      "life_brain"
+    ],
+    "lab_deck": "2025"
   },
   {
     "id": "chemistry-2025",
@@ -96,7 +131,11 @@
     "zh": "固体里面，能不能建一座分子旅馆？",
     "en": "Can we build molecular rooms inside a solid?",
     "hook_zh": "开创金属有机框架（MOF），在多孔晶体中精准捕集二氧化碳、储存气体与空气取水。",
-    "hook_en": "Created sponge-like crystals with tiny molecular rooms that trap carbon dioxide and even pull drinking water from desert air."
+    "hook_en": "Created sponge-like crystals with tiny molecular rooms that trap carbon dioxide and even pull drinking water from desert air.",
+    "themes": [
+      "molecules"
+    ],
+    "lab_deck": "2025"
   },
   {
     "id": "literature-2025",
@@ -107,7 +146,11 @@
     "zh": "克拉斯诺霍尔卡伊：混乱中的人为什么还要寻找秩序？",
     "en": "László Krasznahorkai: Why seek order inside collapse?",
     "hook_zh": "以绵长盘旋的长句与末世寓言般的视界，在失序世界里凝视艺术与人的尊严。",
-    "hook_en": "Wrote hypnotic, sweeping stories that face chaos head-on while standing up for art and human dignity."
+    "hook_en": "Wrote hypnotic, sweeping stories that face chaos head-on while standing up for art and human dignity.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": "2025"
   },
   {
     "id": "peace-2025",
@@ -118,7 +161,11 @@
     "zh": "让选票能够被核对，为什么需要长期努力？",
     "en": "Why does making votes checkable take sustained work?",
     "hook_zh": "聚焦公民非暴力政治参与、选举透明与制度化和平过渡的长期推动。",
-    "hook_en": "Advocated peaceful civic participation and transparent elections that ordinary citizens can verify."
+    "hook_en": "Advocated peaceful civic participation and transparent elections that ordinary citizens can verify.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": "2025"
   },
   {
     "id": "economics-2025",
@@ -129,7 +176,12 @@
     "zh": "为什么进步有时持续，有时停下？",
     "en": "Why does progress sometimes continue and sometimes stop?",
     "hook_zh": "解析技术创新、知识积累与「推陈出新」如何驱动人类经济实现长期持续增长。",
-    "hook_en": "Explained how fresh ideas, shared knowledge, and new inventions replacing old ones drive long-term progress."
+    "hook_en": "Explained how fresh ideas, shared knowledge, and new inventions replacing old ones drive long-term progress.",
+    "themes": [
+      "society",
+      "ai_tech"
+    ],
+    "lab_deck": "2025"
   },
   {
     "id": "physics-2024",
@@ -140,18 +192,27 @@
     "zh": "缺了几块的图案，计算机怎样把它找回来？",
     "en": "How can a computer recover an incomplete pattern?",
     "hook_zh": "借助统计物理思想建立联想记忆网络与玻尔兹曼机，推动现代人工神经网络诞生。",
-    "hook_en": "Physics-inspired neural networks that learn to store and reconstruct patterns."
+    "hook_en": "Physics-inspired neural networks that learn to store and reconstruct patterns.",
+    "themes": [
+      "ai_tech",
+      "quantum"
+    ],
+    "lab_deck": null
   },
   {
     "id": "medicine-2024",
     "cat": "medicine",
     "year": 2024,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Victor Ambros, Gary Ruvkun",
     "zh": "不制造蛋白质的小 RNA，能做什么？",
     "en": "What can a tiny RNA do without making a protein?",
     "hook_zh": "发现微小 RNA 及其在基因调控中的核心开关作用，揭示细胞如何精细调节蛋白质产量。",
-    "hook_en": "Discovered tiny RNA molecules that act like dimmer switches, dialing gene activity up or down inside every cell."
+    "hook_en": "Discovered tiny RNA molecules that act like dimmer switches, dialing gene activity up or down inside every cell.",
+    "themes": [
+      "life_brain"
+    ],
+    "lab_deck": null
   },
   {
     "id": "chemistry-2024",
@@ -162,7 +223,13 @@
     "zh": "一串氨基酸，怎样折成能干活的工具？",
     "en": "How does a chain of amino acids become a tool that works?",
     "hook_zh": "计算设计全新蛋白质并用 AlphaFold2 攻克困扰生物学半世纪的蛋白质结构预测难题。",
-    "hook_en": "Designed brand-new proteins by computer and solved the 50-year puzzle of predicting how protein chains fold in 3D."
+    "hook_en": "Designed brand-new proteins by computer and solved the 50-year puzzle of predicting how protein chains fold in 3D.",
+    "themes": [
+      "ai_tech",
+      "molecules",
+      "life_brain"
+    ],
+    "lab_deck": null
   },
   {
     "id": "literature-2024",
@@ -173,7 +240,11 @@
     "zh": "文字能怎样记住受伤的历史？",
     "en": "How can writing remember a painful history?",
     "hook_zh": "以极具诗意与痛感的散文直面历史创伤，照见人类生命的脆弱与坚韧。",
-    "hook_en": "Used spare, poetic storytelling to face painful history honestly and illuminate human fragility and resilience."
+    "hook_en": "Used spare, poetic storytelling to face painful history honestly and illuminate human fragility and resilience.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "peace-2024",
@@ -184,18 +255,26 @@
     "zh": "亲历者的声音，怎样传给下一代？",
     "en": "How can eyewitness voices reach the next generation?",
     "hook_zh": "广岛与长崎核爆幸存者组织数十年以亲身证言守护「绝不再使用核武器」的禁忌。",
-    "hook_en": "Survivors of Hiroshima and Nagasaki spent decades sharing eyewitness stories so nuclear weapons are never used again."
+    "hook_en": "Survivors of Hiroshima and Nagasaki spent decades sharing eyewitness stories so nuclear weapons are never used again.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "economics-2024",
     "cat": "economics",
     "year": 2024,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Daron Acemoglu, Simon Johnson, James A. Robinson",
     "zh": "同样努力，规则为什么会改变机会？",
     "en": "How can rules change the rewards to effort?",
     "hook_zh": "通过跨世纪历史比较，揭示社会制度如何深刻影响不同国家的长期发展与机会公平。",
-    "hook_en": "Compared centuries of history to show how fair, open rules help nations grow far more prosperous than closed ones."
+    "hook_en": "Compared centuries of history to show how fair, open rules help nations grow far more prosperous than closed ones.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "physics-2023",
@@ -206,7 +285,11 @@
     "zh": "电子太快，怎样给它拍快照？",
     "en": "How do you take a snapshot of an electron?",
     "hook_zh": "造出阿秒（10⁻¹⁸ 秒）级极短光脉冲，人类首次定格原子内部电子的瞬时运动。",
-    "hook_en": "Generating attosecond light pulses to freeze-frame electrons moving inside atoms."
+    "hook_en": "Generating attosecond light pulses to freeze-frame electrons moving inside atoms.",
+    "themes": [
+      "quantum"
+    ],
+    "lab_deck": null
   },
   {
     "id": "medicine-2023",
@@ -217,7 +300,12 @@
     "zh": "给细胞的「便条」，为什么要修改字母？",
     "en": "Why change the letters in a message sent to a cell?",
     "hook_zh": "通过化学小改动消除 mRNA 的剧烈免疫排斥，让安全高效的 mRNA 疫苗成为可能。",
-    "hook_en": "Tweaked one chemical letter in lab-made mRNA so the body accepts it calmly, unlocking safe mRNA vaccines."
+    "hook_en": "Tweaked one chemical letter in lab-made mRNA so the body accepts it calmly, unlocking safe mRNA vaccines.",
+    "themes": [
+      "life_brain",
+      "molecules"
+    ],
+    "lab_deck": null
   },
   {
     "id": "chemistry-2023",
@@ -228,29 +316,43 @@
     "zh": "为什么同一种材料变小，就能换颜色？",
     "en": "Why can shrinking the same material change its color?",
     "hook_zh": "发现与合成量子点——当纳米颗粒足够小时，尺寸本身决定其发光颜色与量子特性。",
-    "hook_en": "Discovered quantum dots—nanocrystals so tiny that simply changing their size changes the color of light they glow."
+    "hook_en": "Discovered quantum dots—nanocrystals so tiny that simply changing their size changes the color of light they glow.",
+    "themes": [
+      "quantum",
+      "molecules",
+      "ai_tech"
+    ],
+    "lab_deck": null
   },
   {
     "id": "literature-2023",
     "cat": "literature",
     "year": 2023,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Jon Fosse",
     "zh": "约恩·福瑟：停顿里有什么话？",
     "en": "Jon Fosse: What speaks inside a pause?",
     "hook_zh": "用极简戏剧与重复韵律，让日常对话中说不出口的孤独与微光浮现出来。",
-    "hook_en": "Wrote quiet, spare plays and stories that let unspoken feelings ring out inside everyday pauses."
+    "hook_en": "Wrote quiet, spare plays and stories that let unspoken feelings ring out inside everyday pauses.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "peace-2023",
     "cat": "peace",
     "year": 2023,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Narges Mohammadi",
     "zh": "被关起来以后，声音怎样继续传出去？",
     "en": "How can a voice continue beyond prison walls?",
     "hook_zh": "以非暴力方式长期记录并守护女性权益与普通人的基本尊严。",
-    "hook_en": "Carried out decades of nonviolent advocacy for women's rights and basic human dignity."
+    "hook_en": "Carried out decades of nonviolent advocacy for women's rights and basic human dignity.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "economics-2023",
@@ -261,29 +363,41 @@
     "zh": "为什么研究工作机会要翻两百年的档案？",
     "en": "Why dig through two centuries of records about work?",
     "hook_zh": "梳理 200 年历史数据，还原女性参与职场变化的真实曲线与背后的时间制度原因。",
-    "hook_en": "Dug through 200 years of records to trace how women's jobs and pay changed—and why workplace schedules matter."
+    "hook_en": "Dug through 200 years of records to trace how women's jobs and pay changed—and why workplace schedules matter.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "physics-2022",
     "cat": "physics",
     "year": 2022,
-    "depth": "deep",
+    "depth": "lab",
     "laureates": "Alain Aspect, John F. Clauser, Anton Zeilinger",
     "zh": "两个光子，是不是早就带着答案？",
     "en": "Do two photons carry prewritten answers?",
     "hook_zh": "用纠缠光子实验检验贝尔不等式，打开量子信息与量子通信时代大门。",
-    "hook_en": "Entangled-photon experiments testing Bell inequalities and launching quantum information science."
+    "hook_en": "Entangled-photon experiments testing Bell inequalities and launching quantum information science.",
+    "themes": [
+      "quantum"
+    ],
+    "lab_deck": "classic"
   },
   {
     "id": "medicine-2022",
     "cat": "medicine",
     "year": 2022,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Svante Pääbo",
     "zh": "古老骨头里的 DNA，怎样改写人类家谱？",
     "en": "How did DNA from old bones reshape the human family tree?",
     "hook_zh": "开创古基因组学，测出尼安德特人基因组并发现丹尼索瓦人，重绘人类演化史。",
-    "hook_en": "Read ancient DNA from Neanderthal bones and discovered the Denisovans, rewriting our human family tree."
+    "hook_en": "Read ancient DNA from Neanderthal bones and discovered the Denisovans, rewriting our human family tree.",
+    "themes": [
+      "life_brain"
+    ],
+    "lab_deck": null
   },
   {
     "id": "chemistry-2022",
@@ -294,84 +408,118 @@
     "zh": "怎样给细胞里的分子贴标签，又不打乱它？",
     "en": "How can we label a cell molecule without disrupting it?",
     "hook_zh": "发明像搭乐高一样高效的点击化学，并将其推进到活体细胞内的安全标记反应。",
-    "hook_en": "Invented 'click chemistry'—snapping molecules together like Lego bricks right inside living cells without harming them."
+    "hook_en": "Invented 'click chemistry'—snapping molecules together like Lego bricks right inside living cells without harming them.",
+    "themes": [
+      "molecules",
+      "life_brain"
+    ],
+    "lab_deck": null
   },
   {
     "id": "literature-2022",
     "cat": "literature",
     "year": 2022,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Annie Ernaux",
     "zh": "安妮·埃尔诺：私人记忆里藏着怎样的社会？",
     "en": "Annie Ernaux: What society lives inside a memory?",
     "hook_zh": "以冷静克制的眼光剖析个人记忆，照出阶层变迁与集体时代史。",
-    "hook_en": "Turned razor-honest personal memories into a mirror showing how class and society shape a life."
+    "hook_en": "Turned razor-honest personal memories into a mirror showing how class and society shape a life.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "peace-2022",
     "cat": "peace",
     "year": 2022,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Ales Bialiatski, Memorial, Center for Civil Liberties",
     "zh": "把一个名字写进记录，为什么能抵抗滥权？",
     "en": "Why does recording a name matter against abuses of power?",
     "hook_zh": "通过档案记录与公民观察捍卫基本人权，强调真实历史记录对和平的根基作用。",
-    "hook_en": "Kept careful public records and human-rights archives so abuses cannot simply be erased."
+    "hook_en": "Kept careful public records and human-rights archives so abuses cannot simply be erased.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "economics-2022",
     "cat": "economics",
     "year": 2022,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Ben S. Bernanke, Douglas W. Diamond, Philip H. Dybvig",
     "zh": "银行有长期资产，为什么还会付不出现金？",
     "en": "Why can a bank with long-term assets run out of cash?",
     "hook_zh": "拆解银行挤兑与金融危机的传导机制，解释存款保险与危机救助为什么关键。",
-    "hook_en": "Explained why panicky bank runs happen and how deposit insurance stops a scare from freezing the whole economy."
+    "hook_en": "Explained why panicky bank runs happen and how deposit insurance stops a scare from freezing the whole economy.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "physics-2021",
     "cat": "physics",
     "year": 2021,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Syukuro Manabe, Klaus Hasselmann, Giorgio Parisi",
     "zh": "怎样从多变的气候与无序磁体中找到规律？",
     "en": "How can we find patterns in changing climate and disordered magnets?",
     "hook_zh": "量化地球气候变暖的物理模型，并揭示复杂无序系统中的隐藏秩序。",
-    "hook_en": "Physical modeling of Earth's climate and hidden order in complex disordered systems."
+    "hook_en": "Physical modeling of Earth's climate and hidden order in complex disordered systems.",
+    "themes": [
+      "cosmos",
+      "ai_tech"
+    ],
+    "lab_deck": null
   },
   {
     "id": "medicine-2021",
     "cat": "medicine",
     "year": 2021,
-    "depth": "short",
+    "depth": "lab",
     "laureates": "David Julius, Ardem Patapoutian",
     "zh": "温度和触碰，怎样变成神经信号？",
     "en": "How do heat and touch become nerve signals?",
     "hook_zh": "找到人体感知辣椒灼热与机械触压的分子受体，揭秘触觉与痛觉的起点。",
-    "hook_en": "Found the tiny molecular sensors in our skin that turn spicy heat and physical touch into nerve signals."
+    "hook_en": "Found the tiny molecular sensors in our skin that turn spicy heat and physical touch into nerve signals.",
+    "themes": [
+      "life_brain"
+    ],
+    "lab_deck": "classic"
   },
   {
     "id": "chemistry-2021",
     "cat": "chemistry",
     "year": 2021,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Benjamin List, David W.C. MacMillan",
     "zh": "一个小分子怎样让反应偏向一只「手」？",
     "en": "How can a small molecule favor one molecular hand?",
     "hook_zh": "用廉价环保的有机小分子替代重金属做不对称催化，革新绿色医药合成。",
-    "hook_en": "Used simple, eco-friendly small molecules instead of heavy metals to steer chemical reactions toward one mirror-image hand."
+    "hook_en": "Used simple, eco-friendly small molecules instead of heavy metals to steer chemical reactions toward one mirror-image hand.",
+    "themes": [
+      "molecules"
+    ],
+    "lab_deck": null
   },
   {
     "id": "literature-2021",
     "cat": "literature",
     "year": 2021,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Abdulrazak Gurnah",
     "zh": "阿卜杜勒拉扎克·古尔纳：离开以后，谁来讲述故乡？",
     "en": "Abdulrazak Gurnah: Who tells the story of home after departure?",
     "hook_zh": "以深具同理心的叙事写尽殖民历史与跨海流散者的身份撕裂与归属。",
-    "hook_en": "Told deeply human stories of people uprooted across oceans and cultures, searching for belonging."
+    "hook_en": "Told deeply human stories of people uprooted across oceans and cultures, searching for belonging.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "peace-2021",
@@ -382,18 +530,26 @@
     "zh": "一条被认真核查的新闻，怎样保护公众？",
     "en": "How can carefully verified reporting protect the public?",
     "hook_zh": "捍卫独立核查与言论自由，强调真实公共信息是和平社会的前提条件。",
-    "hook_en": "Defended fact-checked journalism and free expression as essential guardrails for peaceful societies."
+    "hook_en": "Defended fact-checked journalism and free expression as essential guardrails for peaceful societies.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "economics-2021",
     "cat": "economics",
     "year": 2021,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "David Card, Joshua D. Angrist, Guido W. Imbens",
     "zh": "一项政策真的改变了结果吗？",
     "en": "Did a policy change the outcome?",
     "hook_zh": "利用真实世界中的「自然实验」，在不做人为干预的前提下检验教育与就业因果。",
-    "hook_en": "Used real-world 'natural experiments' to tell when a school or job policy truly caused a change—not just coincidence."
+    "hook_en": "Used real-world 'natural experiments' to tell when a school or job policy truly caused a change—not just coincidence.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "physics-2020",
@@ -404,62 +560,88 @@
     "zh": "没有发光，为什么仍能称出它的质量？",
     "en": "How can you weigh an object that does not shine?",
     "hook_zh": "从广义相对论证明黑洞必然形成，并用恒星轨道称出银河系中心超大质量致密天体。",
-    "hook_en": "Proving black-hole formation theoretically and tracking stars orbiting our galaxy's dark core."
+    "hook_en": "Proving black-hole formation theoretically and tracking stars orbiting our galaxy's dark core.",
+    "themes": [
+      "cosmos"
+    ],
+    "lab_deck": null
   },
   {
     "id": "medicine-2020",
     "cat": "medicine",
     "year": 2020,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Harvey J. Alter, Michael Houghton, Charles M. Rice",
     "zh": "排除了甲肝和乙肝，病因还藏在哪里？",
     "en": "What caused hepatitis after A and B were ruled out?",
     "hook_zh": "接力追踪发现丙型肝炎病毒，使血源筛查与治愈药物挽救了全球数百万生命。",
-    "hook_en": "Tracked down the hidden Hepatitis C virus, enabling blood screening and cures that saved millions of lives."
+    "hook_en": "Tracked down the hidden Hepatitis C virus, enabling blood screening and cures that saved millions of lives.",
+    "themes": [
+      "life_brain"
+    ],
+    "lab_deck": null
   },
   {
     "id": "chemistry-2020",
     "cat": "chemistry",
     "year": 2020,
-    "depth": "deep",
+    "depth": "lab",
     "laureates": "Emmanuelle Charpentier, Jennifer A. Doudna",
     "zh": "一把分子剪刀怎样找到 DNA 中的位置？",
     "en": "How do molecular scissors find a place in DNA?",
     "hook_zh": "借细菌免疫机制开发 CRISPR-Cas9 基因编辑技术，让精准改写生命密码成为现实。",
-    "hook_en": "Developed CRISPR-Cas9 genetic scissors that let scientists locate and edit exact spots in DNA."
+    "hook_en": "Developed CRISPR-Cas9 genetic scissors that let scientists locate and edit exact spots in DNA.",
+    "themes": [
+      "life_brain",
+      "molecules"
+    ],
+    "lab_deck": "classic"
   },
   {
     "id": "literature-2020",
     "cat": "literature",
     "year": 2020,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Louise Glück",
     "zh": "露易丝·格丽克：花园里为什么有那么多声音？",
     "en": "Louise Glück: Why are there so many voices in the garden?",
     "hook_zh": "以朴素清冽的诗意声音，把个人经验与四季花园锤炼成普世情感回响。",
-    "hook_en": "Used a clear, unmistakable poetic voice to turn quiet moments in family and nature into universal truth."
+    "hook_en": "Used a clear, unmistakable poetic voice to turn quiet moments in family and nature into universal truth.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "peace-2020",
     "cat": "peace",
     "year": 2020,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "World Food Programme (WFP)",
     "zh": "把饭送到，为什么也是和平工作？",
     "en": "Why is getting food to people peace work?",
     "hook_zh": "在战乱与灾难一线抗击饥饿，防止饥荒被当作冲突武器并稳定脆弱地区。",
-    "hook_en": "Fought hunger in war zones and disasters so food shortages cannot fuel further conflict."
+    "hook_en": "Fought hunger in war zones and disasters so food shortages cannot fuel further conflict.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "economics-2020",
     "cat": "economics",
     "year": 2020,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Paul R. Milgrom, Robert B. Wilson",
     "zh": "为什么出价最高的人可能最不走运？",
     "en": "Why might the highest bidder be the unluckiest?",
     "hook_zh": "改进拍卖理论与「赢家诅咒」规律，设计出应用于无线频谱等复杂公共资源的拍卖机制。",
-    "hook_en": "Explained the 'winner's curse' and invented smarter auction designs for complex public goods like radio spectrum."
+    "hook_en": "Explained the 'winner's curse' and invented smarter auction designs for complex public goods like radio spectrum.",
+    "themes": [
+      "society",
+      "ai_tech"
+    ],
+    "lab_deck": null
   },
   {
     "id": "physics-2019",
@@ -470,51 +652,72 @@
     "zh": "看不见的行星，怎样让恒星露出秘密？",
     "en": "How does an unseen planet make a star give it away?",
     "hook_zh": "揭示宇宙演化理论框架，并首次发现围绕类太阳恒星运转的系外行星。",
-    "hook_en": "Cosmological evolution theory and the first exoplanet orbiting a Sun-like star."
+    "hook_en": "Cosmological evolution theory and the first exoplanet orbiting a Sun-like star.",
+    "themes": [
+      "cosmos"
+    ],
+    "lab_deck": null
   },
   {
     "id": "medicine-2019",
     "cat": "medicine",
     "year": 2019,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "William G. Kaelin Jr., Sir Peter J. Ratcliffe, Gregg L. Semenza",
     "zh": "细胞怎样察觉氧气不够？",
     "en": "How does a cell sense that oxygen is running low?",
     "hook_zh": "揭示细胞感知与适应氧气浓度变化的分子机制，深化对贫血与肿瘤的认识。",
-    "hook_en": "Revealed how cells detect low oxygen and flip genes to adapt—key to understanding altitude, anemia, and cancer."
+    "hook_en": "Revealed how cells detect low oxygen and flip genes to adapt—key to understanding altitude, anemia, and cancer.",
+    "themes": [
+      "life_brain"
+    ],
+    "lab_deck": null
   },
   {
     "id": "chemistry-2019",
     "cat": "chemistry",
     "year": 2019,
-    "depth": "short",
+    "depth": "lab",
     "laureates": "John B. Goodenough, M. Stanley Whittingham, Akira Yoshino",
     "zh": "手机电池为什么能反复充电？",
     "en": "Why can a phone battery be recharged?",
     "hook_zh": "发明轻便高能锂离子电池，撑起现代手机、笔记本电脑与新能源交通世界。",
-    "hook_en": "Built lightweight lithium-ion batteries that power modern phones, laptops, and electric vehicles."
+    "hook_en": "Built lightweight lithium-ion batteries that power modern phones, laptops, and electric vehicles.",
+    "themes": [
+      "ai_tech",
+      "molecules"
+    ],
+    "lab_deck": "classic"
   },
   {
     "id": "literature-2019",
     "cat": "literature",
     "year": 2019,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Peter Handke",
     "zh": "彼得·汉德克：现成的话语，为什么容不下一个人？",
     "en": "Peter Handke: What happens when language runs out?",
     "hook_zh": "以极具创造力的语言探索日常经验的边缘，追问语言与真实世界的距离。",
-    "hook_en": "Tested the limits of everyday words to capture subtle human feelings that clichés miss."
+    "hook_en": "Tested the limits of everyday words to capture subtle human feelings that clichés miss.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "peace-2019",
     "cat": "peace",
     "year": 2019,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Abiy Ahmed Ali",
     "zh": "一次和平突破，为什么还需要继续追问？",
     "en": "Why keep questioning a peace breakthrough?",
     "hook_zh": "促成埃塞俄比亚与厄立特里亚边境和平协议，也提醒世人和平需要长期制度维系。",
-    "hook_en": "Helped end a long border stalemate while reminding the world that lasting peace needs ongoing care."
+    "hook_en": "Helped end a long border stalemate while reminding the world that lasting peace needs ongoing care.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "economics-2019",
@@ -525,18 +728,27 @@
     "zh": "多一本课本，为什么不一定学得更多？",
     "en": "Why might another textbook fail to improve learning?",
     "hook_zh": "把科学对照试验引入反贫困研究，实证检验究竟哪些办法真能帮助孩子更好学习与成长。",
-    "hook_en": "Tested real antipoverty ideas side by side in the field to find what actually helps kids learn and stay healthy."
+    "hook_en": "Tested real antipoverty ideas side by side in the field to find what actually helps kids learn and stay healthy.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "physics-2018",
     "cat": "physics",
     "year": 2018,
-    "depth": "short",
+    "depth": "lab",
     "laureates": "Arthur Ashkin, Gérard Mourou, Donna Strickland",
     "zh": "光为什么既能轻轻抓住细胞，又能精准切开材料？",
     "en": "How can light gently hold a cell yet cut material precisely?",
     "hook_zh": "发明光镊与啁啾脉冲放大技术，让激光既能无损夹取微粒又能产生超强超短脉冲。",
-    "hook_en": "Optical tweezers for handling living cells and chirped-pulse ultra-intense lasers."
+    "hook_en": "Optical tweezers for handling living cells and chirped-pulse ultra-intense lasers.",
+    "themes": [
+      "quantum",
+      "ai_tech"
+    ],
+    "lab_deck": "classic"
   },
   {
     "id": "medicine-2018",
@@ -547,84 +759,119 @@
     "zh": "松开免疫刹车，为什么能帮助对抗癌症？",
     "en": "Why can releasing an immune brake help fight cancer?",
     "hook_zh": "发现抑制免疫负向调控（检查点）的癌症免疫疗法，开辟肿瘤治疗全新赛道。",
-    "hook_en": "Launched cancer immunotherapy by releasing the molecular brakes that had held immune cells back from tumors."
+    "hook_en": "Launched cancer immunotherapy by releasing the molecular brakes that had held immune cells back from tumors.",
+    "themes": [
+      "life_brain"
+    ],
+    "lab_deck": null
   },
   {
     "id": "chemistry-2018",
     "cat": "chemistry",
     "year": 2018,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Frances H. Arnold, George P. Smith, Sir Gregory P. Winter",
     "zh": "不先画出完美蛋白，怎样让它越变越好？",
     "en": "How do you improve a protein you cannot design?",
     "hook_zh": "把自然界进化原理搬进实验室，通过定向进化培育出高效酶与治疗性抗体。",
-    "hook_en": "Brought evolution into the lab to breed better enzymes and life-saving antibody medicines."
+    "hook_en": "Brought evolution into the lab to breed better enzymes and life-saving antibody medicines.",
+    "themes": [
+      "molecules",
+      "life_brain"
+    ],
+    "lab_deck": null
   },
   {
     "id": "literature-2018",
     "cat": "literature",
     "year": 2018,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Olga Tokarczuk",
     "zh": "托卡尔丘克：故事为什么要越过边界？",
     "en": "Olga Tokarczuk: Why should stories cross borders?",
     "hook_zh": "以百科全书般的叙事想象力，将跨越国界、物种与视角的迁徙写成生命形态。",
-    "hook_en": "Wove wild, wide-ranging stories showing how crossing borders—between places and viewpoints—keeps us alive."
+    "hook_en": "Wove wild, wide-ranging stories showing how crossing borders—between places and viewpoints—keeps us alive.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "peace-2018",
     "cat": "peace",
     "year": 2018,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Denis Mukwege, Nadia Murad",
     "zh": "幸存者怎样重新拥有生活的选择？",
     "en": "How do you give survivors their choices back?",
     "hook_zh": "致力于终结武装冲突中的性暴力，结合医疗救助与国际发声守护受害者尊严。",
-    "hook_en": "Combined medical care with fearless testimony to protect survivors and end war-zone abuse."
+    "hook_en": "Combined medical care with fearless testimony to protect survivors and end war-zone abuse.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "economics-2018",
     "cat": "economics",
     "year": 2018,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "William D. Nordhaus, Paul M. Romer",
     "zh": "一项发明和一吨排放，怎样进入未来？",
     "en": "How does one invention, or one ton of emissions, change the future?",
     "hook_zh": "把气候变化与技术创新纳入长期经济模型，衡量可持续发展的真实代价与动力。",
-    "hook_en": "Built climate change and green innovation right into long-term economic models to measure sustainable growth."
+    "hook_en": "Built climate change and green innovation right into long-term economic models to measure sustainable growth.",
+    "themes": [
+      "society",
+      "cosmos"
+    ],
+    "lab_deck": null
   },
   {
     "id": "physics-2017",
     "cat": "physics",
     "year": 2017,
-    "depth": "deep",
+    "depth": "lab",
     "laureates": "Rainer Weiss, Barry C. Barish, Kip S. Thorne",
     "zh": "宇宙碰撞，为什么会让尺子的长度改变？",
     "en": "How can a cosmic collision change a ruler?",
     "hook_zh": "建成 LIGO 激光干涉仪，首次直接探测到双黑洞并合产生的时空涟漪——引力波。",
-    "hook_en": "Building LIGO to detect gravitational waves—ripples in spacetime from colliding black holes."
+    "hook_en": "Building LIGO to detect gravitational waves—ripples in spacetime from colliding black holes.",
+    "themes": [
+      "cosmos"
+    ],
+    "lab_deck": "classic"
   },
   {
     "id": "medicine-2017",
     "cat": "medicine",
     "year": 2017,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Jeffrey C. Hall, Michael Rosbash, Michael W. Young",
     "zh": "细胞怎样在没有钟表时计时？",
     "en": "How can a cell keep time without a clock?",
     "hook_zh": "解析控制生物昼夜节律的分子反馈钟机制，解释生物体如何与地球自转同频。",
-    "hook_en": "Decoded the built-in 24-hour molecular clock inside living cells that syncs our sleep and energy with Earth's spin."
+    "hook_en": "Decoded the built-in 24-hour molecular clock inside living cells that syncs our sleep and energy with Earth's spin.",
+    "themes": [
+      "life_brain"
+    ],
+    "lab_deck": null
   },
   {
     "id": "chemistry-2017",
     "cat": "chemistry",
     "year": 2017,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Jacques Dubochet, Joachim Frank, Richard Henderson",
     "zh": "怎样给细胞里的微小机器画像？",
     "en": "How can we map the tiny machines inside cells?",
     "hook_zh": "开发冷冻电镜技术，在原子级分辨率下定格溶液中的生物大分子真面目。",
-    "hook_en": "Flash-froze molecules in motion so electron microscopes could snap sharp 3D portraits of life's tiniest machines."
+    "hook_en": "Flash-froze molecules in motion so electron microscopes could snap sharp 3D portraits of life's tiniest machines.",
+    "themes": [
+      "molecules",
+      "life_brain"
+    ],
+    "lab_deck": null
   },
   {
     "id": "literature-2017",
@@ -635,28 +882,40 @@
     "zh": "石黑一雄：一个人为什么会把自己的人生讲错？",
     "en": "Kazuo Ishiguro: Why might someone misread their own life?",
     "hook_zh": "用克制却极具情感张力的小说，揭开人类在记忆与自我安慰之下隐藏的深渊。",
-    "hook_en": "Wrote quiet, unforgettable novels showing how people reshape memories to comfort themselves."
+    "hook_en": "Wrote quiet, unforgettable novels showing how people reshape memories to comfort themselves.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "peace-2017",
     "cat": "peace",
     "year": 2017,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "ICAN",
     "zh": "没有核武器的小国，怎样推动一份禁核条约？",
     "en": "How can states without nuclear weapons help create a ban?",
     "hook_zh": "国际废除核武器运动推动《禁止核武器条约》，将关注点转向核武器的灾难性人道后果。",
-    "hook_en": "Put the human cost of nuclear weapons front and center, rallying nations around a global ban treaty."
+    "hook_en": "Put the human cost of nuclear weapons front and center, rallying nations around a global ban treaty.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   },
   {
     "id": "economics-2017",
     "cat": "economics",
     "year": 2017,
-    "depth": "short",
+    "depth": "deep",
     "laureates": "Richard H. Thaler",
     "zh": "为什么同样的钱，换个名字就不同了？",
     "en": "Why can a label change the way we use money?",
     "hook_zh": "结合心理学揭示「心理账户」与温和助推，让经济学更贴近真实人性。",
-    "hook_en": "Blended psychology with economics to explain mental budgets and gentle 'nudges' that help people make better choices."
+    "hook_en": "Blended psychology with economics to explain mental budgets and gentle 'nudges' that help people make better choices.",
+    "themes": [
+      "society"
+    ],
+    "lab_deck": null
   }
 ]

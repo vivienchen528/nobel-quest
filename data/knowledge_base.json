@@ -2266,5 +2266,720 @@
       "civic_archive",
       "nonviolent_advocacy"
     ]
+  },
+  {
+    "id": "optical_tweezers",
+    "cat": "physics",
+    "mission_id": "physics-2018",
+    "decade_ids": [
+      "physics-2018"
+    ],
+    "aliases_zh": [
+      "光镊",
+      "激光光镊",
+      "光梯度力",
+      "牵引光束"
+    ],
+    "aliases_en": [
+      "optical tweezers",
+      "laser trap",
+      "gradient force",
+      "tractor beam"
+    ],
+    "term_zh": "激光光镊（用一束光轻轻夹住活细胞）",
+    "term_en": "Optical Tweezers (Holding Living Cells With Light)",
+    "plain_zh": "把一束红外激光通过高倍透镜极度聚焦后，透明微粒在焦点最亮处受到向内拉扯的光梯度力会超过向后推力，从而像科幻「牵引光束」一样凭空稳稳托住单个细胞、病毒甚至单根 DNA！",
+    "plain_en": "Tightly focusing a laser beam creates an inward 'gradient force' at the brightest spot stronger than forward light push—letting physicists levitate and gently steer a single living cell, virus, or DNA strand without ever touching it.",
+    "analogy_zh": "就像用吹风机朝上吹乒乓球：气流中心流速最快、气压最低，乒乓球反而被稳稳吸在气柱中央不会跑偏。",
+    "analogy_en": "Like floating a ping-pong ball inside an upward hair-dryer stream—pressure pulls the ball right back to the bright center whenever it drifts.",
+    "related_ids": [
+      "chirped_pulse",
+      "attosecond",
+      "cryo_em"
+    ]
+  },
+  {
+    "id": "chirped_pulse",
+    "cat": "physics",
+    "mission_id": "physics-2018",
+    "decade_ids": [
+      "physics-2018",
+      "physics-2023"
+    ],
+    "aliases_zh": [
+      "啁啾脉冲放大",
+      "CPA",
+      "飞秒激光",
+      "超快激光"
+    ],
+    "aliases_en": [
+      "chirped pulse amplification",
+      "CPA",
+      "femtosecond laser",
+      "ultrafast laser"
+    ],
+    "term_zh": "啁啾脉冲放大（CPA · 先拉长再压缩的超强激光秘籍）",
+    "term_en": "Chirped Pulse Amplification (CPA · Stretch, Boost, Compress)",
+    "plain_zh": "直接把超短激光猛放大能量会瞬间炸毁镜片。1985 年科学家想出三步绝招：先用光栅把短脉冲在时间上拉长变温和，再安全放大能量，最后一口气压缩回飞秒瞬间，让激光峰值功率暴涨百万倍！",
+    "plain_en": "Boosting a super-short laser directly shatters the amplifier glass. CPA solves it in three steps: stretch the pulse out in time so it's gentle, amplify its energy safely, then compress it back into a dazzling femtosecond flash!",
+    "analogy_zh": "就像搬运一万块砖过独木桥：一次堆成山会压塌桥，先排成长队分批过桥、到了对岸再瞬间垒成高塔就安全又威猛。",
+    "analogy_en": "Like crossing a wooden footbridge with a heavy crowd: spread everyone out into a long line to cross safely, then regroup all at once on the far side.",
+    "related_ids": [
+      "optical_tweezers",
+      "attosecond",
+      "quantum_tunneling"
+    ]
+  },
+  {
+    "id": "dendrite",
+    "cat": "chemistry",
+    "mission_id": "chemistry-2019",
+    "decade_ids": [
+      "chemistry-2019"
+    ],
+    "aliases_zh": [
+      "锂枝晶",
+      "金属针状结晶",
+      "电池短路"
+    ],
+    "aliases_en": [
+      "lithium dendrite",
+      "dendrite",
+      "battery short circuit"
+    ],
+    "term_zh": "锂枝晶（电池充电时要严防的针状金属刺）",
+    "term_en": "Lithium Dendrite (Microscopic Metal Needles Inside Batteries)",
+    "plain_zh": "在裸露的纯金属锂负极上反复充电时，锂原子容易扎堆长出像树枝一样尖锐的金属细针。一旦枝晶刺穿电池中间的隔膜碰到另一端，就会瞬间内部短路发热甚至起火。",
+    "plain_en": "During repeated charging on pure metallic lithium, lithium atoms pile up into razor-sharp branching needles. If a dendrite pierces the thin separator between electrodes, it triggers an instant short-circuit fire.",
+    "analogy_zh": "就像冬天屋檐下越长越尖的冰棱——如果不加引导，总有一天会扎破下面的遮雨棚。",
+    "analogy_en": "Like jagged icicles growing downward from a roof edge until one sharp spike pokes straight through the awning below.",
+    "related_ids": [
+      "lithium_battery",
+      "intercalation",
+      "mof"
+    ]
+  },
+  {
+    "id": "intercalation",
+    "cat": "chemistry",
+    "mission_id": "chemistry-2019",
+    "decade_ids": [
+      "chemistry-2019"
+    ],
+    "aliases_zh": [
+      "离子嵌入",
+      "插层反应",
+      "层状电极"
+    ],
+    "aliases_en": [
+      "intercalation",
+      "ion intercalation",
+      "layered electrode"
+    ],
+    "term_zh": "离子嵌入（让锂离子像住旅馆一样轻进轻出）",
+    "term_en": "Ion Intercalation (Sliding Ions Into Layered Crystal Hotels)",
+    "plain_zh": "在石墨和钴酸锂这类层状晶体里，原子排成一层层规整的地板。充放电时，锂离子只是悄悄滑进或滑出层间空隙，不拆毁主体大楼，所以手机电池能轻松循环上千次！",
+    "plain_en": "Layered crystals like graphite and lithium cobalt oxide have neat atomic shelves. During charging and discharging, Li⁺ ions slip gently in and out between layers without wrecking the building—letting batteries recharge thousands of times.",
+    "analogy_zh": "就像停车场里汽车每天进出车位，大楼钢筋水泥纹丝不动，所以用好几年照样结实。",
+    "analogy_en": "Like cars gliding in and out of a multi-story parking garage—the concrete structure stays intact year after year.",
+    "related_ids": [
+      "lithium_battery",
+      "dendrite",
+      "reticular_chemistry"
+    ]
+  },
+  {
+    "id": "cas9_pam",
+    "cat": "chemistry",
+    "mission_id": "chemistry-2020",
+    "decade_ids": [
+      "chemistry-2020"
+    ],
+    "aliases_zh": [
+      "PAM序列",
+      "PAM锚点",
+      "NGG序列",
+      "脱靶效应"
+    ],
+    "aliases_en": [
+      "PAM sequence",
+      "PAM motif",
+      "NGG anchor",
+      "guide RNA"
+    ],
+    "term_zh": "PAM 定位锚点（基因剪刀下刀前的安全路标）",
+    "term_en": "PAM Anchor Motif (The Signpost Cas9 Checks Before Cutting)",
+    "plain_zh": "Cas9 基因剪刀不会盲目乱剪 DNA：它在 DNA 长链上巡逻时，必须先摸到一个短短的 3 字母路标（常见为 NGG，叫 PAM），才会停下来解开双链核对 20 字母向导 RNA 是否严丝合缝！",
+    "plain_en": "Cas9 doesn't slice DNA blindly: it scans along the strand until it hits a tiny 3-letter road sign (usually NGG, the PAM motif), then unzips the helix to check whether its 20-letter guide RNA matches letter for letter.",
+    "analogy_zh": "就像快递员进小区先找 3 位数的楼栋号（PAM），找到楼再核对门牌号与姓名（20 字母向导 RNA）才签收。",
+    "analogy_en": "Like a delivery robot spotting the right building number (PAM) first before checking the exact 20-digit apartment code to unlock the door.",
+    "related_ids": [
+      "crispr",
+      "microrna",
+      "mrna"
+    ]
+  },
+  {
+    "id": "gravitational_chirp",
+    "cat": "physics",
+    "mission_id": "physics-2017",
+    "decade_ids": [
+      "physics-2017",
+      "physics-2020"
+    ],
+    "aliases_zh": [
+      "啁啾信号",
+      "引力波啁啾",
+      "双黑洞并合波形"
+    ],
+    "aliases_en": [
+      "gravitational chirp",
+      "chirp signal",
+      "black hole merger waveform"
+    ],
+    "term_zh": "引力波「啁啾」信号（双黑洞并合前越来越尖的时空鸟鸣）",
+    "term_en": "Gravitational-Wave Chirp (Spacetime's Rising Merger Whistle)",
+    "plain_zh": "两颗黑洞互相越转越近、越转越快直到合二为一的最后 0.2 秒里，它们搅动时空发出的引力波频率和振幅同时飙升，转换成声波就像一声短促上扬的「啁——！」鸟鸣。",
+    "plain_en": "In the final 0.2 seconds before two orbiting black holes spiral together and merge, their spacetime ripples climb rapidly in pitch and strength—sounding like an upward bird 'chirp' when played as audio!",
+    "analogy_zh": "就像一枚硬币掉在平滑桌面上打转停下前，转速越来越快、嗡嗡声调越来越高，最后「啪」一声归于平静。",
+    "analogy_en": "Like a spinning coin settling on a tabletop—its buzz rises faster and higher in pitch until the final instant it drops flat.",
+    "related_ids": [
+      "gravitational_wave",
+      "interferometer",
+      "black_hole"
+    ]
+  },
+  {
+    "id": "trpv1_capsaicin",
+    "cat": "medicine",
+    "mission_id": "medicine-2021",
+    "decade_ids": [
+      "medicine-2021"
+    ],
+    "aliases_zh": [
+      "TRPV1",
+      "辣椒素受体",
+      "热痛通道"
+    ],
+    "aliases_en": [
+      "TRPV1",
+      "capsaicin receptor",
+      "heat ion channel"
+    ],
+    "term_zh": "TRPV1 热痛离子通道（被辣椒「骗开」的 43℃ 警报门）",
+    "term_en": "TRPV1 Ion Channel (The 43°C Heat Alarm Tricked by Chili)",
+    "plain_zh": "TRPV1 是装在痛觉神经膜上的微型蛋白门，本来只在超过 43℃ 烫伤温度时才打开让带电离子涌入报警；可辣椒里的辣椒素分子恰好能卡进锁孔直接拧开它，让大脑误以为「嘴里着火了」！",
+    "plain_en": "TRPV1 is a tiny protein gate on sensory nerves meant to spring open above painful heat (~43°C). Chili pepper capsaicin fits its lock like a skeleton key, opening the gate at room temperature so your brain screams 'HOT!'",
+    "analogy_zh": "就像火警拉手——本来遇到真火才响，但辣椒素调皮地直接伸手拉响了同一个警铃。",
+    "analogy_en": "Like a fire alarm meant for real flames—capsaicin simply walks up and pulls the exact same alarm handle.",
+    "related_ids": [
+      "piezo_mechanosensor",
+      "touch_receptor",
+      "ion_channel"
+    ]
+  },
+  {
+    "id": "piezo_mechanosensor",
+    "cat": "medicine",
+    "mission_id": "medicine-2021",
+    "decade_ids": [
+      "medicine-2021"
+    ],
+    "aliases_zh": [
+      "PIEZO通道",
+      "PIEZO2",
+      "机械力门",
+      "本体感觉"
+    ],
+    "aliases_en": [
+      "PIEZO channel",
+      "PIEZO2",
+      "mechanosensor",
+      "proprioception"
+    ],
+    "term_zh": "PIEZO 机械触觉通道（把指尖轻压变成电信号的纳米弹簧伞）",
+    "term_en": "PIEZO Mechanical Channel (Nanoscale Pressure Gates for Touch)",
+    "plain_zh": "PIEZO1 与 PIEZO2 像三片弯曲的纳米螺旋桨叶片嵌在细胞膜里：一旦皮肤被轻按、拉伸或风吹动，细胞膜绷平就会把叶片撑开，瞬间打开中央离子孔发出触觉和肢体位置电信号！",
+    "plain_en": "Shaped like a curved three-blade nanoscale propeller in the cell membrane, PIEZO1 and PIEZO2 flatten out when skin is pressed or stretched—snapping open their central pore to turn physical touch into instant nerve spikes.",
+    "analogy_zh": "就像一顶倒扣的弹性碗，只要手指轻轻往平处一压，碗底的小阀门就会「咔」地弹开。",
+    "analogy_en": "Like a flexible silicone dome lid—press gently on the membrane around it and its center valve pops right open.",
+    "related_ids": [
+      "trpv1_capsaicin",
+      "touch_receptor",
+      "ion_channel"
+    ]
+  },
+  {
+    "id": "hypoxia_hif",
+    "cat": "medicine",
+    "decade_ids": [
+      "medicine-2019",
+      "medicine-2022"
+    ],
+    "aliases_zh": [
+      "HIF",
+      "HIF-1α",
+      "低氧感应",
+      "VHL蛋白",
+      "高原适应"
+    ],
+    "aliases_en": [
+      "HIF",
+      "HIF-1 alpha",
+      "oxygen sensing",
+      "hypoxia",
+      "VHL"
+    ],
+    "term_zh": "HIF 细胞低氧感应开关（随时待命的缺氧急救指挥官）",
+    "term_en": "HIF Oxygen Sensor (The Cell's Always-Ready Low-Oxygen Switch)",
+    "plain_zh": "细胞无时无刻不在制造 HIF-1α 蛋白：氧气充足时它立刻被氧气贴上标签并销毁；一旦上高原或剧烈运动氧气不足，HIF 逃过销毁并迅速冲进细胞核，开启造红细胞、生新血管等数百个抗缺氧基因！",
+    "plain_en": "Cells constantly make HIF-1α protein, only to tag and shred it whenever oxygen is plentiful. The moment oxygen drops, HIF escapes destruction, enters the nucleus, and switches on hundreds of survival genes.",
+    "analogy_zh": "就像消防站的「断电即响警报灯」：平时靠持续供电按住开关，一旦停电（缺氧）根本不用等人按按钮，0.1 秒立刻亮起。",
+    "analogy_en": "Like an emergency hallway light held off by wall power—the instant power (oxygen) cuts out, it snaps on with zero delay.",
+    "related_ids": [
+      "ancient_dna",
+      "neanderthal_genome",
+      "circadian_clock"
+    ]
+  },
+  {
+    "id": "hepatitis_c_hunt",
+    "cat": "medicine",
+    "decade_ids": [
+      "medicine-2020"
+    ],
+    "aliases_zh": [
+      "丙肝病毒",
+      "HCV",
+      "分子克隆捉毒"
+    ],
+    "aliases_en": [
+      "Hepatitis C virus",
+      "HCV",
+      "molecular virus hunting"
+    ],
+    "term_zh": "分子克隆「捉毒」法（不养活病毒也能揪出隐形元凶）",
+    "term_en": "Molecular Virus Hunting (Catching Hepatitis C Without Growing It)",
+    "plain_zh": "当丙肝病毒在实验室培养皿里怎么都养不活时，2020 医学奖团队把感染样本里海量基因碎片放进细菌表达，再用病人血液里的抗体当「钓钩」大海捞针，硬生生钓出了隐藏十几年的真凶！",
+    "plain_en": "When Hepatitis C refused to grow in lab dishes, 2020 Medicine laureates cloned millions of genetic snippets into bacteria and fished with patient antibodies—snagging the invisible virus's blueprint straight from the haystack.",
+    "analogy_zh": "就像没拍到嫌疑人正脸，于是把现场所有碎纸片贴满墙，让认得笔迹的证人一眼指认出真正那一张。",
+    "analogy_en": "When you can't photograph an unseen suspect, lay out every shredded note found at the scene and let an antibody recognize its exact handwriting.",
+    "related_ids": [
+      "mrna",
+      "immune_tolerance",
+      "ancient_dna"
+    ]
+  },
+  {
+    "id": "neanderthal_genome",
+    "cat": "medicine",
+    "decade_ids": [
+      "medicine-2022"
+    ],
+    "aliases_zh": [
+      "尼安德特人基因组",
+      "丹尼索瓦人",
+      "古人类基因混血"
+    ],
+    "aliases_en": [
+      "Neanderthal genome",
+      "Denisovan",
+      "archaic human DNA"
+    ],
+    "term_zh": "尼安德特人与丹尼索瓦古基因组（藏在现代人 DNA 里的远古亲戚）",
+    "term_en": "Neanderthal & Denisovan Genomes (Extinct Cousins in Modern DNA)",
+    "plain_zh": "通过破译几万年前洞穴化石里的残缺古 DNA，2022 医学奖揭示现代智人走出非洲后曾与尼安德特人、丹尼索瓦人相遇并繁衍，今天多数现代人基因组中仍留有 1%–4% 源自他们的实用遗传片段！",
+    "plain_en": "By decoding tiny DNA shards from 40,000-year-old cave fossils, 2022 Medicine laureate Svante Pääbo proved early modern humans interbred with Neanderthals and Denisovans—leaving 1–4% of their DNA inside most living people today.",
+    "analogy_zh": "就像翻开家族老相册，意外发现四万年前两位失联已久的远房表亲，居然把「抗高原缺氧外套」借给了我们的祖先并传到了今天。",
+    "analogy_en": "Like discovering in a dusty family scrapbook that two long-lost cousins lent your ancestors a high-altitude parka that your cells still wear today.",
+    "related_ids": [
+      "ancient_dna",
+      "hypoxia_hif",
+      "crispr"
+    ]
+  },
+  {
+    "id": "organocatalysis",
+    "cat": "chemistry",
+    "decade_ids": [
+      "chemistry-2021",
+      "chemistry-2026"
+    ],
+    "aliases_zh": [
+      "有机催化",
+      "不对称有机催化",
+      "脯氨酸催化"
+    ],
+    "aliases_en": [
+      "organocatalysis",
+      "asymmetric organocatalysis",
+      "proline catalyst"
+    ],
+    "term_zh": "不对称有机催化（用便宜无毒小分子精准造「单手药」）",
+    "term_en": "Asymmetric Organocatalysis (Green Small-Molecule Handedness)",
+    "plain_zh": "2000 年化学家发现，不用昂贵有毒的重金属也不用庞大的生物酶，只要一颗结构简单、绿色环保的有机小分子（如天然氨基酸脯氨酸），就能高效精准地只造出左手或右手药物分子！",
+    "plain_en": "In 2000, chemists discovered that simple, cheap, non-toxic organic molecules (like the amino acid proline) can steer chemical reactions to build exclusively left- or right-handed medicines—no heavy metals required.",
+    "analogy_zh": "就像以前拧一颗精密螺丝必须搬来一台昂贵大型机器，后来发现一把小巧轻便的专用微型扳手就能又快又干净地搞定。",
+    "analogy_en": "Replacing a giant expensive factory crane with a clean, pocket-sized wrench that tightens only left-threaded bolts cleanly every time.",
+    "related_ids": [
+      "chirality",
+      "autocatalysis",
+      "click_chemistry"
+    ]
+  },
+  {
+    "id": "spin_glass",
+    "cat": "physics",
+    "decade_ids": [
+      "physics-2021",
+      "physics-2024"
+    ],
+    "aliases_zh": [
+      "自旋玻璃",
+      "受挫系统",
+      "复杂系统",
+      "帕里西"
+    ],
+    "aliases_en": [
+      "spin glass",
+      "frustrated system",
+      "complex systems",
+      "Parisi"
+    ],
+    "term_zh": "自旋玻璃（彼此「拧巴」却暗藏秩序的复杂系统密码）",
+    "term_en": "Spin Glass (Hidden Order Inside Frustrated Complex Systems)",
+    "plain_zh": "把少量铁原子随机混进铜里，每个铁原子的小磁针既想和某个邻居同向、又想和另一个邻居反向，陷入左右为难的「受挫」状态。帕里西破解了它深层的层级数学结构，竟意外照亮了神经网络与群体行为！",
+    "plain_en": "In a copper-iron alloy called a spin glass, atomic magnets face competing neighbor rules they can't all satisfy at once ('frustration'). Giorgio Parisi cracked the hidden mathematical tree of stable states—unlocking tools used in AI and biology too.",
+    "analogy_zh": "就像给 100 位关系复杂的同学排座位：A 想挨着 B、B 想挨着 C，但 A 和 C 不想坐一起——帕里西算出了所有最和谐排法之间的隐藏规律。",
+    "analogy_en": "Like designing a seating chart where Alice wants to sit near Ben, Ben near Chloe, yet Alice and Chloe clash—Parisi mapped the hidden geometry of all best-possible compromises.",
+    "related_ids": [
+      "neural_network",
+      "radiative_forcing",
+      "entanglement"
+    ]
+  },
+  {
+    "id": "radiative_forcing",
+    "cat": "physics",
+    "decade_ids": [
+      "physics-2021",
+      "economics-2018"
+    ],
+    "aliases_zh": [
+      "辐射强迫",
+      "气候指纹",
+      "温室效应模型"
+    ],
+    "aliases_en": [
+      "radiative forcing",
+      "climate fingerprint",
+      "greenhouse model"
+    ],
+    "term_zh": "辐射强迫与气候指纹（区分天气噪音与全球变暖的物理标尺）",
+    "term_en": "Radiative Forcing & Climate Fingerprint (Physics of Earth's Energy Budget)",
+    "plain_zh": "地球就像一栋有进出账的能量小屋：太阳照进来的热量与地球向太空散出的红外热一旦因温室气体增多而失衡（正辐射强迫），地表就必然持续升温，而高空平流层反向变冷正是二氧化碳留下的独特物理指纹。",
+    "plain_en": "Earth stays steady when incoming sunlight balances outgoing infrared heat. Added greenhouse gases trap outgoing heat (positive radiative forcing), warming Earth's surface while cooling the upper stratosphere—a unique physical fingerprint separating human impact from solar cycles.",
+    "analogy_zh": "就像往储蓄罐里每天多投 1 枚硬币：虽然你每天花钱有多有少（天气波动），但年底打开罐子总金额必然稳步上涨（气候趋势）。",
+    "analogy_en": "Like tossing one extra coin into a piggy bank every week: daily spending bounces up and down (weather), yet the long-term balance climbs unmistakably (climate).",
+    "related_ids": [
+      "spin_glass",
+      "carbon_pricing",
+      "mof"
+    ]
+  },
+  {
+    "id": "gene_silencing",
+    "cat": "medicine",
+    "decade_ids": [
+      "medicine-2024",
+      "medicine-2017"
+    ],
+    "aliases_zh": [
+      "基因静默",
+      "转录后调控",
+      "蛋白产量调音"
+    ],
+    "aliases_en": [
+      "gene silencing",
+      "post-transcriptional regulation",
+      "gene dimmer"
+    ],
+    "term_zh": "转录后基因调控（给已发出的基因指令装上「音量旋钮」）",
+    "term_en": "Post-Transcriptional Gene Control (A Dimmer Switch After DNA Is Read)",
+    "plain_zh": "即便细胞已经把某段 DNA 抄写成了信使 RNA（mRNA）订单，微小 RNA（microRNA）仍能在最后关头贴上去调低或暂停蛋白质制造，让全身不同器官精准长出各具特色的本领。",
+    "plain_en": "Even after DNA is copied into an mRNA work order, tiny microRNAs can bind that message to turn protein production down or off—giving identical-DNA cells completely different identities.",
+    "analogy_zh": "就像厨房已经收到了菜单纸条，但主厨可以在上锅前随时微调「这份少放盐、那份先暂停出菜」。",
+    "analogy_en": "Like a chef receiving printed kitchen tickets and still adjusting the spice or pausing a dish before it ever hits the frying pan.",
+    "related_ids": [
+      "microrna",
+      "mrna",
+      "circadian_clock"
+    ]
+  },
+  {
+    "id": "vitrification",
+    "cat": "chemistry",
+    "decade_ids": [
+      "chemistry-2017"
+    ],
+    "aliases_zh": [
+      "玻璃态速冻",
+      "玻璃化冷冻",
+      "无冰晶速冻"
+    ],
+    "aliases_en": [
+      "vitrification",
+      "amorphous ice",
+      "flash freezing"
+    ],
+    "term_zh": "水的玻璃态速冻（把水瞬间冻成透明玻璃不长冰晶）",
+    "term_en": "Vitrification of Water (Freezing Water Into Smooth Glass)",
+    "plain_zh": "慢慢冻冰时水分子会排成锋利冰晶，既撑破脆弱生物分子又挡住电子显微镜视线；以每秒百万度极速把水滴投入液态乙烷，水分子原地瞬间定格成均匀透明的「玻璃态冰」，让冷冻电镜拍清单个原子！",
+    "plain_en": "Slow freezing lets water crystallize into sharp shards that shatter proteins and scatter electrons. Plunging a microscopic water film into liquid ethane freezes it so fast the molecules lock into smooth, transparent glass—enabling atomic Cryo-EM!",
+    "analogy_zh": "就像广场上奔跑的人群突然听见「123 木头人！」瞬间原地静止，谁都来不及排队成方阵。",
+    "analogy_en": "Like shouting 'FREEZE!' at a bustling playground—everyone locks in place mid-stride before anyone can line up into neat crystal rows.",
+    "related_ids": [
+      "cryo_em",
+      "protein_folding",
+      "optical_tweezers"
+    ]
+  },
+  {
+    "id": "phage_display",
+    "cat": "chemistry",
+    "decade_ids": [
+      "chemistry-2018"
+    ],
+    "aliases_zh": [
+      "噬菌体展示",
+      "抗体筛选",
+      "定向进化抗体"
+    ],
+    "aliases_en": [
+      "phage display",
+      "antibody screening",
+      "bacteriophage"
+    ],
+    "term_zh": "噬菌体展示（让小病毒把候选抗体挂在身上供科学家垂钓）",
+    "term_en": "Phage Display (Viruses Wearing Test Proteins on Their Coats)",
+    "plain_zh": "科学家把几十亿种不同蛋白或抗体的基因放进专吃细菌的微小病毒（噬菌体）里，让它们把对应的蛋白展示在自己外壳表面。用目标疾病分子像磁铁一样一吸，就能瞬间捞出结合最精准的那枚冠军抗体！",
+    "plain_en": "Scientists insert billions of protein genes into harmless bacteria-infecting viruses (phages) so each virus wears its matching protein right on its outer coat—letting chemists fish out the strongest therapeutic antibodies like using a molecular magnet.",
+    "analogy_zh": "就像给上亿件待测工具挂上自带说明书的钥匙扣，一吸住最好用的那把，顺手就拿到它的设计图纸。",
+    "analogy_en": "Like tagging a billion keys with their own blueprints—the instant one key fits your lock, you immediately hold the exact formula to copy it.",
+    "related_ids": [
+      "directed_evolution",
+      "protein_folding",
+      "checkpoint_brake"
+    ]
+  },
+  {
+    "id": "mental_accounting",
+    "cat": "economics",
+    "decade_ids": [
+      "economics-2017"
+    ],
+    "aliases_zh": [
+      "心理账户",
+      "助推",
+      "Nudge",
+      "行为经济学",
+      "禀赋效应"
+    ],
+    "aliases_en": [
+      "mental accounting",
+      "nudge",
+      "behavioral economics",
+      "endowment effect"
+    ],
+    "term_zh": "心理账户与助推（揭开大脑悄悄给钱贴标签的习惯）",
+    "term_en": "Mental Accounting & Nudge (How Real Brains Label Money and Choices)",
+    "plain_zh": "虽然每一元钱的购买力完全一样，人类大脑却会偷偷把钱分进「压岁钱」「零花钱」「买票预算」等隐形罐子，做出看似不理性的消费决定；而「助推」就是善用人类习惯、巧妙调整默认选项，温和帮人做更好决定。",
+    "plain_en": "Every dollar spends identically, yet our brains sort cash into invisible jars ('birthday money' vs. 'chore savings'), changing how easily we spend it. Ethical 'nudges' tweak defaults—like putting fruit at eye level—to help people follow their own goals.",
+    "analogy_zh": "就像把健康苹果放在课桌正前方、把游戏机收到抽屉深处——谁都没禁止你玩，但你顺手养成好习惯的概率翻了好几倍。",
+    "analogy_en": "Putting an apple at eye level on your desk while tucking candy in a high cabinet—nobody banned candy, yet choosing the healthier snack becomes effortless.",
+    "related_ids": [
+      "expectations",
+      "randomized_trial",
+      "winners_curse"
+    ]
+  },
+  {
+    "id": "carbon_pricing",
+    "cat": "economics",
+    "decade_ids": [
+      "economics-2018",
+      "physics-2021"
+    ],
+    "aliases_zh": [
+      "碳定价",
+      "碳税",
+      "外部性",
+      "DICE模型",
+      "内生增长"
+    ],
+    "aliases_en": [
+      "carbon pricing",
+      "carbon tax",
+      "externality",
+      "DICE model"
+    ],
+    "term_zh": "碳定价与外部性（把未来的气候账单算进今天的价格）",
+    "term_en": "Carbon Pricing & Externalities (Putting Future Climate Costs on Today's Tag)",
+    "plain_zh": "烧煤发电如果不用为排进大气的二氧化碳付钱，那笔气候损害账单就被悄悄转嫁给了全世界与下一代（经济学叫「负外部性」）。给碳排放标上清晰价格，就能直接激励工厂和科学家疯狂研发更便宜的清洁能源！",
+    "plain_en": "When emitting greenhouse gas is free, the hidden climate damage falls on everyone else and future generations (a negative externality). Putting a transparent price on carbon rewards companies and inventors for switching to clean energy faster.",
+    "analogy_zh": "就像公园野餐如果乱扔垃圾免罚、收垃圾要自掏腰包，草地很快变脏；一旦明确清扫责任，大家立刻爱上可重复使用的环保餐盒。",
+    "analogy_en": "If littering at a park is free while cleanups fall on tomorrow's visitors, trash piles up; pricing the cleanup upfront inspires reusable gear right away.",
+    "related_ids": [
+      "radiative_forcing",
+      "creative_destruction",
+      "institutions"
+    ]
+  },
+  {
+    "id": "auction_design",
+    "cat": "economics",
+    "decade_ids": [
+      "economics-2020"
+    ],
+    "aliases_zh": [
+      "组合拍卖",
+      "同步多轮拍卖",
+      "SMRA",
+      "频谱拍卖"
+    ],
+    "aliases_en": [
+      "auction design",
+      "SMRA",
+      "spectrum auction",
+      "multi-round auction"
+    ],
+    "term_zh": "同步多轮拍卖设计（用公开规则把无线电频谱分给最需要的人）",
+    "term_en": "Multi-Round Auction Design (Fairly Allocating Radio Spectrum)",
+    "plain_zh": "分配 4G/5G 通信频段这类彼此关联的复杂资源时，暗箱一口价极易引发「赢家诅咒」或凑不齐全国频段。同步多轮公开叫价让所有竞拍者边出价边看市场真实热度，显著提高效率与公平性。",
+    "plain_en": "When auctioning linked assets like nationwide 5G radio bands, secret single bids trigger wild overbidding or mismatched patches. Simultaneous multi-round open bidding lets bidders learn real market values and assemble clean packages.",
+    "analogy_zh": "就像选社团教室和排练时间：如果分几轮公开亮牌微调，比闭着眼睛一次写死纸条更容易让每个社团都凑齐最合适的时段。",
+    "analogy_en": "Like scheduling school clubs over a few open rounds instead of blind envelopes—every club sees overlaps early and lands a schedule that actually fits.",
+    "related_ids": [
+      "winners_curse",
+      "expectations",
+      "institutions"
+    ]
+  },
+  {
+    "id": "deposit_insurance",
+    "cat": "economics",
+    "decade_ids": [
+      "economics-2022"
+    ],
+    "aliases_zh": [
+      "存款保险",
+      "流动性",
+      "期限错配"
+    ],
+    "aliases_en": [
+      "deposit insurance",
+      "bank liquidity",
+      "maturity transformation"
+    ],
+    "term_zh": "存款保险（给银行储户吃下防挤兑「定心丸」）",
+    "term_en": "Deposit Insurance (The Safety Net That Stops Panic Bank Runs)",
+    "plain_zh": "因为银行把储户随时可取的活期存款借成了长期厂房和房贷，只要大家恐慌排队取现，好银行也会被挤垮。由国家建立的限额存款保险保障普通家庭存款安全，只要没人担心抢不到钱，挤兑就根本不会发生！",
+    "plain_en": "Because banks turn instant-access deposits into long-term loans, rumors alone can trigger ruinous panics. Government deposit insurance guarantees everyday families' savings up to a limit—removing the panic motive so healthy banks stay rock-solid.",
+    "analogy_zh": "就像电影院如果大喊「前排座位先到先得」大家就会挤伤，改成每人都有对号入座的保障票后，全场安安静静排队进场。",
+    "analogy_en": "Like assigned seats at a theater: once everyone knows their seat is guaranteed, nobody stamps through the doors in a panic.",
+    "related_ids": [
+      "bank_run",
+      "expectations",
+      "rule_commitment"
+    ]
+  },
+  {
+    "id": "polyphonic_voice",
+    "cat": "literature",
+    "decade_ids": [
+      "literature-2020",
+      "literature-2026"
+    ],
+    "aliases_zh": [
+      "抒情复调",
+      "多重声音",
+      "野鸢尾",
+      "格丽克"
+    ],
+    "aliases_en": [
+      "polyphonic voice",
+      "lyrical polyphony",
+      "The Wild Iris"
+    ],
+    "term_zh": "诗歌多重声音（让花朵、园丁与天空轮流对话）",
+    "term_en": "Lyrical Polyphony (Letting Multiple Voices Answer Each Other)",
+    "plain_zh": "露易丝·格丽克在代表诗集《野鸢尾》里打破单一「我」的独白，让刚破土的野花、照料花园的人类与沉默苍穹轮流开口，在彼此呼应与争辩中照见每个人共通的成长与告别。",
+    "plain_en": "Instead of a single solo speaker, Louise Glück lets blooming wildflowers, a gardener, and the sky take turns speaking across The Wild Iris—turning private emotions into a shared human chorus.",
+    "analogy_zh": "就像同一场雨，从雨滴、屋檐和忘带伞的路人三个视角分别写 3 句话，合在一起比单人吐槽动人得多。",
+    "analogy_en": "Like hearing the same summer storm described by a raindrop, a thirsty sunflower, and a kid dashing home without an umbrella.",
+    "related_ids": [
+      "brackets_silence",
+      "classical_dialogue",
+      "dramatic_pause"
+    ]
+  },
+  {
+    "id": "exile_memory",
+    "cat": "literature",
+    "decade_ids": [
+      "literature-2021",
+      "literature-2018"
+    ],
+    "aliases_zh": [
+      "离散记忆",
+      "迁徙文学",
+      "古尔纳"
+    ],
+    "aliases_en": [
+      "literature of displacement",
+      "exile memory",
+      "Gurnah"
+    ],
+    "term_zh": "迁徙与故土记忆（跨越海洋后如何重新讲述自己）",
+    "term_en": "Literature of Displacement (Carrying Home Across Oceans)",
+    "plain_zh": "古尔纳的小说聚焦离开故乡、在两种语言与文化夹缝中寻找归属的普通人，用克制温情的笔触展现：迁徙者不是新闻里的抽象标签，而是带着完整历史、尊严与幽默感的鲜活个体。",
+    "plain_en": "Abdulrazak Gurnah portrays people navigating between a remembered homeland and an unfamiliar new shore—showing refugees not as abstract headlines, but as whole human beings carrying rich histories and dignity.",
+    "analogy_zh": "就像搬去一座完全陌生的新城市，你行李箱里那把老家勺子和几句方言，悄悄连起了两个世界。",
+    "analogy_en": "Like moving to a brand-new town where one recipe card and a few childhood sayings quietly bridge two completely different worlds.",
+    "related_ids": [
+      "border_narrative",
+      "autobiographical_lens",
+      "historical_witness"
+    ]
+  },
+  {
+    "id": "survivor_agency",
+    "cat": "peace",
+    "decade_ids": [
+      "peace-2018",
+      "peace-2026"
+    ],
+    "aliases_zh": [
+      "幸存者尊严",
+      "医疗正义",
+      "一站式康复",
+      "潘齐医院"
+    ],
+    "aliases_en": [
+      "survivor dignity",
+      "holistic care",
+      "medical justice"
+    ],
+    "term_zh": "幸存者尊严与四维重建（医治身体更重建人生选择权）",
+    "term_en": "Survivor Dignity & Holistic Healing (Care Plus Justice)",
+    "plain_zh": "2018 和平奖展示了一个深刻理念：帮扶战乱创伤幸存者绝不止于同情或包扎伤口，而是结合外科医疗、心理支持、法律追责与职业技能培训，把羞耻还给施暴者，把自主人生还给幸存者。",
+    "plain_en": "The 2018 Peace Prize highlighted that true humanitarian support goes far beyond sympathy—combining surgery, counseling, legal aid, and livelihood skills so survivors reclaim full dignity and agency.",
+    "analogy_zh": "就像帮摔伤的朋友不只递一张创可贴，还陪他复健、修好坑洼路面，让他重新自信奔跑。",
+    "analogy_en": "Not just handing an injured teammate a bandage, but supporting full recovery and fixing the broken track so they can sprint again on their own terms.",
+    "related_ids": [
+      "witness_protection",
+      "international_tribunal",
+      "food_peace"
+    ]
   }
 ]

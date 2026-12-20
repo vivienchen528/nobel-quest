@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>__PAGE_TITLE__</title>
-<meta name="description" content="Nobel Quest — Open Youth Science Mystery Archive & Interactive Instrument Studio (2017–2026). Zero-blocking China & Global static architecture, 12 tactile Nobel labs (2026 + 2025), 18 Flagship Deep Reads, 30 annotated scientific SVG diagrams, 60-question decade atlas, 72-term Socratic science dictionary, and Youth Inquiry Postcard Studio." />
+<meta name="description" content="Nobel Quest — Open Youth Science Mystery Archive & Interactive Instrument Studio (2017–2026). Zero-blocking China & Global static architecture, 18 tactile Nobel labs (2026 + 2025 + 6 Iconic Classics), 60 full-depth Nobel dossiers, 60 annotated scientific SVG diagrams, Interest-First Curiosity Picker & Wishlist, 24 intuition sparks, 96-term Socratic dictionary, and Youth Inquiry Postcard Studio." />
 __FAVICON_TAGS__
 <style>
 __TOKENS_CSS__
@@ -35,7 +35,7 @@ __LAYOUT_CSS__
 
     <div class="top-actions">
       <button type="button" class="util-btn" id="btnOpenKB">
-        <span id="lblBtnKB">72词科学词典</span>
+        <span id="lblBtnKB">96词科学词典</span>
       </button>
       <button type="button" class="util-btn" id="btnLangToggle" aria-label="Switch language">EN</button>
     </div>
@@ -59,7 +59,7 @@ __LAYOUT_CSS__
   </div>
 
   <!-- ======================================================================
-       VIEW 1: EXPLORE (5-WORLD HERO + TACTILE BOSS LABS + 30s SPARKS + 60-Q ATLAS)
+       VIEW 1: EXPLORE (5-WORLD HERO + INTEREST DOCK + 18 LABS + 24 SPARKS + 60 FULL DOSSIERS)
        ====================================================================== -->
   <main class="page-view active" id="view-explore">
 
@@ -137,7 +137,10 @@ __LAYOUT_CSS__
       </div>
     </section>
 
-    <!-- ================= 2026 & 2025 TACTILE SCIENTIFIC INSTRUMENT LABS (12 LABS!) ================= -->
+    <!-- ================= CURIOSITY INTEREST DOCK (PICK WHAT EXCITES YOU FIRST!) ================= -->
+    <section class="interest-dock" id="interestDock" aria-label="Curiosity Theme Picker"></section>
+
+    <!-- ================= 2026 + 2025 + ICONIC CLASSICS TACTILE INSTRUMENTS (18 LABS!) ================= -->
     <section class="section-band" id="secLab">
       <div class="sec-header">
         <div>
@@ -146,7 +149,7 @@ __LAYOUT_CSS__
           <p class="sec-sub" id="labSecSub"></p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <span class="demo-badge" id="labSolvedCount">0 / 12</span>
+          <span class="demo-badge" id="labSolvedCount">0 / 18</span>
         </div>
       </div>
 
@@ -183,11 +186,11 @@ __LAYOUT_CSS__
         </div>
       </div>
 
-      <!-- POST-VICTORY FULL 2026 VERIFIED DOSSIER + PRINCIPLE SVG + STAGE 2 FRONTIER CHALLENGE -->
+      <!-- POST-VICTORY / STUDY-ALONGSIDE FULL VERIFIED DOSSIER + PRINCIPLE SVG + STAGE 2 FRONTIER CHALLENGE -->
       <div class="reveal-panel" id="labRevealPanel"></div>
     </section>
 
-    <!-- ================= 30-SECOND CURIOSITY SPARKS ================= -->
+    <!-- ================= 24 30-SECOND CURIOSITY SPARKS ================= -->
     <section class="section-band" id="secSparks">
       <div class="sec-header">
         <div>
@@ -198,9 +201,10 @@ __LAYOUT_CSS__
         <div class="filter-row" id="sparksModeRow" style="margin-bottom:0;"></div>
       </div>
       <div class="sparks-grid" id="sparksGrid"></div>
+      <div class="atlas-more-wrap" id="sparksMoreWrap"></div>
     </section>
 
-    <!-- ================= 60-QUESTION DECADE ATLAS (ALL 60 CLICKABLE!) ================= -->
+    <!-- ================= 60-QUESTION DECADE ATLAS (ALL 60 FULL DEPTH · ZERO STUBS!) ================= -->
     <section class="section-band" id="secAtlas">
       <div class="sec-header">
         <div>
@@ -208,8 +212,11 @@ __LAYOUT_CSS__
           <h2 class="sec-title" id="atlasTitle"></h2>
           <p class="sec-sub" id="atlasSub"></p>
         </div>
+        <div id="atlasHeaderActions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"></div>
       </div>
 
+      <div class="atlas-theme-bar" id="atlasThemeBar"></div>
+      <div class="atlas-year-bar" id="atlasYearBar"></div>
       <div class="filter-row" id="atlasFilters"></div>
       <div class="atlas-grid" id="atlasGrid"></div>
       <div class="atlas-more-wrap" id="atlasMoreWrap"></div>
@@ -468,10 +475,10 @@ __LAYOUT_CSS__
 <script>
 const DEFAULT_LANG = "__DEFAULT_LANG__";
 const ATLAS_60 = __ATLAS_60_JSON__;
-const KB_DATA = __KB_72_JSON__;
+const KB_DATA = __KB_96_JSON__;
 const NOBEL_2026 = __NOBEL_2026_JSON__;
 const NOBEL_2025 = __NOBEL_2025_JSON__;
-const DEEP_READS_18 = __DEEP_READS_18_JSON__;
+const DEEP_READS_48 = __DEEP_READS_48_JSON__;
 const SPARKS_TIMELESS = __SPARKS_TIMELESS_JSON__;
 const SPARKS_TEACHERS = __SPARKS_TEACHERS_JSON__;
 

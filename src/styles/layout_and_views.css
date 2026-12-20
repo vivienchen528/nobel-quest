@@ -795,7 +795,103 @@ body[data-layout="riso"] .hero-riso { display: flex; }
 }
 .spark-exp.show { display: block; }
 
-/* ================= 60-QUESTION DECADE ATLAS & 12 DEEP READS ================= */
+/* ================= CURIOSITY INTEREST DOCK (PICK WHAT EXCITES YOU FIRST) ================= */
+.interest-dock {
+  margin: 18px 0 6px;
+  padding: 16px 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-card);
+  background: var(--bg-elev);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.interest-dock-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.interest-dock-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.interest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-card);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.interest-pill:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+.interest-pill.active {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border-color: transparent;
+  font-weight: 600;
+}
+.interest-pill-count {
+  font-family: var(--label-font);
+  font-size: 10.5px;
+  opacity: 0.72;
+}
+.surprise-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.surprise-btn:hover {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
+/* ================= 60-QUESTION DECADE ATLAS & FULL DEPTH DOSSIERS ================= */
+.atlas-theme-bar, .atlas-year-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.year-pill {
+  border: 1px solid var(--border-hair);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--label-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.year-pill:hover { border-color: var(--border-strong); color: var(--ink); }
+.year-pill.active { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
 .filter-chip {
   border: 1px solid var(--border-card); background: var(--surface); color: var(--ink-soft);
@@ -826,10 +922,36 @@ body[data-layout="riso"] .hero-riso { display: flex; }
 }
 .atlas-item.clickable { cursor: pointer; }
 .atlas-item.clickable:hover { transform: translateY(-3px); border-color: var(--border-strong); }
-.atlas-item-meta { display: flex; justify-content: space-between; align-items: center; font-family: var(--label-font); font-size: 10.5px; color: var(--ink-dim); }
+.atlas-item-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--label-font); font-size: 10.5px; color: var(--ink-dim); }
+.atlas-meta-right { display: inline-flex; align-items: center; gap: 6px; }
 .depth-pill {
   padding: 2px 8px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 600;
   background: var(--accent-soft); color: var(--accent);
+}
+.depth-pill.is-lab {
+  background: var(--btn-bg); color: var(--btn-ink);
+}
+.star-btn {
+  border: 1px solid var(--border-hair);
+  background: var(--surface);
+  color: var(--ink-dim);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+.star-btn:hover { border-color: var(--border-strong); color: var(--accent); transform: scale(1.08); }
+.star-btn.starred {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .atlas-item h4 { font-family: var(--display-font); font-size: 15.5px; font-weight: 600; line-height: 1.42; }
 .atlas-item p { font-size: 13px; line-height: 1.65; color: var(--ink-soft); }

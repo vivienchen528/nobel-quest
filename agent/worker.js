@@ -1,6 +1,6 @@
 /**
- * Nobel Quest v4.0 — Deployable Cloudflare Worker for:
- *  1) 72-Term Curated Knowledge-Base & Constrained No-Spoiler RAG Agent
+ * Nobel Quest v5.0 — Deployable Cloudflare Worker for:
+ *  1) 96-Term Curated Knowledge-Base & Constrained No-Spoiler RAG Agent
  *  2) Zero-PII Youth Inquiry Clinic Pipe -> Feishu/WeChat Bitable Webhook + Dedicated Email
  *
  * Endpoints:
@@ -217,7 +217,7 @@ export default {
       return jsonResponse({
         ok: true,
         service: "nobel-quest-kb-agent",
-        version: "4.0",
+        version: "5.0",
         glossaryEntries: knowledgeBase.length,
         decadePuzzles: decadeAtlas.length,
         ragEnabled: Boolean(env && env.GEMINI_API_KEY),

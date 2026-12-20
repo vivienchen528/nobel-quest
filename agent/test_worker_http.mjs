@@ -7,10 +7,10 @@ import worker from "./worker_bundle.mjs";
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.ok, true);
-  assert.equal(body.version, "4.0");
-  assert.equal(body.glossaryEntries, 72);
+  assert.equal(body.version, "5.0");
+  assert.equal(body.glossaryEntries, 96);
   assert.equal(body.decadePuzzles, 60);
-  console.log("[PASS] GET /api/health -> 200 OK (v4.0, 72 terms, 60 puzzles)");
+  console.log("[PASS] GET /api/health -> 200 OK (v5.0, 96 terms, 60 puzzles)");
 }
 
 // 2. OPTIONS CORS preflight

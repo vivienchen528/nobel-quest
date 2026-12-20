@@ -1,10 +1,10 @@
 /* ============================================================================
-   NOBEL QUEST v4.0 — DUAL-YEAR INTERACTIVE APPLICATION CORE
+   NOBEL QUEST v5.0 — FREE-CHOICE DECADE DISCOVERY APPLICATION CORE
    Flagship Cosmic Horizon Default · 5 Orthogonal Worlds · 6 Field Skins
-   12 Tactile Scientific Instruments (2026 + 2025) + Stage 2 Frontier Challenges
-   18 Flagship Deep Reads · 30 Annotated SVG Principle Plates · 60 Clickable Atlas Entries
-   Youth Inquiry Postcard PNG Studio + Dual Feishu Bitable / Email Pipeline
-   Open Scientific Errata Channel · 72-Term Socratic KB Companion
+   18 Tactile Scientific Instruments (2026 [6] + 2025 [6] + Iconic Classics [6])
+   60 / 60 Full-Depth Nobel Dossiers · 60 Annotated Bilingual SVG Plates
+   Interest-First Curiosity Picker + Year Filter + Local Wishlist + Surprise-Me
+   24 Intuition Sparks · Youth Inquiry Postcard PNG Studio · 96-Term KB Companion
    ============================================================================ */
 
 const STORAGE_KEY = "nq_v35_state";
@@ -12,6 +12,16 @@ const PROPOSAL_KEY = "nq:proposal:v1";
 
 const CAT_ORDER = ["physics", "medicine", "chemistry", "literature", "peace", "economics"];
 const ROMAN_NUMS = ["I", "II", "III", "IV", "V", "VI"];
+const ATLAS_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017];
+
+const INTEREST_THEMES = [
+  { id: "cosmos",     glyph: "✦", zh: "宇宙与时空",     en: "Cosmos & Spacetime" },
+  { id: "quantum",    glyph: "◎", zh: "量子与超强激光", en: "Quantum & Lasers" },
+  { id: "ai_tech",    glyph: "◈", zh: "AI、芯片与电池", en: "AI, Chips & Batteries" },
+  { id: "life_brain", glyph: "❖", zh: "大脑、基因与人体", en: "Brain, DNA & Body" },
+  { id: "molecules",  glyph: "⬡", zh: "神奇材料与分子", en: "Smart Molecules" },
+  { id: "society",    glyph: "△", zh: "人类、规则与博弈", en: "Society, Stories & Games" }
+];
 
 const NOBEL_CAT_SLUGS = {
   physics: "physics",
@@ -49,61 +59,74 @@ const I18N = {
     navExplore: "探索迷雾",
     navPassport: "我的档案",
     navScholars: "学者与共建",
-    btnKB: "72词科学词典",
+    btnKB: "96词科学词典",
     langToggle: "EN",
     vaultBtn: (n) => `破案解锁皮肤 · ${n}/6`,
     previewBanner: (name, sec) => `正在试穿限定皮肤「${name}」（剩余 ${sec} 秒自动返回）`,
     exitPreview: "立刻返回",
 
-    airyEyebrow: "2026 + 2025 十二大诺奖科学迷雾 · 动手仪器实验台",
-    airyH1: "先亲手推演，再揭晓<br/>诺贝尔奖的真相",
-    airySub: "这里不背标准答案。12 台涵盖 2026 与 2025 全部诺奖的动手科学仪器——从南极中微子到 2025 物理超导量子穿墙，拖滑块、调仪器、破译后再看完整诺奖档案与原理图解。",
+    airyEyebrow: "2017–2026 十年全量深度档案馆 · 18 台动手科学仪器",
+    airyH1: "先挑最吸引你的谜题，<br/>亲手验证诺贝尔奖真相",
+    airySub: "这里不按枯燥课本排队：18 台涵盖 2026、2025 与经典传奇诺奖的动手仪器 + 60 届全量深度图文档案，先按兴趣自由选、收藏想看清单，再动手调参揭秘！",
     airyCta: "进入当前实验台",
-    airyAltCta: "浏览十年 60 题图谱",
+    airyAltCta: "按兴趣选 60 届谜题",
 
-    botEyebrow: "山林静读 · 十二界科学迷雾",
-    botH1: "在 AI 秒出答案的时代，留一点时间亲手追问",
-    botSub: "轻触任一方青石碑，听见一道真实科学家苦思数十年的问题；慢下来，在 2026 与 2025 仪器实验台上把因果亲手看清。",
+    botEyebrow: "山林静读 · 十年 60 届全深度科学谜题",
+    botH1: "在 AI 秒出答案的时代，留一点时间挑一道真正着迷的问题",
+    botSub: "轻触任一方青石碑，或在下方按宇宙、量子、大脑、电池等兴趣自由挑选；慢下来，在 18 台科学仪器上把因果亲手看清。",
     botCta: "走近这座实验台",
 
-    acadEyebrow: "牛津手稿室 · 2026 & 2025 卷宗目录",
-    acadH1: "未拆封的科学手稿与实证仪器",
-    acadSub: "点击左侧卷宗目录，在暖光书案上检阅迷雾线索，然后走入实验台亲手操作仪器破译。",
+    acadEyebrow: "牛津手稿室 · 60 届完整卷宗与 18 台仪器",
+    acadH1: "十年未拆封的科学手稿与实证仪器",
+    acadSub: "点击左侧卷宗目录，或按兴趣主题自由浏览过去十年全部 60 届诺贝尔奖，走进实验台亲手操作仪器验证。",
     acadCta: "拆封进入实验台",
 
-    cosEyebrow: "光学观测室 · 六重天球星盘 · 12 台动手仪器",
-    cosH1: "拨动星盘，锁定你的<br/><strong>下一道科学迷雾</strong>",
-    cosSub: "六大学科化作六颗轨道星标。下方已完整开放 2026 迷雾关（6 台）与 2025 热门科学仪器（6 台，含超导量子穿墙），拖滑块、发脉冲，亲手验证诺奖巧思。",
+    cosEyebrow: "光学观测室 · 18 台动手仪器 · 60 届全深度图谱",
+    cosH1: "拨动星盘，挑一道最让你<br/><strong>心痒的科学迷雾</strong>",
+    cosSub: "不用按顺序排队——6 大兴趣主题任你先挑，18 台交互实验仪器（含 2026、2025 超导穿墙、LIGO 引力波、激光光镊、量子纠缠、锂电池与 CRISPR）+ 60 届全图文原理解析全部开放！",
     cosCta: "启动观测实验台",
     cos2025Cta: "直达 2025 诺奖物理：超导穿墙",
-    cosAltCta: "探索十年 60 题",
+    cosAltCta: "按兴趣自由选 60 届",
 
-    risoBadge: "豆油墨孔版特辑 · 2026 + 2025 双年仪器卷",
+    risoBadge: "豆油墨孔版特辑 · 18 台科学仪器 + 60 届全深度卷",
     risoH1: "别让标准答案偷走你的<mark>破案瞬间</mark>",
-    risoSub: "把高冷的诺贝尔奖拆成 12 台亲手操盘的科学仪器：从南极冰下 2,450 米到 2025 物理超导芯片，先试错，再惊叹。",
+    risoSub: "把十年 60 届诺贝尔奖全部做成高密度动手仪器与图文档案：从黑洞引力波、激光光镊、辣椒热痛到 2025 超导穿墙，挑你最感兴趣的先玩！",
     risoCta: "立刻动手破案",
+
+    // Curiosity Interest Dock
+    interestEyebrow: "先选选看你最感兴趣的主题 · 60 届诺奖零空卡全开放",
+    interestHint: "点任意兴趣标签直达精选谜题与仪器；每张卡片右上角点 ☆ 就能加入你的「想看清单」",
+    interestAll: "全部 60 届",
+    interestWishlist: (n) => `★ 我的想看清单 (${n})`,
+    interestSurprise: "随机帮我挑一个",
+    interestOpenClassic: "直达经典仪器 (6)",
 
     statusSealed: "迷雾封印",
     statusSolved: "已破译",
     status2025Open: "2025 实证开放",
+    statusClassicOpen: "经典仪器开放",
 
-    // Tactile Instrument Boss Lab
-    labEyebrow: "12 台动手科学仪器 · 2026 迷雾关 (6) + 2025 热门实证 (6)",
-    labSecTitle: "拖动仪器、直击画布，亲手复现 2026 与 2025 诺奖破局瞬间",
-    labSecSub: "不是枯燥的选择题——在 2026 与 2025 两届诺奖间一键切换：调南极深冰、把超导芯片冻到 0.02 K 触发量子穿墙、定制 MOF 分子旅馆、指挥 FOXP3 免疫维和部队！",
-    labYear2026: "2026 迷雾实验关",
-    labYear2025: "2025 热门科学仪器",
+    // Tactile Instrument Boss Lab (18 Labs across 3 Decks!)
+    labEyebrow: "18 台动手科学仪器 · 2026 (6) + 2025 (6) + 经典传奇 (6)",
+    labSecTitle: "拖滑块、发脉冲、做实验：18 台可亲手操作的诺奖级科学仪器",
+    labSecSub: "三套实验盘一键切换：2026 迷雾探案（6 台）、2025 热门实证（6 台，含超导量子穿墙）、经典传奇实验室（LIGO 引力波、激光光镊、量子纠缠、锂电池、CRISPR 基因剪刀、辣椒与触觉离子门）！",
+    labYear2026: "2026 迷雾关",
+    labYear2025: "2025 热门仪器",
+    labYearClassic: "经典传奇仪器",
     labYear2026Tag: "破案解锁皮肤",
-    labYear2025Tag: "含物理超导穿墙",
-    labPeek2025Show: "边看 2025 原理与档案边做实验",
-    labPeek2025Hide: "收起 2025 原理档案（专注实验）",
+    labYear2025Tag: "超导穿墙 / MOF",
+    labYearClassicTag: "引力波 / 光镊 / 锂电 / CRISPR",
+    labPeek2025Show: "边看原理与档案边做实验",
+    labPeek2025Hide: "收起原理档案（专注实验）",
     labRun: "验证实验结论",
     labHint: "给我一条不剧透线索",
     labReset: "重置仪器",
-    labIdleMsg: "动手拖动滑块、调整仪器或点击左侧画布；准备就绪后点击「验证实验结论」。遇到不懂的词随时点右上角打开 72 词词典。",
-    labIdleMsg2025: "正在体验 2025 真实诺奖仪器！动手调参复现突破即可点亮徽章；如果想边读原理边做实验，也可直接点上方「边看 2025 原理与档案边做实验」。",
+    labIdleMsg: "动手拖动滑块、调整仪器或点击左侧画布；准备就绪后点击「验证实验结论」。遇到不懂的词随时点右上角打开 96 词科学词典。",
+    labIdleMsg2025: "正在体验 2025 真实诺奖仪器！动手调参复现突破即可点亮徽章；如果想边读原理边做实验，可直接点上方「边看原理与档案边做实验」。",
+    labIdleMsgClassic: "正在操作经典传奇诺奖仪器！亲手调出当年震惊世界的关键实验瞬间；随时可点上方「边看原理与档案边做实验」对照完整原理图解。",
     labSolvedBanner: "迷雾已散！你用真实科学家的思路亲手破译了这道 2026 诺贝尔奖谜题。",
     labSolvedBanner2025: "实验成功！你亲手复现了这道 2025 诺贝尔奖的核心科学机制——下方已完整展开官方核验档案、原理图解与进阶挑战。",
+    labSolvedBannerClassic: "经典复现成功！你亲手重演了这项改写科学史的诺奖实验——下方已完整展开深度原理档案、科学接力线与进阶追问。",
     labEquipSkin: (name) => `立刻换上限定皮肤「${name}」`,
     labDraftProposal: "基于这道谜题写一页纸研究提案",
     labOfficialPress: "查阅诺贝尔官网新闻稿",
@@ -116,56 +139,61 @@ const I18N = {
     labStage2Cta: "带着这个进阶难题去写提案",
     labSkinUnlockedNote: (name) => `已解锁限定皮肤「${name}」与科学见证藏品！`,
     lab2025SolvedToast: (name) => `太棒了！你亲手复现了 2025 诺贝尔${name}奖实验！`,
+    labClassicSolvedToast: (name) => `精彩！你亲手复现了经典诺奖实验「${name}」！`,
     errataLabel: "发现科学表述或数值可以更严谨？",
     errataBtn: "提交开放科学勘误 ↗",
 
-    // Sparks
-    sparksEyebrow: "30 秒直觉热身 · 零剧透",
+    // Sparks (24 Total: 18 Timeless + 6 of 2026)
+    sparksEyebrow: "24 道 30 秒直觉反转题 · 零剧透",
     sparksTitle: "三道选项里，哪一个会推翻你的第一直觉？",
-    sparksSub: "热身题全部精选自 2017–2024 经典诺奖发现，绝不剧透 2026 迷雾关；每破译一道 2026 实验关，还会解锁对应的 2026 直觉彩蛋卡。",
-    sparkModeTimeless: "经典直觉热身（6 题开放）",
-    sparkMode2026: (n) => `2026 破案彩蛋（已解锁 ${n}/6）`,
+    sparksSub: "18 道精选自 2017–2025 的反直觉科学热身题按主题任你挑，绝不剧透 2026 迷雾关；答完每题可直接跳转对应动手仪器或深度档案！",
+    sparkModeAll: "全部经典热身 (18)",
+    sparkThemeCosmos: "宇宙与量子 (6)",
+    sparkThemeLife: "生命与人体 (6)",
+    sparkThemeTech: "材料、AI 与博弈 (6)",
+    sparkMode2026: (n) => `2026 破案彩蛋 (${n}/6)`,
     sparkCorrect: "直觉精准！",
     sparkWrong: "直觉翻车啦——这正是科学迷人的地方：",
-    sparkOpenDeep: "打开旗舰深读档案",
+    sparkOpenDeep: "打开深度图文档案",
+    sparkOpenLab: "直达对应动手实验台",
+    sparkShowAll: (rem) => `展开其余 ${rem} 道反直觉热身题`,
+    sparkCollapse: "收起为精选 6 题",
     sparkLockedTitle: "迷雾封印中",
     sparkLockedDesc: "先在上方互动实验台亲手破译对应学科的 2026 谜题，即可解锁这道 2026 直觉彩蛋！",
     sparkGoLab: "去破译这关",
 
-    // 60-Question Atlas (ALL 60 CLICKABLE!)
-    atlasEyebrow: "十年科学猜想图谱 · 2017–2026（全部 60 题可点开）",
-    atlasTitle: "60 道真问题 × 12 台动手仪器 × 18 篇旗舰深读 × 30 幅原理图解",
-    atlasSub: "按深度、学科或关键词检索过去十年全部 60 项诺贝尔奖。2026 与 2025 全部 12 项直达动手科学仪器，18 篇旗舰深读含完整图解与接力棒，其余 30 张十年卡也可点开向 72 词伴学助手深挖。",
-    filterAll: "全部 60 题",
-    filterLab: "动手仪器 (12)",
-    filterDeep: "旗舰深读 (18)",
-    filterShort: "快读档案 (30)",
+    // 60-Question Decade Atlas (60/60 FULL DEPTH · ZERO STUBS!)
+    atlasEyebrow: "十年诺奖自由选单 · 2017–2026（全部 60 届满血开放，零空卡）",
+    atlasTitle: "60 届全深度诺奖档案 × 18 台动手仪器 × 60 幅原创原理图解",
+    atlasSub: "孩子可以按兴趣主题、年份、学科或关键词随便挑——18 项直达动手科学仪器，其余 42 项全部升级为含「谜题 → 卡点 → 突破 → 科学接力 → 原理图解」的完整深度档案！点右上角 ☆ 还能建自己的想看清单。",
+    filterAll: "全部 60 届",
+    filterLab: "动手仪器 (18)",
+    filterDeep: "深度图文 (42)",
     catAll: "全学科",
-    searchPlaceholder: "搜关键词：2025、超导、黑洞、量子纠缠、MOF…",
+    yearAll: "全部年份",
+    searchPlaceholder: "搜你好奇的：黑洞、锂电池、光镊、辣椒、恐龙/古DNA、AI…",
     depthLab: "2026 仪器关",
     depthLab2025: "2025 仪器关",
-    depthDeep: "旗舰深读",
-    depthShort: "快读档案",
+    depthLabClassic: "经典仪器关",
+    depthDeep: "深度图文档案",
     atlasSealedNote: "2026 迷雾封印中——点此前往仪器实验台亲手破译，解锁得主与完整图解档案。",
     atlasPlay2025: "启动 2025 科学仪器 →",
-    atlasReadDeep: "展开深读与图解 →",
-    atlasReadQuick: "点开快读与深挖 →",
-    atlasShowAll: (rem) => `展开其余 ${rem} 道十年真问题`,
-    atlasCollapse: "收起为最新 2026 + 2025（12 题）",
-    atlasEmpty: "没有找到匹配的十年谜题，换个关键词或学科试试。",
+    atlasPlayClassic: "启动经典科学仪器 →",
+    atlasReadDeep: "展开完整档案与图解 →",
+    atlasShowAll: (rem) => `展开其余 ${rem} 届诺奖全量档案`,
+    atlasCollapse: "收起为最新 3 年（2026–2024 共 18 届）",
+    atlasEmpty: "没有找到匹配的谜题，试试切换主题、年份或清空搜索词。",
+    atlasWishlistEmpty: "你的「想看清单」还是空的！点任意卡片右上角的 ☆，先把感兴趣的几道诺奖存进来吧。",
     deepPuzzle: "01 · 身边谜题",
     deepBottleneck: "02 · 前人卡点",
     deepBreakthrough: "03 · 核心突破",
     deepRelay: "04 · 科学接力棒",
     deepLimits: "诚实的科学边界",
     deepOpenQ: "留给少年的追问",
-    deepRelatedKB: "关联 72 词科学词典（点击即查）",
+    deepRelatedKB: "关联 96 词科学词典（点击即查）",
     deepToProposal: "带着这道追问写一页纸提案",
     deepSource: "阅读 NobelPrize.org 官方原文",
-    quickBreakthrough: "核心突破摘要",
-    quickAskPrompt: "你可以顺着这届诺奖继续追问：这项发现当年最大的前人卡点是什么？如果改变其中一个条件会发生什么？",
-    quickAskKB: "向 72 词伴学助手深挖这届诺奖",
-    quickPopSource: "官方科普背景",
+    deepLaunchLab: "亲手操作这届诺奖科学仪器 →",
 
     // Passport, Proposal Studio & Postcard PNG / Feishu / Email
     passEyebrow: "匿名探索护照 · 零隐私采集",
@@ -173,10 +201,10 @@ const I18N = {
     passSub: "无需注册、不收真实姓名或手机号。写好你的真问题后，可一键生成微信可长按保存的 3:4 高清提问明信片，并匿名投递至飞书多维表格与专用学者诊所邮箱。",
     passIdKicker: "匿名探索编号",
     passCopySync: "复制跨设备同步码",
-    passStatSolved: "已破译 2026 / 2025 仪器",
+    passStatSolved: "已破译科学仪器",
     passStatSkins: "已解锁限定皮肤",
     passStatSparks: "已完成直觉热身",
-    passPrivacyNote: "严格遵守未成年人零隐私保护：提交前系统会自动扫描并脱敏任何误填的手机号或邮箱；同步码仅记录匿名编号与破译进度。",
+    passPrivacyNote: "严格遵守未成年人零隐私保护：提交前系统会自动扫描并脱敏任何误填的手机号或邮箱；同步码仅记录匿名编号、破译进度与想看收藏。",
     lblSyncImport: "从另一台设备恢复进度（粘贴 NQ2- 同步码）",
     syncPlaceholder: "粘贴 NQ2-... 同步码",
     btnImportSync: "恢复进度",
@@ -211,7 +239,6 @@ const I18N = {
     coachItems: ["具体现象", "已查线索", "真实卡点", "对照检验法", "边界意识"],
     submitNoteDefault: "支持双通道投递：接入 Cloudflare Worker 后自动直达飞书多维表格与专用接收邮箱；当前也可一键生成明信片 PNG 并在微信里长按保存或通过邮件发出。",
 
-    // Postcard Modal
     pcEyebrow: "3:4 高清收藏卡 · 微信内可直接长按保存",
     pcTitle: "你的「少年真问题明信片」已生成",
     pcTip: "手机/微信用户可直接长按下方图片保存或发给老师、家长与朋友；电脑端可点「下载 PNG 图片」。",
@@ -220,7 +247,6 @@ const I18N = {
     pcCopyText: "复制匿名文字版",
     pcPiiWarn: "隐私保护提示：系统自动检测到并抹除了文本中疑似手机号或邮箱的信息，确保匿名安全。",
 
-    // Scholars & UNESCO Hub
     schEyebrow: "学者共建 · 事实核验 · 国际公益透明度",
     schTitle: "写给大学教授、诺奖学者与国际公益伙伴",
     schSub: "诺贝尔探索坚持「零 AI 编造、零未成年人隐私采集、开源开放许可与开放同行勘误」。这里完整公开 2026 与 2025 双年 12 项核验总账、儿童保护原则与 15 分钟异步学者提问诊所机制。",
@@ -251,13 +277,12 @@ const I18N = {
     policyOpenTitle: "开放教育资源许可与 UNESCO 科学十年对齐",
     policyOpenEyebrow: "OPEN EDUCATIONAL RESOURCE · CC BY-NC-SA 4.0",
     policyOpenItems: [
-      "本站原创图文、30 幅科学原理矢量图、12 台双年仪器代码、4×45 分钟教案与 12 张翻转讨论卡遵循 CC BY-NC-SA 4.0 协议开放共享。",
+      "本站原创图文、60 幅科学原理矢量图、18 台诺奖交互仪器、4×45 分钟教案与 12 张翻转讨论卡遵循 CC BY-NC-SA 4.0 协议开放共享。",
       "所有诺贝尔奖官方名称与授奖词仅用于公益教育引用并完整标注 NobelPrize.org 一手出处；本站与诺贝尔基金会无官方隶属关系。",
       "零外部字体阻塞依赖，中国大陆微信内与海外校园均可秒开流畅运行，并公开欢迎学者提交科学勘误。",
       "课程设计对齐 UNESCO 国际可持续发展科学十年（IDSSD）倡导的开放科学素养、证据意识与跨学科探究精神。"
     ],
 
-    // Educators & Open Study Circles
     eduEyebrow: "自由共学圆桌 · 开放教师共建包",
     eduTitle: "自由共学与 4×45 分钟开箱即用课堂套件",
     eduSub: "没有监控、没有排名榜。为科学老师、社团指导者与自发共学的同学们准备了 4 节完整探究课教案、12 张翻转讨论卡与无排名自评量规。",
@@ -280,7 +305,6 @@ const I18N = {
     eduRubricTitle: "只看思考深度，不给孩子贴分数标签",
     rubricCols: ["探究维度", "起步观察", "具象聚焦", "因果推演", "边界与迁移"],
 
-    // Vault Modal
     vaultEyebrow: "游戏化审美奖励 · 破案限定皮肤库",
     vaultTitle: "6 套诺奖现场限定皮肤陈列馆",
     vaultSub: "5 大风格随时免费切换；下面 6 套灵感源自 2026 真实诺奖现场的限定皮肤，每亲手破译一道 2026 仪器关即可永久解锁。未解锁前，也可点「试穿 6 秒」提前体验！",
@@ -289,23 +313,22 @@ const I18N = {
     vaultPreview: "试穿 6 秒",
     vaultSolveToUnlock: "去破译解锁",
 
-    // KB Drawer
-    kbEyebrow: "72 词核验知识库 · 绝不剧透伴学助手",
+    kbEyebrow: "96 词核验知识库 · 绝不剧透伴学助手",
     kbTitle: "少年科学词典 & 启发式伴学",
-    kbSub: "收录 72 个 11–18 岁听得懂的核心科学概念（全面覆盖 2025 约瑟夫森结/MOF/FOXP3 与 2026 全学科）。查词秒懂，问仪器关只给启发线索！",
-    kbInputPh: "搜科学词（如：约瑟夫森结、中微子、MOF、贝尔不等式），或问「给个线索」…",
+    kbSub: "收录 96 个 11–18 岁听得懂的核心科学概念（覆盖 2017–2026 全部 60 届诺奖：约瑟夫森结、光镊、锂枝晶、TRPV1、HIF、古基因组等）。查词秒懂，问仪器关只给启发线索！",
+    kbInputPh: "搜科学词（如：激光光镊、锂枝晶、约瑟夫森结、TRPV1、赢家诅咒），或问「给个线索」…",
     kbSend: "提问",
-    kbWelcome: "你好！点下方任意学科浏览 72 个核验科学词条，或直接输入看不懂的词（例如「约瑟夫森结」「量子比特」「FOXP3」）。问实验仪器时，我会给启发线索、绝不剧透答案。",
-    kbPromptChips: ["约瑟夫森结", "MOF", "FOXP3", "中微子", "贝尔不等式", "给个线索"],
+    kbWelcome: "你好！点下方任意学科浏览 96 个核验科学词条，或直接输入看不懂的词（例如「激光光镊」「锂枝晶」「约瑟夫森结」「TRPV1」）。问实验仪器时，我会给启发线索、绝不剧透答案。",
+    kbPromptChips: ["约瑟夫森结", "激光光镊", "锂枝晶", "TRPV1", "MOF", "给个线索"],
     kbAnalogyPrefix: "生活类比：",
 
     footStatement: "诺贝尔探索 · 非营利青少年科学公益项目 · CC BY-NC-SA 4.0 · 与诺贝尔基金会无官方隶属关系",
     footEducators: "自由共学与教师共建包",
     footScholars: "2025–2026 事实核验与儿童保护",
-    footKB: "打开 72 词科学词典",
+    footKB: "打开 96 词科学词典",
     footErrata: "报告科学勘误",
 
-    toastSyncCopied: "跨设备同步码已复制！在另一台设备粘贴即可无账号恢复进度。",
+    toastSyncCopied: "跨设备同步码已复制！在另一台设备粘贴即可无账号恢复进度与想看清单。",
     toastSyncImported: (n) => `进度恢复成功！已同步 ${n} 道破译记录。`,
     toastSyncInvalid: "同步码格式不对，请确认完整复制了 NQ2- 开头的同步码。",
     toastMdExported: "已下载你的一页纸研究提案（Markdown 格式）！",
@@ -313,7 +336,10 @@ const I18N = {
     toastClinicSavedRemote: "已通过零隐私防火墙直达飞书多维表格 / 专用诊所邮箱！",
     toastClinicSavedLocal: "已完成零隐私脱敏并存入诊所记录，同时为你打开了高清明信片与邮件发送入口！",
     toastPropEmpty: "先写下提案标题和你的观察现象再生成明信片哦。",
-    toastCircleJoined: (c) => `已切换至匿名共学桌「${c}」`
+    toastCircleJoined: (c) => `已切换至匿名共学桌「${c}」`,
+    toastStarAdded: "已加入你的「★ 想看清单」，随时在自由选单里查看！",
+    toastStarRemoved: "已从「想看清单」移出。",
+    toastSurprise: (yr, title) => `为你随机抽中 ${yr} 年谜题：「${title}」`
   },
 
   en: {
@@ -323,60 +349,72 @@ const I18N = {
     navExplore: "Explore Mysteries",
     navPassport: "My Passport",
     navScholars: "Scholars & Openness",
-    btnKB: "72-Term Dictionary",
+    btnKB: "96-Term Dictionary",
     langToggle: "中文",
     vaultBtn: (n) => `Discovery Skins · ${n}/6`,
     previewBanner: (name, sec) => `Live previewing locked skin "${name}" (${sec}s remaining)`,
     exitPreview: "Return Now",
 
-    airyEyebrow: "2026 + 2025 NOBEL MYSTERIES · 12 TACTILE INSTRUMENTS",
-    airyH1: "Operate the Instrument.<br/>Earn the Nobel Truth.",
-    airySub: "No textbook memorization here. Twelve real 2026 and 2025 Nobel breakthroughs rebuilt as hands-on instruments—from Antarctic neutrinos to 2025 superconducting quantum tunnelling.",
+    airyEyebrow: "2017–2026 FULL-DEPTH ARCHIVE · 18 TACTILE INSTRUMENTS",
+    airyH1: "Pick What Sparks You.<br/>Operate Real Nobel Science.",
+    airySub: "Skip rigid textbook order: explore 60 full-depth Nobel dossiers by interest theme, bookmark your own watchlist, and operate 18 hands-on instruments from 2026, 2025, and iconic classics.",
     airyCta: "Enter Active Instrument",
-    airyAltCta: "Browse 60-Question Atlas",
+    airyAltCta: "Pick by Interest (All 60)",
 
-    botEyebrow: "CALM INQUIRY · TWELVE SCIENTIFIC INSTRUMENTS",
-    botH1: "When AI answers in one second, take a breath and wonder first.",
-    botSub: "Select any stone tablet below to hear a puzzle scientists wrestled with for decades, then step into the 2026 & 2025 tactile labs to test causality with your own hands.",
+    botEyebrow: "CALM INQUIRY · 60 FULL-DEPTH MYSTERIES & 18 LABS",
+    botH1: "When AI answers in one second, choose a puzzle you truly want to explore.",
+    botSub: "Tap any stone tablet or filter all 60 prizes by cosmos, quantum lasers, batteries, DNA, or human stories—then test causality firsthand across 18 tactile labs.",
     botCta: "Step Into This Lab",
 
-    acadEyebrow: "OXFORD ARCHIVE FOLIO · 2026 & 2025 LEDGER",
-    acadH1: "Twelve Manuscripts & Live Instruments",
-    acadSub: "Choose an entry from the ledger to inspect the mystery under warm lamplight, then enter the instrument desk to experiment firsthand.",
+    acadEyebrow: "OXFORD ARCHIVE FOLIO · 60 FULL DOSSIERS & 18 LABS",
+    acadH1: "A Full Decade of Manuscripts & Live Instruments",
+    acadSub: "Browse all 60 Nobel breakthroughs by interest theme or year, star your favorites, and step into 18 playable scientific instruments.",
     acadCta: "Unseal & Enter Lab",
 
-    cosEyebrow: "OPTICAL OBSERVATORY · CELESTIAL ASTROLABE · 12 LIVE LABS",
-    cosH1: "Align the astrolabe on<br/><strong>your next mystery.</strong>",
-    cosSub: "Six Nobel disciplines orbit as selectable star coordinates. Below, operate all 6 sealed 2026 instruments AND all 6 verified 2025 instruments—including superconducting quantum tunnelling!",
+    cosEyebrow: "OPTICAL OBSERVATORY · 18 LIVE LABS · 60 FULL DOSSIERS",
+    cosH1: "Pick whatever sparks<br/><strong>your curiosity first.</strong>",
+    cosSub: "Browse freely across 6 curiosity themes and 10 Nobel years! Every single one of our 60 prizes now opens into full depth—plus 18 playable labs (2026, 2025 Quantum Tunnelling, LIGO, Optical Tweezers, Bell Test, Li-Ion Battery, CRISPR, and Chili/Touch Sensors).",
     cosCta: "Launch Lab Instrument",
     cos2025Cta: "Try 2025 Physics: Quantum Tunnelling",
-    cosAltCta: "Explore 60-Question Atlas",
+    cosAltCta: "Pick by Interest (All 60)",
 
-    risoBadge: "SOY-INK STUDIO EDITION · 2026 + 2025 DUAL-YEAR DECK",
+    risoBadge: "SOY-INK EDITION · 18 TACTILE LABS + 60 FULL DOSSIERS",
     risoH1: "Don't let spoilers steal the <mark>moment of discovery</mark>.",
-    risoSub: "Twelve real 2026 & 2025 breakthroughs reimagined as hands-on detective instruments—from 2,450 m beneath Antarctic ice to a 0.02 K superconducting chip.",
+    risoSub: "All 60 Nobel breakthroughs from 2017–2026 rebuilt at full depth—grav waves, laser tweezers, lithium batteries, chili ion gates, and 2025 superconducting tunnelling. Pick your favorite first!",
     risoCta: "Crack This Case",
+
+    interestEyebrow: "START WITH WHAT CATCHES YOUR EYE · 60/60 FULL DEPTH (ZERO STUBS)",
+    interestHint: "Tap any curiosity theme to jump straight to matching labs & dossiers, or star ☆ any card to build your personal watchlist.",
+    interestAll: "All 60 Prizes",
+    interestWishlist: (n) => `★ My Watchlist (${n})`,
+    interestSurprise: "Surprise Me!",
+    interestOpenClassic: "Iconic Classics Labs (6)",
 
     statusSealed: "Sealed",
     statusSolved: "Solved",
     status2025Open: "2025 Live Lab",
+    statusClassicOpen: "Classic Live Lab",
 
-    labEyebrow: "12 TACTILE SCIENTIFIC INSTRUMENTS · 2026 (6) + 2025 (6)",
-    labSecTitle: "Drag Sliders. Fire Pulses. Operate Real 2026 & 2025 Nobel Labs.",
-    labSecSub: "Switch effortlessly between 2026 Fog-of-War labs and all 6 verified 2025 instruments—cool a Josephson chip to 0.02 K, engineer MOF pores, or balance FOXP3 immune peacekeepers.",
-    labYear2026: "2026 Fog-of-War Labs",
-    labYear2025: "2025 Featured Labs",
+    labEyebrow: "18 TACTILE SCIENTIFIC INSTRUMENTS · 2026 (6) + 2025 (6) + CLASSICS (6)",
+    labSecTitle: "Drag Sliders. Fire Pulses. Operate 18 Real Nobel Instruments.",
+    labSecSub: "Switch cleanly between 2026 Fog-of-War labs (6), 2025 Featured Labs (6), and 6 Iconic Classics (LIGO Gravitational Waves, Optical Tweezers, Bell Entanglement, Li-Ion Battery, CRISPR-Cas9, and TRPV1/PIEZO2 Sensory Channels).",
+    labYear2026: "2026 Fog-of-War",
+    labYear2025: "2025 Featured",
+    labYearClassic: "Iconic Classics",
     labYear2026Tag: "Unlocks Field Skins",
-    labYear2025Tag: "Includes 2025 Physics",
-    labPeek2025Show: "Study 2025 Dossier Alongside Lab",
+    labYear2025Tag: "Quantum Chip / MOF",
+    labYearClassicTag: "LIGO / Tweezers / Li-Ion / CRISPR",
+    labPeek2025Show: "Study Dossier Alongside Lab",
     labPeek2025Hide: "Hide Dossier (Lab Focus)",
     labRun: "Verify Lab Result",
     labHint: "Spoiler-Free Clue",
     labReset: "Reset Instrument",
-    labIdleMsg: "Adjust the live controls or interact directly with the canvas on the left, then click 'Verify Lab Result'. Tap '72-Term Dictionary' anytime for clear science concepts.",
-    labIdleMsg2025: "Operating a verified 2025 Nobel instrument! Recreate the breakthrough to earn your badge—or tap 'Study 2025 Dossier Alongside Lab' above to inspect the full diagram and story anytime.",
+    labIdleMsg: "Adjust the live controls or interact directly with the canvas on the left, then click 'Verify Lab Result'. Tap '96-Term Dictionary' anytime for clear science concepts.",
+    labIdleMsg2025: "Operating a verified 2025 Nobel instrument! Recreate the breakthrough to earn your badge—or tap 'Study Dossier Alongside Lab' above anytime.",
+    labIdleMsgClassic: "Operating an Iconic Classic Nobel instrument! Recreate the landmark experiment firsthand—or toggle 'Study Dossier Alongside Lab' to read the diagram side by side.",
     labSolvedBanner: "Seal broken! You independently recreated the breakthrough logic behind the 2026 Nobel Prize.",
     labSolvedBanner2025: "Breakthrough recreated! You operated the core mechanism behind this 2025 Nobel Prize—explore the verified dossier, SVG diagram, and Stage 2 challenge below.",
+    labSolvedBannerClassic: "Classic breakthrough recreated! Explore the full verified dossier, annotated SVG plate, scientific relay, and frontier challenge below.",
     labEquipSkin: (name) => `Equip Unlocked Skin "${name}"`,
     labDraftProposal: "Write a One-Page Proposal From This Case",
     labOfficialPress: "Official NobelPrize.org Press Release",
@@ -389,61 +427,66 @@ const I18N = {
     labStage2Cta: "Draft a Research Proposal From This Frontier",
     labSkinUnlockedNote: (name) => `Unlocked Field Skin "${name}" and Archive Relic!`,
     lab2025SolvedToast: (name) => `Brilliant! You recreated the 2025 Nobel Prize in ${name}!`,
+    labClassicSolvedToast: (name) => `Awesome! You recreated the iconic Nobel experiment: ${name}!`,
     errataLabel: "Spot a scientific detail we can make even sharper?",
     errataBtn: "Report Scientific Errata ↗",
 
-    sparksEyebrow: "30-SECOND INTUITION SPARKS · ZERO SPOILERS",
+    sparksEyebrow: "24 THIRTY-SECOND INTUITION SPARKS · ZERO SPOILERS",
     sparksTitle: "Which Answer Flips Your First Instinct?",
-    sparksSub: "Warm-up sparks draw from verified 2017–2024 discoveries so nothing spoils the 2026 Fog-of-War labs. Solving each 2026 lab unlocks its matching 2026 bonus spark.",
-    sparkModeTimeless: "Timeless Warm-Ups (6 Open)",
-    sparkMode2026: (n) => `2026 Bonus Sparks (${n}/6 Unlocked)`,
+    sparksSub: "Pick from 18 open intuition teasers across Cosmos & Quantum, Life & Body, and Materials/AI/Game Theory—plus 6 unlockable 2026 bonus sparks. Every spark jumps straight to its lab or full dossier!",
+    sparkModeAll: "All Open Sparks (18)",
+    sparkThemeCosmos: "Cosmos & Quantum (6)",
+    sparkThemeLife: "Life & Body (6)",
+    sparkThemeTech: "Materials, AI & Games (6)",
+    sparkMode2026: (n) => `2026 Bonus (${n}/6)`,
     sparkCorrect: "Spot on!",
     sparkWrong: "Intuition trap sprung—that's the fun of real science:",
-    sparkOpenDeep: "Open Flagship Deep Read",
+    sparkOpenDeep: "Open Full Dossier & SVG",
+    sparkOpenLab: "Launch Playable Lab",
+    sparkShowAll: (rem) => `Show Remaining ${rem} Intuition Sparks`,
+    sparkCollapse: "Collapse to Featured 6",
     sparkLockedTitle: "Mystery Still Sealed",
     sparkLockedDesc: "Solve this discipline's interactive 2026 instrument above to unlock its bonus spark without spoilers.",
     sparkGoLab: "Go to Lab",
 
-    atlasEyebrow: "DECADE QUESTION ATLAS · 2017–2026 (ALL 60 CLICKABLE)",
-    atlasTitle: "60 Real Nobel Questions × 12 Tactile Labs × 18 Deep Reads × 30 Plates",
-    atlasSub: "Every single card opens: 12 tactile labs (all of 2026 & 2025), 18 Flagship Deep Reads with annotated SVG diagrams, and 30 Quick Dossiers wired into our 72-term guide.",
+    atlasEyebrow: "FREE-CHOICE DECADE ATLAS · 2017–2026 (60/60 FULL DEPTH · ZERO STUBS)",
+    atlasTitle: "60 Full Nobel Dossiers × 18 Playable Labs × 60 Annotated SVG Plates",
+    atlasSub: "Filter by curiosity theme, year, discipline, or keyword—every single card now opens into either an interactive scientific lab (18) or a full illustrated deep dossier (42). Star ☆ any card to build your personal watchlist!",
     filterAll: "All 60",
-    filterLab: "Tactile Labs (12)",
-    filterDeep: "Deep Reads (18)",
-    filterShort: "Quick Cards (30)",
+    filterLab: "Tactile Labs (18)",
+    filterDeep: "Deep Dossiers (42)",
     catAll: "All Fields",
-    searchPlaceholder: "Search: 2025, Josephson, black hole, entanglement, MOF...",
+    yearAll: "All Years",
+    searchPlaceholder: "Search: black hole, battery, tweezers, chili, ancient DNA, AI...",
     depthLab: "2026 Lab",
     depthLab2025: "2025 Lab",
-    depthDeep: "Deep Read",
-    depthShort: "Quick Dossier",
+    depthLabClassic: "Classic Lab",
+    depthDeep: "Full Dossier",
     atlasSealedNote: "Sealed in 2026 Fog of War — click to operate the interactive lab and reveal the full dossier.",
     atlasPlay2025: "Launch 2025 Instrument →",
-    atlasReadDeep: "Open Deep Read & Diagram →",
-    atlasReadQuick: "Open Quick Dossier →",
-    atlasShowAll: (rem) => `Show Remaining ${rem} Decade Mysteries`,
-    atlasCollapse: "Show Latest 2026 + 2025 (12)",
-    atlasEmpty: "No matching decade puzzles found. Try another keyword or field.",
+    atlasPlayClassic: "Launch Classic Lab →",
+    atlasReadDeep: "Open Full Dossier & SVG →",
+    atlasShowAll: (rem) => `Show Remaining ${rem} Full Decade Dossiers`,
+    atlasCollapse: "Show Latest 3 Years (2026–2024 · 18)",
+    atlasEmpty: "No matching mysteries found. Try another theme, year, or keyword.",
+    atlasWishlistEmpty: "Your Watchlist is empty! Tap ☆ on any card that catches your eye to save it for later.",
     deepPuzzle: "01 · The Puzzle",
     deepBottleneck: "02 · The Bottleneck",
     deepBreakthrough: "03 · The Breakthrough",
     deepRelay: "04 · Multi-Decade Scientific Relay",
     deepLimits: "Honest Scientific Limits",
     deepOpenQ: "Open Question for Young Explorers",
-    deepRelatedKB: "Linked 72-Term Dictionary Entries (Click to Read)",
+    deepRelatedKB: "Linked 96-Term Dictionary Entries (Click to Read)",
     deepToProposal: "Draft a Research Proposal From This Question",
     deepSource: "Read Official NobelPrize.org Source",
-    quickBreakthrough: "Breakthrough Summary",
-    quickAskPrompt: "Push this further: what bottleneck held earlier researchers back, and what single variable would you test next?",
-    quickAskKB: "Ask 72-Term Guide About This Prize",
-    quickPopSource: "Official Popular Science",
+    deepLaunchLab: "Operate This Prize's Interactive Lab →",
 
     passEyebrow: "ANONYMOUS EXPLORER PASSPORT · ZERO PII",
     passTitle: "Your Archive, Postcard Studio & Clinic Submission",
     passSub: "No accounts, no real names, no leaderboards. Turn your structured question into a collectible 3:4 PNG postcard and submit anonymously to our Feishu / Email Question Clinic.",
     passIdKicker: "Anonymous Explorer ID",
     passCopySync: "Copy Portable Sync Code",
-    passStatSolved: "2026 / 2025 Labs Solved",
+    passStatSolved: "Tactile Labs Solved",
     passStatSkins: "Field Skins Unlocked",
     passStatSparks: "Sparks Completed",
     passPrivacyNote: "Strict Zero-PII Safeguarding: automated front- and back-end filters strip accidental phone numbers or email addresses before any inquiry leaves your browser.",
@@ -491,7 +534,7 @@ const I18N = {
 
     schEyebrow: "SCHOLARS · VERIFICATION · UNESCO OPEN SCIENCE",
     schTitle: "Built for Youth Curiosity—Rigorous Enough for Professors & UNESCO",
-    schSub: "Nobel Quest enforces zero AI-invented claims, dual-layer zero-PII child safeguarding, primary-source attribution to NobelPrize.org across all 2025 & 2026 dossiers, open CC BY-NC-SA 4.0 licensing, and public errata.",
+    schSub: "Nobel Quest enforces zero AI-invented claims, dual-layer zero-PII child safeguarding, primary-source attribution to NobelPrize.org across all 2017–2026 dossiers, open CC BY-NC-SA 4.0 licensing, and public errata.",
     btnGoEducators: "Open Study Circles & 4×45-Min Teacher Kit →",
     clinicEyebrow: "15-MINUTE ASYNC SCHOLAR QUESTION CLINIC",
     clinicTitle: "Low-Friction Co-Creation for Busy University Professors & Laureates",
@@ -519,7 +562,7 @@ const I18N = {
     policyOpenTitle: "Open Educational Resource & UNESCO IDSSD Alignment",
     policyOpenEyebrow: "OPEN LICENSE · CC BY-NC-SA 4.0",
     policyOpenItems: [
-      "Original text, 30 annotated SVG scientific diagrams, 12 dual-year lab instruments, 4×45-min lesson plans, and 12 discussion cards are shared under CC BY-NC-SA 4.0.",
+      "Original text, 60 annotated SVG scientific diagrams, 18 tactile lab instruments, 4×45-min lesson plans, and 12 discussion cards are shared under CC BY-NC-SA 4.0.",
       "Official Nobel laureate names and citations are referenced strictly for non-profit education with direct NobelPrize.org links. Independent from the Nobel Foundation.",
       "Zero external render-blocking font dependencies—instant load across low-bandwidth school networks worldwide, with a public scientific errata channel.",
       "Pedagogy aligns with the UNESCO International Decade of Sciences for Sustainable Development (IDSSD): open science literacy, evidence discipline, and interdisciplinary inquiry."
@@ -555,22 +598,22 @@ const I18N = {
     vaultPreview: "6s Preview",
     vaultSolveToUnlock: "Solve Lab to Unlock",
 
-    kbEyebrow: "72-TERM VERIFIED KNOWLEDGE BASE · NO-SPOILER COMPANION",
+    kbEyebrow: "96-TERM VERIFIED KNOWLEDGE BASE · NO-SPOILER COMPANION",
     kbTitle: "Youth Science Dictionary & Socratic Guide",
-    kbSub: "72 plain-language science concepts for ages 11–18—including 2025 Josephson junctions, MOFs, FOXP3, and all 2026 concepts—with strict no-spoiler clues.",
-    kbInputPh: "Search a term (Josephson junction, MOF, FOXP3, Bell's inequality) or ask for a clue...",
+    kbSub: "96 plain-language science concepts for ages 11–18 across the full decade (Josephson junctions, optical tweezers, dendrites, TRPV1, HIF, paleogenomics, and all 2026 concepts) with strict no-spoiler clues.",
+    kbInputPh: "Search a term (optical tweezers, dendrite, TRPV1, Josephson, MOF) or ask for a clue...",
     kbSend: "Ask",
-    kbWelcome: "Welcome! Filter any field below to browse all 72 verified science terms, or ask about a concept like Josephson junction, qubit, MOF, or FOXP3. For unsolved labs, I give Socratic clues and never spoil.",
-    kbPromptChips: ["Josephson junction", "MOF", "FOXP3", "neutrino", "Bell's inequality", "give me a clue"],
+    kbWelcome: "Welcome! Filter any field below to browse all 96 verified science terms, or ask about optical tweezers, dendrites, TRPV1, Josephson junctions, or MOFs. For unsolved labs, I give Socratic clues and never spoil.",
+    kbPromptChips: ["Josephson junction", "optical tweezers", "dendrite", "TRPV1", "MOF", "give me a clue"],
     kbAnalogyPrefix: "Everyday analogy: ",
 
     footStatement: "Nobel Quest · Non-Profit Youth Science Initiative · CC BY-NC-SA 4.0 · Independent from the Nobel Foundation",
     footEducators: "Open Study Circles & Teacher Kit",
     footScholars: "2025–2026 Fact-Check & Safeguarding",
-    footKB: "Open 72-Term Dictionary",
+    footKB: "Open 96-Term Dictionary",
     footErrata: "Report Scientific Errata",
 
-    toastSyncCopied: "Portable sync code copied! Paste it on another device to restore progress with zero login.",
+    toastSyncCopied: "Portable sync code copied! Paste it on another device to restore progress & watchlist with zero login.",
     toastSyncImported: (n) => `Progress restored! Synced ${n} solved mysteries.`,
     toastSyncInvalid: "Invalid sync code. Please paste the full NQ2- code.",
     toastMdExported: "Downloaded your One-Page Research Proposal (.md)!",
@@ -578,7 +621,10 @@ const I18N = {
     toastClinicSavedRemote: "Delivered cleanly through Zero-PII firewall to Feishu Bitable / Clinic Email!",
     toastClinicSavedLocal: "Anonymized & saved! Opening your Postcard PNG & Email dispatch modal.",
     toastPropEmpty: "Please enter at least a proposal title and observed phenomenon first.",
-    toastCircleJoined: (c) => `Switched to anonymous study circle "${c}"`
+    toastCircleJoined: (c) => `Switched to anonymous study circle "${c}"`,
+    toastStarAdded: "Saved to your ★ Watchlist! View anytime in the Decade Atlas.",
+    toastStarRemoved: "Removed from your Watchlist.",
+    toastSurprise: (yr, title) => `Random pick (${yr}): "${title}"`
   }
 };
 
@@ -1102,7 +1148,239 @@ const MISSIONS_2025 = [
   }
 ];
 
-const ALL_LAB_MISSIONS = [...MISSIONS, ...MISSIONS_2025];
+// ============================================================================
+// 6 ICONIC CLASSICS TACTILE INSTRUMENTS (2017–2022 BLOCKBUSTER NOBEL LABS · v5.0!)
+// ============================================================================
+const MISSIONS_CLASSIC = [
+  {
+    id: "physics-2017",
+    cat: "physics",
+    year: 2017,
+    deck: "classic",
+    tabZh: "2017 引力波 LIGO",
+    tabEn: "2017 LIGO Waves",
+    codeZh: "经典档案 01 · 2017 物理学",
+    codeEn: "CLASSIC 01 · 2017 PHYSICS",
+    domain: { zh: "引力波 · 激光干涉仪", en: "Gravitational Waves · LIGO" },
+    fogTitle: { zh: "13 亿光年外双黑洞相撞，怎么听见质子万分之一宽的时空涟漪？", en: "How did LIGO hear two colliding black holes shifting space by 1/10,000th of a proton?" },
+    brief: {
+      zh: "你正在操控 4 公里长的 LIGO 激光干涉仪！先提高多层主动隔震过滤卡车与海浪噪声，再把两条激光臂的相位差精确调到 180° 形成完全相消暗斑，最后捕捉双黑洞并合前 0.2 秒的「啁啾」波形！",
+      en: "Operate LIGO's 4-km laser arms! Raise multi-stage seismic isolation above ground noise, lock the two arms at 180° dark-fringe cancellation, then capture the rising 0.2-second black-hole merger chirp!"
+    },
+    hint: {
+      zh: "三步要领：① 把多层隔震拉到 85% 以上；② 把两臂激光相位差调到 172°–188°（180° 暗斑）；③ 点击画布或「捕捉双黑洞啁啾信号」！",
+      en: "Three steps: (1) Raise seismic isolation ≥ 85%; (2) lock arm phase near 180° (172°–188°); (3) click the canvas or 'Capture Black-Hole Chirp'!"
+    },
+    defaultCfg: { isolation: 25, phaseDeg: 40, captured: false },
+    diagnose(cfg, lang) {
+      const ev = evaluateLabState("physics-2017", cfg, lang);
+      if (ev.win) return null;
+      if (!ev.isoOk) return lang === "zh" ? `当前隔震度仅 ${ev.iso}%，附近公路卡车和海浪把 10⁻¹⁸ m 的时空涟漪彻底淹没了——把多层隔震提高到 85% 以上！` : `At ${ev.iso}% isolation, ground vibrations drown out the 10⁻¹⁸ m ripple—raise seismic isolation to ≥ 85%!`;
+      if (!ev.phaseOk) return lang === "zh" ? `两臂激光相位差 ${ev.phase}° 还没完全抵消，强光泄漏盖住了微弱波动——微调到 180° 附近（172°–188°）锁死暗斑！` : `At ${ev.phase}°, steady laser light floods the photodiode—tune arm phase near 180° (172°–188°) for a pitch-black baseline!`;
+      return lang === "zh" ? "背景已经静如深空！点击左侧示波器画布或「捕捉双黑洞啁啾信号」锁定 GW150914！" : "Ultra-quiet dark fringe locked! Click the canvas or 'Capture Black-Hole Chirp' to record GW150914!";
+    },
+    stage2: {
+      qZh: "进阶宇宙侦探追问：为什么 LIGO 要特意在相距 3,002 公里的汉福德和利文斯顿建两台一模一样的探测站？",
+      qEn: "Frontier Challenge: Why did physicists build two identical LIGO detectors 3,002 km apart across the United States?",
+      optZh: ["只有相隔 3,002 公里的两地以光速时间差（约 7 毫秒）同时录到一模一样的啁啾波，才能排除本地卡车地震并三角定位宇宙方向", "因为一台仪器长度不够 4 公里"],
+      optEn: ["Matching the exact chirp 7 ms apart (at light speed) across 3,002 km rules out local tremors and triangulates the sky direction", "Because one detector alone couldn't fit a laser"],
+      ans: 0,
+      expZh: "精准！双站（后来还加入了欧洲 Virgo 与日本 KAGRA）联手交叉印证，彻底堵死了本地假警报，还能给望远镜指明黑洞/中子星碰撞的方位。",
+      expEn: "Spot on! Coincident light-speed detections across continents rule out local noise and pinpoint cosmic mergers on the sky."
+    }
+  },
+  {
+    id: "physics-2018",
+    cat: "physics",
+    year: 2018,
+    deck: "classic",
+    tabZh: "2018 激光光镊",
+    tabEn: "2018 Optical Tweezers",
+    codeZh: "经典档案 02 · 2018 物理学",
+    codeEn: "CLASSIC 02 · 2018 PHYSICS",
+    domain: { zh: "激光光镊 · 飞秒光学", en: "Optical Tweezers · CPA Lasers" },
+    fogTitle: { zh: "科幻里的「牵引光束」成真了：怎样用激光凭空夹住活细胞却不烫伤它？", en: "Real-life sci-fi tractor beam: how do you trap a living cell in laser light without cooking it?" },
+    brief: {
+      zh: "阿瑟·阿什金发现：只要把透镜聚焦调得足够陡峭（高数值孔径 NA），向内的光学梯度力就会反超向前推力！调好聚焦角与温和红外功率，无损悬浮夹住正在飘动的活细胞。",
+      en: "Arthur Ashkin proved a steeply focused laser generates an inward gradient force stronger than forward push! Tune lens focusing (NA) and gentle infrared power to trap the drifting live cell safely."
+    },
+    hint: {
+      zh: "把透镜数值孔径 NA 调到 1.15 以上让向内梯度力占优，把红外功率控制在温和的 18–55 mW（既抓稳又不把细胞烤熟），然后点画布或「无损捕获活细胞」！",
+      en: "Raise lens NA ≥ 1.15 so gradient pull beats forward push, keep infrared power in the gentle 18–55 mW zone (zero heat damage), then lock the cell!"
+    },
+    defaultCfg: { na: 0.45, powerMw: 95, trapped: false },
+    diagnose(cfg, lang) {
+      const ev = evaluateLabState("physics-2018", cfg, lang);
+      if (ev.win) return null;
+      if (ev.tooHot) return lang === "zh" ? `激光功率 ${ev.power} mW 太猛了（细胞温度飙到 ${ev.cellTempC}°C）！快降到温和的 18–55 mW 保护活细胞！` : `At ${ev.power} mW the living cell overheats (${ev.cellTempC}°C)! Drop laser power into the safe 18–55 mW band.`;
+      if (!ev.naOk) return lang === "zh" ? `透镜 NA = ${ev.na.toFixed(2)} 聚焦太浅，光压只会把细胞一路往下推跑！把数值孔径调高到 1.15 以上让向内梯度力赢过推力。` : `At NA ${ev.na.toFixed(2)}, forward push blows the cell away! Raise NA ≥ 1.15 so the inward gradient trap wins.`;
+      if (ev.tooWeak) return lang === "zh" ? `功率仅 ${ev.power} mW 太微弱，压不住水分子的热布朗运动！稍微提高到 18–55 mW。` : `At ${ev.power} mW, Brownian water jiggling shakes the cell free—raise power into 18–55 mW.`;
+      return lang === "zh" ? "三维光阱已就绪！点击左侧画布中央或「无损捕获活细胞」稳稳夹住它！" : "3D optical trap ready! Click the canvas center or 'Trap Living Cell' to levitate it safely!";
+    },
+    stage2: {
+      qZh: "进阶光学挑战：2018 物理学奖的另一半颁给了穆鲁与斯特里克兰发明的 CPA 超强激光。为什么不能直接把飞秒脉冲塞进放大器硬放？",
+      qEn: "Frontier Challenge: The other half of 2018 Physics honored Mourou & Strickland's CPA laser. Why couldn't engineers amplify an ultra-short pulse directly?",
+      optZh: ["瞬间峰值能量太高会直接把玻璃放大器炸碎，所以必须先拉长变温和、安全放大、最后再压缩回飞秒", "因为放大器只认识红色激光"],
+      optEn: ["Extreme peak intensity shatters the amplifier glass—so you stretch the pulse first, boost energy safely, then re-compress it", "Because amplifiers only work with red pointers"],
+      ans: 0,
+      expZh: "透彻！CPA「拉长 → 放大 → 压缩」三步巧思把激光峰值功率推高了百万倍，后来也成为 2023 阿秒激光与精密近视手术的基石。",
+      expEn: "Exactly! CPA's stretch–boost–compress trick lifted peak power a millionfold, powering laser eye surgery and attosecond physics."
+    }
+  },
+  {
+    id: "physics-2022",
+    cat: "physics",
+    year: 2022,
+    deck: "classic",
+    tabZh: "2022 量子纠缠",
+    tabEn: "2022 Bell Test",
+    codeZh: "经典档案 03 · 2022 物理学",
+    codeEn: "CLASSIC 03 · 2022 PHYSICS",
+    domain: { zh: "量子纠缠 · 贝尔不等式", en: "Quantum Entanglement · Bell Test" },
+    fogTitle: { zh: "爱因斯坦输掉的一场世纪赌局：亲手用纠缠光子打破贝尔上限 S = 2.00！", en: "Break Bell's classical ceiling S = 2.00 yourself and settle Einstein's famous debate!" },
+    brief: {
+      zh: "如果光子只是提前装盒的「左右手套」，无论怎么转偏振片，CHSH 关联统计值 S 绝不可能超过 2.00。切换量子纠缠晶体、调准最优测试角（约 22.5°），发射纠缠光子对打破经典红线！",
+      en: "If paired photons merely carried preset 'left/right gloves,' the CHSH score S could never exceed 2.00. Switch to the entangled crystal, align Bob's polarizer near 22.5°, and fire photon batches past the classical wall!"
+    },
+    hint: {
+      zh: "三步要领：① 切换到「量子纠缠光子源（BBO）」；② 把 Bob 偏振片夹角调到最优违背角 22.5° 附近（18°–27°）；③ 发射至少 2 批（200 对）光子，看 S 冲破 2.00 逼近 2.83！",
+      en: "Three steps: (1) Select Entangled Photon Source; (2) set Bob's angle near 22.5° (18°–27°); (3) fire at least 2 batches (200 pairs) to smash past S = 2.00 toward 2.83!"
+    },
+    defaultCfg: { source: "classical", angleDeg: 0, batches: 0 },
+    diagnose(cfg, lang) {
+      const ev = evaluateLabState("physics-2022", cfg, lang);
+      if (ev.win) return null;
+      if (!ev.isEnt) return lang === "zh" ? "当前是「经典预装手套」光源！爱因斯坦的隐变量模型永远被死死压在 S ≤ 2.00 以内——切换到「量子纠缠光子晶体 (BBO)」试试！" : "You're firing classical pre-boxed gloves—they can NEVER exceed S = 2.00! Switch to the Entangled Photon Source!";
+      if (ev.theoreticalS <= 2.40) return lang === "zh" ? `当前夹角 ${ev.ang}° 测不出最强量子违背！把 Bob 偏振角旋到 22.5° 附近（18°–27°），那是量子与经典分歧最大的黄金角度！` : `At ${ev.ang}°, classical and quantum predictions barely separate! Turn Bob's polarizer toward the golden 22.5° test angle (18°–27°).`;
+      return lang === "zh" ? `角度和光源全对准了！再点一次「发射 100 对光子」（或点画布）累积至少 200 对统计，亲眼见证 S = ${ev.theoreticalS.toFixed(2)} 击穿 2.00！` : `Aligned! Fire at least 200 photon pairs (click canvas or button) to lock in S = ${ev.theoreticalS.toFixed(2)} > 2.00!`;
+    },
+    stage2: {
+      qZh: "进阶量子思辨：既然隔着几十公里的纠缠光子能瞬间展现出突破经典上限的关联，人类能不能靠量子纠缠发明「超光速无线电」发微信？",
+      qEn: "Frontier Challenge: Since distant entangled photons break Bell's limit instantly, can we use entanglement to build a faster-than-light telephone?",
+      optZh: ["不能！单看自己手里的测量结果依然完全随机（50/50），只有事后用常规光速信道比对双方记录，神奇的纠缠关联才会浮现", "可以，立刻能实现零延迟星际通话"],
+      optEn: ["No! Each side sees purely random 50/50 outcomes locally—the correlation only appears after comparing notes via ordinary light-speed signals", "Yes, it instantly transmits text faster than light"],
+      ans: 0,
+      expZh: "无比清晰！量子纠缠虽然神奇，却严格遵守相对论的「禁止超光速通信定理」——不过它能用来造绝对防窃听的「量子密钥分发」加密通信！",
+      expEn: "Crystal clear! Entanglement respects relativity's no-signaling limit, yet powers unbreakable quantum cryptography and computing!"
+    }
+  },
+  {
+    id: "chemistry-2019",
+    cat: "chemistry",
+    year: 2019,
+    deck: "classic",
+    tabZh: "2019 锂离子电池",
+    tabEn: "2019 Li-Ion Battery",
+    codeZh: "经典档案 04 · 2019 化学",
+    codeEn: "CLASSIC 04 · 2019 CHEMISTRY",
+    domain: { zh: "锂离子电池 · 层状嵌入", en: "Lithium-Ion Battery Intercalation" },
+    fogTitle: { zh: "手机天天反复充电却不起火，三代化学家怎么驯服了最暴躁的锂？", en: "How did three chemists tame explosive lithium so phones recharge safely 1,000+ times?" },
+    brief: {
+      zh: "配置电池负极、正极与充电速率，跑完 3 轮充放电循环！避开会长出锋利金属刺刺穿隔膜的纯金属锂负极，组合 4.0 V 钴酸锂正极与层状石墨碳负极，打造现代无线世界的心脏！",
+      en: "Choose anode, cathode, and charge rate across 3 charge–discharge cycles! Avoid spiky lithium-metal dendrites, pair Goodenough's 4.0 V LiCoO₂ cathode with Yoshino's layered graphite anode, and run 3 safe cycles!"
+    },
+    hint: {
+      zh: "选「层状石墨碳负极（吉野彰）」+「4.0V 钴酸锂正极（古迪纳夫）」+「安全平稳充电」，再连点 3 次「执行 +1 轮充放电循环」！",
+      en: "Select Layered Graphite Anode + 4.0V LiCoO₂ Cathode + Safe Charge Rate, then run 3 clean charge–discharge cycles!"
+    },
+    defaultCfg: { anode: "metal", cathode: "tis2", rate: "fast", cycles: 0 },
+    diagnose(cfg, lang) {
+      const ev = evaluateLabState("chemistry-2019", cfg, lang);
+      if (ev.win) return null;
+      if (!ev.safeAnode) return lang === "zh" ? "危险！纯金属锂负极在充电时长出了锋利「锂枝晶」金属针，瞬间刺穿隔膜引发短路起火！把负极换成吉野彰的「层状石墨碳负极」并重置。" : "Fire hazard! Pure metallic lithium grew sharp dendrites across the separator! Switch to Yoshino's Layered Graphite Anode.";
+      if (!ev.highCath) return lang === "zh" ? "二硫化钛原型正极电压只有 2.1 V，带不动现代手机与电动车！升级到古迪纳夫的「4.0 V 钴酸锂（LiCoO₂）正极」试试！" : "TiS₂ only delivers 2.1 V—upgrade to Goodenough's 4.0 V LiCoO₂ layered cathode!";
+      if (!ev.safeRate) return lang === "zh" ? "超极限猛充会让锂离子在石墨门口堵车析出金属枝晶（风险 28%）！切回「安全平稳嵌入充电」保护电池寿命。" : "Extreme over-current piles lithium up at the graphite door (28% dendrite risk)—switch to Safe Intercalation Charge!";
+      return lang === "zh" ? `材料与电流完美搭配！当前安全循环 ${ev.cycles}/3 轮，继续点「执行 +1 轮充放电循环」验证摇椅稳定性！` : `Safe architecture locked! Currently at ${ev.cycles}/3 cycles—click 'Run +1 Charge/Discharge Cycle' to finish the endurance test!`;
+    },
+    stage2: {
+      qZh: "进阶材料追问：为什么冬天户外零下十几度时，手机和电动车电池掉电特别快？",
+      qEn: "Frontier Challenge: Why do smartphone and EV lithium-ion batteries lose range so quickly in freezing winter weather?",
+      optZh: ["低温下液态电解质变黏稠、锂离子穿过石墨层间走廊的速度大幅变慢，内阻飙升", "因为电池里的锂原子在零下温度消失了"],
+      optEn: ["Cold thickens the liquid electrolyte and slows Li⁺ ions gliding into graphite layers, spiking internal resistance", "Because lithium atoms vanish below 0°C"],
+      ans: 0,
+      expZh: "答得太准了！低温并没有把锂变没，而是减慢了离子嵌入迁移速度——这也正是科学家全力研发新型固态电解质与热管理系统的原因。",
+      expEn: "Spot on! Freezing weather slows ion mobility inside the electrolyte and layered electrodes—driving today's solid-state battery research."
+    }
+  },
+  {
+    id: "chemistry-2020",
+    cat: "chemistry",
+    year: 2020,
+    deck: "classic",
+    tabZh: "2020 CRISPR 剪刀",
+    tabEn: "2020 CRISPR-Cas9",
+    codeZh: "经典档案 05 · 2020 化学",
+    codeEn: "CLASSIC 05 · 2020 CHEMISTRY",
+    domain: { zh: "CRISPR-Cas9 · 基因剪刀", en: "CRISPR-Cas9 Gene Scissors" },
+    fogTitle: { zh: "30 亿个 DNA 字母里，怎么像 Word 查找替换一样零脱靶只剪指定那一处？", en: "Across 3 billion DNA letters, how does CRISPR-Cas9 slice ONE exact mutation with zero off-target hits?" },
+    brief: {
+      zh: "先沿着 DNA 链滑动 Cas9 扫描器（或直接点击画布上的 4 个位点），找到带绿色 NGG（PAM 路标）的目标致病位点 #3，再装上完全互补的 20nt 向导 RNA，触发精准双链剪切！",
+      en: "Slide Cas9 along the DNA strand (or click any of the 4 sites on canvas) to locate the target mutation (#3) beside a glowing NGG PAM anchor, load the exact complementary guide RNA, and trigger a clean cut!"
+    },
+    hint: {
+      zh: "① 把扫描位点移到 #3（TAC·GGA，旁有 PAM: TGG 满足 NGG 路标）；② 选择精准互补向导 RNA「AUG·CCU」；③ 点「触发 Cas9 精准剪切」！",
+      en: "(1) Move Cas9 to Site #3 (TAC·GGA with valid NGG PAM 'TGG'); (2) pick matching Guide RNA 'AUG·CCU'; (3) click 'Trigger Cas9 Cut'!"
+    },
+    defaultCfg: { pos: 1, guide: "g_wrong", cutDone: false },
+    diagnose(cfg, lang) {
+      const ev = evaluateLabState("chemistry-2020", cfg, lang);
+      if (ev.win) return null;
+      if (!ev.pamOk) return lang === "zh" ? `位点 #${ev.pos} 旁边的路标是 ${ev.site.pam}（不符合 NGG），Cas9 根本不会停下来解开 DNA 双链！先找到带绿色 NGG 路标的目标位点。` : `Site #${ev.pos} lacks an NGG PAM anchor (reads ${ev.site.pam})—Cas9 won't even unzip DNA there! Scan for a valid NGG site.`;
+      if (!ev.site.isTarget) return lang === "zh" ? "位点 #2 虽然有 AGG 路标，但它是正常健康基因（诱饵位点），千万别乱剪！滑到标有 ★ 的致病突变位点 #3。" : "Site #2 has an AGG PAM, yet it's a healthy decoy gene—don't cut it! Slide Cas9 to the ★ target mutation at Site #3.";
+      if (!ev.exactGuide) return lang === "zh" ? "停对位点 #3 了，但向导 RNA 序列不匹配目标 TAC·GGA，强行下刀会脱靶！切换成精准互补向导 RNA（AUG·CCU）。" : "Right spot (#3), wrong guide RNA! Switch to the exact matching guide RNA (AUG·CCU) so every base zips cleanly.";
+      return lang === "zh" ? "NGG 路标和 20nt 向导 RNA 100% 锁定！点击「触发 Cas9 精准剪切」完成零脱靶编辑！" : "NGG PAM and 20nt guide RNA matched 100%! Click 'Trigger Cas9 Precision Cut'!";
+    },
+    stage2: {
+      qZh: "进阶生命伦理与科学追问：传统 Cas9 会把 DNA 两条链全剪断再等细胞修补，而新一代「碱基编辑 / 先导编辑」为什么像铅笔橡皮一样更温和安全？",
+      qEn: "Frontier Challenge: Classic Cas9 cuts both DNA strands; why are newer 'base editors' and 'prime editors' compared to a pencil-and-eraser?",
+      optZh: ["它们无需完全剪断双链，就能直接把单个出错字母温和改写，大幅减少大片段意外重排风险", "因为它们完全不需要向导 RNA 定位"],
+      optEn: ["They rewrite single DNA letters without breaking both strands apart, sharply reducing unintended rearrangements", "Because they work without any guide RNA"],
+      ans: 0,
+      expZh: "洞察力一流！科学工具总是层层演进：2020 诺奖 CRISPR 剪刀奠定了可编程定位底座，新一代碱基与先导编辑正站在它肩膀上把医疗安全推向新高度。",
+      expEn: "Brilliant! Modern base and prime editors build directly on CRISPR's programmable GPS to edit single letters even more gently."
+    }
+  },
+  {
+    id: "medicine-2021",
+    cat: "medicine",
+    year: 2021,
+    deck: "classic",
+    tabZh: "2021 辣椒与触觉",
+    tabEn: "2021 Heat & Touch",
+    codeZh: "经典档案 06 · 2021 医学",
+    codeEn: "CLASSIC 06 · 2021 MEDICINE",
+    domain: { zh: "TRPV1 热痛 · PIEZO2 触觉", en: "TRPV1 Heat & PIEZO2 Touch" },
+    fogTitle: { zh: "常温辣椒怎么「骗」大脑觉得着火？皮肤又是怎么把轻按变成电信号的？", en: "How does a cool chili pepper trick your brain into feeling fire—and how does skin sense touch?" },
+    brief: {
+      zh: "左右两侧分别是感觉神经细胞膜上的两扇诺奖离子门！① 保持安全常温（≤37°C），滴加「辣椒素」亲眼看它如何骗开 TRPV1 热警报门；② 调节机械按压力（35–80 mN），把弯曲的 PIEZO2 弹簧伞压平弹开触觉通道！",
+      en: "Two Nobel ion gates sit on the nerve membrane! (1) Keep temperature cool (≤37°C) and add Capsaicin to trick TRPV1's 43°C heat alarm open; (2) press gently (35–80 mN) to flatten the PIEZO2 dome and fire touch spikes!"
+    },
+    hint: {
+      zh: "① 保持温度滑块在常温（≤37°C），点「滴加辣椒素（ON）」验证常温欺骗热通道；② 把机械按压力拖到 35–80 mN 区间安全撑开 PIEZO2 触觉门！",
+      en: "(1) Keep temp cool (≤37°C) and toggle Capsaicin ON to trick TRPV1; (2) slide mechanical touch force into 35–80 mN to pop PIEZO2 open!"
+    },
+    defaultCfg: { tempC: 25, chili: "off", forceMn: 10 },
+    diagnose(cfg, lang) {
+      const ev = evaluateLabState("medicine-2021", cfg, lang);
+      if (ev.win) return null;
+      if (!ev.chiliOn) return lang === "zh" ? "还没验证朱利叶斯的经典发现呢！把「辣椒素滴管」切到 ON，看看为什么不加热也能打开 43°C 的 TRPV1 热警报门。" : "Test David Julius's breakthrough! Switch Capsaicin Drops ON to see how chili tricks TRPV1 open without real heat.";
+      if (!ev.coolRoom) return lang === "zh" ? `当前温度已经飙到 ${ev.tempC}°C（真的在烫伤了）！把温度降回安全常温（≤37°C），才能证明是「辣椒素」而不是高温打开了 TRPV1！` : `At ${ev.tempC}°C it's actually scalding hot! Lower temp to ≤37°C to prove Capsaicin—not real heat—opened TRPV1!`;
+      if (ev.tooHard) return lang === "zh" ? `按压力 ${ev.force} mN 太重快按出淤青啦！退回到温和精准的 35–80 mN 区间感受健康触觉。` : `At ${ev.force} mN you're bruising the membrane! Ease back to a gentle 35–80 mN touch.`;
+      return lang === "zh" ? `TRPV1 辣椒素魔术已成功！再把右侧机械按压力调高到 35–80 mN，亲手撑开帕塔普蒂安发现的 PIEZO2 触觉通道！` : `Capsaicin trick confirmed! Now raise touch force to 35–80 mN to flatten and open Patapoutian's PIEZO2 channel!`;
+    },
+    stage2: {
+      qZh: "进阶神经科学追问：帕塔普蒂安发现的 PIEZO2 通道不光管手指触觉，还管「本体感觉」（闭上眼睛也知道自己手指举在哪儿）。如果一个人天生缺少功能正常的 PIEZO2，会出现什么神奇现象？",
+      qEn: "Frontier Challenge: PIEZO2 also powers 'proprioception'—knowing where your arms and legs are with eyes closed. What happens if someone's PIEZO2 channel doesn't work?",
+      optZh: ["睁眼看路时能靠视觉代偿行走，但一闭上眼睛或走进暗房就会立刻找不到四肢位置、难以站稳", "会彻底丧失分辨颜色的能力"],
+      optEn: ["They walk fine while watching their feet, yet lose track of limb positions the moment they close their eyes", "They lose color vision completely"],
+      ans: 0,
+      expZh: "完全正确！真实临床发现极少数 PIEZO2 基因缺失者正是如此——闭眼后立刻失去四肢空间感，这彻底证明了触觉机械力通道也是我们身体内置的「3D 姿势陀螺仪」！",
+      expEn: "Spot on! Real clinical cases confirmed PIEZO2 acts as the body's internal 3D posture gyroscope alongside gentle touch."
+    }
+  }
+];
+
+const ALL_LAB_MISSIONS = [...MISSIONS, ...MISSIONS_2025, ...MISSIONS_CLASSIC];
 
 const DEMO_CLINIC_SEEDS = [
   {
@@ -1148,7 +1426,7 @@ const DEMO_CLINIC_SEEDS = [
 // ============================================================================
 const NOBEL_2026_BY_CAT = Object.fromEntries(NOBEL_2026.map(item => [item.category, item]));
 const NOBEL_2025_BY_ID = Object.fromEntries(NOBEL_2025.map(item => [item.id, item]));
-const DEEP_READS_BY_ID = Object.fromEntries(DEEP_READS_18.map(item => [item.id, item]));
+const DEEP_READS_BY_ID = Object.fromEntries(DEEP_READS_48.map(item => [item.id, item]));
 const ATLAS_BY_ID = Object.fromEntries(ATLAS_60.map(item => [item.id, item]));
 const KB_BY_ID = Object.fromEntries(KB_DATA.map(item => [item.id, item]));
 const kbAgent = new NobelQuestAgent(KB_DATA, ATLAS_60);
@@ -1170,9 +1448,12 @@ function loadState() {
     activeMission: "physics",
     labYear: "2026",
     activeLab2025: "physics-2025",
+    activeLabClassic: "physics-2017",
     passId: randomPassId(),
     solved: [],
     solved2025: [],
+    solvedClassic: [],
+    starred: [],
     stage2Solved: {},
     sparksDone: {},
     circleCode: "LAB-2026",
@@ -1188,10 +1469,13 @@ function loadState() {
         merged.lang = DEFAULT_LANG === "en" ? "en" : (p.lang === "en" ? "en" : "zh");
         if (!getWorldMeta(merged.world)) merged.world = "cosmic";
         if (!WEATHER_MODES.some(w => w.id === merged.weather)) merged.weather = "calm";
-        if (!["2026", "2025"].includes(merged.labYear)) merged.labYear = "2026";
+        if (!["2026", "2025", "classic"].includes(merged.labYear)) merged.labYear = "2026";
         if (!MISSIONS_2025.some(m => m.id === merged.activeLab2025)) merged.activeLab2025 = "physics-2025";
+        if (!MISSIONS_CLASSIC.some(m => m.id === merged.activeLabClassic)) merged.activeLabClassic = "physics-2017";
         if (!Array.isArray(merged.solved)) merged.solved = [];
         if (!Array.isArray(merged.solved2025)) merged.solved2025 = [];
+        if (!Array.isArray(merged.solvedClassic)) merged.solvedClassic = [];
+        if (!Array.isArray(merged.starred)) merged.starred = [];
         if (!merged.stage2Solved || typeof merged.stage2Solved !== "object") merged.stage2Solved = {};
         if (!merged.sparksDone || typeof merged.sparksDone !== "object") merged.sparksDone = {};
         if (!Array.isArray(merged.localInquiries)) merged.localInquiries = [];
@@ -1199,7 +1483,6 @@ function loadState() {
         return merged;
       }
     }
-    // Migrate solved progress & inquiries from v3.0/v2.3 while promoting world to flagship Cosmic Horizon!
     const legacyRaw = localStorage.getItem("nq_v3_state") || localStorage.getItem("nobel_quest_v23_state");
     if (legacyRaw) {
       const old = JSON.parse(legacyRaw);
@@ -1238,7 +1521,11 @@ const runtime = {
   labCfgs: Object.fromEntries(ALL_LAB_MISSIONS.map(m => [m.id, cloneDefaultCfg(m)])),
   hintStep: Object.fromEntries(ALL_LAB_MISSIONS.map(m => [m.id, 0])),
   peek2025: {},
-  sparkTab: "timeless",
+  sparkTab: "all",
+  sparksExpanded: false,
+  atlasTheme: "all",
+  atlasYear: "all",
+  atlasStarOnly: false,
   atlasDepth: "all",
   atlasCat: "all",
   atlasQuery: "",
@@ -1284,19 +1571,28 @@ function showToast(msg) {
 }
 
 // ============================================================================
-// INLINE CLICKABLE SCIENTIFIC TERM AUTO-LINKER (72-TERM VERIFIED KB)
+// INLINE CLICKABLE SCIENTIFIC TERM AUTO-LINKER (96-TERM VERIFIED KB)
 // ============================================================================
 const INLINE_TERMS_ZH = [
   ["约瑟夫森结", "josephson_junction"], ["库珀对", "cooper_pair"], ["量子比特", "qubit"],
   ["稀释制冷机", "dilution_fridge"], ["能量量子化", "energy_quantization"], ["量子隧穿", "quantum_tunneling"],
   ["金属有机框架", "mof"], ["网格化学", "reticular_chemistry"], ["FOXP3", "foxp3_gene"],
   ["调节性 T 细胞", "regulatory_t"], ["外周免疫耐受", "immune_tolerance"], ["创造性破坏", "creative_destruction"],
+  ["激光光镊", "optical_tweezers"], ["光镊", "optical_tweezers"], ["啁啾脉冲放大", "chirped_pulse"],
+  ["锂枝晶", "dendrite"], ["离子嵌入", "intercalation"], ["锂离子电池", "lithium_battery"],
+  ["TRPV1", "trpv1_capsaicin"], ["PIEZO2", "piezo_mechanosensor"], ["PIEZO1", "piezo_mechanosensor"],
+  ["HIF-1α", "hypoxia_hif"], ["microRNA", "microrna"], ["尼安德特人", "neanderthal_genome"],
+  ["丹尼索瓦人", "neanderthal_genome"], ["冷冻电镜", "cryo_em"], ["玻璃态冰", "vitrification"],
+  ["定向进化", "directed_evolution"], ["噬菌体展示", "phage_display"], ["有机催化", "organocatalysis"],
+  ["自旋玻璃", "spin_glass"], ["赢家诅咒", "winners_curse"], ["心理账户", "mental_accounting"],
+  ["存款保险", "deposit_insurance"], ["碳定价", "carbon_pricing"], ["自然实验", "natural_experiment"],
   ["贝尔不等式", "bell_inequality"], ["量子纠缠", "entanglement"], ["神经网络", "neural_network"],
   ["生物正交", "bioorthogonal_click"], ["量子点", "quantum_dot"], ["点击化学", "click_chemistry"],
   ["中微子", "neutrino"], ["切伦科夫", "cherenkov"], ["缪子", "muon"],
   ["光遗传学", "optogenetics"], ["离子通道", "ion_channel"], ["神经元", "neuron"],
   ["手性", "chirality"], ["自催化", "autocatalysis"], ["纸莎草", "papyrus"],
-  ["判例", "precedent"], ["引力波", "gravitational_wave"], ["阿秒", "attosecond"], ["CRISPR", "crispr"]
+  ["判例", "precedent"], ["引力波", "gravitational_wave"], ["阿秒", "attosecond"], ["CRISPR", "crispr"],
+  ["生物钟", "circadian_clock"]
 ];
 const INLINE_TERMS_EN = [
   ["Josephson junction", "josephson_junction"], ["Cooper pairs", "cooper_pair"], ["Cooper pair", "cooper_pair"],
@@ -1305,8 +1601,17 @@ const INLINE_TERMS_EN = [
   ["quantum tunnelling", "quantum_tunneling"], ["quantum tunneling", "quantum_tunneling"],
   ["metal-organic frameworks", "mof"], ["MOF", "mof"], ["reticular chemistry", "reticular_chemistry"],
   ["FOXP3", "foxp3_gene"], ["regulatory T cells", "regulatory_t"], ["peripheral immune tolerance", "immune_tolerance"],
-  ["creative destruction", "creative_destruction"], ["Bell's inequality", "bell_inequality"],
-  ["quantum entanglement", "entanglement"], ["neural networks", "neural_network"], ["bioorthogonal", "bioorthogonal_click"],
+  ["creative destruction", "creative_destruction"], ["optical tweezers", "optical_tweezers"],
+  ["Chirped Pulse Amplification", "chirped_pulse"], ["dendrites", "dendrite"], ["dendrite", "dendrite"],
+  ["intercalation", "intercalation"], ["TRPV1", "trpv1_capsaicin"], ["PIEZO2", "piezo_mechanosensor"],
+  ["PIEZO1", "piezo_mechanosensor"], ["HIF-1α", "hypoxia_hif"], ["microRNA", "microrna"],
+  ["Neanderthal", "neanderthal_genome"], ["Denisovans", "neanderthal_genome"], ["Cryo-EM", "cryo_em"],
+  ["vitrification", "vitrification"], ["directed evolution", "directed_evolution"], ["phage display", "phage_display"],
+  ["organocatalysis", "organocatalysis"], ["spin glasses", "spin_glass"], ["winner's curse", "winners_curse"],
+  ["mental accounting", "mental_accounting"], ["deposit insurance", "deposit_insurance"],
+  ["carbon pricing", "carbon_pricing"], ["natural experiments", "natural_experiment"],
+  ["Bell's inequality", "bell_inequality"], ["quantum entanglement", "entanglement"],
+  ["neural networks", "neural_network"], ["bioorthogonal", "bioorthogonal_click"],
   ["quantum dots", "quantum_dot"], ["click chemistry", "click_chemistry"],
   ["neutrinos", "neutrino"], ["neutrino", "neutrino"], ["Cherenkov", "cherenkov"],
   ["muons", "muon"], ["optogenetics", "optogenetics"], ["ion channel", "ion_channel"],
@@ -1454,11 +1759,14 @@ function getActiveLabMission() {
   if (state.labYear === "2025") {
     return MISSIONS_2025.find(m => m.id === state.activeLab2025) || MISSIONS_2025[0];
   }
+  if (state.labYear === "classic") {
+    return MISSIONS_CLASSIC.find(m => m.id === state.activeLabClassic) || MISSIONS_CLASSIC[0];
+  }
   return getActiveMission();
 }
 
 function selectLabYear(year) {
-  state.labYear = year === "2025" ? "2025" : "2026";
+  state.labYear = ["2025", "classic"].includes(year) ? year : "2026";
   saveState();
   renderBossLab();
 }
@@ -1476,9 +1784,26 @@ function selectLab2025(labId, scrollToLab = false) {
   }
 }
 
+function selectLabClassic(labId, scrollToLab = false) {
+  if (!MISSIONS_CLASSIC.some(m => m.id === labId)) return;
+  state.labYear = "classic";
+  state.activeLabClassic = labId;
+  saveState();
+  renderBossLab();
+  if (scrollToLab) {
+    if (state.view !== "explore") switchView("explore", false);
+    const sec = document.getElementById("secLab");
+    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 function selectMission(missionId, scrollToLab = false) {
   if (MISSIONS_2025.some(m => m.id === missionId)) {
     selectLab2025(missionId, scrollToLab);
+    return;
+  }
+  if (MISSIONS_CLASSIC.some(m => m.id === missionId)) {
+    selectLabClassic(missionId, scrollToLab);
     return;
   }
   if (!MISSIONS.some(m => m.id === missionId)) return;
@@ -1491,6 +1816,79 @@ function selectMission(missionId, scrollToLab = false) {
     if (state.view !== "explore") switchView("explore", false);
     const sec = document.getElementById("secLab");
     if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+// ============================================================================
+// CURIOSITY INTEREST DOCK, WATCHLIST STAR & SURPRISE-ME ROULETTE (v5.0!)
+// ============================================================================
+function renderInterestDock() {
+  const host = document.getElementById("interestDock");
+  if (!host) return;
+  const L = state.lang;
+  const copy = t();
+  const themeCounts = Object.fromEntries(
+    INTEREST_THEMES.map(th => [th.id, ATLAS_60.filter(x => (x.themes || []).includes(th.id)).length])
+  );
+  host.innerHTML = `
+    <div class="interest-dock-head">
+      <div>
+        <span class="eyebrow">${esc(copy.interestEyebrow)}</span>
+        <div style="font-size:12.5px;color:var(--ink-soft);margin-top:3px;">${esc(copy.interestHint)}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="interest-pill ${runtime.atlasStarOnly ? "active" : ""}" data-dock-wishlist="1">
+          <span>${esc(copy.interestWishlist(state.starred.length))}</span>
+        </button>
+        <button type="button" class="surprise-btn js-surprise-pick">
+          <span>✦</span><span>${esc(copy.interestSurprise)}</span>
+        </button>
+      </div>
+    </div>
+    <div class="interest-dock-pills">
+      ${INTEREST_THEMES.map(th => `
+        <button type="button" class="interest-pill ${!runtime.atlasStarOnly && runtime.atlasTheme === th.id ? "active" : ""}" data-dock-theme="${th.id}">
+          <span style="color:var(--accent);">${th.glyph}</span>
+          <span>${esc(L === "zh" ? th.zh : th.en)}</span>
+          <span class="interest-pill-count">${themeCounts[th.id]}</span>
+        </button>
+      `).join("")}
+      <button type="button" class="interest-pill" data-jump-classic="physics-2017">
+        <span>◈</span><span>${esc(copy.interestOpenClassic)}</span>
+      </button>
+    </div>
+  `;
+}
+
+function toggleStarAtlas(atlasId) {
+  if (!ATLAS_BY_ID[atlasId]) return;
+  const idx = state.starred.indexOf(atlasId);
+  if (idx >= 0) {
+    state.starred.splice(idx, 1);
+    showToast(t().toastStarRemoved);
+  } else {
+    state.starred.push(atlasId);
+    showToast(t().toastStarAdded);
+  }
+  saveState();
+  renderInterestDock();
+  renderAtlasSection();
+}
+
+function launchSurpriseDiscovery() {
+  const L = state.lang;
+  // Prefer open 2025/Classic labs & 2017-2024 deep dossiers (avoid jumping straight onto sealed 2026 spoilers)
+  const pool = ATLAS_60.filter(item => item.year <= 2025);
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  if (!pick) return;
+  const label = L === "zh" ? pick.zh : pick.en;
+  showToast(t().toastSurprise(pick.year, label.slice(0, 34)));
+  if (pick.lab_deck === "2025") {
+    selectLab2025(pick.id, true);
+  } else if (pick.lab_deck === "classic") {
+    selectLabClassic(pick.id, true);
+  } else {
+    openDeepReadModal(pick.id);
   }
 }
 
@@ -1735,6 +2133,203 @@ function renderLabHudAndCue(m, cfg) {
 
 function renderLabControlsMarkup(m, cfg, ev) {
   const zh = state.lang === "zh";
+
+  // ===================== 6 ICONIC CLASSICS LAB CONTROLS =====================
+  if (m.id === "physics-2017") {
+    return `
+      <div class="slider-row">
+        <div class="slider-head">
+          <span class="ctrl-label">${zh ? "1. 四级主动悬挂隔震（滤除地面卡车与海浪噪声 · 需 ≥ 85%）" : "1. Multi-Stage Seismic Isolation (Need ≥ 85%)"}</span>
+          <span class="slider-readout" id="rdIso">${cfg.isolation}%</span>
+        </div>
+        <input type="range" class="nq-slider" data-slider-key="isolation" min="0" max="100" step="5" value="${cfg.isolation}" />
+        <div class="slider-scale"><span>0% (${zh ? "剧烈抖动" : "Noisy"})</span><span>85%</span><span>100% (${zh ? "静如深空" : "Quiet"})</span></div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <span class="ctrl-label">${zh ? "2. 两臂激光相位差（调至 180° 抵消背景强光锁死暗斑）" : "2. Interferometer Arm Phase (Lock 180° Dark Fringe)"}</span>
+          <span class="slider-readout" id="rdPhase">${cfg.phaseDeg}°</span>
+        </div>
+        <input type="range" class="nq-slider" data-slider-key="phaseDeg" min="0" max="220" step="2" value="${cfg.phaseDeg}" />
+        <div class="slider-scale"><span>0° (${zh ? "亮光泄漏" : "Bright"})</span><span>180° (${zh ? "暗斑锁死" : "Dark Fringe"})</span><span>220°</span></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-opts">
+          <button type="button" class="ctrl-btn ${cfg.captured ? "active" : ""}" id="btnLigoCapture">
+            ${ev.win
+              ? (zh ? "✓ 已捕捉 GW150914 双黑洞啁啾信号" : "✓ GW150914 Black-Hole Chirp Captured")
+              : (zh ? "捕捉双黑洞并合啁啾波（或直接点画布）" : "Capture Black-Hole Chirp (or Click Canvas)")}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (m.id === "physics-2018") {
+    return `
+      <div class="slider-row">
+        <div class="slider-head">
+          <span class="ctrl-label">${zh ? "1. 高倍物镜数值孔径 NA（焦点越陡，向内梯度力越强 · 需 ≥ 1.15）" : "1. Objective Lens Focusing NA (Need ≥ 1.15)"}</span>
+          <span class="slider-readout" id="rdNa">${Number(cfg.na).toFixed(2)} NA</span>
+        </div>
+        <input type="range" class="nq-slider" data-slider-key="na" min="0.30" max="1.40" step="0.05" value="${cfg.na}" />
+        <div class="slider-scale"><span>0.30 (${zh ? "推跑" : "Push"})</span><span>1.15 (${zh ? "强光阱" : "Trap"})</span><span>1.40</span></div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <span class="ctrl-label">${zh ? "2. 红外激光功率（18–55 mW 温和捕获 · >55 mW 会烫伤活细胞）" : "2. Infrared Laser Power (18–55 mW Safe · >55 mW Overheats)"}</span>
+          <span class="slider-readout" id="rdPower">${cfg.powerMw} mW</span>
+        </div>
+        <input type="range" class="nq-slider" data-slider-key="powerMw" min="5" max="120" step="5" value="${cfg.powerMw}" />
+        <div class="slider-scale"><span>5 mW (${zh ? "太弱" : "Weak"})</span><span>35 mW (${zh ? "温和" : "Gentle"})</span><span>120 mW (${zh ? "过热!" : "Hot!"})</span></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-opts">
+          <button type="button" class="ctrl-btn ${cfg.trapped ? "active" : ""}" id="btnTweezerTrap">
+            ${ev.win
+              ? (zh ? "✓ 活细胞已无损悬浮锁定在焦点中央" : "✓ Living Cell Levitated Safely in Focus")
+              : (zh ? "启动三维光阱夹住活细胞（或点画布）" : "Lock Drifting Cell in Trap (or Click Canvas)")}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (m.id === "physics-2022") {
+    return `
+      <div class="ctrl-group">
+        <span class="ctrl-label">${zh ? "1. 选择光子对发射源（对比经典隐变量手套 vs. 量子纠缠晶体）" : "1. Choose Photon-Pair Source"}</span>
+        <div class="ctrl-opts">
+          <button type="button" class="ctrl-btn ${cfg.source === "classical" ? "active" : ""}" data-ctrl-key="source" data-ctrl-val="classical">${zh ? "经典预装手套对 (S 永≤2)" : "Classical Gloves (S ≤ 2)"}</button>
+          <button type="button" class="ctrl-btn ${cfg.source === "entangled" ? "active" : ""}" data-ctrl-key="source" data-ctrl-val="entangled">${zh ? "量子纠缠 BBO 晶体" : "Entangled BBO Crystal"}</button>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <span class="ctrl-label">${zh ? "2. Bob 偏振探测器夹角 θ（寻找量子违背峰值 22.5°）" : "2. Bob's Polarizer Angle θ (Peak Violation at 22.5°)"}</span>
+          <span class="slider-readout" id="rdBellAng">${cfg.angleDeg}°</span>
+        </div>
+        <input type="range" class="nq-slider" data-slider-key="angleDeg" min="0" max="90" step="2.5" value="${cfg.angleDeg}" />
+        <div class="slider-scale"><span>0°</span><span>22.5° (${zh ? "最大违背" : "Peak"})</span><span>45°</span><span>90°</span></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-opts">
+          <button type="button" class="ctrl-btn active" id="btnBellFire" ${ev.batches >= 4 ? "disabled" : ""}>
+            ${ev.batches >= 4
+              ? (zh ? "已完成 400 对光子统计" : "400 Photon Pairs Counted")
+              : (zh ? `发射 +100 对光子统计 S 值（已测 ${ev.batches * 100} 对）` : `Fire +100 Photon Pairs (${ev.batches * 100} Counted)`)}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (m.id === "chemistry-2019") {
+    return `
+      <div class="ctrl-group">
+        <span class="ctrl-label">${zh ? "1. 选择电池负极材料（防止充放电长出锂枝晶短路）" : "1. Select Battery Anode (Stop Dendrite Shorts)"}</span>
+        <div class="ctrl-opts">
+          <button type="button" class="ctrl-btn ${cfg.anode === "metal" ? "active" : ""}" data-ctrl-key="anode" data-ctrl-val="metal">${zh ? "纯金属锂块 (易长尖刺)" : "Pure Lithium Metal"}</button>
+          <button type="button" class="ctrl-btn ${cfg.anode === "graphite" ? "active" : ""}" data-ctrl-key="anode" data-ctrl-val="graphite">${zh ? "层状石墨碳负极 (吉野彰)" : "Layered Graphite (Yoshino)"}</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">${zh ? "2. 选择正极材料（提升手机与电动车输出电压）" : "2. Select Cathode Material (Boost Voltage)"}</span>
+        <div class="ctrl-opts">
+          <button type="button" class="ctrl-btn ${cfg.cathode === "tis2" ? "active" : ""}" data-ctrl-key="cathode" data-ctrl-val="tis2">${zh ? "二硫化钛 TiS₂ (2.1 V)" : "TiS₂ Prototype (2.1 V)"}</button>
+          <button type="button" class="ctrl-btn ${cfg.cathode === "licoo2" ? "active" : ""}" data-ctrl-key="cathode" data-ctrl-val="licoo2">${zh ? "钴酸锂 LiCoO₂ (4.0 V · 古迪纳夫)" : "LiCoO₂ (4.0 V · Goodenough)"}</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">${zh ? "3. 充电电流管理与循环耐力验证" : "3. Charge Rate & Cycle Endurance"}</span>
+        <div class="ctrl-opts">
+          <button type="button" class="ctrl-btn ${cfg.rate === "fast" ? "active" : ""}" data-ctrl-key="rate" data-ctrl-val="fast">${zh ? "超极限过载猛充" : "Unsafe Overload"}</button>
+          <button type="button" class="ctrl-btn ${cfg.rate === "safe" ? "active" : ""}" data-ctrl-key="rate" data-ctrl-val="safe">${zh ? "安全平稳嵌入充电" : "Safe Intercalation"}</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-opts">
+          <button type="button" class="ctrl-btn active" id="btnBatCycle" ${ev.cycles >= 3 ? "disabled" : ""}>
+            ${ev.cycles >= 3
+              ? (zh ? "已完成 3 轮充放电耐力测试" : "3 Charge/Discharge Cycles Done")
+              : (zh ? `执行 +1 轮充放电循环（当前 ${ev.cycles}/3 轮）` : `Run +1 Charge/Discharge Cycle (${ev.cycles}/3)`)}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (m.id === "chemistry-2020") {
+    return `
+      <div class="ctrl-group">
+        <span class="ctrl-label">${zh ? "1. 沿 DNA 滑动 Cas9 扫描位点（也可直接点画布上的 DNA 位点）" : "1. Slide Cas9 Scanner Along DNA (or Click DNA Site on Canvas)"}</span>
+        <div class="ctrl-opts">
+          ${CRISPR_DNA_SITES.map(s => `
+            <button type="button" class="ctrl-btn ${Number(cfg.pos) === s.pos ? "active" : ""}" data-ctrl-key="pos" data-ctrl-val="${s.pos}">
+              #${s.pos} ${s.seq} (${s.pam})
+            </button>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">${zh ? "2. 装载 20nt 向导 RNA（A↔U · C↔G 精准互补配对目标 TAC·GGA）" : "2. Load 20nt Guide RNA (Match Target TAC·GGA)"}</span>
+        <div class="ctrl-opts">
+          <button type="button" class="ctrl-btn ${cfg.guide === "g_wrong" ? "active" : ""}" data-ctrl-key="guide" data-ctrl-val="g_wrong">${zh ? "错配 RNA: CGG·AAA" : "Mismatched: CGG·AAA"}</button>
+          <button type="button" class="ctrl-btn ${cfg.guide === "g_exact" ? "active" : ""}" data-ctrl-key="guide" data-ctrl-val="g_exact">${zh ? "精准互补 RNA: AUG·CCU" : "Exact Match: AUG·CCU"}</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-opts">
+          <button type="button" class="ctrl-btn ${cfg.cutDone ? "active" : ""}" id="btnCrisprCut">
+            ${ev.win
+              ? (zh ? "✓ 零脱靶精准双链剪切完成" : "✓ Zero Off-Target Double-Strand Cut Complete")
+              : (zh ? "触发 Cas9 基因剪刀精准剪切" : "Trigger Cas9 Precision Cut")}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (m.id === "medicine-2021") {
+    return `
+      <div class="slider-row">
+        <div class="slider-head">
+          <span class="ctrl-label">${zh ? "1. 环境温度（超过 43°C 热开；保持常温 ≤37°C 测辣椒素魔术！）" : "1. Temperature (>43°C Opens by Heat · Keep ≤37°C for Chili Trick!)"}</span>
+          <span class="slider-readout" id="rdTempC">${cfg.tempC}°C</span>
+        </div>
+        <input type="range" class="nq-slider" data-slider-key="tempC" min="20" max="55" step="1" value="${cfg.tempC}" />
+        <div class="slider-scale"><span>20°C (${zh ? "常温" : "Cool"})</span><span>43°C (${zh ? "烫伤线" : "Scald"})</span><span>55°C</span></div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">${zh ? "2. 滴加辣椒素（看看能否在常温下骗开 TRPV1 热警报门）" : "2. Add Chili Capsaicin Drops (Trick TRPV1 Open?)"}</span>
+        <div class="ctrl-opts">
+          <button type="button" class="ctrl-btn ${cfg.chili === "off" ? "active" : ""}" data-ctrl-key="chili" data-ctrl-val="off">${zh ? "纯清水对照 (OFF)" : "Plain Water (OFF)"}</button>
+          <button type="button" class="ctrl-btn ${cfg.chili === "on" ? "active" : ""}" data-ctrl-key="chili" data-ctrl-val="on">${zh ? "滴加辣椒素 (ON)" : "Add Capsaicin (ON)"}</button>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <span class="ctrl-label">${zh ? "3. 指尖机械按压力（35–80 mN 温和压平 PIEZO2 弹簧伞）" : "3. Mechanical Touch Pressure (35–80 mN Opens PIEZO2)"}</span>
+          <span class="slider-readout" id="rdForce">${cfg.forceMn} mN</span>
+        </div>
+        <input type="range" class="nq-slider" data-slider-key="forceMn" min="0" max="100" step="5" value="${cfg.forceMn}" />
+        <div class="slider-scale"><span>0 mN</span><span>50 mN (${zh ? "触觉最佳" : "Touch"})</span><span>100 mN (${zh ? "过重!" : "Too Hard!"})</span></div>
+      </div>
+    `;
+  }
 
   // ===================== 6 VERIFIED 2025 LAB CONTROLS =====================
   if (m.id === "physics-2025") {
@@ -2127,25 +2722,29 @@ function renderBossLab() {
   const L = state.lang;
   const copy = t();
   const is2025 = state.labYear === "2025";
-  const deck = is2025 ? MISSIONS_2025 : MISSIONS;
+  const isClassic = state.labYear === "classic";
+  const isOpenDeck = is2025 || isClassic;
+  const deck = is2025 ? MISSIONS_2025 : (isClassic ? MISSIONS_CLASSIC : MISSIONS);
   const m = getActiveLabMission();
   const cfg = runtime.labCfgs[m.id];
-  const solved = is2025 ? state.solved2025.includes(m.id) : state.solved.includes(m.id);
+  const solved = is2025
+    ? state.solved2025.includes(m.id)
+    : (isClassic ? state.solvedClassic.includes(m.id) : state.solved.includes(m.id));
   const catKey = m.cat || m.id;
-  const totalSolved = state.solved.length + state.solved2025.length;
+  const totalSolved = state.solved.length + state.solved2025.length + state.solvedClassic.length;
 
   document.getElementById("labEyebrow").textContent = copy.labEyebrow;
   document.getElementById("labSecTitle").textContent = copy.labSecTitle;
   document.getElementById("labSecSub").textContent = copy.labSecSub;
-  document.getElementById("labSolvedCount").textContent = `${totalSolved} / 12`;
+  document.getElementById("labSolvedCount").textContent = `${totalSolved} / 18`;
 
-  // Dual-Year Lab Deck Switcher (2026 Fog-of-War [6] | 2025 Featured Instruments [6]) + 2025 Study-Alongside Toggle
+  // 3-Deck Lab Switcher (2026 Fog-of-War [6] | 2025 Featured [6] | Iconic Classics [6]) + Study-Alongside Toggle
   const yearBar = document.getElementById("labYearBar");
   if (yearBar) {
     const peeking = Boolean(runtime.peek2025[m.id]);
     yearBar.innerHTML = `
       <div class="lab-year-pills">
-        <button type="button" class="year-deck-btn ${!is2025 ? "active" : ""}" data-lab-year="2026">
+        <button type="button" class="year-deck-btn ${state.labYear === "2026" ? "active" : ""}" data-lab-year="2026">
           <span>${esc(copy.labYear2026)} (${state.solved.length}/6)</span>
           <span class="year-deck-tag">${esc(copy.labYear2026Tag)}</span>
         </button>
@@ -2153,8 +2752,12 @@ function renderBossLab() {
           <span>${esc(copy.labYear2025)} (${state.solved2025.length}/6)</span>
           <span class="year-deck-tag">${esc(copy.labYear2025Tag)}</span>
         </button>
+        <button type="button" class="year-deck-btn ${isClassic ? "active" : ""}" data-lab-year="classic">
+          <span>${esc(copy.labYearClassic)} (${state.solvedClassic.length}/6)</span>
+          <span class="year-deck-tag">${esc(copy.labYearClassicTag)}</span>
+        </button>
       </div>
-      ${is2025 && !solved ? `
+      ${isOpenDeck && !solved ? `
         <button type="button" class="btn-ghost" id="btnTogglePeek2025" style="padding:7px 14px;font-size:12.5px;">
           ${esc(peeking ? copy.labPeek2025Hide : copy.labPeek2025Show)}
         </button>
@@ -2164,17 +2767,20 @@ function renderBossLab() {
 
   document.getElementById("labTabs").innerHTML = deck.map(ms => {
     const isAct = ms.id === m.id;
-    const isSolv = is2025 ? state.solved2025.includes(ms.id) : state.solved.includes(ms.id);
+    const isSolv = is2025
+      ? state.solved2025.includes(ms.id)
+      : (isClassic ? state.solvedClassic.includes(ms.id) : state.solved.includes(ms.id));
     const msCat = ms.cat || ms.id;
+    const lbl = isClassic ? (L === "zh" ? ms.tabZh : ms.tabEn) : `${is2025 ? "2025 " : ""}${CAT_LABELS[msCat][L]}`;
     return `<button type="button" class="lab-tab ${isAct ? "active" : ""}" data-lab-tab="${ms.id}">
       ${isSolv ? `<span class="solved-dot"></span>` : ""}
-      <span>${is2025 ? "2025 " : ""}${esc(CAT_LABELS[msCat][L])}</span>
+      <span>${esc(lbl)}</span>
     </button>`;
   }).join("");
 
   document.getElementById("labActiveCode").textContent = `${L === "zh" ? m.codeZh : m.codeEn} · ${m.domain[L]}`;
   const statusEl = document.getElementById("labActiveStatus");
-  statusEl.textContent = solved ? copy.statusSolved : (is2025 ? copy.status2025Open : copy.statusSealed);
+  statusEl.textContent = solved ? copy.statusSolved : (is2025 ? copy.status2025Open : (isClassic ? copy.statusClassicOpen : copy.statusSealed));
   statusEl.className = `tile-badge ${solved ? "solved" : ""}`;
   statusEl.style.setProperty("--c", `var(--d${CAT_LABELS[catKey].varIdx})`);
 
@@ -2191,14 +2797,14 @@ function renderBossLab() {
   const fb = document.getElementById("labFeedback");
   if (solved) {
     fb.className = "lab-feedback success";
-    fb.textContent = is2025 ? copy.labSolvedBanner2025 : copy.labSolvedBanner;
+    fb.textContent = is2025 ? copy.labSolvedBanner2025 : (isClassic ? copy.labSolvedBannerClassic : copy.labSolvedBanner);
   } else {
     fb.className = "lab-feedback";
-    fb.textContent = is2025 ? copy.labIdleMsg2025 : copy.labIdleMsg;
+    fb.textContent = is2025 ? copy.labIdleMsg2025 : (isClassic ? copy.labIdleMsgClassic : copy.labIdleMsg);
   }
 
   drawActiveBossCanvas();
-  renderBossRevealPanel(m, solved || (is2025 && Boolean(runtime.peek2025[m.id])));
+  renderBossRevealPanel(m, solved || (isOpenDeck && Boolean(runtime.peek2025[m.id])));
 }
 
 function renderBossRevealPanel(m, shouldShow) {
@@ -2211,7 +2817,116 @@ function renderBossRevealPanel(m, shouldShow) {
   const L = state.lang;
   const copy = t();
   const is2025 = m.year === 2025;
+  const isClassic = m.deck === "classic";
   const catKey = m.cat || m.id;
+  const s2 = m.stage2;
+  const s2Picked = state.stage2Solved[m.id];
+  const s2Answered = s2Picked !== undefined;
+
+  if (isClassic) {
+    const deep = DEEP_READS_BY_ID[m.id];
+    if (!deep) {
+      panel.classList.remove("open");
+      panel.innerHTML = "";
+      return;
+    }
+    const laureateStr = L === "zh" ? `${deep.laureates_zh}（${deep.laureates}）` : deep.laureates;
+    const relatedChips = (deep.related_kb || []).filter(k => KB_BY_ID[k]).map(k => {
+      const term = KB_BY_ID[k];
+      return `<button type="button" class="kb-chip" data-kb-term="${k}">${esc(L === "zh" ? term.term_zh : term.term_en)}</button>`;
+    }).join("");
+    const slug = NOBEL_CAT_SLUGS[deep.cat] || "physics";
+    const summaryUrl = `https://www.nobelprize.org/prizes/${slug}/${deep.year}/summary/`;
+    panel.classList.add("open");
+    panel.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">${esc(L === "zh" ? `${deep.year} 诺贝尔${CAT_LABELS[deep.cat].zh}奖 · 经典核验档案` : `${deep.year} NOBEL PRIZE IN ${CAT_LABELS[deep.cat].en.toUpperCase()} · VERIFIED DOSSIER`)}</span>
+          <h3 style="font-family:var(--display-font);font-size:25px;line-height:1.25;margin-top:6px;">${esc(laureateStr)}</h3>
+          <p style="font-size:13.5px;color:var(--ink-soft);margin-top:4px;">${esc(L === "zh" ? deep.title_zh : deep.title_en)}</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" data-seed-proposal-cat="${catKey}" data-seed-proposal-q="${esc(L === "zh" ? deep.open_question_zh : deep.open_question_en)}">${esc(copy.labDraftProposal)}</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow">${esc(copy.labDiagramTitle)}</span>
+        <div style="margin-top:10px;">${getPrincipleDiagramSvg(m.id, L)}</div>
+      </div>
+
+      <div class="reveal-steps">
+        <article class="step-card">
+          <span class="eyebrow">${esc(copy.deepPuzzle)}</span>
+          <p style="margin-top:6px;">${linkScienceTerms(L === "zh" ? deep.puzzle_zh : deep.puzzle_en, false)}</p>
+        </article>
+        <article class="step-card">
+          <span class="eyebrow">${esc(copy.deepBottleneck)}</span>
+          <p style="margin-top:6px;">${linkScienceTerms(L === "zh" ? deep.bottleneck_zh : deep.bottleneck_en, false)}</p>
+        </article>
+        <article class="step-card">
+          <span class="eyebrow">${esc(copy.deepBreakthrough)}</span>
+          <p style="margin-top:6px;">${linkScienceTerms(L === "zh" ? deep.breakthrough_zh : deep.breakthrough_en, false)}</p>
+        </article>
+      </div>
+
+      <div>
+        <span class="eyebrow">${esc(copy.labRelayTitle)}</span>
+        <div class="relay-strip" style="margin-top:12px;">
+          ${deep.relay.map(r => `
+            <div class="relay-node">
+              <div class="relay-year">${esc(r.year)}</div>
+              <div class="relay-what" style="margin-top:4px;">${esc(L === "zh" ? r.zh : r.en)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="stage2-box">
+        <span class="eyebrow">${esc(copy.labStage2Eyebrow)}</span>
+        <div style="font-family:var(--display-font);font-size:16.5px;font-weight:600;color:var(--ink);">${esc(L === "zh" ? s2.qZh : s2.qEn)}</div>
+        <div class="spark-opts">
+          ${(L === "zh" ? s2.optZh : s2.optEn).map((optTxt, idx) => {
+            let cls = "";
+            if (s2Answered) cls = idx === s2.ans ? "correct" : (idx === s2Picked ? "wrong" : "");
+            return `<button type="button" class="spark-opt ${cls}" data-stage2-mission="${m.id}" data-stage2-opt="${idx}">${esc(optTxt)}</button>`;
+          }).join("")}
+        </div>
+        ${s2Answered ? `
+          <div style="font-size:13px;line-height:1.68;color:var(--ink);padding-top:6px;">
+            ${esc(L === "zh" ? s2.expZh : s2.expEn)}
+            <div style="margin-top:8px;">
+              <button type="button" class="btn-ghost" style="padding:7px 14px;font-size:12px;" data-seed-proposal-cat="${catKey}" data-seed-proposal-q="${esc(L === "zh" ? s2.qZh : s2.qEn)}">${esc(copy.labStage2Cta)} →</button>
+            </div>
+          </div>
+        ` : ""}
+      </div>
+
+      <div class="two-col" style="gap:16px;">
+        <div class="step-card">
+          <span class="eyebrow">${esc(copy.labLimitsTitle)}</span>
+          <p style="margin-top:8px;">${esc(L === "zh" ? deep.limits_zh : deep.limits_en)}</p>
+        </div>
+        <div class="step-card">
+          <span class="eyebrow">${esc(copy.labOpenQTitle)}</span>
+          <p style="margin-top:8px;color:var(--ink);font-weight:500;">${esc(L === "zh" ? deep.open_question_zh : deep.open_question_en)}</p>
+        </div>
+      </div>
+
+      ${relatedChips ? `<div><span class="eyebrow">${esc(copy.deepRelatedKB)}</span><div class="kb-chip-row">${relatedChips}</div></div>` : ""}
+
+      <div class="errata-bar">
+        <span>${esc(copy.errataLabel)}</span>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+          <a href="${esc(summaryUrl)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;">${esc(copy.labOfficialPress)} ↗</a>
+          <a href="${esc(deep.source_url)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;">${esc(copy.labOfficialPop)} ↗</a>
+          <a href="${esc(errataUrlFor(`${deep.year} ${deep.cat}`))}" target="_blank" rel="noopener" style="color:var(--ink-soft);text-decoration:underline;">${esc(copy.errataBtn)}</a>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
   const dossier = is2025 ? NOBEL_2025_BY_ID[m.id] : NOBEL_2026_BY_CAT[m.id];
   if (!dossier) {
     panel.classList.remove("open");
@@ -2222,9 +2937,6 @@ function renderBossRevealPanel(m, shouldShow) {
   const laureateNames = dossier.laureates.map(l => L === "zh" ? `${l.name_zh}（${l.name}）` : l.name).join(" · ");
   const affiliations = dossier.laureates.map(l => L === "zh" ? l.affiliation_zh : l.affiliation).join(" / ");
   const skinName = skin ? (L === "zh" ? skin.zh : skin.en) : "";
-  const s2 = m.stage2;
-  const s2Picked = state.stage2Solved[m.id];
-  const s2Answered = s2Picked !== undefined;
   const yrLabel = is2025 ? "2025" : "2026";
 
   panel.classList.add("open");
@@ -2318,6 +3030,7 @@ function renderBossRevealPanel(m, shouldShow) {
 function handleRunLab() {
   const m = getActiveLabMission();
   const is2025 = m.year === 2025;
+  const isClassic = m.deck === "classic";
   const cfg = runtime.labCfgs[m.id];
   const fb = document.getElementById("labFeedback");
   const err = m.diagnose(cfg, state.lang);
@@ -2327,7 +3040,7 @@ function handleRunLab() {
     drawActiveBossCanvas();
     return;
   }
-  const bucket = is2025 ? state.solved2025 : state.solved;
+  const bucket = is2025 ? state.solved2025 : (isClassic ? state.solvedClassic : state.solved);
   const newlySolved = !bucket.includes(m.id);
   if (newlySolved) {
     bucket.push(m.id);
@@ -2341,6 +3054,8 @@ function handleRunLab() {
   if (newlySolved) {
     if (is2025) {
       showToast(t().lab2025SolvedToast(CAT_LABELS[m.cat][state.lang]));
+    } else if (isClassic) {
+      showToast(t().labClassicSolvedToast(state.lang === "zh" ? m.tabZh : m.tabEn));
     } else {
       const skin = FIELD_SKINS.find(f => f.mission === m.id);
       if (skin) showToast(t().labSkinUnlockedNote(state.lang === "zh" ? skin.zh : skin.en));
@@ -2351,7 +3066,7 @@ function handleRunLab() {
 }
 
 // ============================================================================
-// 30-SECOND CURIOSITY SPARKS
+// 24 THIRTY-SECOND CURIOSITY SPARKS (18 OPEN THEMED + 6 OF 2026)
 // ============================================================================
 function renderSparksSection() {
   const L = state.lang;
@@ -2360,15 +3075,21 @@ function renderSparksSection() {
   document.getElementById("sparksTitle").textContent = copy.sparksTitle;
   document.getElementById("sparksSub").textContent = copy.sparksSub;
 
-  document.getElementById("sparksModeRow").innerHTML = `
-    <button type="button" class="filter-chip ${runtime.sparkTab === "timeless" ? "active" : ""}" data-spark-tab="timeless">${esc(copy.sparkModeTimeless)}</button>
-    <button type="button" class="filter-chip ${runtime.sparkTab === "2026" ? "active" : ""}" data-spark-tab="2026">${esc(copy.sparkMode2026(state.solved.length))}</button>
-  `;
+  const tabs = [
+    ["all", copy.sparkModeAll],
+    ["cosmos_quantum", copy.sparkThemeCosmos],
+    ["life_medicine", copy.sparkThemeLife],
+    ["tech_society", copy.sparkThemeTech],
+    ["2026", copy.sparkMode2026(state.solved.length)]
+  ];
+  document.getElementById("sparksModeRow").innerHTML = tabs.map(([k, lbl]) =>
+    `<button type="button" class="filter-chip ${runtime.sparkTab === k ? "active" : ""}" data-spark-tab="${k}">${esc(lbl)}</button>`
+  ).join("");
 
   const grid = document.getElementById("sparksGrid");
-  if (runtime.sparkTab === "timeless") {
-    grid.innerHTML = SPARKS_TIMELESS.map(sp => renderSparkCard(sp, false)).join("");
-  } else {
+  const moreWrap = document.getElementById("sparksMoreWrap");
+
+  if (runtime.sparkTab === "2026") {
     grid.innerHTML = SPARKS_TEACHERS.sparks.map(sp => {
       const unlocked = state.solved.includes(sp.cat);
       if (!unlocked) {
@@ -2385,6 +3106,25 @@ function renderSparksSection() {
       }
       return renderSparkCard(sp, true);
     }).join("");
+    if (moreWrap) moreWrap.innerHTML = "";
+    return;
+  }
+
+  const list = runtime.sparkTab === "all"
+    ? SPARKS_TIMELESS
+    : SPARKS_TIMELESS.filter(sp => sp.theme === runtime.sparkTab);
+  const shouldCap = runtime.sparkTab === "all" && !runtime.sparksExpanded && list.length > 6;
+  const visible = shouldCap ? list.slice(0, 6) : list;
+
+  grid.innerHTML = visible.map(sp => renderSparkCard(sp, false)).join("");
+  if (moreWrap) {
+    if (shouldCap) {
+      moreWrap.innerHTML = `<button type="button" class="btn-ghost" id="btnSparksToggleMore">${esc(copy.sparkShowAll(list.length - 6))}</button>`;
+    } else if (runtime.sparkTab === "all" && list.length > 6) {
+      moreWrap.innerHTML = `<button type="button" class="btn-ghost" id="btnSparksToggleMore">${esc(copy.sparkCollapse)}</button>`;
+    } else {
+      moreWrap.innerHTML = "";
+    }
   }
 }
 
@@ -2394,7 +3134,19 @@ function renderSparkCard(sp, is2026) {
   const pickedIdx = state.sparksDone[sp.id];
   const answered = pickedIdx !== undefined;
   const correctIdx = sp.options.findIndex(o => o.correct);
+  const atlasItem = sp.atlas_id ? ATLAS_BY_ID[sp.atlas_id] : null;
+  const is2025Lab = atlasItem && atlasItem.lab_deck === "2025";
+  const isClassicLab = atlasItem && atlasItem.lab_deck === "classic";
   const deepItem = sp.atlas_id ? DEEP_READS_BY_ID[sp.atlas_id] : null;
+
+  let actionBtn = "";
+  if (is2025Lab) {
+    actionBtn = `<div style="margin-top:8px;"><button type="button" class="foot-link-btn" data-jump-lab2025="${atlasItem.id}">${esc(copy.sparkOpenLab)} →</button></div>`;
+  } else if (isClassicLab) {
+    actionBtn = `<div style="margin-top:8px;"><button type="button" class="foot-link-btn" data-jump-classic="${atlasItem.id}">${esc(copy.sparkOpenLab)} →</button></div>`;
+  } else if (deepItem) {
+    actionBtn = `<div style="margin-top:8px;"><button type="button" class="foot-link-btn" data-open-deep="${deepItem.id}">${esc(copy.sparkOpenDeep)} →</button></div>`;
+  }
 
   return `<article class="spark-card">
     <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -2415,13 +3167,13 @@ function renderSparkCard(sp, is2026) {
     <div class="spark-exp ${answered ? "show" : ""}">
       <strong style="color:var(--ink);">${esc(pickedIdx === correctIdx ? copy.sparkCorrect : copy.sparkWrong)}</strong>
       ${esc(L === "zh" ? sp.explain_zh : sp.explain_en)}
-      ${deepItem ? `<div style="margin-top:8px;"><button type="button" class="foot-link-btn" data-open-deep="${deepItem.id}">${esc(copy.sparkOpenDeep)} →</button></div>` : ""}
+      ${actionBtn}
     </div>
   </article>`;
 }
 
 // ============================================================================
-// 60-QUESTION DECADE ATLAS (ALL 60 CLICKABLE + BREATHABLE 12-ITEM DEFAULT!)
+// 60-QUESTION DECADE ATLAS (60/60 FULL DEPTH · INTEREST THEMES · YEARS · WISHLIST)
 // ============================================================================
 function renderAtlasSection() {
   const L = state.lang;
@@ -2430,11 +3182,39 @@ function renderAtlasSection() {
   document.getElementById("atlasTitle").textContent = copy.atlasTitle;
   document.getElementById("atlasSub").textContent = copy.atlasSub;
 
+  const hdrActions = document.getElementById("atlasHeaderActions");
+  if (hdrActions) {
+    hdrActions.innerHTML = `<button type="button" class="surprise-btn js-surprise-pick"><span>✦</span><span>${esc(copy.interestSurprise)}</span></button>`;
+  }
+
+  // Row 1: Interest Theme Trails + ★ My Watchlist
+  const themeBar = document.getElementById("atlasThemeBar");
+  if (themeBar) {
+    themeBar.innerHTML = `
+      <button type="button" class="interest-pill ${!runtime.atlasStarOnly && runtime.atlasTheme === "all" ? "active" : ""}" data-atlas-theme="all">${esc(copy.interestAll)}</button>
+      ${INTEREST_THEMES.map(th => `
+        <button type="button" class="interest-pill ${!runtime.atlasStarOnly && runtime.atlasTheme === th.id ? "active" : ""}" data-atlas-theme="${th.id}">
+          <span>${th.glyph}</span><span>${esc(L === "zh" ? th.zh : th.en)}</span>
+        </button>
+      `).join("")}
+      <button type="button" class="interest-pill ${runtime.atlasStarOnly ? "active" : ""}" data-atlas-wishlist="1">${esc(copy.interestWishlist(state.starred.length))}</button>
+    `;
+  }
+
+  // Row 2: 10-Year Filter Strip (All Years | 2026 .. 2017)
+  const yearBar = document.getElementById("atlasYearBar");
+  if (yearBar) {
+    yearBar.innerHTML = `
+      <button type="button" class="year-pill ${runtime.atlasYear === "all" ? "active" : ""}" data-atlas-year="all">${esc(copy.yearAll)}</button>
+      ${ATLAS_YEARS.map(yr => `<button type="button" class="year-pill ${String(runtime.atlasYear) === String(yr) ? "active" : ""}" data-atlas-year="${yr}">${yr}</button>`).join("")}
+    `;
+  }
+
+  // Row 3: Depth (All / 18 Labs / 42 Full Dossiers) + 6 Fields + Search
   const depths = [
     ["all", copy.filterAll],
     ["lab", copy.filterLab],
-    ["deep", copy.filterDeep],
-    ["short", copy.filterShort]
+    ["deep", copy.filterDeep]
   ];
   const cats = [["all", copy.catAll], ...CAT_ORDER.map(c => [c, CAT_LABELS[c][L]])];
 
@@ -2447,16 +3227,21 @@ function renderAtlasSection() {
 
   const q = runtime.atlasQuery.trim().toLowerCase();
   const filtered = ATLAS_60.filter(item => {
+    if (runtime.atlasStarOnly && !state.starred.includes(item.id)) return false;
+    if (!runtime.atlasStarOnly && runtime.atlasTheme !== "all" && !(item.themes || []).includes(runtime.atlasTheme)) return false;
+    if (runtime.atlasYear !== "all" && String(item.year) !== String(runtime.atlasYear)) return false;
     if (runtime.atlasDepth !== "all" && item.depth !== runtime.atlasDepth) return false;
     if (runtime.atlasCat !== "all" && item.cat !== runtime.atlasCat) return false;
     if (q) {
       const sealed = item.year === 2026 && !state.solved.includes(item.cat);
+      const deep = DEEP_READS_BY_ID[item.id];
       const hay = [
         String(item.year), CAT_LABELS[item.cat].zh, CAT_LABELS[item.cat].en,
         item.zh, item.en,
         sealed ? "" : item.hook_zh,
         sealed ? "" : item.hook_en,
-        sealed ? "" : item.laureates
+        sealed ? "" : item.laureates,
+        (!sealed && deep) ? `${deep.laureates_zh} ${deep.title_zh} ${deep.title_en}` : ""
       ].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
@@ -2466,30 +3251,36 @@ function renderAtlasSection() {
   const grid = document.getElementById("atlasGrid");
   const moreWrap = document.getElementById("atlasMoreWrap");
   if (!filtered.length) {
-    grid.innerHTML = `<div class="surface-card" style="grid-column:1/-1;text-align:center;color:var(--ink-soft);">${esc(copy.atlasEmpty)}</div>`;
+    const emptyMsg = runtime.atlasStarOnly ? copy.atlasWishlistEmpty : copy.atlasEmpty;
+    grid.innerHTML = `<div class="surface-card" style="grid-column:1/-1;text-align:center;color:var(--ink-soft);">${esc(emptyMsg)}</div>`;
     moreWrap.innerHTML = "";
     return;
   }
 
-  // Keep landing page sculptural: show 12 items by default when unfiltered, with 1-click Show All 60!
-  const shouldCap = runtime.atlasDepth === "all" && runtime.atlasCat === "all" && !q && !runtime.atlasExpanded && filtered.length > 12;
-  const visible = shouldCap ? filtered.slice(0, 12) : filtered;
+  const isUnfiltered = !runtime.atlasStarOnly && runtime.atlasTheme === "all" && runtime.atlasYear === "all" && runtime.atlasDepth === "all" && runtime.atlasCat === "all" && !q;
+  const shouldCap = isUnfiltered && !runtime.atlasExpanded && filtered.length > 18;
+  const visible = shouldCap ? filtered.slice(0, 18) : filtered;
 
   grid.innerHTML = visible.map(item => {
-    const is2026 = item.year === 2026;
-    const is2025 = item.year === 2025;
+    const is2026 = item.lab_deck === "2026";
+    const is2025 = item.lab_deck === "2025";
+    const isClassic = item.lab_deck === "classic";
+    const isAnyLab = is2026 || is2025 || isClassic;
     const sealed = is2026 && !state.solved.includes(item.cat);
-    const isDeep = item.depth === "deep" && DEEP_READS_BY_ID[item.id];
-    const pillLbl = is2026 ? copy.depthLab : (is2025 ? copy.depthLab2025 : (isDeep ? copy.depthDeep : copy.depthShort));
+    const starred = state.starred.includes(item.id);
+    const pillLbl = is2026 ? copy.depthLab : (is2025 ? copy.depthLab2025 : (isClassic ? copy.depthLabClassic : copy.depthDeep));
     const clickAttr = is2026
       ? `data-jump-mission="${item.cat}"`
-      : (is2025 ? `data-jump-lab2025="${item.id}"` : (isDeep ? `data-open-deep="${item.id}"` : `data-open-quick="${item.id}"`));
-    const actionLbl = is2025 ? copy.atlasPlay2025 : (isDeep ? copy.atlasReadDeep : copy.atlasReadQuick);
+      : (is2025 ? `data-jump-lab2025="${item.id}"` : (isClassic ? `data-jump-classic="${item.id}"` : `data-open-deep="${item.id}"`));
+    const actionLbl = is2025 ? copy.atlasPlay2025 : (isClassic ? copy.atlasPlayClassic : copy.atlasReadDeep);
 
     return `<article class="atlas-item clickable" ${clickAttr}>
       <div class="atlas-item-meta">
         <span>${item.year} · ${esc(CAT_LABELS[item.cat][L])}</span>
-        <span class="depth-pill">${esc(pillLbl)}</span>
+        <span class="atlas-meta-right">
+          <span class="depth-pill ${isAnyLab ? "is-lab" : ""}">${esc(pillLbl)}</span>
+          <button type="button" class="star-btn ${starred ? "starred" : ""}" data-toggle-star="${item.id}" aria-label="${starred ? "Remove from watchlist" : "Save to watchlist"}" title="${starred ? (L === "zh" ? "移出想看清单" : "Remove from watchlist") : (L === "zh" ? "加入想看清单" : "Save to watchlist")}">${starred ? "★" : "☆"}</button>
+        </span>
       </div>
       <h4>${esc(L === "zh" ? item.zh : item.en)}</h4>
       ${sealed
@@ -2504,8 +3295,8 @@ function renderAtlasSection() {
   }).join("");
 
   if (shouldCap) {
-    moreWrap.innerHTML = `<button type="button" class="btn-ghost" id="btnAtlasToggleMore">${esc(copy.atlasShowAll(filtered.length - 12))}</button>`;
-  } else if (runtime.atlasDepth === "all" && runtime.atlasCat === "all" && !q && filtered.length > 12) {
+    moreWrap.innerHTML = `<button type="button" class="btn-ghost" id="btnAtlasToggleMore">${esc(copy.atlasShowAll(filtered.length - 18))}</button>`;
+  } else if (isUnfiltered && filtered.length > 18) {
     moreWrap.innerHTML = `<button type="button" class="btn-ghost" id="btnAtlasToggleMore">${esc(copy.atlasCollapse)}</button>`;
   } else {
     moreWrap.innerHTML = "";
@@ -2524,6 +3315,8 @@ function openDeepReadModal(id) {
     return `<button type="button" class="kb-chip" data-kb-term="${k}">${esc(L === "zh" ? term.term_zh : term.term_en)}</button>`;
   }).join("");
   const diagramHtml = getPrincipleDiagramSvg(item.id, L);
+  const atlasRec = ATLAS_BY_ID[item.id];
+  const isClassic = atlasRec && atlasRec.lab_deck === "classic";
 
   body.innerHTML = `
     <div class="modal-head">
@@ -2534,6 +3327,8 @@ function openDeepReadModal(id) {
       </div>
       <button type="button" class="modal-close" id="btnCloseDeep" aria-label="Close">×</button>
     </div>
+
+    ${isClassic ? `<div><button type="button" class="btn-primary" data-jump-classic="${item.id}">${esc(copy.deepLaunchLab)}</button></div>` : ""}
 
     ${diagramHtml}
 
@@ -2594,58 +3389,8 @@ function openDeepReadModal(id) {
   document.getElementById("deepModal").classList.add("open");
 }
 
-// v4.0 Enriched Quick Discovery Modal for the 30 remaining decade cards (Zero Dead Clicks!)
 function openQuickAtlasModal(id) {
-  const item = ATLAS_BY_ID[id];
-  if (!item) return;
-  const L = state.lang;
-  const copy = t();
-  const slug = NOBEL_CAT_SLUGS[item.cat] || "physics";
-  const officialUrl = `https://www.nobelprize.org/prizes/${slug}/${item.year}/summary/`;
-  const popularUrl = `https://www.nobelprize.org/prizes/${slug}/${item.year}/popular-information/`;
-  const directTerms = KB_DATA.filter(k => (k.decade_ids || []).includes(item.id));
-  const fallbackTerms = KB_DATA.filter(k => k.cat === item.cat && !directTerms.includes(k));
-  const matchingTerms = [...directTerms, ...fallbackTerms].slice(0, 5);
-  const askQuery = L === "zh" ? `${item.year}年 ${item.zh}` : `${item.year} ${item.en}`;
-  const body = document.getElementById("deepModalBody");
-
-  body.innerHTML = `
-    <div class="modal-head">
-      <div>
-        <span class="eyebrow">${item.year} · ${esc(CAT_LABELS[item.cat][L])} · ${esc(copy.depthShort)}</span>
-        <h3 id="deepModalTitle" style="font-family:var(--display-font);font-size:23px;line-height:1.3;margin-top:6px;">${esc(L === "zh" ? item.zh : item.en)}</h3>
-        <p style="font-size:13px;color:var(--ink-dim);margin-top:4px;">${esc(item.laureates)}</p>
-      </div>
-      <button type="button" class="modal-close" id="btnCloseDeep" aria-label="Close">×</button>
-    </div>
-
-    <div class="step-card">
-      <span class="eyebrow">${esc(copy.quickBreakthrough)}</span>
-      <p style="margin-top:8px;font-size:14.5px;color:var(--ink);">${linkScienceTerms(L === "zh" ? item.hook_zh : item.hook_en, false)}</p>
-      <p style="margin-top:10px;font-size:13px;color:var(--ink-soft);">${esc(copy.quickAskPrompt)}</p>
-      <div style="margin-top:12px;">
-        <button type="button" class="btn-ghost" style="padding:8px 14px;font-size:12.5px;" data-quick-ask-kb="${esc(askQuery)}">${esc(copy.quickAskKB)} →</button>
-      </div>
-    </div>
-
-    <div>
-      <span class="eyebrow">${esc(copy.deepRelatedKB)}</span>
-      <div class="kb-chip-row">
-        ${matchingTerms.map(term => `<button type="button" class="kb-chip" data-kb-term="${term.id}">${esc(L === "zh" ? term.term_zh : term.term_en)}</button>`).join("")}
-      </div>
-    </div>
-
-    <div class="errata-bar">
-      <button type="button" class="btn-primary" data-seed-proposal-cat="${item.cat}" data-seed-proposal-q="${esc(L === "zh" ? item.zh : item.en)}">${esc(copy.deepToProposal)}</button>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
-        <a href="${esc(officialUrl)}" target="_blank" rel="noopener" style="color:var(--accent);font-size:13px;font-weight:600;text-decoration:none;">${esc(copy.deepSource)} ↗</a>
-        <a href="${esc(popularUrl)}" target="_blank" rel="noopener" style="color:var(--accent);font-size:13px;font-weight:600;text-decoration:none;">${esc(copy.quickPopSource)} ↗</a>
-        <a href="${esc(errataUrlFor(`${item.year} ${item.cat}`))}" target="_blank" rel="noopener" style="color:var(--ink-soft);text-decoration:underline;">${esc(copy.errataBtn)}</a>
-      </div>
-    </div>
-  `;
-
-  document.getElementById("deepModal").classList.add("open");
+  openDeepReadModal(id);
 }
 
 function closeDeepReadModal() {
@@ -2656,7 +3401,7 @@ function closeDeepReadModal() {
 // VIEW 2: EXPLORER PASSPORT, POSTCARD PNG STUDIO & FEISHU/EMAIL DISPATCH
 // ============================================================================
 function encodeSyncCode() {
-  const payload = { id: state.passId, s: state.solved, s25: state.solved2025, w: state.world, sp: Object.keys(state.sparksDone).length };
+  const payload = { id: state.passId, s: state.solved, s25: state.solved2025, sc: state.solvedClassic, st: state.starred, w: state.world, sp: Object.keys(state.sparksDone).length };
   const json = JSON.stringify(payload);
   const b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   return `NQ2-${b64}`;
@@ -2688,9 +3433,9 @@ function renderPassportView() {
   document.getElementById("syncCodeInput").placeholder = copy.syncPlaceholder;
   document.getElementById("btnImportSync").textContent = copy.btnImportSync;
 
-  const totalSolved = state.solved.length + state.solved2025.length;
+  const totalSolved = state.solved.length + state.solved2025.length + state.solvedClassic.length;
   document.getElementById("passStats").innerHTML = `
-    <div class="stat-box"><div class="stat-val">${totalSolved}/12</div><div class="stat-lbl">${esc(copy.passStatSolved)}</div></div>
+    <div class="stat-box"><div class="stat-val">${totalSolved}/18</div><div class="stat-lbl">${esc(copy.passStatSolved)}</div></div>
     <div class="stat-box"><div class="stat-val">${state.solved.length}/6</div><div class="stat-lbl">${esc(copy.passStatSkins)}</div></div>
     <div class="stat-box"><div class="stat-val">${Object.keys(state.sparksDone).length}</div><div class="stat-lbl">${esc(copy.passStatSparks)}</div></div>
   `;
@@ -3214,6 +3959,7 @@ function renderAll() {
   applyWorldAndWeather();
   renderChrome();
   renderAllHeroes();
+  renderInterestDock();
   renderBossLab();
   renderSparksSection();
   renderAtlasSection();
@@ -3263,7 +4009,7 @@ function bindEvents() {
 
   document.getElementById("btnExitPreview").addEventListener("click", () => clearPreview(true));
 
-  // Direct Tactile Canvas Clicks (2025 Physics Microwave Pulse + 2026 IceCube DOMs + Sappho Papyrus Gaps)
+  // Direct Tactile Canvas Clicks (2026 + 2025 + Iconic Classics)
   document.getElementById("bossCanvas").addEventListener("click", (e) => {
     const m = getActiveLabMission();
     const cfg = runtime.labCfgs[m.id];
@@ -3280,7 +4026,7 @@ function bindEvents() {
     }
   });
 
-  // Live Tactile Instrument Sliders (all 12 labs)
+  // Live Tactile Instrument Sliders (all 18 labs)
   document.addEventListener("input", (e) => {
     const slider = e.target.closest("[data-slider-key]");
     if (slider) {
@@ -3291,11 +4037,12 @@ function bindEvents() {
       if (m.id === "physics" && (Number(cfg.depth) < 1450 || Number(cfg.angle) > -15)) {
         cfg.lockedNodes = [];
       }
-      if (m.id === "physics-2025") {
-        cfg.pulsed = false;
-      }
+      if (m.id === "physics-2025") cfg.pulsed = false;
+      if (m.id === "physics-2017") cfg.captured = false;
+      if (m.id === "physics-2018") cfg.trapped = false;
+
       const ev = renderLabHudAndCue(m, cfg);
-      // Update readout badges cleanly without losing slider drag focus!
+      // 2026 live readouts
       if (key === "depth") { const el = document.getElementById("rdDepth"); if (el) el.textContent = `-${cfg.depth} m`; }
       if (key === "angle") { const el = document.getElementById("rdAngle"); if (el) el.textContent = `${cfg.angle > 0 ? "+" : ""}${cfg.angle}°`; }
       if (key === "wavelength") { const el = document.getElementById("rdWave"); if (el) el.textContent = `${cfg.wavelength} nm`; }
@@ -3310,8 +4057,16 @@ function bindEvents() {
       if (key === "treg") { const el = document.getElementById("rdTreg"); if (el) el.textContent = `${cfg.treg}%`; }
       if (key === "flow") { const el = document.getElementById("rdFlow"); if (el) el.textContent = `${cfg.flow}%`; }
       if (key === "comp") { const el = document.getElementById("rdComp"); if (el) el.textContent = `${cfg.comp}%`; }
+      // Iconic Classics live readouts
+      if (key === "isolation") { const el = document.getElementById("rdIso"); if (el) el.textContent = `${cfg.isolation}%`; }
+      if (key === "phaseDeg") { const el = document.getElementById("rdPhase"); if (el) el.textContent = `${cfg.phaseDeg}°`; }
+      if (key === "na") { const el = document.getElementById("rdNa"); if (el) el.textContent = `${Number(cfg.na).toFixed(2)} NA`; }
+      if (key === "powerMw") { const el = document.getElementById("rdPower"); if (el) el.textContent = `${cfg.powerMw} mW`; }
+      if (key === "angleDeg") { const el = document.getElementById("rdBellAng"); if (el) el.textContent = `${cfg.angleDeg}°`; }
+      if (key === "tempC") { const el = document.getElementById("rdTempC"); if (el) el.textContent = `${cfg.tempC}°C`; }
+      if (key === "forceMn") { const el = document.getElementById("rdForce"); if (el) el.textContent = `${cfg.forceMn} mN`; }
 
-      // Update physics lock button availability live
+      // Update action buttons live when sliders move
       if (m.id === "physics") {
         const lb = document.getElementById("btnPhysicsLockNext");
         if (lb) {
@@ -3382,10 +4137,17 @@ function bindEvents() {
         const valid25 = MISSIONS_2025.map(x => x.id);
         state.solved2025 = Array.from(new Set(dec.s25.filter(x => valid25.includes(x))));
       }
+      if (Array.isArray(dec.sc)) {
+        const validCl = MISSIONS_CLASSIC.map(x => x.id);
+        state.solvedClassic = Array.from(new Set(dec.sc.filter(x => validCl.includes(x))));
+      }
+      if (Array.isArray(dec.st)) {
+        state.starred = Array.from(new Set(dec.st.filter(x => Boolean(ATLAS_BY_ID[x]))));
+      }
       if (dec.w && getWorldMeta(dec.w)) state.world = dec.w;
       saveState();
       renderAll();
-      showToast(t().toastSyncImported(state.solved.length + state.solved2025.length));
+      showToast(t().toastSyncImported(state.solved.length + state.solved2025.length + state.solvedClassic.length));
     } catch (e) {
       showToast(t().toastSyncInvalid);
     }
@@ -3462,6 +4224,46 @@ function bindEvents() {
 
   // Document-level Click Delegation
   document.addEventListener("click", async (e) => {
+    // Handle Wishlist Star button FIRST so clicking ☆ on an Atlas card does not trigger card open!
+    const starBtn = e.target.closest("[data-toggle-star]");
+    if (starBtn) {
+      e.stopPropagation();
+      toggleStarAtlas(starBtn.dataset.toggleStar);
+      return;
+    }
+
+    const dockTheme = e.target.closest("[data-dock-theme]");
+    if (dockTheme) {
+      runtime.atlasStarOnly = false;
+      runtime.atlasTheme = dockTheme.dataset.dockTheme;
+      runtime.atlasYear = "all";
+      runtime.atlasDepth = "all";
+      runtime.atlasCat = "all";
+      renderInterestDock();
+      renderAtlasSection();
+      const sec = document.getElementById("secAtlas");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    if (e.target.closest("[data-dock-wishlist]")) {
+      runtime.atlasStarOnly = true;
+      runtime.atlasTheme = "all";
+      runtime.atlasYear = "all";
+      runtime.atlasDepth = "all";
+      runtime.atlasCat = "all";
+      renderInterestDock();
+      renderAtlasSection();
+      const sec = document.getElementById("secAtlas");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    if (e.target.closest(".js-surprise-pick")) {
+      launchSurpriseDiscovery();
+      return;
+    }
+
     const worldBtn = e.target.closest("[data-set-world]");
     if (worldBtn) { setWorld(worldBtn.dataset.setWorld); return; }
 
@@ -3482,6 +4284,9 @@ function bindEvents() {
 
     const jump2025Btn = e.target.closest("[data-jump-lab2025]");
     if (jump2025Btn) { closeVaultModal(); closeDeepReadModal(); selectLab2025(jump2025Btn.dataset.jumpLab2025, true); return; }
+
+    const jumpClassicBtn = e.target.closest("[data-jump-classic]");
+    if (jumpClassicBtn) { closeVaultModal(); closeDeepReadModal(); selectLabClassic(jumpClassicBtn.dataset.jumpClassic, true); return; }
 
     if (e.target.closest(".js-jump-2025-physics")) {
       selectLab2025("physics-2025", true);
@@ -3515,8 +4320,50 @@ function bindEvents() {
     const ctrlBtn = e.target.closest("[data-ctrl-key]");
     if (ctrlBtn) {
       const m = getActiveLabMission();
-      runtime.labCfgs[m.id][ctrlBtn.dataset.ctrlKey] = ctrlBtn.dataset.ctrlVal;
+      const k = ctrlBtn.dataset.ctrlKey;
+      const v = ctrlBtn.dataset.ctrlVal;
+      runtime.labCfgs[m.id][k] = k === "pos" ? Number(v) : v;
+      if (m.id === "chemistry-2020") runtime.labCfgs[m.id].cutDone = false;
+      if (m.id === "chemistry-2019") runtime.labCfgs[m.id].cycles = 0;
+      if (m.id === "physics-2022") runtime.labCfgs[m.id].batches = 0;
       renderBossLab();
+      return;
+    }
+
+    // Iconic Classics Lab Action Buttons
+    if (e.target.closest("#btnLigoCapture")) {
+      const cfg = runtime.labCfgs["physics-2017"];
+      cfg.captured = true;
+      renderBossLab();
+      if (evaluateLabState("physics-2017", cfg, state.lang).win) handleRunLab();
+      return;
+    }
+    if (e.target.closest("#btnTweezerTrap")) {
+      const cfg = runtime.labCfgs["physics-2018"];
+      cfg.trapped = true;
+      renderBossLab();
+      if (evaluateLabState("physics-2018", cfg, state.lang).win) handleRunLab();
+      return;
+    }
+    if (e.target.closest("#btnBellFire")) {
+      const cfg = runtime.labCfgs["physics-2022"];
+      cfg.batches = Math.min(4, Number(cfg.batches || 0) + 1);
+      renderBossLab();
+      if (evaluateLabState("physics-2022", cfg, state.lang).win) handleRunLab();
+      return;
+    }
+    if (e.target.closest("#btnBatCycle")) {
+      const cfg = runtime.labCfgs["chemistry-2019"];
+      cfg.cycles = Math.min(3, Number(cfg.cycles || 0) + 1);
+      renderBossLab();
+      if (evaluateLabState("chemistry-2019", cfg, state.lang).win) handleRunLab();
+      return;
+    }
+    if (e.target.closest("#btnCrisprCut")) {
+      const cfg = runtime.labCfgs["chemistry-2020"];
+      cfg.cutDone = true;
+      renderBossLab();
+      if (evaluateLabState("chemistry-2020", cfg, state.lang).win) handleRunLab();
       return;
     }
 
@@ -3613,6 +4460,12 @@ function bindEvents() {
     const sparkTab = e.target.closest("[data-spark-tab]");
     if (sparkTab) { runtime.sparkTab = sparkTab.dataset.sparkTab; renderSparksSection(); return; }
 
+    if (e.target.closest("#btnSparksToggleMore")) {
+      runtime.sparksExpanded = !runtime.sparksExpanded;
+      renderSparksSection();
+      return;
+    }
+
     const sparkOpt = e.target.closest("[data-spark-id]");
     if (sparkOpt) {
       state.sparksDone[sparkOpt.dataset.sparkId] = Number(sparkOpt.dataset.sparkOpt);
@@ -3620,6 +4473,25 @@ function bindEvents() {
       renderSparksSection();
       return;
     }
+
+    const atlasTheme = e.target.closest("[data-atlas-theme]");
+    if (atlasTheme) {
+      runtime.atlasStarOnly = false;
+      runtime.atlasTheme = atlasTheme.dataset.atlasTheme;
+      renderInterestDock();
+      renderAtlasSection();
+      return;
+    }
+
+    if (e.target.closest("[data-atlas-wishlist]")) {
+      runtime.atlasStarOnly = !runtime.atlasStarOnly;
+      renderInterestDock();
+      renderAtlasSection();
+      return;
+    }
+
+    const atlasYear = e.target.closest("[data-atlas-year]");
+    if (atlasYear) { runtime.atlasYear = atlasYear.dataset.atlasYear; renderAtlasSection(); return; }
 
     const atlasDepth = e.target.closest("[data-atlas-depth]");
     if (atlasDepth) { runtime.atlasDepth = atlasDepth.dataset.atlasDepth; renderAtlasSection(); return; }

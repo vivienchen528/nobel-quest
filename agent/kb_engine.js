@@ -148,6 +148,66 @@ const MISSION_CLUES = {
       "Mokyr, Aghion, and Howitt showed sustained growth stalls at both extremes: zero reward kills invention, while total monopoly lets incumbents block newcomers forever.",
       "One step closer: enable the Open Science + Craft feedback loop, set competition balance to the healthy 40%–68% zone, and step through four eras to watch the growth curve lift off."
     ]
+  },
+  "physics-2017": {
+    zh: [
+      "引力波带来的距离变化比单个质子还要小一万倍！如果地面卡车震动和海浪噪音没隔绝，激光信号立刻会被淹没。",
+      "再想深一步：把多层主动隔震拉到 85% 以上，把两条 4 公里激光臂的相位差精确调到 180° 完全相消暗斑，然后点击捕捉双黑洞并合啁啾信号！"
+    ],
+    en: [
+      "Gravitational waves shift 4 km by 1/10,000th of a proton! Without strong seismic suspension, passing trucks and ocean waves drown the mirrors.",
+      "One step closer: raise seismic isolation above 85%, lock the laser interferometer arm phase near 180° dark-fringe cancellation, then trigger the black-hole chirp capture!"
+    ]
+  },
+  "physics-2018": {
+    zh: [
+      "激光光镊不是靠把微粒往远处推，而是靠高倍率透镜把焦点挤得极陡，让向内的「梯度力」超过向前的光压推力。",
+      "再想深一步：把物镜数值孔径（NA）调高到 1.15 以上，再把温柔的红外激光功率控制在 18–55 mW 之间（既抓稳又不烫伤活细胞），点击画布把飘动的细胞锁进焦点！"
+    ],
+    en: [
+      "Optical tweezers trap cells not by pushing them forward, but by focusing light so steeply that the inward gradient force beats forward push.",
+      "One step closer: set lens focusing NA ≥ 1.15, keep infrared laser power in the gentle 18–55 mW sweet spot (strong grip, zero heat damage), and lock onto the drifting cell!"
+    ]
+  },
+  "physics-2022": {
+    zh: [
+      "如果只发普通「提前写好答案的经典手套对」，怎么转偏振片都绝不可能打破贝尔上限 S = 2.00。",
+      "再想深一步：切换到「量子纠缠光子源」，把探测偏振夹角调到最优违背角 22.5° 附近（18°–27°），发射纠缠光子脉冲，亲眼看实测 S 值冲破 2.00 逼近 2.82！"
+    ],
+    en: [
+      "With ordinary 'pre-boxed classical gloves,' no polarizer angle on Earth can ever break Bell's classical ceiling S = 2.00.",
+      "One step closer: switch to the Entangled Photon Source, set polarizer angle near the optimal 22.5° test angle (18°–27°), and fire photon batches to watch S shatter 2.00 toward 2.82!"
+    ]
+  },
+  "chemistry-2019": {
+    zh: [
+      "纯金属锂负极虽然听起来能量高，但反复充电极易长出尖锐「锂枝晶」刺穿隔膜引发短路起火！",
+      "再想深一步：把负极换成安全的层状「碳/石墨旅馆」，正极选高电压「钴酸锂（LiCoO₂）」，控制安全充电速率完成 3 轮充放电循环试试！"
+    ],
+    en: [
+      "Pure metallic lithium anodes pack raw punch, yet repeated charging sprouts sharp metallic dendrites that pierce the separator and spark fire!",
+      "One step closer: pair a layered Graphite/Carbon anode with a 4 V Lithium Cobalt Oxide cathode, keep charging rate safe, and complete 3 clean charge–discharge cycles!"
+    ]
+  },
+  "chemistry-2020": {
+    zh: [
+      "Cas9 基因剪刀不会随便下刀：它必须先在 DNA 链上找到 3 字母路标「NGG（PAM 锚点）」，再核对旁边向导 RNA 的碱基是否完全配对（A-T、C-G）。",
+      "再想深一步：沿着 DNA 滑动靶向游标找到带绿色 NGG 路标的突变位点（位置 #3），选对精准互补的向导 RNA 序列，点击触发无脱靶精准剪切！"
+    ],
+    en: [
+      "Cas9 never slices blindly: it scans for a 3-letter 'NGG' PAM signpost first, then checks that its guide RNA matches the neighboring DNA letters cleanly.",
+      "One step closer: slide the Cas9 scanner onto Target Site #3 next to the glowing NGG PAM anchor, pick the exact complementary guide RNA, and fire a zero-off-target cut!"
+    ]
+  },
+  "medicine-2021": {
+    zh: [
+      "2021 医学奖发现了两扇截然不同的感觉离子门：TRPV1 负责高温/辣椒素，PIEZO2 负责皮肤触碰压力！",
+      "再想深一步：在室温（≤37℃）下滴加「辣椒素」骗开 TRPV1 热痛通道，同时施加适度机械按压力（35–75 mN）撑开 PIEZO2 触觉通道，让两个通道同时放电验证！"
+    ],
+    en: [
+      "The 2021 Medicine Prize uncovered two distinct sensory gates: TRPV1 senses heat (and gets tricked by chili capsaicin!), while PIEZO2 senses mechanical touch pressure!",
+      "One step closer: at cool room temperature (≤37°C), add a drop of capsaicin to trick TRPV1 open AND press the membrane (35–75 mN) to pop PIEZO2 open—firing both sensory pathways!"
+    ]
   }
 };
 

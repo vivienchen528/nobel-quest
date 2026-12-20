@@ -1,12 +1,12 @@
 /* ============================================================================
-   NOBEL QUEST v4.0 — TWELVE TACTILE PLAYABLE SCIENTIFIC LAB INSTRUMENTS
-   6 Flagship 2026 Fog-of-War Instruments + 6 Verified 2025 Nobel Instruments:
-   - 2025 Physics: Superconducting Josephson Junction Quantum Tunnelling & Artificial Atom Lab
-   - 2025 Chemistry: MOF Molecular Hotel (Reticular Pore Designer)
-   - 2025 Medicine: Treg x FOXP3 Immune Peacekeeper Arena
-   - 2025 Literature: Krasznahorkai Unbroken Syntax Rhythm Desk
-   - 2025 Peace: Citizen Verifiable Ballot & Non-Violent Audit Desk
-   - 2025 Economics: Mokyr + Aghion-Howitt 200-Year Growth Engine
+   NOBEL QUEST v5.0 — EIGHTEEN TACTILE PLAYABLE SCIENTIFIC LAB INSTRUMENTS
+   6 Flagship 2026 Fog-of-War + 6 Verified 2025 Instruments + 6 Iconic Classics:
+   - 2017 Physics: LIGO Gravitational-Wave Laser Interferometer
+   - 2018 Physics: Optical Tweezers Tractor Beam & Living-Cell Trap
+   - 2022 Physics: Quantum Entanglement & Bell's Inequality Analyzer
+   - 2019 Chemistry: Lithium-Ion Battery Intercalation & Dendrite Sandbox
+   - 2020 Chemistry: CRISPR-Cas9 Guide-RNA & NGG PAM Precision Console
+   - 2021 Medicine: TRPV1 Heat/Chili & PIEZO2 Mechanical Touch Ion Channels
    ============================================================================ */
 
 function getLabPalette(worldId) {
@@ -85,9 +85,152 @@ const LIT_GAP_BOXES = [
   { id: 2, x: 326, y: 184, w: 118, h: 30 }
 ];
 
-// Compute real-time scientific metrics for HUD display and win checks (all 12 labs)
+// Interactive DNA loci for 2020 CRISPR-Cas9 Classic Lab (580x310)
+const CRISPR_DNA_SITES = [
+  { pos: 1, x: 96,  seq: "GCA·TAA", pam: "ATA", hasPam: false, isTarget: false },
+  { pos: 2, x: 222, seq: "TGA·CGT", pam: "AGG", hasPam: true,  isTarget: false },
+  { pos: 3, x: 350, seq: "TAC·GGA", pam: "TGG", hasPam: true,  isTarget: true  },
+  { pos: 4, x: 476, seq: "CCG·ATT", pam: "CTA", hasPam: false, isTarget: false }
+];
+
+// Compute real-time scientific metrics for HUD display and win checks (all 18 labs)
 function evaluateLabState(missionId, cfg, lang) {
   const zh = lang === "zh";
+
+  // ===================== ICONIC CLASSICS INSTRUMENTS (6) =====================
+  if (missionId === "physics-2017") {
+    const iso = Number(cfg.isolation);      // 0..100%
+    const phase = Number(cfg.phaseDeg);     // 0..220 deg (ideal 172..188 deg dark fringe)
+    const captured = Boolean(cfg.captured);
+    const isoOk = iso >= 85;
+    const phaseErr = Math.abs(phase - 180);
+    const phaseOk = phaseErr <= 8;
+    const darkCancel = Math.max(0, Math.round(100 * Math.cos((phaseErr * Math.PI) / 180)));
+    const snr = Number(((iso / 100) * (darkCancel / 100) * (isoOk && phaseOk ? 24.0 : 4.2)).toFixed(1));
+    const win = isoOk && phaseOk && captured;
+    return {
+      win, iso, phase, captured, isoOk, phaseOk, darkCancel, snr,
+      hud: [
+        { lbl: zh ? "多层主动隔震度" : "SEISMIC ISOLATION", val: `${iso}%`, cls: isoOk ? "good" : (iso >= 55 ? "warn" : "err") },
+        { lbl: zh ? "激光臂相消锁定" : "DARK-FRINGE LOCK", val: `${phase}° (${darkCancel}%)`, cls: phaseOk ? "good" : (phaseErr <= 25 ? "warn" : "err") },
+        { lbl: zh ? "黑洞啁啾信噪比" : "CHIRP SNR", val: `${snr} σ`, cls: win ? "good" : (isoOk && phaseOk ? "warn" : "err") }
+      ],
+      cue: isoOk && phaseOk && !captured
+        ? (zh ? "暗斑已锁死！点击画布捕捉双黑洞并合啁啾波" : "Dark fringe locked! Click canvas to capture black-hole chirp")
+        : ""
+    };
+  }
+
+  if (missionId === "physics-2018") {
+    const na = Number(cfg.na);             // 0.30..1.40 Numerical Aperture
+    const power = Number(cfg.powerMw);     // 5..120 mW
+    const trapped = Boolean(cfg.trapped);
+    const naOk = na >= 1.15;
+    const tooWeak = power < 18;
+    const tooHot = power > 55;
+    const powerOk = !tooWeak && !tooHot;
+    const gradRatio = Number(((na / 1.15) * (naOk ? 1.45 : 0.72)).toFixed(2));
+    const cellTempC = Number((22 + power * 0.34).toFixed(1));
+    const win = naOk && powerOk && trapped;
+    return {
+      win, na, power, trapped, naOk, tooWeak, tooHot, powerOk, gradRatio, cellTempC,
+      hud: [
+        { lbl: zh ? "透镜数值孔径 NA" : "FOCUSING NA", val: `${na.toFixed(2)} NA`, cls: naOk ? "good" : (na >= 0.85 ? "warn" : "err") },
+        { lbl: zh ? "梯度力 / 推力比" : "TRAP FORCE RATIO", val: `${gradRatio}×`, cls: naOk ? "good" : "err" },
+        { lbl: zh ? "活细胞温度监测" : "CELL TEMP", val: `${cellTempC}°C`, cls: tooHot ? "err" : (tooWeak ? "warn" : "good") }
+      ],
+      cue: naOk && powerOk && !trapped
+        ? (zh ? "光阱就绪！点击画布中央无损夹住飘动活细胞" : "Optical trap ready! Click canvas to lock drifting live cell")
+        : ""
+    };
+  }
+
+  if (missionId === "physics-2022") {
+    const isEnt = cfg.source === "entangled";
+    const ang = Number(cfg.angleDeg); // 0..90 deg
+    const rad = (ang * Math.PI) / 180;
+    const batches = Number(cfg.batches || 0);
+    const theoreticalS = isEnt
+      ? Math.abs(3 * Math.cos(2 * rad) - Math.cos(6 * rad))
+      : Math.min(2.0, Math.abs(1.38 + 0.58 * Math.cos(2 * rad)));
+    const sVal = batches > 0 ? Number(theoreticalS.toFixed(2)) : 0;
+    const bellBroken = isEnt && sVal > 2.40;
+    const win = bellBroken && batches >= 2;
+    return {
+      win, isEnt, ang, batches, theoreticalS, sVal, bellBroken,
+      hud: [
+        { lbl: zh ? "光子源模式" : "PHOTON SOURCE", val: isEnt ? (zh ? "量子纠缠对" : "Entangled Pairs") : (zh ? "经典预装手套" : "Classical Gloves"), cls: isEnt ? "good" : "warn" },
+        { lbl: zh ? "实测贝尔值 S (经典≤2)" : "BELL S-VALUE (CLASSICAL≤2)", val: batches > 0 ? sVal.toFixed(2) : "—", cls: bellBroken ? "good" : (sVal > 2.0 ? "warn" : "err") },
+        { lbl: zh ? "光子计数批次" : "PHOTON BATCHES", val: `${batches * 100} / 200+`, cls: batches >= 2 ? "good" : "warn" }
+      ],
+      cue: isEnt && theoreticalS > 2.40 && batches < 2
+        ? (zh ? "偏振角已对准！点击画布发射纠缠光子对打破 S=2 上限" : "Angle aligned! Click canvas to fire entangled pairs past S = 2.00")
+        : ""
+    };
+  }
+
+  if (missionId === "chemistry-2019") {
+    const safeAnode = cfg.anode === "graphite";
+    const highCath = cfg.cathode === "licoo2";
+    const safeRate = cfg.rate === "safe";
+    const cycles = Number(cfg.cycles || 0);
+    const voltage = highCath ? 4.0 : 2.1;
+    const dendriteRisk = safeAnode ? (safeRate ? 2 : 28) : (safeRate ? 76 : 98);
+    const shortCircuit = !safeAnode && cycles >= 1;
+    const win = safeAnode && highCath && safeRate && cycles >= 3;
+    return {
+      win, safeAnode, highCath, safeRate, cycles, voltage, dendriteRisk, shortCircuit,
+      hud: [
+        { lbl: zh ? "电池输出电压" : "CELL VOLTAGE", val: `${voltage.toFixed(1)} V`, cls: highCath ? "good" : "warn" },
+        { lbl: zh ? "锂枝晶短路风险" : "DENDRITE RISK", val: `${dendriteRisk}%`, cls: dendriteRisk <= 10 ? "good" : (dendriteRisk <= 35 ? "warn" : "err") },
+        { lbl: zh ? "安全充放循环" : "CLEAN CYCLES", val: `${cycles} / 3`, cls: (cycles >= 3 && !shortCircuit) ? "good" : (shortCircuit ? "err" : "warn") }
+      ],
+      cue: ""
+    };
+  }
+
+  if (missionId === "chemistry-2020") {
+    const pos = Number(cfg.pos || 1);
+    const site = CRISPR_DNA_SITES.find(s => s.pos === pos) || CRISPR_DNA_SITES[0];
+    const exactGuide = cfg.guide === "g_exact";
+    const cutDone = Boolean(cfg.cutDone);
+    const pamOk = site.hasPam;
+    const seqMatch = site.isTarget && exactGuide;
+    const offTarget = cutDone && !seqMatch;
+    const win = pamOk && seqMatch && cutDone;
+    return {
+      win, pos, site, exactGuide, cutDone, pamOk, seqMatch, offTarget,
+      hud: [
+        { lbl: zh ? "PAM 路标检测 (NGG)" : "PAM ANCHOR (NGG)", val: pamOk ? `${site.pam} ✓` : `${site.pam} ✕`, cls: pamOk ? "good" : "err" },
+        { lbl: zh ? "20nt 向导配对度" : "GUIDE RNA MATCH", val: seqMatch ? "100% (20/20)" : (site.isTarget ? (zh ? "45% 序列错配" : "45% Mismatch") : (zh ? "20% 位点未对准" : "20% Wrong Site")), cls: seqMatch ? "good" : "err" },
+        { lbl: zh ? "基因剪刀状态" : "CAS9 CUT STATUS", val: win ? (zh ? "零脱靶精准切开" : "Precision Cut ✓") : (offTarget ? (zh ? "脱靶风险拦截" : "Blocked!") : (zh ? "待对准" : "Scanning")), cls: win ? "good" : (offTarget ? "err" : "warn") }
+      ],
+      cue: pamOk && seqMatch && !cutDone
+        ? (zh ? "NGG 路标与向导 RNA 完全锁定！点「触发 Cas9 剪切」" : "NGG PAM & guide RNA locked! Click Trigger Cas9 Cut")
+        : ""
+    };
+  }
+
+  if (missionId === "medicine-2021") {
+    const tempC = Number(cfg.tempC);     // 20..55 C
+    const chiliOn = cfg.chili === "on";
+    const force = Number(cfg.forceMn);   // 0..100 mN
+    const coolRoom = tempC <= 37;
+    const trpv1Open = tempC >= 43 || chiliOn;
+    const chiliTrick = coolRoom && chiliOn;
+    const piezoOpen = force >= 35 && force <= 80;
+    const tooHard = force > 80;
+    const win = chiliTrick && piezoOpen;
+    return {
+      win, tempC, chiliOn, force, coolRoom, trpv1Open, chiliTrick, piezoOpen, tooHard,
+      hud: [
+        { lbl: zh ? "TRPV1 热痛通道" : "TRPV1 HEAT GATE", val: chiliTrick ? (zh ? "辣椒素骗开 ✓" : "Chili-Tricked ✓") : (trpv1Open ? (zh ? "高温烫开" : "Heat-Open") : (zh ? "关闭" : "Closed")), cls: chiliTrick ? "good" : (trpv1Open ? "warn" : "err") },
+        { lbl: zh ? "PIEZO2 触觉通道" : "PIEZO2 TOUCH GATE", val: piezoOpen ? (zh ? "精准弹开 ✓" : "Touch-Open ✓") : (tooHard ? (zh ? "按压过重!" : "Overload!") : (zh ? "压力不足" : "Too Light")), cls: piezoOpen ? "good" : "err" },
+        { lbl: zh ? "神经动作电位" : "NERVE SPIKES", val: (trpv1Open && piezoOpen) ? (zh ? "双通道齐发!" : "Both Firing!") : (trpv1Open || piezoOpen ? (zh ? "单通道放电" : "1 Channel") : (zh ? "静息" : "Silent")), cls: win ? "good" : ((trpv1Open || piezoOpen) ? "warn" : "err") }
+      ],
+      cue: ""
+    };
+  }
 
   // ===================== 2025 NOBEL INSTRUMENTS =====================
   if (missionId === "physics-2025") {
@@ -445,6 +588,562 @@ function drawBossLabCanvas(canvas, mission, cfg, lang, worldId, tick) {
   ctx.lineWidth = 1;
   for (let x = 24; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
   for (let y = 24; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  // ==================================================================
+  // CLASSIC LAB 1: 2017 PHYSICS · LIGO GRAVITATIONAL-WAVE INTERFEROMETER
+  // ==================================================================
+  if (mission.id === "physics-2017") {
+    ctx.fillStyle = pal.muted; ctx.font = "600 10.5px monospace";
+    ctx.fillText(zh ? "LIGO 4 公里双臂激光干涉仪 · 黑洞并合啁啾探测台" : "LIGO 4-KM LASER INTERFEROMETER · BLACK-HOLE CHIRP DETECTOR", 20, 24);
+
+    // Top-left L-shaped 4km arms diagram
+    const cx = 132, cy = 160, armLen = 100;
+    const jitter = ((100 - ev.iso) / 100) * 6 * Math.sin(tick * 0.42);
+    const waveStretch = ev.captured ? Math.sin(tick * 0.35) * 4.5 : 0;
+
+    // Vacuum tubes
+    ctx.fillStyle = pal.band1;
+    ctx.fillRect(cx - 10, cy - armLen - 8, 20, armLen + 14);
+    ctx.fillRect(cx - 6, cy - 10, armLen + 16, 20);
+    ctx.strokeStyle = pal.grid;
+    ctx.strokeRect(cx - 10, cy - armLen - 8, 20, armLen + 14);
+    ctx.strokeRect(cx - 6, cy - 10, armLen + 16, 20);
+
+    // Laser beams inside arms
+    ctx.strokeStyle = pal.primary; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(46, cy); ctx.lineTo(cx + armLen + waveStretch, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - armLen - waveStretch); ctx.stroke();
+    // Beam to photodiode below
+    ctx.strokeStyle = ev.phaseOk ? (ev.captured ? pal.good : pal.muted) : pal.err;
+    ctx.lineWidth = ev.phaseOk ? 2 : 3.2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + 44); ctx.stroke();
+
+    // Beam splitter at (cx, cy)
+    ctx.strokeStyle = pal.warn; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx - 12, cy - 12); ctx.lineTo(cx + 12, cy + 12); ctx.stroke();
+
+    // Suspended mirrors (shake if isolation is low!)
+    ctx.fillStyle = ev.isoOk ? pal.good : pal.err;
+    ctx.fillRect(cx - 16 + jitter, cy - armLen - 12 - waveStretch, 32, 7);
+    ctx.fillRect(cx + armLen + 4 + waveStretch, cy - 16 + jitter, 7, 32);
+
+    // Laser emitter & Photodiode
+    ctx.fillStyle = pal.paper; ctx.strokeStyle = pal.primary; ctx.lineWidth = 1.5;
+    ctx.fillRect(22, cy - 12, 34, 24); ctx.strokeRect(22, cy - 12, 34, 24);
+    ctx.fillStyle = pal.ink; ctx.font = "700 9px monospace"; ctx.fillText("LASER", 25, cy + 3);
+
+    ctx.fillStyle = ev.captured ? pal.good : (ev.phaseOk ? pal.paper : pal.err);
+    ctx.beginPath(); ctx.arc(cx, cy + 52, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = pal.muted; ctx.font = "600 9.5px sans-serif";
+    ctx.fillText(ev.phaseOk ? (zh ? "暗斑锁定" : "Dark Fringe") : (zh ? "光波泄漏!" : "Bright Leak!"), cx + 16, cy + 56);
+    ctx.fillText("4 km", cx + 48, cy - 14);
+    ctx.fillText("4 km", cx + 14, cy - 60);
+
+    // Right panel: Live Gravitational-Wave Strain Oscilloscope
+    const ox = 278, oy = 42, ow = 282, oh = 216;
+    ctx.fillStyle = pal.paper; ctx.fillRect(ox, oy, ow, oh);
+    ctx.strokeStyle = ev.win ? pal.good : pal.grid; ctx.lineWidth = 1.5; ctx.strokeRect(ox, oy, ow, oh);
+    ctx.fillStyle = pal.muted; ctx.font = "600 10px monospace";
+    ctx.fillText(zh ? "应变波形示波器 · GW150914 啁啾" : "STRAIN OSCILLOSCOPE · GW150914 CHIRP", ox + 12, oy + 18);
+
+    // Center line
+    const midY = oy + 114;
+    ctx.strokeStyle = pal.grid; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(ox + 10, midY); ctx.lineTo(ox + ow - 10, midY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Draw live waveform (seismic noise + rising black-hole chirp)
+    const noiseAmp = ((100 - ev.iso) / 100) * 52 + (ev.phaseOk ? 0 : 28);
+    ctx.beginPath();
+    for (let i = 0; i <= 140; i++) {
+      const f = i / 140;
+      const x = ox + 12 + f * (ow - 24);
+      const env = Math.pow(f, 2.2) * (f < 0.84 ? 1 : Math.exp(-(f - 0.84) * 32));
+      const chirp = Math.sin(24 * Math.pow(f, 2.5) * Math.PI - tick * 0.18) * env * (ev.captured ? 62 : 24);
+      const noise = (Math.sin(i * 1.9 + tick * 0.55) * 0.6 + Math.cos(i * 4.3 - tick * 0.8) * 0.4) * noiseAmp;
+      const y = Math.max(oy + 28, Math.min(oy + oh - 26, midY - chirp - noise));
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = ev.win ? pal.good : (ev.isoOk && ev.phaseOk ? pal.primary : pal.err);
+    ctx.lineWidth = 2.4; ctx.stroke();
+
+    ctx.fillStyle = ev.win ? pal.good : pal.muted; ctx.font = "600 10.5px sans-serif";
+    ctx.fillText(
+      ev.win
+        ? (zh ? "捕捉成功！双黑洞 0.2 秒并合啁啾清晰浮现 (10⁻¹⁸ m)" : "CAPTURED! 0.2s black-hole merger chirp locked (10⁻¹⁸ m)")
+        : (!ev.isoOk ? (zh ? "地面震动淹没了时空涟漪——提高隔震度 ≥ 85%" : "Ground noise buries the ripple — raise isolation ≥ 85%")
+          : (!ev.phaseOk ? (zh ? "把两臂相位差调到 180° 抵消背景激光" : "Set arm phase near 180° to cancel steady laser light")
+            : (zh ? "背景静如深空！点击画布或下方按钮捕捉黑洞啁啾" : "Ultra-quiet! Click canvas or button to catch the chirp"))),
+      20, 290
+    );
+    return;
+  }
+
+  // ==================================================================
+  // CLASSIC LAB 2: 2018 PHYSICS · OPTICAL TWEEZERS TRACTOR BEAM
+  // ==================================================================
+  if (mission.id === "physics-2018") {
+    ctx.fillStyle = pal.muted; ctx.font = "600 10.5px monospace";
+    ctx.fillText(zh ? "阿什金激光光镊 · 光学梯度力无损活细胞捕获室" : "ASHKIN OPTICAL TWEEZERS · GRADIENT-FORCE LIVE CELL TRAP", 20, 24);
+
+    const waistX = 292, waistY = 162;
+    const spread = 34 + (ev.na - 0.3) * 110; // wider aperture -> steeper beam cone!
+    const beamCol = ev.tooHot ? pal.err : (ev.naOk ? pal.good : pal.primary);
+
+    // Objective lens at top
+    ctx.fillStyle = pal.band2; ctx.strokeStyle = pal.primary; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(waistX, 46, Math.max(46, spread * 0.72), 11, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = pal.ink; ctx.font = "600 9.5px monospace"; ctx.textAlign = "center";
+    ctx.fillText(`HIGH-NA LENS (${ev.na.toFixed(2)})`, waistX, 49);
+
+    // Focusing hourglass laser cone
+    ctx.fillStyle = beamCol; ctx.globalAlpha = 0.14 + Math.min(0.24, ev.power / 420);
+    ctx.beginPath();
+    ctx.moveTo(waistX - spread * 0.65, 55);
+    ctx.lineTo(waistX - 9, waistY);
+    ctx.lineTo(waistX - spread * 0.52, 266);
+    ctx.lineTo(waistX + spread * 0.52, 266);
+    ctx.lineTo(waistX + 9, waistY);
+    ctx.lineTo(waistX + spread * 0.65, 55);
+    ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 0.85;
+    ctx.strokeStyle = beamCol; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(waistX - spread * 0.65, 55); ctx.lineTo(waistX + spread * 0.52, 266); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(waistX + spread * 0.65, 55); ctx.lineTo(waistX - spread * 0.52, 266); ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Focal trap waist glow
+    const gradGlow = ctx.createRadialGradient(waistX, waistY, 2, waistX, waistY, 34);
+    gradGlow.addColorStop(0, beamCol); gradGlow.addColorStop(1, "transparent");
+    ctx.fillStyle = gradGlow; ctx.globalAlpha = 0.45;
+    ctx.beginPath(); ctx.arc(waistX, waistY, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // Living cell position: locked smoothly in waist if trapped, else drifting/pushed downward
+    let cellX = waistX, cellY = waistY;
+    if (ev.win) {
+      cellX = waistX + Math.sin(tick * 0.14) * 2.5;
+      cellY = waistY + Math.cos(tick * 0.12) * 2.5;
+    } else if (!ev.naOk) {
+      cellX = waistX + Math.sin(tick * 0.08) * 44;
+      cellY = 198 + ((tick * 1.4) % 52); // pushed downward by scattering!
+    } else {
+      cellX = waistX + Math.sin(tick * 0.09) * 58;
+      cellY = waistY + Math.cos(tick * 0.07) * 20;
+    }
+
+    // Draw translucent living cell + nucleus
+    ctx.beginPath(); ctx.arc(cellX, cellY, 22, 0, Math.PI * 2);
+    ctx.fillStyle = ev.tooHot ? "rgba(255,100,90,0.34)" : (ev.win ? "rgba(74,232,198,0.28)" : "rgba(102,210,255,0.22)");
+    ctx.fill();
+    ctx.strokeStyle = ev.tooHot ? pal.err : (ev.win ? pal.good : pal.primary);
+    ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cellX - 4, cellY - 2, 7, 0, Math.PI * 2);
+    ctx.fillStyle = ev.tooHot ? pal.err : pal.warn; ctx.fill();
+
+    // Force vectors beside waist
+    ctx.textAlign = "left"; ctx.font = "600 10.5px sans-serif";
+    ctx.fillStyle = ev.naOk ? pal.good : pal.muted;
+    ctx.fillText(zh ? `← 向内梯度拉力: ${ev.gradRatio}×` : `← Inward Gradient Pull: ${ev.gradRatio}×`, 22, 130);
+    ctx.fillStyle = ev.naOk ? pal.muted : pal.err;
+    ctx.fillText(zh ? "↓ 向前散射推力: 1.00×" : "↓ Forward Push: 1.00×", 22, 154);
+
+    // Thermal indicator card on right
+    ctx.fillStyle = pal.paper; ctx.fillRect(434, 88, 126, 94);
+    ctx.strokeStyle = ev.tooHot ? pal.err : (ev.powerOk ? pal.good : pal.warn);
+    ctx.strokeRect(434, 88, 126, 94);
+    ctx.fillStyle = pal.muted; ctx.font = "600 9.5px monospace";
+    ctx.fillText(zh ? "激光功率 / 细胞温度" : "POWER / CELL TEMP", 444, 108);
+    ctx.fillStyle = ev.tooHot ? pal.err : (ev.powerOk ? pal.good : pal.warn);
+    ctx.font = "700 18px monospace";
+    ctx.fillText(`${ev.power} mW`, 444, 136);
+    ctx.font = "600 12px monospace";
+    ctx.fillText(`${ev.cellTempC}°C ${ev.tooHot ? "HOT!" : (ev.powerOk ? "OK" : "")}`, 444, 162);
+
+    ctx.fillStyle = ev.win ? pal.good : (ev.tooHot ? pal.err : pal.muted);
+    ctx.font = "600 11px sans-serif";
+    ctx.fillText(
+      ev.win
+        ? (zh ? "活细胞稳稳悬浮在焦点中央，温度健康 0 损伤！" : "Living cell stably levitated in waist — zero heat damage!")
+        : (ev.tooHot ? (zh ? "警告：功率超过 55 mW 会烫伤活细胞！降到 18–55 mW" : "Overheating (>55 mW)! Lower power into gentle 18–55 mW range")
+          : (!ev.naOk ? (zh ? "光束不够陡，细胞被光压推跑了——调高透镜 NA ≥ 1.15" : "Cone too shallow — raise lens NA ≥ 1.15 so gradient force wins")
+            : (zh ? "光阱就绪！点击画布或验证键无损夹住活细胞" : "Trap ready! Click canvas or button to lock the live cell"))),
+      20, 292
+    );
+    return;
+  }
+
+  // ==================================================================
+  // CLASSIC LAB 3: 2022 PHYSICS · QUANTUM ENTANGLEMENT & BELL TEST
+  // ==================================================================
+  if (mission.id === "physics-2022") {
+    ctx.fillStyle = pal.muted; ctx.font = "600 10.5px monospace";
+    ctx.fillText(zh ? "阿斯佩 / 克劳泽 / 塞林格 · 量子纠缠与贝尔不等式检验台" : "ASPECT / CLAUSER / ZEILINGER · QUANTUM ENTANGLEMENT BELL BENCH", 20, 24);
+
+    const sx = 290, sy = 114;
+    // Photon stream flying left to Alice (0 deg) and right to Bob (angleDeg)
+    const phaseT = (tick * 0.045) % 1;
+    const travel = 195 * phaseT;
+    ctx.strokeStyle = ev.isEnt ? pal.good : pal.warn;
+    ctx.setLineDash([4, 4]); ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(82, sy); ctx.lineTo(498, sy); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Moving photon pair
+    [sx - travel, sx + travel].forEach(px => {
+      ctx.beginPath(); ctx.arc(px, sy, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = ev.isEnt ? pal.good : pal.warn; ctx.fill();
+      if (ev.isEnt) {
+        ctx.strokeStyle = pal.primary; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(px, sy, 11 + Math.sin(tick * 0.25) * 2, 0, Math.PI * 2); ctx.stroke();
+      }
+    });
+
+    // Center source crystal
+    ctx.fillStyle = pal.paper; ctx.strokeStyle = ev.isEnt ? pal.good : pal.warn; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(sx, sy - 26); ctx.lineTo(sx + 26, sy); ctx.lineTo(sx, sy + 26); ctx.lineTo(sx - 26, sy); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = pal.ink; ctx.font = "700 9.5px monospace"; ctx.textAlign = "center";
+    ctx.fillText(ev.isEnt ? "BBO" : "BOX", sx, sy + 3);
+    ctx.fillStyle = pal.muted; ctx.font = "600 10px sans-serif";
+    ctx.fillText(ev.isEnt ? (zh ? "纠缠光子晶体" : "Entangled Crystal") : (zh ? "经典预装手套" : "Classical Gloves"), sx, sy + 44);
+
+    // Alice Polarizer (fixed 0 deg) & Bob Polarizer (rotatable angleDeg)
+    const drawPolarizer = (px, deg, label) => {
+      ctx.save(); ctx.translate(px, sy);
+      ctx.fillStyle = pal.paper; ctx.strokeStyle = pal.primary; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const r = (deg * Math.PI) / 180;
+      ctx.strokeStyle = pal.warn; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-Math.sin(r) * 20, -Math.cos(r) * 20); ctx.lineTo(Math.sin(r) * 20, Math.cos(r) * 20); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = pal.ink; ctx.font = "600 10.5px monospace"; ctx.textAlign = "center";
+      ctx.fillText(label, px, sy + 44);
+    };
+    drawPolarizer(80, 0, zh ? "Alice (0°)" : "Alice (0°)");
+    drawPolarizer(500, ev.ang, `Bob (${ev.ang}°)`);
+
+    // Bottom CHSH S-Value Meter Bar (0.00 -> 3.00, red classical wall at 2.00!)
+    const bx = 36, by = 200, bw = 508, bh = 38;
+    ctx.fillStyle = pal.paper; ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = pal.grid; ctx.strokeRect(bx, by, bw, bh);
+    const xOfS = (s) => bx + (Math.min(3.0, Math.max(0, s)) / 3.0) * bw;
+
+    // Classical safe zone (0..2.00) vs Quantum Violation zone (2.00..2.83)
+    ctx.fillStyle = pal.band2; ctx.fillRect(xOfS(2.0), by, xOfS(2.83) - xOfS(2.0), bh);
+    // Live S bar
+    const dispS = ev.batches > 0 ? ev.sVal : 0;
+    if (dispS > 0) {
+      ctx.fillStyle = ev.bellBroken ? pal.good : (dispS > 2.0 ? pal.warn : pal.primary);
+      ctx.globalAlpha = 0.72;
+      ctx.fillRect(bx + 2, by + 6, Math.max(4, xOfS(dispS) - bx - 2), bh - 12);
+      ctx.globalAlpha = 1;
+    }
+    // Classical Bell wall S = 2.00
+    const wallX = xOfS(2.0);
+    ctx.strokeStyle = pal.err; ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.moveTo(wallX, by - 10); ctx.lineTo(wallX, by + bh + 10); ctx.stroke();
+    ctx.fillStyle = pal.err; ctx.font = "700 10.5px monospace"; ctx.textAlign = "center";
+    ctx.fillText(zh ? "爱因斯坦经典上限 S = 2.00" : "CLASSICAL LIMIT S = 2.00", wallX, by - 14);
+    ctx.fillStyle = pal.good;
+    ctx.fillText("2√2 ≈ 2.83", xOfS(2.83) - 18, by - 14);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = ev.win ? pal.good : pal.ink; ctx.font = "700 11.5px sans-serif";
+    ctx.fillText(
+      ev.win
+        ? (zh ? `贝尔不等式已打破！实测 S = ${ev.sVal.toFixed(2)} > 2.00，排除了局域隐变量手套假说！` : `BELL INEQUALITY BROKEN! Measured S = ${ev.sVal.toFixed(2)} > 2.00 — local hidden gloves ruled out!`)
+        : (ev.batches === 0
+            ? (zh ? "选好光源与偏振角后，点击画布或「发射 100 对光子」开始统计 S 值" : "Pick source & angle, then click canvas or 'Fire 100 Photon Pairs' to measure S")
+            : (zh ? `当前实测 S = ${ev.sVal.toFixed(2)}（需要量子纠缠源 + 约 22.5° 偏振角 + 至少 200 对光子）` : `Current S = ${ev.sVal.toFixed(2)} (needs Entangled Source + ~22.5° angle + 200+ pairs)`)),
+      22, 286
+    );
+    return;
+  }
+
+  // ==================================================================
+  // CLASSIC LAB 4: 2019 CHEMISTRY · LITHIUM-ION BATTERY INTERCALATION
+  // ==================================================================
+  if (mission.id === "chemistry-2019") {
+    ctx.fillStyle = pal.muted; ctx.font = "600 10.5px monospace";
+    ctx.fillText(zh ? "2019 诺奖锂离子电池 · 摇椅式嵌入与防锂枝晶实验槽" : "2019 LITHIUM-ION BATTERY · INTERCALATION & DENDRITE SANDBOX", 20, 24);
+
+    // Top external circuit wire & lamp
+    ctx.strokeStyle = ev.shortCircuit ? pal.err : (ev.win ? pal.good : pal.primary);
+    ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(126, 78); ctx.lineTo(126, 46); ctx.lineTo(454, 46); ctx.lineTo(454, 78); ctx.stroke();
+    ctx.beginPath(); ctx.arc(290, 46, 16, 0, Math.PI * 2);
+    ctx.fillStyle = ev.shortCircuit ? pal.err : (ev.highCath && ev.cycles > 0 ? pal.warn : pal.paper);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = ev.shortCircuit ? "#fff" : pal.ink; ctx.font = "700 10px monospace"; ctx.textAlign = "center";
+    ctx.fillText(ev.shortCircuit ? "SHORT!" : `${ev.voltage.toFixed(1)}V`, 290, 50);
+
+    // Battery chamber housing
+    ctx.fillStyle = pal.band1; ctx.fillRect(44, 78, 492, 180);
+    ctx.strokeStyle = ev.shortCircuit ? pal.err : pal.grid; ctx.lineWidth = 1.6;
+    ctx.strokeRect(44, 78, 492, 180);
+
+    // Left Anode (Metallic Li block vs Layered Graphite shelves)
+    if (ev.safeAnode) {
+      for (let r = 0; r < 5; r++) {
+        const ly = 96 + r * 30;
+        ctx.fillStyle = pal.primary; ctx.globalAlpha = 0.72;
+        ctx.fillRect(62, ly, 128, 7);
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = pal.good; ctx.font = "700 10.5px sans-serif";
+      ctx.fillText(zh ? "层状石墨碳负极 (吉野彰)" : "Layered Graphite (Yoshino)", 126, 250);
+    } else {
+      ctx.fillStyle = pal.muted; ctx.globalAlpha = 0.55;
+      ctx.fillRect(62, 94, 122, 138); ctx.globalAlpha = 1;
+      // Sprouting dangerous jagged metallic lithium dendrites!
+      const spikeLen = 14 + ev.cycles * 44 + (ev.safeRate ? 0 : 32);
+      ctx.strokeStyle = pal.err; ctx.lineWidth = 2.6;
+      [118, 158, 198].forEach((sy, i) => {
+        ctx.beginPath(); ctx.moveTo(184, sy);
+        ctx.lineTo(184 + spikeLen * 0.5, sy + (i % 2 ? -9 : 9));
+        ctx.lineTo(Math.min(315, 184 + spikeLen), sy);
+        ctx.stroke();
+      });
+      ctx.fillStyle = pal.err; ctx.font = "700 10.5px sans-serif";
+      ctx.fillText(zh ? "纯金属锂负极 (易长枝晶!)" : "Pure Li Metal (Dendrites!)", 126, 250);
+    }
+
+    // Center porous separator membrane
+    ctx.strokeStyle = ev.shortCircuit ? pal.err : pal.muted;
+    ctx.setLineDash([6, 4]); ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(290, 82); ctx.lineTo(290, 254); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = pal.muted; ctx.font = "600 9px monospace";
+    ctx.fillText(zh ? "隔膜" : "SEP", 290, 272);
+
+    // Right Cathode (TiS2 vs Goodenough 4V LiCoO2 layered shelves)
+    for (let r = 0; r < 5; r++) {
+      const ly = 96 + r * 30;
+      ctx.fillStyle = ev.highCath ? pal.good : pal.warn; ctx.globalAlpha = 0.78;
+      ctx.fillRect(390, ly, 128, 7);
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = ev.highCath ? pal.good : pal.warn; ctx.font = "700 10.5px sans-serif";
+    ctx.fillText(ev.highCath ? (zh ? "钴酸锂 4.0V 正极 (古迪纳夫)" : "LiCoO₂ 4.0V (Goodenough)") : (zh ? "二硫化钛 2.1V 正极" : "TiS₂ 2.1V Prototype"), 454, 250);
+
+    // Animated Li+ ions gliding gently across the rocking-chair layers
+    const dir = (ev.cycles % 2 === 1) ? 1 : -1;
+    for (let i = 0; i < 6; i++) {
+      const f = ((tick * (ev.safeRate ? 0.012 : 0.032) + i * 0.17) % 1);
+      const px = dir > 0 ? (118 + f * 334) : (452 - f * 334);
+      const py = 109 + (i % 4) * 30;
+      ctx.beginPath(); ctx.arc(px, py, 7.5, 0, Math.PI * 2);
+      ctx.fillStyle = ev.shortCircuit ? pal.err : pal.good; ctx.fill();
+      ctx.fillStyle = "#08121f"; ctx.font = "700 8px monospace";
+      ctx.fillText("Li⁺", px, py + 3);
+    }
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = ev.win ? pal.good : (ev.shortCircuit ? pal.err : pal.muted);
+    ctx.font = "600 11px sans-serif";
+    ctx.fillText(
+      ev.win
+        ? (zh ? "完美「摇椅」循环达成！4.0V 高压 + 零枝晶安全充放 3 轮！" : "Perfect rocking-chair Li-ion cell! 4.0 V with zero dendrites across 3 cycles!")
+        : (ev.shortCircuit ? (zh ? "内部短路警告！纯金属锂长出锋利锂枝晶刺穿了隔膜！" : "SHORT CIRCUIT! Pure metallic lithium grew sharp dendrites across the separator!")
+          : (zh ? "组合安全层状负极 + 4V 钴酸锂正极 + 安全充电速率，跑满 3 轮充放循环" : "Combine Graphite Anode + LiCoO₂ 4V Cathode + Safe Charge Rate for 3 clean cycles")),
+      20, 294
+    );
+    return;
+  }
+
+  // ==================================================================
+  // CLASSIC LAB 5: 2020 CHEMISTRY · CRISPR-CAS9 GENE SCISSORS
+  // ==================================================================
+  if (mission.id === "chemistry-2020") {
+    ctx.fillStyle = pal.muted; ctx.font = "600 10.5px monospace";
+    ctx.fillText(zh ? "CRISPR-Cas9 基因剪刀 · 寻找 NGG 路标与 20nt 向导 RNA 配对（可直接点击 DNA 位点）" : "CRISPR-CAS9 GENE SCISSORS · FIND NGG PAM & MATCH GUIDE RNA (CLICK ANY SITE)", 16, 24);
+
+    // Double helix rails across canvas
+    const yTop = 124, yBot = 178;
+    const isCut = ev.win;
+    ctx.strokeStyle = pal.primary; ctx.lineWidth = 3.2;
+    if (isCut) {
+      ctx.beginPath(); ctx.moveTo(26, yTop); ctx.lineTo(344, yTop); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(364, yTop); ctx.lineTo(554, yTop); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(26, yBot); ctx.lineTo(344, yBot); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(364, yBot); ctx.lineTo(554, yBot); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.moveTo(26, yTop); ctx.lineTo(554, yTop); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(26, yBot); ctx.lineTo(554, yBot); ctx.stroke();
+    }
+
+    // Draw base-pair rungs along the DNA strand
+    for (let rx = 38; rx <= 542; rx += 16) {
+      if (isCut && rx >= 342 && rx <= 366) continue;
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(rx, yTop + 3); ctx.lineTo(rx, yBot - 3); ctx.stroke();
+    }
+
+    // Draw the 4 clickable DNA candidate sites
+    CRISPR_DNA_SITES.forEach(s => {
+      const sel = s.pos === ev.pos;
+      const boxX = s.x - 52, boxW = 104;
+      // Glowing Cas9 enzyme shell around selected site
+      if (sel) {
+        ctx.fillStyle = ev.win ? "rgba(74,232,198,0.18)" : (ev.pamOk && ev.seqMatch ? "rgba(102,210,255,0.18)" : "rgba(240,204,130,0.15)");
+        ctx.strokeStyle = ev.win ? pal.good : (ev.pamOk ? pal.primary : pal.err);
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.roundRect(boxX - 8, 62, boxW + 16, 174, 24); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = ev.win ? pal.good : pal.ink; ctx.font = "700 10px monospace"; ctx.textAlign = "center";
+        ctx.fillText(ev.win ? "CAS9 · CUT ✓" : "CAS9 SCANNER", s.x, 80);
+      }
+
+      // Site card
+      ctx.fillStyle = pal.paper;
+      ctx.strokeStyle = s.isTarget ? pal.warn : pal.grid;
+      ctx.lineWidth = sel ? 2 : 1;
+      ctx.fillRect(boxX, 134, boxW, 34); ctx.strokeRect(boxX, 134, boxW, 34);
+      ctx.fillStyle = pal.ink; ctx.font = "700 11px monospace"; ctx.textAlign = "center";
+      ctx.fillText(`#${s.pos} ${s.seq}`, s.x, 155);
+
+      // PAM badge below each site
+      ctx.fillStyle = s.hasPam ? pal.good : pal.muted;
+      ctx.font = "700 10px monospace";
+      ctx.fillText(`PAM: ${s.pam} ${s.hasPam ? "(NGG ✓)" : ""}`, s.x, 198);
+
+      // Target mutation label above Site #3
+      if (s.isTarget) {
+        ctx.fillStyle = pal.warn; ctx.font = "700 9.5px sans-serif";
+        ctx.fillText(zh ? "★ 目标致病突变位点" : "★ Target Mutation", s.x, 114);
+      }
+
+      // Guide RNA pairing ribbon inside selected Cas9
+      if (sel) {
+        ctx.fillStyle = ev.seqMatch ? pal.good : pal.err;
+        ctx.fillRect(boxX + 4, 92, boxW - 8, 12);
+        ctx.fillStyle = "#08121f"; ctx.font = "700 8.5px monospace";
+        ctx.fillText(ev.exactGuide ? "RNA: AUG·CCU" : "RNA: CGG·AAA", s.x, 101);
+      }
+    });
+
+    if (isCut) {
+      ctx.fillStyle = pal.good; ctx.font = "700 18px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("✂", 354, 157);
+    }
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = ev.win ? pal.good : (ev.offTarget ? pal.err : pal.muted);
+    ctx.font = "600 11px sans-serif";
+    ctx.fillText(
+      ev.win
+        ? (zh ? "零脱靶精准切开！Cas9 凭 NGG 路标与 20nt 向导 RNA 准确命中目标！" : "Zero off-target precision cut! Cas9 verified NGG PAM + 20nt guide RNA!")
+        : (!ev.pamOk ? (zh ? `位点 #${ev.pos} 旁没有 NGG 路标（当前 ${ev.site.pam}），Cas9 拒绝解旋！` : `No NGG PAM at Site #${ev.pos} (${ev.site.pam}) — Cas9 refuses to unzip!`)
+          : (!ev.seqMatch ? (zh ? "找到 NGG 路标了！但向导 RNA 碱基还没完全匹配目标位点 #3 (TAC·GGA)" : "NGG PAM found — align with Target Site #3 (TAC·GGA) and matching Guide RNA!")
+            : (zh ? "20/20 碱基全部吻合！点击「触发 Cas9 精准剪切」完成基因编辑！" : "20/20 base match! Click 'Trigger Cas9 Precision Cut' to edit cleanly!"))),
+      18, 290
+    );
+    return;
+  }
+
+  // ==================================================================
+  // CLASSIC LAB 6: 2021 MEDICINE · TRPV1 HEAT/CHILI & PIEZO2 TOUCH LAB
+  // ==================================================================
+  if (mission.id === "medicine-2021") {
+    ctx.fillStyle = pal.muted; ctx.font = "600 10.5px monospace";
+    ctx.fillText(zh ? "感觉神经细胞膜 · TRPV1（高温/辣椒素）与 PIEZO2（机械触觉）离子门" : "SENSORY NEURON MEMBRANE · TRPV1 (HEAT/CHILI) & PIEZO2 (TOUCH) CHANNELS", 16, 24);
+
+    // Lipid bilayer membrane across middle
+    const memY = 128;
+    ctx.fillStyle = pal.band1; ctx.fillRect(18, memY - 14, W - 36, 28);
+    ctx.strokeStyle = pal.grid; ctx.strokeRect(18, memY - 14, W - 36, 28);
+
+    // LEFT CHANNEL: TRPV1 Heat / Capsaicin Gate
+    const tx = 152;
+    const tGap = ev.trpv1Open ? 18 : 3;
+    ctx.fillStyle = ev.chiliTrick ? pal.good : (ev.trpv1Open ? pal.warn : pal.primary);
+    ctx.beginPath(); ctx.roundRect(tx - 34, memY - 26, 34 - tGap, 52, 8); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(tx + tGap, memY - 26, 34 - tGap, 52, 8); ctx.fill();
+    ctx.fillStyle = pal.ink; ctx.font = "700 10.5px monospace"; ctx.textAlign = "center";
+    ctx.fillText(`TRPV1 (${ev.tempC}°C)`, tx, 62);
+
+    // Capsaicin key molecule docking on TRPV1 when chiliOn
+    if (ev.chiliOn) {
+      ctx.fillStyle = pal.err;
+      ctx.beginPath(); ctx.arc(tx - 40, memY - 24, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "700 8px monospace"; ctx.fillText("CAP", tx - 40, memY - 21);
+      ctx.fillStyle = pal.good; ctx.font = "600 9.5px sans-serif";
+      ctx.fillText(zh ? "辣椒素撬开锁孔!" : "Capsaicin Key!", tx, 82);
+    } else {
+      ctx.fillStyle = pal.muted; ctx.font = "600 9.5px sans-serif";
+      ctx.fillText(ev.tempC >= 43 ? (zh ? "≥43°C 高温烫开" : "≥43°C Heat Open") : (zh ? "常温关闭 (<43°C)" : "Closed (<43°C)"), tx, 82);
+    }
+
+    // Ions rushing through open TRPV1
+    if (ev.trpv1Open) {
+      for (let i = 0; i < 4; i++) {
+        const fy = ((tick * 2.1 + i * 26) % 92);
+        ctx.beginPath(); ctx.arc(tx + Math.sin(fy * 0.1) * 4, memY - 38 + fy, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = ev.chiliTrick ? pal.good : pal.warn; ctx.fill();
+      }
+    }
+
+    // RIGHT CHANNEL: PIEZO2 3-Blade Touch Dome
+    const px = 428;
+    const flatFrac = Math.min(1, ev.force / 70);
+    const domeLift = (1 - flatFrac) * 18;
+    const pGap = ev.piezoOpen ? 16 : (ev.tooHard ? 22 : 3);
+    // Pressing fingertip force arrow from above
+    const arrowTipY = memY - 32 + flatFrac * 18;
+    ctx.strokeStyle = ev.tooHard ? pal.err : (ev.piezoOpen ? pal.good : pal.warn);
+    ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(px, 50); ctx.lineTo(px, arrowTipY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px - 7, arrowTipY - 7); ctx.lineTo(px, arrowTipY); ctx.lineTo(px + 7, arrowTipY - 7); ctx.stroke();
+    ctx.fillStyle = pal.ink; ctx.font = "700 10.5px monospace";
+    ctx.fillText(`PIEZO2 (${ev.force} mN)`, px + 68, 66);
+
+    // Curved propeller wings that flatten under pressure
+    ctx.strokeStyle = ev.tooHard ? pal.err : (ev.piezoOpen ? pal.good : pal.primary);
+    ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(px - 54, memY - domeLift); ctx.quadraticCurveTo(px - 28, memY + 6, px - pGap, memY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px + 54, memY - domeLift); ctx.quadraticCurveTo(px + 28, memY + 6, px + pGap, memY); ctx.stroke();
+    ctx.lineCap = "butt";
+
+    if (ev.piezoOpen || ev.tooHard) {
+      for (let i = 0; i < 4; i++) {
+        const fy = ((tick * 2.1 + i * 26) % 92);
+        ctx.beginPath(); ctx.arc(px + Math.cos(fy * 0.1) * 4, memY - 30 + fy, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = ev.tooHard ? pal.err : pal.good; ctx.fill();
+      }
+    }
+
+    // Bottom dual sensory nerve spike strip
+    const sx = 24, sy = 204, sw = W - 48, sh = 66;
+    ctx.fillStyle = pal.paper; ctx.fillRect(sx, sy, sw, sh);
+    ctx.strokeStyle = ev.win ? pal.good : pal.grid; ctx.strokeRect(sx, sy, sw, sh);
+    const drawSpikeLine = (yBase, active, col, label) => {
+      ctx.fillStyle = pal.muted; ctx.font = "600 9px monospace"; ctx.textAlign = "left";
+      ctx.fillText(label, sx + 8, yBase + 3);
+      ctx.beginPath();
+      for (let x = 0; x <= sw - 122; x += 4) {
+        const ph = (x + tick * 4) % 44;
+        const spike = active ? (ph < 5 ? -13 : (ph < 9 ? 5 : 0)) : Math.sin(x * 0.2) * 0.8;
+        const px2 = sx + 112 + x;
+        if (x === 0) ctx.moveTo(px2, yBase + spike); else ctx.lineTo(px2, yBase + spike);
+      }
+      ctx.strokeStyle = active ? col : pal.muted; ctx.lineWidth = 2; ctx.stroke();
+    };
+    drawSpikeLine(sy + 22, ev.trpv1Open, ev.chiliTrick ? pal.good : pal.warn, "TRPV1 SPIKES");
+    drawSpikeLine(sy + 48, ev.piezoOpen || ev.tooHard, ev.tooHard ? pal.err : pal.good, "PIEZO2 SPIKES");
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = ev.win ? pal.good : pal.muted; ctx.font = "600 10.5px sans-serif";
+    ctx.fillText(
+      ev.win
+        ? (zh ? "双通道实证成功！常温辣椒素骗开了 TRPV1 热警报，轻压撑开了 PIEZO2 触觉门！" : "Both pathways verified! Capsaicin tricked TRPV1 at cool temp & gentle touch popped PIEZO2!")
+        : (zh ? "目标：保持常温 (≤37°C) 用辣椒素骗开 TRPV1，同时调按压力到 35–80 mN 撑开 PIEZO2" : "Goal: Keep cool (≤37°C) + add Capsaicin to trick TRPV1, AND press 35–80 mN to open PIEZO2"),
+      18, 294
+    );
+    return;
+  }
 
   // ==================================================================
   // 2025 LAB 1: PHYSICS · SUPERCONDUCTING JOSEPHSON JUNCTION TUNNELLING
@@ -1381,6 +2080,34 @@ function handleBossCanvasClick(canvas, missionId, cfg, clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
   const sx = (clientX - rect.left) * (canvas.width / rect.width);
   const sy = (clientY - rect.top) * (canvas.height / rect.height);
+
+  if (missionId === "physics-2017") {
+    cfg.captured = true;
+    const ev = evaluateLabState("physics-2017", cfg, "zh");
+    return { changed: true, autoCheck: ev.win };
+  }
+
+  if (missionId === "physics-2018") {
+    cfg.trapped = true;
+    const ev = evaluateLabState("physics-2018", cfg, "zh");
+    return { changed: true, autoCheck: ev.win };
+  }
+
+  if (missionId === "physics-2022") {
+    cfg.batches = Math.min(4, Number(cfg.batches || 0) + 1);
+    const ev = evaluateLabState("physics-2022", cfg, "zh");
+    return { changed: true, autoCheck: ev.win };
+  }
+
+  if (missionId === "chemistry-2020") {
+    for (const s of CRISPR_DNA_SITES) {
+      if (Math.abs(sx - s.x) <= 58 && sy >= 90 && sy <= 220) {
+        cfg.pos = s.pos;
+        cfg.cutDone = false;
+        return { changed: true, autoCheck: false };
+      }
+    }
+  }
 
   if (missionId === "physics-2025") {
     cfg.pulsed = true;

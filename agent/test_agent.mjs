@@ -11,12 +11,12 @@ const atlas = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/atlas_60.
 const agent = new NobelQuestAgent(kb, atlas);
 
 // 1. Knowledge base size & schema check
-assert.equal(kb.length, 72, `Expected 72 KB terms, got ${kb.length}`);
+assert.equal(kb.length, 96, `Expected 96 KB terms, got ${kb.length}`);
 for (const entry of kb) {
   assert.ok(entry.id && entry.term_zh && entry.term_en && entry.plain_zh && entry.plain_en && entry.analogy_zh && entry.analogy_en);
   assert.ok(!/[\u4e00-\u9fff]/.test(entry.term_en + entry.plain_en + entry.analogy_en), `CJK leaked into EN field of ${entry.id}`);
 }
-console.log("[PASS] 72-term bilingual KB schema & EN purity verified");
+console.log("[PASS] 96-term bilingual KB schema & EN purity verified");
 
 // 2. Chinese concept lookups (2026 + 2025 + decade archive + new deep-read terms)
 const zhNeu = agent.answer({ query: "中微子到底是什么？", lang: "zh", missionId: "physics" });
@@ -87,13 +87,23 @@ const sealed2026 = agent.answer({ query: "2026 冰箱 明年预期", lang: "zh",
 assert.ok(!/伍德福德|霍尔|Woodford|Hall/.test(sealed2026.answer), `Sealed 2026 economics leaked: ${sealed2026.answer}`);
 console.log("[PASS] Decade Archive retrieval respects 2026 Fog-of-War");
 
-// 7. Honest Out-of-Scope test (no hallucination!)
+// 7. New v5.0 Classic Lab term lookups (ZH & EN)
+const zhTweezer = agent.answer({ query: "激光光镊是怎么夹住活细胞的？", lang: "zh", missionId: "physics-2018" });
+assert.equal(zhTweezer.intent, "KB_CONCEPT");
+assert.equal(zhTweezer.citations[0].id, "optical_tweezers");
+const enChili = agent.answer({ query: "How does capsaicin trick the TRPV1 heat receptor?", lang: "en", missionId: "medicine-2021" });
+assert.equal(enChili.intent, "KB_CONCEPT");
+assert.equal(enChili.citations[0].id, "trpv1_capsaicin");
+assert.ok(!/[\u4e00-\u9fff]/.test(enChili.answer));
+console.log("[PASS] v5.0 Classic Lab concepts verified (optical_tweezers ZH & trpv1_capsaicin EN)");
+
+// 8. Honest Out-of-Scope test (no hallucination!)
 const oos = agent.answer({ query: "我家烤面包机坏了怎么修？", lang: "zh", missionId: "physics" });
 assert.equal(oos.intent, "OUT_OF_SCOPE");
-assert.ok(oos.answer.includes("72"));
+assert.ok(oos.answer.includes("96"));
 const oosEn = agent.answer({ query: "How do I bake sourdough bread at home?", lang: "en", missionId: "physics" });
 assert.equal(oosEn.intent, "OUT_OF_SCOPE");
 assert.ok(!/[\u4e00-\u9fff]/.test(oosEn.answer));
 console.log("[PASS] Honest ZH & EN out-of-scope fallback verified (zero hallucination)");
 
-console.log("\nALL 7 KB AGENT TEST SUITES PASSED!");
+console.log("\nALL 8 KB AGENT TEST SUITES PASSED!");
