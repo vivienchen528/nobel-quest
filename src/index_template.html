@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>__PAGE_TITLE__</title>
-<meta name="description" content="Nobel Quest — Open Youth Science Mystery Archive & Interactive Instrument Studio (2017–2026). Zero-blocking China & Global static architecture, tactile Nobel labs, 18 annotated scientific diagrams, 60-question decade atlas, 60-term Socratic science dictionary, and Youth Inquiry Postcard Studio." />
+<meta name="description" content="Nobel Quest — Open Youth Science Mystery Archive & Interactive Instrument Studio (2017–2026). Zero-blocking China & Global static architecture, 12 tactile Nobel labs (2026 + 2025), 18 Flagship Deep Reads, 30 annotated scientific SVG diagrams, 60-question decade atlas, 72-term Socratic science dictionary, and Youth Inquiry Postcard Studio." />
 __FAVICON_TAGS__
 <style>
 __TOKENS_CSS__
@@ -35,7 +35,7 @@ __LAYOUT_CSS__
 
     <div class="top-actions">
       <button type="button" class="util-btn" id="btnOpenKB">
-        <span id="lblBtnKB">60词科学词典</span>
+        <span id="lblBtnKB">72词科学词典</span>
       </button>
       <button type="button" class="util-btn" id="btnLangToggle" aria-label="Switch language">EN</button>
     </div>
@@ -113,6 +113,7 @@ __LAYOUT_CSS__
         <div class="cos-readout" id="cosReadout"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="btn-primary js-enter-lab" id="cosCta"></button>
+          <button type="button" class="btn-ghost js-jump-2025-physics" id="cos2025Cta"></button>
           <button type="button" class="btn-ghost js-scroll-atlas" id="cosAltCta"></button>
         </div>
       </div>
@@ -136,7 +137,7 @@ __LAYOUT_CSS__
       </div>
     </section>
 
-    <!-- ================= 2026 TACTILE SCIENTIFIC INSTRUMENT LABS ================= -->
+    <!-- ================= 2026 & 2025 TACTILE SCIENTIFIC INSTRUMENT LABS (12 LABS!) ================= -->
     <section class="section-band" id="secLab">
       <div class="sec-header">
         <div>
@@ -145,10 +146,11 @@ __LAYOUT_CSS__
           <p class="sec-sub" id="labSecSub"></p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <span class="demo-badge" id="labSolvedCount">0 / 6</span>
+          <span class="demo-badge" id="labSolvedCount">0 / 12</span>
         </div>
       </div>
 
+      <div class="lab-year-bar" id="labYearBar"></div>
       <div class="lab-tabs" id="labTabs"></div>
 
       <div class="surface-card">
@@ -466,9 +468,10 @@ __LAYOUT_CSS__
 <script>
 const DEFAULT_LANG = "__DEFAULT_LANG__";
 const ATLAS_60 = __ATLAS_60_JSON__;
-const KB_DATA = __KB_60_JSON__;
+const KB_DATA = __KB_72_JSON__;
 const NOBEL_2026 = __NOBEL_2026_JSON__;
-const DEEP_READS_12 = __DEEP_READS_12_JSON__;
+const NOBEL_2025 = __NOBEL_2025_JSON__;
+const DEEP_READS_18 = __DEEP_READS_18_JSON__;
 const SPARKS_TIMELESS = __SPARKS_TIMELESS_JSON__;
 const SPARKS_TEACHERS = __SPARKS_TEACHERS_JSON__;
 

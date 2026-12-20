@@ -105,13 +105,19 @@
       "量子隧穿",
       "穿墙术",
       "量子屏障",
-      "超导电路"
+      "超导电路",
+      "宏观量子隧穿",
+      "超导穿墙",
+      "势垒穿墙"
     ],
     "aliases_en": [
       "quantum tunneling",
       "tunneling",
       "quantum barrier",
-      "superconducting circuit"
+      "superconducting circuit",
+      "macroscopic quantum tunneling",
+      "macroscopic quantum tunnelling",
+      "barrier tunneling"
     ],
     "term_zh": "量子隧穿（微观穿墙术）",
     "term_en": "Quantum Tunneling",
@@ -355,14 +361,22 @@
       "调节性t细胞",
       "免疫耐受",
       "免疫检查点",
-      "攻击自己"
+      "攻击自己",
+      "调节性T细胞",
+      "Treg",
+      "免疫维和部队",
+      "免疫保安"
     ],
     "aliases_en": [
       "immune brake",
       "regulatory t cell",
       "t cells",
       "immune tolerance",
-      "immunotherapy"
+      "immunotherapy",
+      "regulatory t cells",
+      "treg",
+      "tregs",
+      "immune peacekeepers"
     ],
     "term_zh": "免疫刹车（和平守护细胞）",
     "term_en": "Immune Brakes (Peacekeeper Cells)",
@@ -581,14 +595,19 @@
       "金属有机框架",
       "mof",
       "多孔晶体",
-      "空气取水"
+      "空气取水",
+      "分子海绵",
+      "空气取水晶体",
+      "多孔配位聚合物"
     ],
     "aliases_en": [
       "molecular rooms",
       "mof",
       "metal-organic framework",
       "porous crystal",
-      "desert air water"
+      "desert air water",
+      "metal organic frameworks",
+      "molecular sponge"
     ],
     "term_zh": "分子旅馆（金属有机框架）",
     "term_en": "Molecular Hotel (MOF Crystals)",
@@ -1360,13 +1379,17 @@
       "推陈出新",
       "创造性破坏",
       "技术创新",
-      "持续增长"
+      "持续增长",
+      "技术迭代",
+      "新旧交替增长"
     ],
     "aliases_en": [
       "creative destruction",
       "new replaces old",
       "innovation growth",
-      "progress"
+      "progress",
+      "innovation turnover",
+      "sustained technological growth"
     ],
     "term_zh": "推陈出新（创新驱动增长）",
     "term_en": "Creative Destruction",
@@ -1864,6 +1887,384 @@
     "related_ids": [
       "institutions",
       "natural_experiment"
+    ]
+  },
+  {
+    "id": "josephson_junction",
+    "cat": "physics",
+    "mission_id": "physics-2025",
+    "decade_ids": [
+      "physics-2025"
+    ],
+    "aliases_zh": [
+      "约瑟夫森结",
+      "超导三明治",
+      "超导结",
+      "薄绝缘层结"
+    ],
+    "aliases_en": [
+      "josephson junction",
+      "superconducting junction",
+      "quantum sandwich"
+    ],
+    "term_zh": "约瑟夫森结（超导量子三明治）",
+    "term_en": "Josephson Junction (Quantum Sandwich)",
+    "plain_zh": "把两块超导体中间夹进一层只有几纳米厚的超薄绝缘体。零阻力电子对竟然能隔着这层绝缘墙保持步调一致，让整块手掌大小的电路展现出量子穿墙与分立能级。",
+    "plain_en": "Two superconducting strips separated by an ultra-thin insulating wall just nanometers thick. Paired electrons stay in lockstep across the wall, turning a visible circuit into a giant quantum system.",
+    "analogy_zh": "就像两排步调完全一致的舞者被一堵极薄的纸门隔开，不仅能隔门同步节拍，还能整队一起「穿门而过」。",
+    "analogy_en": "Imagine two dancers moving in exact lockstep separated by a wafer-thin wall—they keep perfect rhythm and can even slip through the wall together.",
+    "related_ids": [
+      "cooper_pair",
+      "quantum_tunneling",
+      "energy_quantization",
+      "qubit"
+    ]
+  },
+  {
+    "id": "cooper_pair",
+    "cat": "physics",
+    "mission_id": "physics-2025",
+    "decade_ids": [
+      "physics-2025"
+    ],
+    "aliases_zh": [
+      "库珀对",
+      "超导电子对",
+      "零电阻电子",
+      "宏观量子波"
+    ],
+    "aliases_en": [
+      "cooper pair",
+      "cooper pairs",
+      "superconducting electrons",
+      "macroscopic wave"
+    ],
+    "term_zh": "库珀对（手拉手零阻力电子对）",
+    "term_en": "Cooper Pair (Zero-Resistance Electron Partners)",
+    "plain_zh": "在接近绝对零度的超导体里，原本互相排斥的电子会借助晶格微振两两配对，亿万对电子汇成同一列步调完全一致的「宏观量子波」，流动时电阻直接归零。",
+    "plain_en": "Inside an ultra-cold superconductor, electrons team up in pairs through tiny crystal vibrations. Billions of pairs merge into one synchronized wave that flows with zero electrical resistance.",
+    "analogy_zh": "平时像早高峰乱挤的人群撞来撞去发热；一旦结成库珀对，亿万名选手瞬间同步滑冰，彼此完全不磕碰。",
+    "analogy_en": "Instead of shoppers bumping into each other in a crowded hallway, billions of electrons glide like synchronized skaters with zero friction.",
+    "related_ids": [
+      "josephson_junction",
+      "dilution_fridge",
+      "quantum_tunneling"
+    ]
+  },
+  {
+    "id": "energy_quantization",
+    "cat": "physics",
+    "mission_id": "physics-2025",
+    "decade_ids": [
+      "physics-2025",
+      "chemistry-2023"
+    ],
+    "aliases_zh": [
+      "能量量子化",
+      "分立能级",
+      "能量台阶",
+      "微波共振"
+    ],
+    "aliases_en": [
+      "energy quantization",
+      "energy quantisation",
+      "discrete energy levels",
+      "energy steps"
+    ],
+    "term_zh": "能量量子化（只能踩台阶的微观规则）",
+    "term_en": "Energy Quantization (Nature's Energy Staircase)",
+    "plain_zh": "在量子世界里，系统吸收或放出的能量不能是任意小数，而必须一份一份地跳上固定高度的台阶。2025 年诺奖物理证明，连肉眼可见的超导电路也严格遵守这一台阶规则。",
+    "plain_en": "Quantum systems cannot hold just any smooth amount of energy—they must sit on fixed rungs like a staircase. The 2025 Physics Prize showed even a visible electric circuit obeys these exact steps.",
+    "analogy_zh": "就像爬楼梯，你只能稳稳站在第 1 级或第 2 级台阶上，绝不可能悬空停在第 1.37 级。",
+    "analogy_en": "Just like a staircase, you can stand on step 1 or step 2, but nature never lets you hover at step 1.37.",
+    "related_ids": [
+      "josephson_junction",
+      "qubit",
+      "quantum_dot"
+    ]
+  },
+  {
+    "id": "qubit",
+    "cat": "physics",
+    "mission_id": "physics-2025",
+    "decade_ids": [
+      "physics-2025",
+      "physics-2022"
+    ],
+    "aliases_zh": [
+      "量子比特",
+      "超导量子芯片",
+      "人造原子",
+      "量子计算机"
+    ],
+    "aliases_en": [
+      "qubit",
+      "qubits",
+      "superconducting qubit",
+      "artificial atom",
+      "quantum bit"
+    ],
+    "term_zh": "量子比特（超导「人造原子」）",
+    "term_en": "Qubit (Superconducting Artificial Atom)",
+    "plain_zh": "传统电脑比特只能是 0 或 1；而基于约瑟夫森结最低两级能量台阶造出的超导量子比特，能同时处在 0 和 1 的量子叠加态，是现代超导量子计算机的核心芯片单元。",
+    "plain_en": "A regular computer bit is strictly 0 or 1. A superconducting qubit uses the bottom two energy rungs of a Josephson circuit to blend 0 and 1 at once—the heart of modern superconducting quantum chips.",
+    "analogy_zh": "普通硬币落在桌上只能正面朝上或反面朝上；量子比特则像一枚高速旋转中的硬币，在停下测量前同时保留着两面的可能。",
+    "analogy_en": "A regular bit is a coin lying flat as heads or tails; a qubit is a spinning coin holding a weighted blend of both until you measure it.",
+    "related_ids": [
+      "josephson_junction",
+      "energy_quantization",
+      "dilution_fridge",
+      "entanglement"
+    ]
+  },
+  {
+    "id": "dilution_fridge",
+    "cat": "physics",
+    "mission_id": "physics-2025",
+    "decade_ids": [
+      "physics-2025"
+    ],
+    "aliases_zh": [
+      "稀释制冷机",
+      "黄金吊灯",
+      "毫开尔文",
+      "极低温冰箱"
+    ],
+    "aliases_en": [
+      "dilution refrigerator",
+      "dilution fridge",
+      "millikelvin",
+      "golden chandelier"
+    ],
+    "term_zh": "稀释制冷机（比外太空还冷的黄金吊灯）",
+    "term_en": "Dilution Refrigerator (Colder-Than-Space Chandelier)",
+    "plain_zh": "利用氦-3 和氦-4 两种同位素混合吸热，把超导芯片冷却到约 0.015 开尔文（约零下 273.13°C），比宇宙深空背景还冷 180 倍，才能抹去热振动干扰，让宏观量子效应清晰显现。",
+    "plain_en": "A layered cryostat using helium-3 and helium-4 to cool superconducting chips down to ~0.015 kelvin (-273.13 °C)—nearly 180 times colder than deep space—so heat noise cannot drown out quantum behavior.",
+    "analogy_zh": "就像在一间装了七层隔音玻璃的地下录音棚里，把所有喧闹热噪音彻底关掉，才能听见芯片里轻如耳语的量子心跳。",
+    "analogy_en": "Like locking a recording studio behind seven soundproof vaults so every thermal rumble vanishes and you can hear a circuit's quiet quantum whisper.",
+    "related_ids": [
+      "cooper_pair",
+      "josephson_junction",
+      "qubit"
+    ]
+  },
+  {
+    "id": "reticular_chemistry",
+    "cat": "chemistry",
+    "mission_id": "chemistry-2025",
+    "decade_ids": [
+      "chemistry-2025"
+    ],
+    "aliases_zh": [
+      "网格化学",
+      "分子乐高",
+      "多孔晶体架构",
+      "孔径设计"
+    ],
+    "aliases_en": [
+      "reticular chemistry",
+      "molecular scaffolding",
+      "pore engineering",
+      "crystalline framework"
+    ],
+    "term_zh": "网格化学（像搭脚手架一样拼装晶体）",
+    "term_en": "Reticular Chemistry (Atomic-Scale Architecture)",
+    "plain_zh": "用金属离子当「建筑节点」，用不同长度的有机分子杆当「钢梁」，按设计图纸拼出成千上万种拥有精确孔径的晶态多孔材料（如 MOF），专门捕碳、储氢或从沙漠空气里取水。",
+    "plain_en": "Linking metal cornerstones with organic molecular struts like precision Tinkertoys to design crystalline frameworks (such as MOFs) with exact pore sizes for trapping CO2, storing hydrogen, or harvesting desert water.",
+    "analogy_zh": "以前做新材料像把食材倒进锅里炒；网格化学像用带尺子的原子乐高，想给哪种气体建多大房间就精准搭多大。",
+    "analogy_en": "Instead of mixing chemicals like soup, reticular chemistry builds with atomic Lego—sizing every room to welcome one exact gas molecule.",
+    "related_ids": [
+      "mof",
+      "click_chemistry",
+      "quantum_dot"
+    ]
+  },
+  {
+    "id": "foxp3_gene",
+    "cat": "medicine",
+    "mission_id": "medicine-2025",
+    "decade_ids": [
+      "medicine-2025"
+    ],
+    "aliases_zh": [
+      "FOXP3",
+      "FOXP3基因",
+      "免疫总开关",
+      "维和主控基因"
+    ],
+    "aliases_en": [
+      "foxp3",
+      "foxp3 gene",
+      "scurfy gene",
+      "master transcription factor"
+    ],
+    "term_zh": "FOXP3 基因（免疫维和部队的总开关）",
+    "term_en": "FOXP3 Gene (Master Switch for Immune Peacekeepers)",
+    "plain_zh": "位于 X 染色体上的关键主控基因，专门指挥普通 T 细胞分化成负责维和的调节性 T 细胞（Treg）。如果这个开关损坏，免疫系统就会失去刹车，误攻人体自身的健康器官。",
+    "plain_en": "A master control gene on the X chromosome that instructs T cells to become peacekeeping regulatory T cells (Tregs). When FOXP3 breaks, the immune system loses its brakes and attacks healthy organs.",
+    "analogy_zh": "就像消防队总控室里的「停水总阀」——没有它，灭火水枪打完火灾也停不下来，反而把自家房子淹了。",
+    "analogy_en": "Think of it as the shut-off commander at a fire station—without it, the hoses keep blasting long after the fire is out, flooding the house.",
+    "related_ids": [
+      "regulatory_t",
+      "immune_tolerance",
+      "checkpoint_brake"
+    ]
+  },
+  {
+    "id": "immune_tolerance",
+    "cat": "medicine",
+    "mission_id": "medicine-2025",
+    "decade_ids": [
+      "medicine-2025"
+    ],
+    "aliases_zh": [
+      "外周免疫耐受",
+      "免疫耐受",
+      "敌我识别",
+      "自身免疫平衡"
+    ],
+    "aliases_en": [
+      "peripheral immune tolerance",
+      "immune tolerance",
+      "self-tolerance",
+      "autoimmune balance"
+    ],
+    "term_zh": "外周免疫耐受（精准杀敌、不伤自己人）",
+    "term_en": "Peripheral Immune Tolerance (Peace Without Blindness)",
+    "plain_zh": "免疫细胞离开胸腺「新兵营」巡逻全身后，靠调节性 T 细胞在血管和器官里持续巡查安抚，及时叫停误伤健康细胞的冲动，在消灭病菌与保护自身之间保持微妙平衡。",
+    "plain_en": "After immune cells leave training and patrol the body, peacekeeping regulatory T cells actively calm down overeager attackers so germs get cleared while healthy tissues stay safe.",
+    "analogy_zh": "光靠大门安检还不够，广场里还得有随队巡逻的秩序员，一眼按住认错人的热心保安。",
+    "analogy_en": "Checking badges at the front gate isn't enough—you also need roving peacekeepers inside the plaza to stop overzealous guards from tackling citizens.",
+    "related_ids": [
+      "regulatory_t",
+      "foxp3_gene",
+      "checkpoint_brake"
+    ]
+  },
+  {
+    "id": "bell_inequality",
+    "cat": "physics",
+    "mission_id": "physics",
+    "decade_ids": [
+      "physics-2022"
+    ],
+    "aliases_zh": [
+      "贝尔不等式",
+      "贝尔实验",
+      "隐变量",
+      "爱因斯坦定域实在"
+    ],
+    "aliases_en": [
+      "bell inequality",
+      "bell's inequality",
+      "bell test",
+      "hidden variables",
+      "local realism"
+    ],
+    "term_zh": "贝尔不等式（检验量子真相的数学裁判）",
+    "term_en": "Bell's Inequality (The Quantum Reality Referee)",
+    "plain_zh": "物理学家约翰·贝尔写下的一条数学上限：如果粒子真像提前塞好小纸条那样早就定好结果，实验关联度绝不可能超过这条线。2022 年诺奖实验反复打破了这条线，证明量子纠缠是真的。",
+    "plain_en": "A mathematical score limit devised by John Bell: if distant particles secretly carried pre-written answer cards, their correlation could never beat this score. The 2022 Nobel experiments beat it every time.",
+    "analogy_zh": "就像两个考场考生哪怕提前背好暗号，默契度也有数学上限；结果他们临场随机换题依然远远超标，说明他们之间真有量子关联。",
+    "analogy_en": "Like proving two separated players couldn't possibly be using secret cheat sheets, because even when you change the questions mid-flight, their match rate breaks the classical math limit.",
+    "related_ids": [
+      "entanglement",
+      "qubit",
+      "interferometer"
+    ]
+  },
+  {
+    "id": "neural_network",
+    "cat": "physics",
+    "mission_id": "physics",
+    "decade_ids": [
+      "physics-2024"
+    ],
+    "aliases_zh": [
+      "神经网络",
+      "霍普菲尔德网络",
+      "玻尔兹曼机",
+      "能量谷记忆"
+    ],
+    "aliases_en": [
+      "neural network",
+      "hopfield network",
+      "boltzmann machine",
+      "energy landscape",
+      "machine learning"
+    ],
+    "term_zh": "人工神经网络与能量谷（物理启发机器记忆）",
+    "term_en": "Neural Networks & Energy Valleys (Physics of AI Memory)",
+    "plain_zh": "2024 年诺奖物理学得主借用统计物理中原子自旋「滚向最低能量谷」的规律，让互相连接的数字节点能把残缺图像自动补全回记忆原貌，并从数据分布里自主学会识别规律。",
+    "plain_en": "Borrowing the physics of magnetic spins rolling into low-energy valleys, the 2024 Physics laureates built digital node networks that restore noisy memories and learn hidden patterns from raw data.",
+    "analogy_zh": "把每张记忆照片刻成山坡上的一个凹坑：就算给你一张模糊照片（把弹珠放在坑边），弹珠也会顺着物理能量斜坡自己滚回最清晰的谷底。",
+    "analogy_en": "Imagine carving every stored memory as a bowl in a hillside: drop a blurry picture near the rim and gravity rolls the marble straight to the crisp memory at the bottom.",
+    "related_ids": [
+      "neuron",
+      "protein_folding",
+      "quantum_tunneling"
+    ]
+  },
+  {
+    "id": "bioorthogonal_click",
+    "cat": "chemistry",
+    "mission_id": "chemistry",
+    "decade_ids": [
+      "chemistry-2022"
+    ],
+    "aliases_zh": [
+      "生物正交化学",
+      "无铜点击",
+      "活细胞发光标记",
+      "分子安全带扣"
+    ],
+    "aliases_en": [
+      "bioorthogonal chemistry",
+      "bioorthogonal click",
+      "copper-free click",
+      "living cell tag"
+    ],
+    "term_zh": "生物正交点击化学（活细胞里的无毒分子搭扣）",
+    "term_en": "Bioorthogonal Click Chemistry (Living-Cell Molecular Snaps)",
+    "plain_zh": "传统金属催化剂会毒伤活细胞。卡罗琳·贝尔托齐把分子环弯成自带弹簧张力的结构，不用任何有毒金属，就能在活体细胞表面瞬间扣上荧光标签，实时看清细胞表面的糖衣变化。",
+    "plain_en": "Standard metal catalysts harm living cells. Carolyn Bertozzi bent a molecular ring like a loaded spring so it snaps onto fluorescent tags inside living organisms with zero toxic copper.",
+    "analogy_zh": "就像一把自带弹性卡扣的安全带，不需要额外胶水或高温，在熙熙攘攘的活细胞人群里只认自己那一半，「咔哒」扣上还完全不打扰旁人。",
+    "analogy_en": "Like a spring-loaded seatbelt buckle that ignores the crowded chemistry of a living cell and clicks only onto its exact partner with zero toxic sparks.",
+    "related_ids": [
+      "click_chemistry",
+      "mof",
+      "crispr"
+    ]
+  },
+  {
+    "id": "verifiable_tally",
+    "cat": "peace",
+    "mission_id": "peace-2025",
+    "decade_ids": [
+      "peace-2025"
+    ],
+    "aliases_zh": [
+      "逐站计票单",
+      "可核验计票",
+      "公民观察记录",
+      "透明核查"
+    ],
+    "aliases_en": [
+      "verifiable tally",
+      "polling tally",
+      "election audit",
+      "citizen verification"
+    ],
+    "term_zh": "逐站可核验计票单（用公开证据守住和平秩序）",
+    "term_en": "Verifiable Polling Tally (Evidence-Backed Civic Peace)",
+    "plain_zh": "当社会发生激烈分歧时，暴力与谣言只会激化冲突。通过训练大量普通公民志愿者在每个基层站点留存并公开交叉核验原始纸质票单，让任何人都可独立复算，把争议拉回透明事实轨道。",
+    "plain_en": "When societies face deep conflict, rumors fuel escalation. Training citizen observers to preserve and publish station-by-station paper tallies lets anyone independently verify the count through peaceful proof.",
+    "analogy_zh": "就像全校运动会不只在最后报一个总分，而是把每一场起跑与终点的公开计时单贴在公告栏上，谁都可以自己拿计算器核对一遍。",
+    "analogy_en": "Instead of announcing only a mysterious final trophy score, every single stopwatch sheet from every race is posted on the wall so anyone can add it up themselves.",
+    "related_ids": [
+      "fact_verification",
+      "civic_archive",
+      "nonviolent_advocacy"
     ]
   }
 ]

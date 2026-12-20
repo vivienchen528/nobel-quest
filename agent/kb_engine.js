@@ -88,6 +88,66 @@ const MISSION_CLUES = {
       "When everyone fears higher prices tomorrow, panic buying pushes prices even higher today. Does a surprise shock calm people down, or a clear rule they can actually trust?",
       "One step closer: announce a transparent, steady rule and stick to it—once families trust tomorrow's prices, panic buying cools off on its own."
     ]
+  },
+  "physics-2025": {
+    zh: [
+      "想让整块超导电路显现量子穿墙，第一步必须用稀释制冷机把热振动冻到几乎归零（远低于 0.5 K），让库珀对合成一条安静的宏观量子波。",
+      "再想深一步：把偏置电流调高把势垒压薄（但别超过 95% 直接硬翻过去），再把微波频率精确对准第一级量子台阶（约 8.0–9.2 GHz）发射脉冲，看电压表瞬间跳起！"
+    ],
+    en: [
+      "To spot macroscopic quantum tunnelling in a superconducting circuit, first freeze out thermal jiggling (well below 0.5 K) so Cooper pairs merge into one quiet quantum wave.",
+      "One step closer: tilt the washboard potential with bias current (around 72–92%, without spilling classically), then tune the microwave pulse to the discrete energy step (~8.0–9.2 GHz) and fire!"
+    ]
+  },
+  "chemistry-2025": {
+    zh: [
+      "金属有机框架（MOF）的秘密在于「量身定做孔径」：孔太小目标分子进不去，孔太大空气里的氮气会跟着混进来把房间占满。",
+      "再想深一步：根据选中的目标气体（水分子 H₂O 还是二氧化碳 CO₂）微调有机分子杆长度，并打开极性吸附钩，让目标气体选择性住进分子旅馆！"
+    ],
+    en: [
+      "Metal-organic frameworks (MOFs) work by tailoring exact pore geometry: too tight locks out the target gas, while too wide lets ordinary air flood the rooms.",
+      "One step closer: tune the organic strut length to match your target gas (H2O or CO2) and switch on the polar binding hooks for high-selectivity capture."
+    ]
+  },
+  "medicine-2025": {
+    zh: [
+      "免疫系统既不能没有刹车（会攻击自己健康细胞），也不能把刹车踩死（会让病菌长驱直入）。先想想哪个主控基因负责把 T 细胞变成维和部队？",
+      "再想深一步：打开 FOXP3 主控基因开关，把调节性 T 细胞（Treg）比例调到约 10%–18% 的黄金平衡带，就能消灭病菌同时守住自身健康细胞。"
+    ],
+    en: [
+      "Your immune army needs balance: zero brakes cause friendly-fire autoimmunity, while too many brakes let bacteria overrun you. Which master gene creates immune peacekeepers?",
+      "One step closer: switch the FOXP3 master gene ON and tune regulatory T cells (Tregs) into the ~10%–18% sweet spot to clear germs while protecting healthy self-cells."
+    ]
+  },
+  "literature-2025": {
+    zh: [
+      "克拉斯诺霍尔卡伊的小说为什么经常几十页都不打句号？试试把断句滑块推向绵长旋涡，感受句流如何像潮水一样裹住读者的呼吸。",
+      "再想深一步：面对荒凉和混乱，既不把灾难拍成廉价爽片，也不麻木逃避，而是用绵长凝视守住「废墟中依然不灭的艺术尊严」。"
+    ],
+    en: [
+      "Why do Krasznahorkai's novels flow for pages inside a single sentence? Slide syntax toward unbroken vortex flow and feel how rhythm mirrors relentless reality.",
+      "One step closer: pair unbroken rhythmic flow with an honest artistic gaze that refuses both cheap spectacle and numb escape."
+    ]
+  },
+  "peace-2025": {
+    zh: [
+      "单靠喊口号或煽动谣言很容易让局势失控。想想看：什么样的公开证据能让街头巷尾的普通人自己核对、让外界也无法否认？",
+      "再想深一步：同时勾选「逐站原始纸质计票单」「公民观察员网络」「跨界非暴力和平承诺」，并坚决剔除未经核实的谣言煽动。"
+    ],
+    en: [
+      "Rumors and escalation tear communities apart. What kind of open, verifiable record lets ordinary citizens check the truth peacefully for themselves?",
+      "One step closer: combine station-by-station paper tally copies, trained citizen observers, and a broad non-violent civic pact while rejecting unverified rumor amplification."
+    ]
+  },
+  "economics-2025": {
+    zh: [
+      "莫基尔、阿吉翁和豪伊特发现：长期经济增长既怕「毫无保护没人肯研发」，也怕「老巨头垄断把新人永远堵在门外」。",
+      "再想深一步：打开「开放科学与工匠互喂」飞轮，把竞争与专利保护平衡到 40%–68% 的良性区间，再推进四个历史时代看看人均生活水平曲线！"
+    ],
+    en: [
+      "Mokyr, Aghion, and Howitt showed sustained growth stalls at both extremes: zero reward kills invention, while total monopoly lets incumbents block newcomers forever.",
+      "One step closer: enable the Open Science + Craft feedback loop, set competition balance to the healthy 40%–68% zone, and step through four eras to watch the growth curve lift off."
+    ]
   }
 };
 

@@ -1,6 +1,6 @@
 /* ============================================================================
-   NOBEL QUEST v3.5 — 18 ORIGINAL ANNOTATED SVG SCIENTIFIC PRINCIPLE PLATES
-   6 Plates for 2026 Nobel Dossiers + 12 Plates for 2017–2024 Flagship Deep Reads
+   NOBEL QUEST v4.0 — 30 ORIGINAL ANNOTATED SVG SCIENTIFIC PRINCIPLE PLATES
+   6 Plates for 2026 Nobel Dossiers + 6 Plates for 2025 Nobel Dossiers + 18 Plates for 2017–2024 Flagship Deep Reads
    Quanta-Magazine inspired analytical SVG diagrams using live world CSS tokens.
    Zero AI raster slop; 100% crisp bilingual ZH/EN scientific labels.
    ============================================================================ */
@@ -188,7 +188,176 @@ function getPrincipleDiagramSvg(key, lang) {
       <path d="M336 102 L426 102" stroke="var(--accent)" stroke-width="2.6"/><polygon points="432,102 420,95 420,109" fill="var(--accent)" stroke="none"/>
       <circle cx="504" cy="102" r="44" fill="var(--surface)" stroke="var(--ink-dim)" stroke-dasharray="5 4"/>
       <text x="504" y="106" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="11.5">${zh ? "癌细胞被重新识别" : "Tumor Targeted"}</text>
-    `, "图解：免疫检查点疗法不是直接毒杀肿瘤，而是挡住癌细胞劫持的 T 细胞安全刹车，唤醒自身免疫反击", "Diagram: Checkpoint blockade stops tumors from pressing T-cell brakes, unleashing the body's own defense")
+    `, "图解：免疫检查点疗法不是直接毒杀肿瘤，而是挡住癌细胞劫持的 T 细胞安全刹车，唤醒自身免疫反击", "Diagram: Checkpoint blockade stops tumors from pressing T-cell brakes, unleashing the body's own defense"),
+
+    // ================= 6 VERIFIED 2025 NOBEL PRINCIPLE PLATES =================
+    "physics-2025": () => wrap(`
+      <rect x="24" y="54" width="66" height="84" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+      <rect x="92" y="50" width="16" height="92" rx="3" fill="#e6b462" fill-opacity="0.35" stroke="#e6b462" stroke-width="1.6"/>
+      <rect x="110" y="54" width="66" height="84" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="57" y="100" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="11" font-weight="700">S</text>
+      <text x="100" y="100" text-anchor="middle" fill="#e6b462" stroke="none" font-size="10.5" font-weight="700">I</text>
+      <text x="143" y="100" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="11" font-weight="700">S</text>
+      <text x="100" y="164" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10">${zh ? "约瑟夫森超导三明治结 (0.02 K)" : "Josephson Sandwich (0.02 K)"}</text>
+      <path d="M188 96 L220 96" stroke="var(--accent)" stroke-width="2"/><polygon points="224,96 214,90 214,102" fill="var(--accent)" stroke="none"/>
+      <path d="M236 62 C258 144 294 148 320 94 C344 50 374 52 396 108 C416 156 446 168 476 172" stroke="var(--accent)" stroke-width="2.4"/>
+      <line x1="258" y1="126" x2="306" y2="126" stroke="#4ae8c6" stroke-width="1.8"/>
+      <line x1="258" y1="104" x2="310" y2="104" stroke="#e6b462" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <text x="234" y="129" text-anchor="end" fill="#4ae8c6" stroke="none" font-size="10" font-weight="700">E₀</text>
+      <text x="234" y="107" text-anchor="end" fill="#e6b462" stroke="none" font-size="10" font-weight="700">E₁</text>
+      <line x1="308" y1="104" x2="404" y2="104" stroke="#4ae8c6" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <polygon points="408,104 398,98 398,110" fill="#4ae8c6" stroke="none"/>
+      <text x="358" y="42" text-anchor="middle" fill="var(--accent)" stroke="none" font-size="10.5" font-weight="700">${zh ? "微波共振 E₀→E₁ · 宏观量子穿墙" : "Microwave E₀→E₁ · Macroscopic Tunnelling"}</text>
+      <rect x="492" y="54" width="126" height="84" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="555" y="88" text-anchor="middle" fill="var(--accent)" stroke="none" font-size="14" font-weight="700">+2.4 mV</text>
+      <text x="555" y="114" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10">${zh ? "电压跳变 · 超导量子比特" : "Voltage Jump · Qubit"}</text>
+    `, "图解：1984–85 年克拉克、德沃雷与马蒂尼斯在 0.02 K 超导电路中证明亿万库珀对可像单颗人造原子般吸收分立微波能量并宏观穿墙", "Diagram: Clarke, Devoret & Martinis proved a cooled superconducting Josephson circuit absorbs quantized microwave steps and tunnels straight through a potential wall"),
+
+    "chemistry-2025": () => wrap(`
+      <circle cx="90" cy="64" r="10" fill="#e6b462" stroke="var(--ink)"/><circle cx="190" cy="64" r="10" fill="#e6b462" stroke="var(--ink)"/>
+      <circle cx="90" cy="144" r="10" fill="#e6b462" stroke="var(--ink)"/><circle cx="190" cy="144" r="10" fill="#e6b462" stroke="var(--ink)"/>
+      <line x1="100" y1="64" x2="180" y2="64" stroke="var(--accent)" stroke-width="3"/><line x1="100" y1="144" x2="180" y2="144" stroke="var(--accent)" stroke-width="3"/>
+      <line x1="90" y1="74" x2="90" y2="134" stroke="var(--accent)" stroke-width="3"/><line x1="190" y1="74" x2="190" y2="134" stroke="var(--accent)" stroke-width="3"/>
+      <circle cx="140" cy="104" r="24" fill="var(--accent-soft)" stroke="#4ae8c6" stroke-width="2"/>
+      <text x="140" y="108" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="9.5" font-weight="700">CO₂/H₂O</text>
+      <text x="140" y="182" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10">${zh ? "金属节点 + 有机钢梁 = 定制孔径" : "Metal Cornerstones + Organic Struts"}</text>
+      <path d="M222 104 L276 104" stroke="var(--accent)" stroke-width="2"/><polygon points="280,104 270,98 270,110" fill="var(--accent)" stroke="none"/>
+      <rect x="294" y="42" width="318" height="122" rx="10" fill="var(--accent-soft)" stroke="var(--border-strong)"/>
+      <text x="453" y="74" text-anchor="middle" fill="var(--accent)" stroke="none" font-size="12" font-weight="700">${zh ? "1 克 MOF 内部表面积 ≈ 一座足球场" : "1 Gram of MOF ≈ A Full Football Pitch Inside"}</text>
+      <text x="453" y="104" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="10.5">${zh ? "· 沙漠夜间空气取水   · 工厂烟囱精准捕碳" : "• Desert air water harvest  • Selective CO₂ capture"}</text>
+      <text x="453" y="132" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10.5">${zh ? "· 清洁氢能安全低压储存   · 滤除水体永久污染物" : "• Safe H₂ gas storage       • Filtering PFAS pollutants"}</text>
+    `, "图解：北川进、罗布森与亚吉开创金属有机框架（MOF），像拼装原子脚手架一样定制分子旅馆，精准捕捉水蒸气或二氧化碳", "Diagram: Kitagawa, Robson & Yaghi built Metal-Organic Frameworks with atomic-precision pores to capture water, CO₂, or clean hydrogen"),
+
+    "medicine-2025": () => wrap(`
+      <rect x="28" y="64" width="136" height="76" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="96" y="96" text-anchor="middle" fill="var(--accent)" stroke="none" font-size="12" font-weight="700">FOXP3 ${zh ? "基因" : "Gene"}</text>
+      <text x="96" y="118" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="9.5">${zh ? "维和总开关 ON" : "Master Switch ON"}</text>
+      <path d="M172 102 L214 102" stroke="var(--accent)" stroke-width="2"/><polygon points="218,102 208,96 208,108" fill="var(--accent)" stroke="none"/>
+      <circle cx="282" cy="102" r="46" fill="var(--accent-soft)" stroke="#4ae8c6" stroke-width="2.2"/>
+      <text x="282" y="98" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">Treg</text>
+      <text x="282" y="116" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="9.5">${zh ? "调节性 T 细胞" : "Peacekeeper Cell"}</text>
+      <path d="M338 82 L414 58" stroke="#4ae8c6" stroke-width="2"/>
+      <rect x="422" y="32" width="192" height="54" rx="8" fill="var(--surface)" stroke="#4ae8c6"/>
+      <text x="518" y="56" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">${zh ? "护住健康自身细胞" : "Shields Healthy Self-Cells"}</text>
+      <text x="518" y="74" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="9.5">${zh ? "叫停自身免疫误伤" : "Prevents Autoimmune Attack"}</text>
+      <path d="M338 122 L414 146" stroke="#e6b462" stroke-width="2"/>
+      <rect x="422" y="116" width="192" height="54" rx="8" fill="var(--surface)" stroke="#e6b462"/>
+      <text x="518" y="140" text-anchor="middle" fill="#e6b462" stroke="none" font-size="11" font-weight="700">${zh ? "放行杀手 T 细胞灭菌" : "Lets Killer T Cells Clear Germs"}</text>
+      <text x="518" y="158" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="9.5">${zh ? "保持 10–18% 黄金免疫平衡" : "Maintains Healthy Balance"}</text>
+    `, "图解：坂口志文发现调节性 T 细胞（Treg），布伦科与拉姆斯代尔锁定 FOXP3 主控基因，共同揭示人体「外周免疫耐受」的精准刹车系统", "Diagram: FOXP3 governs peacekeeping regulatory T cells (Tregs), balancing healthy self-protection with active germ defense"),
+
+    "literature-2025": () => wrap(`
+      <path d="M36 102 C82 42 138 162 192 102 C246 42 302 162 356 102 C410 42 466 162 520 102 C554 64 586 84 606 102" stroke="var(--accent)" stroke-width="3"/>
+      <circle cx="192" cy="102" r="5" fill="var(--accent)"/><circle cx="356" cy="102" r="5" fill="var(--accent)"/><circle cx="520" cy="102" r="5" fill="var(--accent)"/>
+      <text x="320" y="42" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="12" font-weight="700">${zh ? "绵长不绝的单句呼吸流 · 抵抗碎片化噪音" : "Unbroken Single-Sentence Flow · Resisting Fragmented Noise"}</text>
+      <text x="320" y="176" text-anchor="middle" fill="var(--accent)" stroke="none" font-size="11" font-weight="600">${zh ? "在动荡与荒凉的凝视中，重新确认艺术安顿人心的力量" : "Amid apocalyptic unease, visionary syntax reaffirms the enduring power of art"}</text>
+    `, "图解：克拉斯诺霍尔卡伊以连绵如音乐旋涡的长句与冷静凝视，在不安时代守住人类艺术的尊严与清醒", "Diagram: Krasznahorkai's hypnotic, unbroken prose rhythm confronts turbulence while reaffirming the dignity of art"),
+
+    "peace-2025": () => wrap(`
+      <rect x="28" y="48" width="154" height="106" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="105" y="88" text-anchor="middle" fill="var(--accent)" stroke="none" font-size="11.5" font-weight="700">${zh ? "1. 逐站原始票单" : "1. Station Tallies"}</text>
+      <text x="105" y="112" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="9.5">${zh ? "基层纸质副本留证" : "Primary Paper Proof"}</text>
+      <path d="M190 101 L230 101" stroke="var(--accent)" stroke-width="2"/><polygon points="234,101 224,95 224,107" fill="var(--accent)" stroke="none"/>
+      <rect x="242" y="48" width="156" height="106" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="320" y="88" text-anchor="middle" fill="var(--accent)" stroke="none" font-size="11.5" font-weight="700">${zh ? "2. 公民公开核验" : "2. Citizen Audit"}</text>
+      <text x="320" y="112" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="9.5">${zh ? "人人可独立复算" : "Open Verification"}</text>
+      <path d="M406 101 L446 101" stroke="var(--accent)" stroke-width="2"/><polygon points="450,101 440,95 440,107" fill="var(--accent)" stroke="none"/>
+      <rect x="458" y="48" width="154" height="106" rx="10" fill="var(--accent-soft)" stroke="#4ae8c6" stroke-width="2"/>
+      <text x="535" y="88" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">${zh ? "3. 非暴力和平过渡" : "3. Peaceful Path"}</text>
+      <text x="535" y="112" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="9.5">${zh ? "用公开证据替代冲突" : "Evidence Over Violence"}</text>
+    `, "图解：通过基层公民观察、逐站可核验票单与跨群体非暴力公约，把社会分歧拉回透明和平的轨道", "Diagram: Station-by-station verifiable tallies and trained citizen observers anchor peaceful democratic transition"),
+
+    "economics-2025": () => wrap(`
+      <rect x="24" y="44" width="184" height="114" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="116" y="76" text-anchor="middle" fill="var(--accent)" stroke="none" font-size="11" font-weight="700">${zh ? "莫基尔：科学 × 工匠互喂" : "Mokyr: Science × Craft"}</text>
+      <text x="116" y="104" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="9.5">${zh ? "「懂原理」与「会造物」双向反馈" : "Knowing 'Why' Feeds 'How'"}</text>
+      <text x="116" y="130" text-anchor="middle" fill="var(--ink-dim)" stroke="none" font-size="9.5">${zh ? "开放社会鼓励持续试错" : "Open Culture of Inquiry"}</text>
+      <path d="M218 101 L250 101" stroke="var(--accent)" stroke-width="2"/><polygon points="254,101 244,95 244,107" fill="var(--accent)" stroke="none"/>
+      <rect x="260" y="44" width="174" height="114" rx="10" fill="var(--accent-soft)" stroke="#e6b462"/>
+      <text x="347" y="76" text-anchor="middle" fill="#e6b462" stroke="none" font-size="11" font-weight="700">${zh ? "阿吉翁-豪伊特：创造性破坏" : "Aghion-Howitt Engine"}</text>
+      <text x="347" y="104" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="9.5">${zh ? "新技术接棒旧技术" : "Better Ideas Replace Old"}</text>
+      <text x="347" y="130" text-anchor="middle" fill="var(--ink-dim)" stroke="none" font-size="9.5">${zh ? "保护专利但防止垄断锁死" : "Reward R&D, Keep Entry Open"}</text>
+      <path d="M444 101 L472 101" stroke="var(--accent)" stroke-width="2"/><polygon points="476,101 466,95 466,107" fill="var(--accent)" stroke="none"/>
+      <path d="M484 156 L532 152 Q564 146 582 106 T614 42" stroke="#4ae8c6" stroke-width="3"/>
+      <text x="548" y="178" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="10.5" font-weight="700">${zh ? "打破两千年停滞" : "Sustained Growth"}</text>
+    `, "图解：莫基尔解释了科学与工艺互喂如何点燃近代增长，阿吉翁与豪伊特建模了良性竞争下的「创造性破坏」引擎", "Diagram: Mokyr's science-craft feedback loop plus Aghion & Howitt's creative destruction explain two centuries of sustained growth"),
+
+    // ================= 6 NEW FLAGSHIP DEEP-READ PRINCIPLE PLATES (v4.0) =================
+    "physics-2024": () => wrap(`
+      <path d="M34 52 C88 52 104 154 162 154 C220 154 242 74 300 74 C358 74 378 158 438 158 C498 158 524 66 604 66" stroke="var(--accent)" stroke-width="2.6"/>
+      <circle cx="108" cy="96" r="7" fill="#e6b462"/>
+      <path d="M116 104 Q134 134 154 148" stroke="#e6b462" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="162" cy="146" r="8" fill="#4ae8c6"/>
+      <text x="104" y="42" text-anchor="middle" fill="#e6b462" stroke="none" font-size="10.5" font-weight="600">${zh ? "模糊残缺输入" : "Noisy Input"}</text>
+      <text x="162" y="182" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="10.5" font-weight="700">${zh ? "霍普菲尔德最低能量记忆谷" : "Hopfield Memory Valley"}</text>
+      <circle cx="438" cy="150" r="8" fill="var(--accent)"/>
+      <text x="438" y="182" text-anchor="middle" fill="var(--accent)" stroke="none" font-size="10.5" font-weight="700">${zh ? "玻尔兹曼机概率特征学习" : "Boltzmann Pattern Learning"}</text>
+    `, "图解：霍普菲尔德与辛顿借用统计物理中的自旋能量地形，让人工神经网络自动滚向最低能量谷并还原/学习数据规律", "Diagram: Hopfield & Hinton borrowed statistical physics energy landscapes so neural networks roll noisy inputs into stored memories and learn patterns"),
+
+    "physics-2022": () => wrap(`
+      <circle cx="320" cy="102" r="34" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="320" y="106" text-anchor="middle" fill="var(--accent)" stroke="none" font-size="10" font-weight="700">${zh ? "纠缠光子源" : "Entangled"}</text>
+      <line x1="282" y1="102" x2="112" y2="102" stroke="#4ae8c6" stroke-width="2.4" stroke-dasharray="6 4"/>
+      <line x1="358" y1="102" x2="528" y2="102" stroke="#4ae8c6" stroke-width="2.4" stroke-dasharray="6 4"/>
+      <rect x="34" y="64" width="76" height="76" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="72" y="98" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="10.5" font-weight="700">${zh ? "探测器 A" : "Detector A"}</text>
+      <text x="72" y="118" text-anchor="middle" fill="#e6b462" stroke="none" font-size="9">${zh ? "飞行中随机切角" : "Mid-Flight Switch"}</text>
+      <rect x="530" y="64" width="76" height="76" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="568" y="98" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="10.5" font-weight="700">${zh ? "探测器 B" : "Detector B"}</text>
+      <text x="568" y="118" text-anchor="middle" fill="#e6b462" stroke="none" font-size="9">${zh ? "飞行中随机切角" : "Mid-Flight Switch"}</text>
+      <text x="320" y="176" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">${zh ? "实测关联度 S ≈ 2.7 > 贝尔经典上限 2.0 → 击碎「隐藏小纸条」假说" : "Measured Correlation S ≈ 2.7 > Bell Limit 2.0 → Rules Out Hidden Variables"}</text>
+    `, "图解：阿斯佩、克劳泽与塞林格在光子飞行途中毫秒切换偏振角，实测打破贝尔不等式上限，证实量子纠缠非定域关联", "Diagram: Switching detector angles while entangled photons are mid-flight violates Bell's classical limit (S > 2), proving quantum entanglement"),
+
+    "physics-2020": () => wrap(`
+      <ellipse cx="290" cy="102" rx="188" ry="64" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <circle cx="176" cy="102" r="24" fill="#050811" stroke="#e6b462" stroke-width="2.6"/>
+      <text x="176" y="144" text-anchor="middle" fill="#e6b462" stroke="none" font-size="10.5" font-weight="700">${zh ? "银心黑洞 Sgr A* (400万倍太阳质量)" : "Sagittarius A* (4M Solar Masses)"}</text>
+      <circle cx="468" cy="84" r="7" fill="#4ae8c6"/>
+      <text x="488" y="76" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">${zh ? "恒星 S2" : "Star S2"}</text>
+      <text x="488" y="94" fill="var(--ink-soft)" stroke="none" font-size="9.5">${zh ? "16年绕行一圈 · 7,650 km/s" : "16-yr orbit · 7,650 km/s"}</text>
+      <text x="320" y="30" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="11" font-weight="600">${zh ? "彭罗斯广义相对论奇点证明 + 根泽尔/盖兹 30 年红外观测" : "Penrose Relativity Proof + Genzel & Ghez 30-Year Infrared Tracking"}</text>
+    `, "图解：黑洞本身不发光，但通过红外自适应光学追踪 30 年发现恒星 S2 绕着一团 400 万倍太阳质量的黑暗焦点高速甩尾", "Diagram: Though a black hole emits no light, 30 years of infrared tracking caught Star S2 whipping around a 4-million-solar-mass dark center"),
+
+    "physics-2019": () => wrap(`
+      <circle cx="164" cy="102" r="30" fill="#e6b462" fill-opacity="0.28" stroke="#e6b462" stroke-width="2"/>
+      <circle cx="164" cy="102" r="44" stroke="#e6b462" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+      <circle cx="242" cy="76" r="8" fill="var(--accent)"/>
+      <text x="164" y="168" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10">${zh ? "行星引力拉扯恒星微小晃动" : "Orbiting Planet Tugs Star"}</text>
+      <path d="M274 102 L320 102" stroke="var(--accent)" stroke-width="2"/><polygon points="324,102 314,96 314,108" fill="var(--accent)" stroke="none"/>
+      <path d="M346 102 Q364 62 382 102 T418 102" stroke="#38bdf8" stroke-width="2.6"/>
+      <path d="M418 102 Q454 142 490 102 T562 102" stroke="#f87171" stroke-width="2.6"/>
+      <text x="384" y="54" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="10" font-weight="700">${zh ? "朝我们靠近 · 蓝移" : "Toward Us · Blueshift"}</text>
+      <text x="492" y="156" text-anchor="middle" fill="#f87171" stroke="none" font-size="10" font-weight="700">${zh ? "远离我们 · 红移" : "Away · Redshift"}</text>
+      <text x="454" y="184" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10">${zh ? "飞马座 51b：人类首次发现类太阳系外行星" : "51 Pegasi b: First Exoplanet Around a Sun-Like Star"}</text>
+    `, "图解：系外行星太暗看不见，但马约尔与奎洛兹靠捕捉恒星光波的微弱周期性蓝移/红移晃动，首次发现飞马座 51b", "Diagram: Mayor & Queloz discovered exoplanet 51 Pegasi b by measuring the tiny rhythmic blue/red Doppler wobble of its host star"),
+
+    "chemistry-2023": () => wrap(`
+      <circle cx="110" cy="96" r="34" fill="#f87171" fill-opacity="0.24" stroke="#f87171" stroke-width="2.2"/>
+      <text x="110" y="100" text-anchor="middle" fill="#f87171" stroke="none" font-size="11.5" font-weight="700">6 nm</text>
+      <text x="110" y="154" text-anchor="middle" fill="#f87171" stroke="none" font-size="10.5" font-weight="600">${zh ? "大颗粒 · 红光" : "Larger · Red"}</text>
+      <circle cx="316" cy="96" r="22" fill="#4ade80" fill-opacity="0.24" stroke="#4ade80" stroke-width="2.2"/>
+      <text x="316" y="100" text-anchor="middle" fill="#4ade80" stroke="none" font-size="11" font-weight="700">4 nm</text>
+      <text x="316" y="154" text-anchor="middle" fill="#4ade80" stroke="none" font-size="10.5" font-weight="600">${zh ? "中颗粒 · 绿光" : "Medium · Green"}</text>
+      <circle cx="516" cy="96" r="12" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="2.2"/>
+      <text x="516" y="128" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11" font-weight="700">2 nm</text>
+      <text x="516" y="154" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="10.5" font-weight="600">${zh ? "极小量子点 · 蓝光" : "Tiny Dot · Blue"}</text>
+      <text x="320" y="34" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="11.5" font-weight="600">${zh ? "完全相同的材料，只靠缩小纳米尺寸挤压电子波就能改写发光颜色" : "Same Crystal Material — Shrinking Nanoscale Size Squeezes Electron Waves to Shift Color"}</text>
+    `, "图解：当纳米晶体缩到几纳米大时，电子波被「关进小房间」产生量子限域效应，仅凭颗粒尺寸就能调出红绿蓝纯色光", "Diagram: Shrinking a nanocrystal to a few nanometers squeezes electron waves via quantum confinement, shifting color from red to blue"),
+
+    "chemistry-2022": () => wrap(`
+      <circle cx="142" cy="102" r="54" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="142" y="106" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="11.5" font-weight="700">${zh ? "活体细胞" : "Living Cell"}</text>
+      <path d="M196 102 L252 102" stroke="#4ae8c6" stroke-width="3"/>
+      <rect x="252" y="88" width="42" height="28" rx="6" fill="var(--bg-solid)" stroke="#4ae8c6" stroke-width="2"/>
+      <text x="273" y="106" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="10" font-weight="700">N₃</text>
+      <text x="334" y="96" text-anchor="middle" fill="#e6b462" stroke="none" font-size="12" font-weight="700">${zh ? "咔哒!" : "CLICK!"}</text>
+      <text x="334" y="114" text-anchor="middle" fill="var(--ink-dim)" stroke="none" font-size="9">${zh ? "零铜无毒" : "Zero Copper"}</text>
+      <polygon points="376,102 396,86 420,92 420,112 396,118" fill="var(--bg-solid)" stroke="#e6b462" stroke-width="2"/>
+      <path d="M420 102 L476 102" stroke="#e6b462" stroke-width="3"/>
+      <circle cx="518" cy="102" r="34" fill="#4ade80" fill-opacity="0.22" stroke="#4ade80" stroke-width="2.2"/>
+      <text x="518" y="106" text-anchor="middle" fill="#4ade80" stroke="none" font-size="11" font-weight="700">${zh ? "荧光探针" : "Glow Tag"}</text>
+      <text x="320" y="182" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10.5">${zh ? "生物正交点击化学：像带弹簧的分子安全带扣，在活细胞里精准对接且不打扰正常代谢" : "Bioorthogonal Click Chemistry: Spring-loaded molecular snap tags living cells silently with zero toxic metal"}</text>
+    `, "图解：夏普莱斯、梅尔达尔开创高效「点击化学」，贝尔托齐用环张力实现无铜「生物正交点击」，让活细胞实时发光显影", "Diagram: Sharpless, Meldal & Bertozzi created copper-free bioorthogonal click reactions that snap fluorescent probes onto living cells")
   };
 
   // Clean general museum-plate fallback generator for remaining 6 Humanities / Economics Deep Reads

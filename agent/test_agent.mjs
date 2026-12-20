@@ -11,19 +11,24 @@ const atlas = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/atlas_60.
 const agent = new NobelQuestAgent(kb, atlas);
 
 // 1. Knowledge base size & schema check
-assert.equal(kb.length, 60, `Expected 60 KB terms, got ${kb.length}`);
+assert.equal(kb.length, 72, `Expected 72 KB terms, got ${kb.length}`);
 for (const entry of kb) {
   assert.ok(entry.id && entry.term_zh && entry.term_en && entry.plain_zh && entry.plain_en && entry.analogy_zh && entry.analogy_en);
   assert.ok(!/[\u4e00-\u9fff]/.test(entry.term_en + entry.plain_en + entry.analogy_en), `CJK leaked into EN field of ${entry.id}`);
 }
-console.log("[PASS] 60-term bilingual KB schema & EN purity verified");
+console.log("[PASS] 72-term bilingual KB schema & EN purity verified");
 
-// 2. Chinese concept lookups (2026 + decade archive + new deep-read terms)
+// 2. Chinese concept lookups (2026 + 2025 + decade archive + new deep-read terms)
 const zhNeu = agent.answer({ query: "中微子到底是什么？", lang: "zh", missionId: "physics" });
 assert.equal(zhNeu.intent, "KB_CONCEPT");
 assert.ok(zhNeu.answer.includes("中微子") && zhNeu.citations.length >= 1);
 assert.ok(zhNeu.relatedTerms.length >= 2);
 console.log("[PASS] ZH concept lookup: 中微子 ->", zhNeu.citations[0].term);
+
+const zhJJ = agent.answer({ query: "2025诺奖物理里的约瑟夫森结是什么？", lang: "zh", missionId: "physics-2025" });
+assert.equal(zhJJ.intent, "KB_CONCEPT");
+assert.equal(zhJJ.citations[0].id, "josephson_junction");
+console.log("[PASS] ZH 2025 Physics concept lookup: 约瑟夫森结 ->", zhJJ.citations[0].term);
 
 const zhCrispr = agent.answer({ query: "基因剪刀怎么找到DNA的？", lang: "zh", missionId: "chemistry" });
 assert.equal(zhCrispr.intent, "KB_CONCEPT");
@@ -36,6 +41,12 @@ assert.equal(zhInterf.citations[0].id, "interferometer");
 console.log("[PASS] ZH deep-read concept lookup: Interferometer ->", zhInterf.citations[0].term);
 
 // 3. English concept lookups (zero CJK!)
+const enJJ = agent.answer({ query: "How does a Josephson junction make a superconducting qubit?", lang: "en", missionId: "physics-2025" });
+assert.equal(enJJ.intent, "KB_CONCEPT");
+assert.ok(["josephson_junction", "qubit"].includes(enJJ.citations[0].id));
+assert.ok(!/[\u4e00-\u9fff]/.test(enJJ.answer), `CJK leaked in EN 2025 Physics answer: ${enJJ.answer}`);
+console.log("[PASS] EN 2025 Physics lookup ->", enJJ.citations[0].term);
+
 const enDot = agent.answer({ query: "Why do quantum dots change color when they shrink?", lang: "en", missionId: "chemistry" });
 assert.equal(enDot.intent, "KB_CONCEPT");
 assert.equal(enDot.citations[0].id, "quantum_dot");
@@ -79,7 +90,7 @@ console.log("[PASS] Decade Archive retrieval respects 2026 Fog-of-War");
 // 7. Honest Out-of-Scope test (no hallucination!)
 const oos = agent.answer({ query: "我家烤面包机坏了怎么修？", lang: "zh", missionId: "physics" });
 assert.equal(oos.intent, "OUT_OF_SCOPE");
-assert.ok(oos.answer.includes("60"));
+assert.ok(oos.answer.includes("72"));
 const oosEn = agent.answer({ query: "How do I bake sourdough bread at home?", lang: "en", missionId: "physics" });
 assert.equal(oosEn.intent, "OUT_OF_SCOPE");
 assert.ok(!/[\u4e00-\u9fff]/.test(oosEn.answer));

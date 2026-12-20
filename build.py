@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-Nobel Quest v3.5 Modular Single-Source Static & Worker Build Pipeline
+Nobel Quest v4.0 Modular Single-Source Static & Worker Build Pipeline
 
 Compiles modular source files:
   - src/index_template.html         (zero Google Fonts blocking, Cosmic Horizon flagship default)
   - src/styles/tokens_and_worlds.css
   - src/styles/layout_and_views.css
   - src/js/visual_engine.js         (locked Q1-1 master SVG + 11-world Canvas atmosphere + Snow/Rain/Mist)
-  - src/js/diagrams_svg.js          (18 original Quanta-inspired annotated SVG scientific principle plates)
-  - src/js/canvas_labs.js           (6 tactile playable scientific lab instruments + telemetry HUD)
+  - src/js/diagrams_svg.js          (30 original Quanta-inspired annotated SVG scientific principle plates)
+  - src/js/canvas_labs.js           (12 tactile playable scientific lab instruments [2026 + 2025] + telemetry HUD)
   - src/js/postcard_and_submit.js   (900x1260 Youth Postcard PNG studio + Feishu/Email Zero-PII pipe)
-  - src/js/app_core.js              (5 Heroes, Tactile Labs + Stage 2 Frontier, 60 clickable Atlas cards, Passport, Scholars, Educators, KB Drawer)
-  - agent/kb_engine.js              (60-term hybrid BM25 + Hard Fog-of-War spoiler firewall)
-  - data/{atlas_60,knowledge_base,nobel_2026,deep_reads_12,sparks_timeless,sparks_and_teachers}.json
+  - src/js/app_core.js              (5 Heroes, Dual-Year Labs + Stage 2 Frontier, 60 clickable Atlas cards, Passport, Scholars, Educators, 72-term KB Drawer)
+  - agent/kb_engine.js              (72-term hybrid BM25 + Hard Fog-of-War spoiler firewall)
+  - data/{atlas_60,knowledge_base,nobel_2026,nobel_2025,deep_reads_18,sparks_timeless,sparks_and_teachers}.json
 """
 import json
 import re
@@ -92,11 +92,12 @@ def build():
     assert "M 157.91 185.76" in visual_js, "Locked Q1-1 master SVG geometry missing from visual_engine.js!"
     assert "M 157.91 185.76" in postcard_js, "Locked Q1-1 master SVG geometry missing from postcard_and_submit.js!"
 
-    # Load and purity-verify all 6 datasets
+    # Load and purity-verify all 7 datasets
     atlas, atlas_json = load_json_minified("atlas_60.json")
     kb, kb_json = load_json_minified("knowledge_base.json")
     nobel_2026, nobel_2026_json = load_json_minified("nobel_2026.json")
-    deep_12, deep_12_json = load_json_minified("deep_reads_12.json")
+    nobel_2025, nobel_2025_json = load_json_minified("nobel_2025.json")
+    deep_18, deep_18_json = load_json_minified("deep_reads_18.json")
     sparks_timeless, sparks_timeless_json = load_json_minified("sparks_timeless.json")
     sparks_teachers, sparks_teachers_json = load_json_minified("sparks_and_teachers.json")
 
@@ -104,16 +105,18 @@ def build():
         ("atlas_60", atlas),
         ("knowledge_base", kb),
         ("nobel_2026", nobel_2026),
-        ("deep_reads_12", deep_12),
+        ("nobel_2025", nobel_2025),
+        ("deep_reads_18", deep_18),
         ("sparks_timeless", sparks_timeless),
         ("sparks_and_teachers", sparks_teachers),
     ]:
         verify_en_purity(dataset, name)
 
     assert len(atlas) == 60, f"Expected 60 atlas entries, got {len(atlas)}"
-    assert len(kb) == 60, f"Expected 60 KB terms, got {len(kb)}"
+    assert len(kb) == 72, f"Expected 72 KB terms, got {len(kb)}"
     assert len(nobel_2026) == 6, f"Expected 6 2026 dossiers, got {len(nobel_2026)}"
-    assert len(deep_12) == 12, f"Expected 12 flagship deep reads, got {len(deep_12)}"
+    assert len(nobel_2025) == 6, f"Expected 6 2025 dossiers, got {len(nobel_2025)}"
+    assert len(deep_18) == 18, f"Expected 18 flagship deep reads, got {len(deep_18)}"
     assert len(sparks_timeless) == 6, f"Expected 6 timeless sparks, got {len(sparks_timeless)}"
 
     build_worker_bundle(kb_json, atlas_json, engine_js)
@@ -138,9 +141,10 @@ def build():
             "__TOKENS_CSS__": tokens_css,
             "__LAYOUT_CSS__": layout_css,
             "__ATLAS_60_JSON__": atlas_json,
-            "__KB_60_JSON__": kb_json,
+            "__KB_72_JSON__": kb_json,
             "__NOBEL_2026_JSON__": nobel_2026_json,
-            "__DEEP_READS_12_JSON__": deep_12_json,
+            "__NOBEL_2025_JSON__": nobel_2025_json,
+            "__DEEP_READS_18_JSON__": deep_18_json,
             "__SPARKS_TIMELESS_JSON__": sparks_timeless_json,
             "__SPARKS_TEACHERS_JSON__": sparks_teachers_json,
             "__KB_ENGINE_JS__": engine_js,
@@ -194,9 +198,9 @@ def build():
         tmp_js.unlink(missing_ok=True)
 
     print(
-        f"Built Nobel Quest v3.5 cleanly "
-        f"(Cosmic default, zero Google Fonts, 6 tactile labs, 18 SVG diagrams, "
-        f"60 clickable atlas cards, 60 KB terms, Postcard PNG + Feishu/Email pipe):"
+        f"Built Nobel Quest v4.0 cleanly "
+        f"(Cosmic default, zero Google Fonts, 12 tactile labs [2026+2025], 18 Flagship Deep Reads, "
+        f"30 SVG diagrams, 60 clickable atlas cards, 72 KB terms, Postcard PNG + Feishu/Email pipe):"
     )
     for p in outputs:
         print(f" - {p} ({p.stat().st_size:,}B)")

@@ -1,0 +1,439 @@
+[
+  {
+    "id": "physics-2025",
+    "category": "physics",
+    "year": 2025,
+    "announcement_date": "2025-10-07",
+    "prize_sek": "11 million SEK (shared equally)",
+    "source_url": "https://www.nobelprize.org/prizes/physics/2025/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/physics/2025/popular-information/",
+    "laureates": [
+      {
+        "name": "John Clarke",
+        "name_zh": "约翰·克拉克",
+        "affiliation": "University of California, Berkeley, USA",
+        "affiliation_zh": "美国加州大学伯克利分校"
+      },
+      {
+        "name": "Michel H. Devoret",
+        "name_zh": "米歇尔·H·德沃雷",
+        "affiliation": "Yale University & UC Santa Barbara, USA",
+        "affiliation_zh": "美国耶鲁大学 / 加州大学圣芭芭拉分校"
+      },
+      {
+        "name": "John M. Martinis",
+        "name_zh": "约翰·M·马蒂尼斯",
+        "affiliation": "UC Santa Barbara & Qolab, USA",
+        "affiliation_zh": "美国加州大学圣芭芭拉分校 / Qolab"
+      }
+    ],
+    "citation": {
+      "zh": "表彰他们在电路中发现宏观量子力学隧穿效应与能量量子化。",
+      "en": "for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit"
+    },
+    "cat_label": { "zh": "物理学", "en": "Physics" },
+    "title": {
+      "zh": "整个电路，怎么也能像幽灵一样穿过量子屏障？",
+      "en": "How can a hand-sized circuit tunnel straight through a quantum wall?"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 身边谜题", "en": "01 · The Puzzle" },
+        "heading": { "zh": "把球砸向砖墙会弹回来，微观粒子却能「穿墙」", "en": "Baseballs bounce off walls—yet quantum particles can tunnel right through" },
+        "body": {
+          "zh": "在微观原子世界里，一颗电子撞上能量高墙时，居然有一定概率直接「穿墙而过」（量子隧穿），就像幽灵穿过关着的门。物理学家一直追问：这种神奇的量子魔法，最大能出现在多大的物体上？一只握在手心里的宏观电路芯片，能不能也整块一起穿墙？",
+          "en": "Throw a ball at a brick wall and it always bounces back. Yet in the tiny world of atoms, a single particle can sometimes tunnel straight through a barrier it lacks the energy to climb. Physicists wondered for decades: how big can a system get and still obey quantum rules—could a circuit you hold in your hand act like one giant quantum particle?"
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 前人卡点", "en": "02 · The Bottleneck" },
+        "heading": { "zh": "粒子一多，热抖动和噪音瞬间毁掉量子态", "en": "Thermal jiggling and stray noise normally destroy quantum behavior" },
+        "body": {
+          "zh": "通常只要几十亿个电子挤在一起，它们各自乱撞、加上室温热震动与电磁噪音，脆弱的量子特性会在十亿分之一秒内彻底消失。想在厘米级电路里证明「真的是量子穿墙，而不是热量把电流震过去的」，必须同时隔绝几乎全部热量与外界微波干扰。",
+          "en": "Normally, when billions of electrons crowd into a wire, collisions and room-temperature heat wipe out delicate quantum waves almost instantly. Proving that an entire circuit escaped its trap via genuine quantum tunnelling—rather than ordinary thermal jiggling—required extreme cooling and fanatical noise shielding."
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 核心突破", "en": "03 · The Breakthrough" },
+        "heading": { "zh": "用超导约瑟夫森结造出「带插座的人造原子」", "en": "Building an 'artificial atom with wires' out of a Josephson junction" },
+        "body": {
+          "zh": "1984 至 1985 年，克拉克、德沃雷和马蒂尼斯在加州大学伯克利分校搭建了一块约 1 厘米宽的超导芯片：两片零电阻超导体中间夹着一层极薄绝缘壁（约瑟夫森结）。冷却到接近绝对零度后，芯片里无数电子两两配对成「库珀对」，像一整支步调完全一致的合唱团，共同表现得像一颗宏观粒子。他们先用偏置电流把系统压在「零电压陷阱」里，接着发射特定频率的微波——芯片只吸收离散台阶大小的能量包，随后整块电路直接量子隧穿逃出陷阱、瞬间跳出可测量的电压脉冲！",
+          "en": "In 1984–1985 at UC Berkeley, Clarke, Devoret, and Martinis built a centimeter-scale superconducting chip containing a Josephson junction—two zero-resistance superconductors separated by a razor-thin insulator. Cooled to near absolute zero, billions of paired electrons (Cooper pairs) marched in lockstep like one single macroscopic quantum particle trapped at zero voltage. By sending gentle microwaves, they proved the whole circuit absorbed only discrete, quantised energy steps—and then quantum-tunnelled right through the barrier, flashing a sudden measurable voltage!"
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "奠定现代超导量子计算机芯片的物理底座", "en": "Launching superconducting quantum computer hardware" },
+        "body": {
+          "zh": "这项实验把只存在于课本公式里的量子力学搬上了人类可亲手焊接、测量和调控的芯片平台。既然宏观超导电路拥有像原子一样清晰分立的能级（最低能级当 0，第一级当 1），它就成了现代「超导量子比特（Qubit）」、量子传感器与量子密码技术的核心硬件起点。",
+          "en": "By proving an engineered electrical circuit behaves like a giant artificial atom with clean, controllable energy levels (lowest state = 0, next step = 1), their experiments laid the physical blueprint for superconducting qubits powering modern quantum computers and ultra-sensitive quantum detectors."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "1962", "who": { "zh": "布莱恩·约瑟夫森", "en": "Brian Josephson" }, "what": { "zh": "理论预言超导库珀对能够隧穿极薄绝缘层（1973 诺贝尔物理学奖）。", "en": "Predicts superconducting Cooper pairs can tunnel across a thin insulating barrier (1973 Physics Prize)." } },
+      { "year": "1984–1985", "who": { "zh": "伯克利关键实验", "en": "UC Berkeley Experiments" }, "what": { "zh": "克拉克、德沃雷、马蒂尼斯实测约瑟夫森结宏观量子隧穿与分立能级量子化。", "en": "Clarke, Devoret & Martinis prove macroscopic quantum tunnelling and discrete energy levels in a circuit." } },
+      { "year": "2000s–2019", "who": { "zh": "超导量子芯片", "en": "Superconducting Qubits" }, "what": { "zh": "德沃雷与马蒂尼斯等把超导人造原子推进为可编程多比特超导量子处理器。", "en": "Artificial-atom circuits scale into programmable multi-qubit superconducting quantum processors." } },
+      { "year": "2025", "who": { "zh": "诺贝尔物理学奖", "en": "2025 Nobel Prize" }, "what": { "zh": "三人共享 2025 年诺贝尔物理学奖，表彰他们将量子世界带入宏观电路尺度。", "en": "Clarke, Devoret, and Martinis share the 2025 Physics Prize for bringing quantum physics to human scale." } }
+    ],
+    "limits": {
+      "zh": "超导量子电路虽然已经能稳定操控，但极易受微小热辐射、磁场和材料缺陷干扰而「退相干」（丢失量子态），因此目前仍需工作在约 10–20 毫开尔文的昂贵稀释制冷机中，大规模纠错量子计算仍在攻坚。",
+      "en": "Superconducting qubits remain exquisitely sensitive to tiny heat leaks, stray microwaves, and chip defects that erase quantum states (decoherence), requiring ultra-cold ~15 mK dilution refrigerators and ongoing error-correction breakthroughs."
+    },
+    "open_question": {
+      "zh": "既然超导量子芯片要在比外太空还冷的 0.015 K（-273.135°C）里工作，你猜一根连进芯片测量信号的普通铜导线，为什么会变成工程师最头疼的热量漏洞？",
+      "en": "Since superconducting qubits operate at 0.015 K—colder than outer space—why does every single wire entering the fridge to read the chip become a tricky thermal and noise headache?"
+    }
+  },
+  {
+    "id": "chemistry-2025",
+    "category": "chemistry",
+    "year": 2025,
+    "announcement_date": "2025-10-08",
+    "prize_sek": "11 million SEK (shared equally)",
+    "source_url": "https://www.nobelprize.org/prizes/chemistry/2025/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/chemistry/2025/popular-information/",
+    "laureates": [
+      { "name": "Susumu Kitagawa", "name_zh": "北川进", "affiliation": "Kyoto University, Japan", "affiliation_zh": "日本京都大学" },
+      { "name": "Richard Robson", "name_zh": "理查德·罗布森", "affiliation": "University of Melbourne, Australia", "affiliation_zh": "澳大利亚墨尔本大学" },
+      { "name": "Omar M. Yaghi", "name_zh": "奥马尔·M·亚吉", "affiliation": "University of California, Berkeley, USA", "affiliation_zh": "美国加州大学伯克利分校" }
+    ],
+    "citation": {
+      "zh": "表彰他们开发出金属有机框架（MOF）材料。",
+      "en": "for the development of metal–organic frameworks"
+    },
+    "cat_label": { "zh": "化学", "en": "Chemistry" },
+    "title": {
+      "zh": "一克粉末藏着一座足球场的空间：固体里怎么建「分子旅馆」？",
+      "en": "A football field inside one gram of powder: how do you build molecular rooms?"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 身边谜题", "en": "01 · The Puzzle" },
+        "heading": { "zh": "能在沙漠干燥空气里「拧出水」的神奇晶体", "en": "Crystals that harvest drinking water straight from desert air" },
+        "body": {
+          "zh": "一块石头看上去密不透风，但化学家梦想造出像摩天大楼钢架一样内部满是宽敞空房间的晶体：让二氧化碳、氢气或沙漠夜风里极其稀薄的水分子精准住进来，再按需要随时放出来。",
+          "en": "Ordinary crystals pack atoms shoulder-to-shoulder with almost no empty room inside. Chemists dreamed of building molecular skyscrapers—open crystalline frameworks packed with custom-sized cavities where gases or desert water vapor can flow in and out on demand."
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 前人卡点", "en": "02 · The Bottleneck" },
+        "heading": { "zh": "传统多孔材料孔洞太小，人造骨架又一抽真空就塌", "en": "Natural porous minerals had tiny pores, while early open crystals collapsed" },
+        "body": {
+          "zh": "天然沸石虽然有微孔，但孔径固定死板、装不下大分子；而早期化学家尝试用金属和有机棍子搭出的大孔晶体像纸牌屋，一旦把里面的溶剂烘干，整座晶体框架就会瞬间坍塌。",
+          "en": "Natural zeolites had fixed narrow tunnels that couldn't be tailored easily. Early open molecular scaffolds behaved like fragile houses of cards—the moment chemists emptied the solvent out of their pores, the whole crystal collapsed."
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 核心突破", "en": "03 · The Breakthrough" },
+        "heading": { "zh": "金属离子当转角、有机长链当梁柱，搭出坚固可定制的 MOF", "en": "Metal cornerstones linked by organic struts create rock-solid, tunable MOFs" },
+        "body": {
+          "zh": "1989 年理查德·罗布森率先用铜离子和四臂有机分子拼出满是空腔的钻石状晶格；随后北川进证明气体可以自由进出这类柔性骨架；奥马尔·亚吉更进一步创制出极其稳固的金属有机框架（MOF-5 等），让化学家像拼乐高一样按需更换金属节点和有机连接杆，精确定制房间大小与内壁挂钩。",
+          "en": "In 1989 Richard Robson linked copper ions with four-armed organic molecules into spacious diamond-like lattices. Susumu Kitagawa proved gases could stream freely in and out of flexible frameworks, and Omar Yaghi forged ultra-stable metal–organic frameworks (like MOF-5) with Lego-like rational design—letting chemists choose exact pore sizes and chemical hooks."
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "为清洁能源、碳捕集与抗旱取水开辟全新材料家族", "en": "Unlocking tens of thousands of custom materials for climate & water" },
+        "body": {
+          "zh": "如今全球科学家已设计出数万种不同的 MOF：1 克粉末展开的内部表面积竟可媲美整座足球场！它们正被用于烟囱碳捕集、安全储氢、滤除水中顽固污染物，以及仅靠阳光和沙漠空气取水。",
+          "en": "Chemists have now built tens of thousands of MOFs—a single gram can pack an internal surface area rivaling a football pitch—powering carbon capture, safe hydrogen storage, water purification, and solar-powered desert water harvesters."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "1989", "who": { "zh": "理查德·罗布森", "en": "Richard Robson" }, "what": { "zh": "受木球棍教学模型启发，搭出首个满是空腔的金属-有机配位晶格。", "en": "Inspired by wooden ball-and-stick models, builds the first spacious metal-organic crystal lattices." } },
+      { "year": "1997", "who": { "zh": "北川进", "en": "Susumu Kitagawa" }, "what": { "zh": "证实金属有机框架能可逆吸收并释放甲烷、氮气与氧气而不坍塌。", "en": "Proves open frameworks can reversibly breathe gases in and out without crumbling." } },
+      { "year": "1999", "who": { "zh": "奥马尔·亚吉", "en": "Omar M. Yaghi" }, "what": { "zh": "合成耐高温超稳固 MOF-5，开启按蓝图定制分子建筑的「网状化学」。", "en": "Synthesizes ultra-stable MOF-5 and establishes reticular chemistry for custom-designed pores." } },
+      { "year": "2025", "who": { "zh": "诺贝尔化学奖", "en": "2025 Nobel Prize" }, "what": { "zh": "三位化学家共享 2025 年诺贝尔化学奖，表彰他们为化学世界造出「新房间」。", "en": "Kitagawa, Robson, and Yaghi share the 2025 Chemistry Prize for creating new rooms for chemistry." } }
+    ],
+    "limits": {
+      "zh": "许多实验室表现惊艳的 MOF 仍面临大规模低成本量产、在潮湿酸性工业废气中长期稳定循环，以及成型后保持高透气率的工程挑战。",
+      "en": "Scaling lab-grade MOFs to affordable industrial tons—while keeping them durable across thousands of humid or acidic capture cycles—remains an active materials-engineering challenge."
+    },
+    "open_question": {
+      "zh": "如果要设计一种只抓空气里水蒸气、绝不抓氮气和氧气、而且白天一晒太阳就能自动把水滴出来的沙漠 MOF，房间内部该同时满足哪两个相反的要求？",
+      "en": "To harvest desert water using only sunlight, a MOF must grip water tightly at cool night humidity yet release it easily in warm daylight—how would you balance that tug-of-war?"
+    }
+  },
+  {
+    "id": "medicine-2025",
+    "category": "medicine",
+    "year": 2025,
+    "announcement_date": "2025-10-06",
+    "prize_sek": "11 million SEK (shared equally)",
+    "source_url": "https://www.nobelprize.org/prizes/medicine/2025/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/medicine/2025/popular-information/",
+    "laureates": [
+      { "name": "Mary E. Brunkow", "name_zh": "玛丽·E·布伦科", "affiliation": "Institute for Systems Biology, Seattle, USA", "affiliation_zh": "美国西雅图系统生物学研究所" },
+      { "name": "Fred Ramsdell", "name_zh": "弗雷德·拉姆斯德尔", "affiliation": "Sonoma Biotherapeutics, San Francisco, USA", "affiliation_zh": "美国索诺玛生物治疗公司" },
+      { "name": "Shimon Sakaguchi", "name_zh": "坂口志文", "affiliation": "Osaka University, Japan", "affiliation_zh": "日本大阪大学" }
+    ],
+    "citation": {
+      "zh": "表彰他们在外周免疫耐受领域的开创性发现。",
+      "en": "for their discoveries concerning peripheral immune tolerance"
+    },
+    "cat_label": { "zh": "生理学或医学", "en": "Physiology or Medicine" },
+    "title": {
+      "zh": "每天杀灭无数病菌的免疫大军，为什么不会误伤自己的器官？",
+      "en": "Why doesn't our fierce immune army attack our own body?"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 身边谜题", "en": "01 · The Puzzle" },
+        "heading": { "zh": "免疫系统武器极猛，却总能精准认出「自己人」", "en": "Powerful immune soldiers patrol everywhere—yet spare healthy organs" },
+        "body": {
+          "zh": "你的身体里每天都在随机组装数百万种不同「钥匙」的免疫 T 细胞，随时准备撕碎陌生病毒和细菌。奇怪的是，这么多随机生成的细胞里难免会有认错自己器官的「暴躁士兵」，为什么绝大多数人不会天天被自己的免疫系统攻击？",
+          "en": "Every day your immune system randomly builds millions of T-cell receptors ready to destroy invading microbes. Inevitably some receptors match your own tissues too—so why doesn't your immune army turn against your heart, pancreas, or skin?"
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 前人卡点", "en": "02 · The Bottleneck" },
+        "heading": { "zh": "光靠胸腺「入伍初筛」，漏网的暴躁细胞依然会酿成大祸", "en": "Initial thymus screening isn't leak-proof—escaped cells still roam the body" },
+        "body": {
+          "zh": "过去教科书一度认为，只要免疫细胞在胸腺里通过「中枢耐受」筛选淘汰掉认错自己的细胞就万事大吉。可科学家反复观察到，不少漏网细胞照样进入了全身血液，却不知被什么神秘力量按住了手脚。",
+          "en": "For years textbooks assumed early screening inside the thymus ('central tolerance') was enough. Yet self-reactive T cells regularly slip out into the bloodstream—so researchers suspected a hidden second layer of peacekeeping patrol."
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 核心突破", "en": "03 · The Breakthrough" },
+        "heading": { "zh": "揪出免疫系统的「巡逻保安」调节性 T 细胞与 FOXP3 总开关", "en": "Discovering regulatory T-cell peacekeepers and the FOXP3 master gene" },
+        "body": {
+          "zh": "1995 年，坂口志文顶住学界质疑，证实血液中存在一群专门安抚过度免疫攻击的「调节性 T 细胞（Treg）」。2001 年，玛丽·布伦科与弗雷德·拉姆斯德尔在追踪一种罕见致命自身免疫小鼠（scurfy）与人类 IPEX 综合征时，精准定位了关键基因 FOXP3。2003 年两项线索完美合龙：正是 FOXP3 基因指挥生成了这支守护自身和平的免疫保安队！",
+          "en": "In 1995, swimming against academic skepticism, Shimon Sakaguchi proved a special class of immune 'security guards'—regulatory T cells (Tregs)—actively calm over-zealous attacks. In 2001, Mary Brunkow and Fred Ramsdell tracked down the FOXP3 gene mutated in severe autoimmune mice and human IPEX syndrome. By 2003, both puzzles clicked together: FOXP3 is the master switch that creates Treg peacekeepers."
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "同时照亮自身免疫病、器官移植与肿瘤免疫三大前沿", "en": "Guiding new therapies for autoimmunity, transplants, and cancer" },
+        "body": {
+          "zh": "懂了免疫系统的「油门与刹车平衡」，医生既可以尝试增强 Treg 来平息红斑狼疮、1 型糖尿病或器官移植排斥，也可以在肿瘤微环境里精准调低被癌细胞利用的 Treg 护盾，帮助免疫大军反攻肿瘤。",
+          "en": "Understanding peripheral immune tolerance lets researchers develop two opposite strategies: boosting Tregs to calm autoimmune diseases and protect transplanted organs, or locally lowering Treg shields that tumors hijack to hide from immune attack."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "1995", "who": { "zh": "坂口志文", "en": "Shimon Sakaguchi" }, "what": { "zh": "发现携带 CD25 标志的调节性 T 细胞，证明体内存在巡逻式「外周免疫耐受」。", "en": "Identifies regulatory T cells protecting against autoimmunity in the peripheral bloodstream." } },
+      { "year": "2001", "who": { "zh": "布伦科 & 拉姆斯德尔", "en": "Brunkow & Ramsdell" }, "what": { "zh": "在 scurfy 自身免疫小鼠与人类 IPEX 患者身上定位关键致病基因 FOXP3。", "en": "Pinpoint the FOXP3 gene behind fatal autoimmune disease in scurfy mice and human IPEX." } },
+      { "year": "2003", "who": { "zh": "机制拼图合龙", "en": "The Master Switch Links" }, "what": { "zh": "坂口志文等证实 FOXP3 正是控制调节性 T 细胞发育与功能的核心主控基因。", "en": "Sakaguchi and peers prove FOXP3 directly governs the development and function of Treg cells." } },
+      { "year": "2025", "who": { "zh": "诺贝尔医学奖", "en": "2025 Nobel Prize" }, "what": { "zh": "三人共享 2025 诺贝尔生理学或医学奖，致敬外周免疫耐受的奠基发现。", "en": "Brunkow, Ramsdell, and Sakaguchi share the 2025 Medicine Prize." } }
+    ],
+    "limits": {
+      "zh": "免疫平衡极其微妙：全身性地增加调节性 T 细胞可能削弱人体抵抗病毒感染或清除肿瘤的能力，如何让疗法只在发炎器官局部精准生效仍是临床试验的关键挑战。",
+      "en": "Immune balance is a razor's edge: boosting Tregs body-wide risks lowering defense against infections or tumors, so clinical trials focus heavily on tissue-targeted precision."
+    },
+    "open_question": {
+      "zh": "2018 诺贝尔医学奖讲「松开 T 细胞刹车去打癌症」，2025 医学奖讲「Treg 保安给免疫踩刹车防误伤」——把这两届奖放在一起看，你觉得免疫系统最像哪一种城市管理系统？",
+      "en": "The 2018 Medicine Prize released immune brakes to fight cancer, while the 2025 Prize uncovered Treg peacekeepers that prevent friendly fire—how do you think evolution tunes that balance?"
+    }
+  },
+  {
+    "id": "literature-2025",
+    "category": "literature",
+    "year": 2025,
+    "announcement_date": "2025-10-09",
+    "prize_sek": "11 million SEK",
+    "source_url": "https://www.nobelprize.org/prizes/literature/2025/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/literature/2025/summary/",
+    "laureates": [
+      { "name": "László Krasznahorkai", "name_zh": "拉斯洛·克拉斯诺霍尔卡伊", "affiliation": "Hungarian Novelist", "affiliation_zh": "匈牙利作家" }
+    ],
+    "citation": {
+      "zh": "表彰他富于洞察力与震撼力的创作，在末世般的惶恐之中，再次印证了艺术的力量。",
+      "en": "for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art"
+    },
+    "cat_label": { "zh": "文学", "en": "Literature" },
+    "title": {
+      "zh": "一整章只有一个句号：混乱世界里，文学如何靠节奏重建秩序？",
+      "en": "A whole chapter in one breathless sentence: why seek art inside collapse?"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 身边谜题", "en": "01 · The Puzzle" },
+        "heading": { "zh": "短视频时代人人都在读 3 秒短句，为什么有人偏偏写绵延数十页的长句？", "en": "In an age of 3-second clips, why write sentences stretching across pages?" },
+        "body": {
+          "zh": "习惯了手机刷屏的人翻开拉斯洛的《撒旦探戈》或《反抗的忧郁》往往会吃一惊：句子像暴雨里的长河一样绵延不绝，逗号连着逗号，几乎不给你喘息停顿的机会。",
+          "en": "Readers used to rapid scrolling are stunned when opening Krasznahorkai's Satantango or The Melancholy of Resistance: sentences wind like relentless rivers, clause folding into clause without stopping for breath."
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 前人卡点", "en": "02 · The Bottleneck" },
+        "heading": { "zh": "寻常叙事很难让读者切身感受「秩序崩塌时的眩晕感」", "en": "Tidy textbook sentences can't transmit the vertigo of a world coming undone" },
+        "body": {
+          "zh": "如果要写一座陷入谣言、泥泞与失序的小镇，四平八稳的新闻报道体只会让读者隔岸观火——怎样让语言本身的节奏，变成人物心跳与时代漩涡的放大镜？",
+          "en": "Dry journalistic summaries keep chaos at arm's length. How can the physical rhythm of grammar itself pull a reader inside rumor, panic, and fragile hope?"
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 核心突破", "en": "03 · The Breakthrough" },
+        "heading": { "zh": "把中欧荒诞史诗与东方凝视融进「催眠式长句」", "en": "Fusing Central European satire with Eastern contemplation inside hypnotic syntax" },
+        "body": {
+          "zh": "拉斯洛延续了卡夫卡到伯恩哈德的中欧传统，又在游历中国与日本后吸收了沉静克制的东方审美。他用像探戈舞步一样前进六步、后退六步的结构与盘旋长句，既直面人群盲从与荒诞恐慌，又在废墟微光里反复叩问音乐、手艺与美为何能托住人的尊严。",
+          "en": "Bridging Central European dark humor (Kafka, Bernhard) with quiet contemplation inspired by travels in China and Japan, Krasznahorkai turns unbroken prose into a musical score—exposing crowd panic while pointing toward art, craft, and quiet beauty as anchors of human dignity."
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "在动荡焦虑的时代，重新证明深度文学的不可替代", "en": "Reaffirming the power of patient art amid apocalyptic anxiety" },
+        "body": {
+          "zh": "瑞典学院评价他的作品在末世般的惶恐中再次印证了艺术的力量——提醒年轻人：真正撼动心灵的作品不靠讨好快餐注意力，而靠勇敢发明配得上时代复杂性的新形式。",
+          "en": "The Swedish Academy honored his visionary body of work for reaffirming art's power amid dread—reminding young readers that bold literary form can illuminate complexity no quick summary can capture."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "1985", "who": { "zh": "《撒旦探戈》", "en": "Satantango" }, "what": { "zh": "首部长篇问世，以十二章探戈舞步结构震惊欧洲文坛。", "en": "Debut novel structured like a twelve-step tango transforms European fiction." } },
+      { "year": "1989–2008", "who": { "zh": "从《反抗的忧郁》到东方沉思", "en": "Melancholy to East Asia" }, "what": { "zh": "创作《反抗的忧郁》及游历中日后的《山之北、湖之南》等静观之作。", "en": "Follows apocalyptic satire with serene East Asian meditations like Seiobo There Below." } },
+      { "year": "2015", "who": { "zh": "国际布克奖", "en": "Man Booker International" }, "what": { "zh": "获国际布克奖，长句美学与导演贝拉·塔尔的影史经典互相成就。", "en": "Wins the Man Booker International Prize, cementing global acclaim alongside Béla Tarr's films." } },
+      { "year": "2025", "who": { "zh": "诺贝尔文学奖", "en": "2025 Nobel Prize" }, "what": { "zh": "荣获 2025 年诺贝尔文学奖。", "en": "Awarded the 2025 Nobel Prize in Literature." } }
+    ],
+    "limits": {
+      "zh": "超长复句对翻译和初次阅读门槛较高，非常依赖静心朗读与语感节奏——这也恰恰提示我们：不同读者在不同年龄段，可以允许自己先读节选片段再慢慢进入长篇。",
+      "en": "Page-long sentences carry a steep reading curve and rely heavily on master translators—making short read-aloud passages the best doorway for younger readers."
+    },
+    "open_question": {
+      "zh": "试试不用句号，用逗号一口气写出你放学路上最紧张或最安静的一分钟——你会发现句子变长以后，读起来的感觉发生了什么变化？",
+      "en": "Try writing one vivid minute from your day using only commas and no periods—how does removing full stops change the reader's breathing and suspense?"
+    }
+  },
+  {
+    "id": "peace-2025",
+    "category": "peace",
+    "year": 2025,
+    "announcement_date": "2025-10-10",
+    "prize_sek": "11 million SEK",
+    "source_url": "https://www.nobelprize.org/prizes/peace/2025/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/peace/2025/machado/facts/",
+    "laureates": [
+      { "name": "María Corina Machado", "name_zh": "玛丽亚·科里纳·马查多", "affiliation": "Civic Leader, Venezuela", "affiliation_zh": "委内瑞拉公民运动领袖" }
+    ],
+    "citation": {
+      "zh": "表彰她为推动委内瑞拉人民的民主权利，以及为争取公正与和平的制度过渡所作出的不懈努力。",
+      "en": "for her tireless work promoting democratic rights for the people of Venezuela and for her struggle to achieve a just and peaceful transition from dictatorship to democracy"
+    },
+    "cat_label": { "zh": "和平", "en": "Peace" },
+    "title": {
+      "zh": "让每一张选票都能被公民核对，为什么需要几十年的非暴力坚持？",
+      "en": "Why does making every vote independently checkable take decades of peaceful work?"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 身边谜题", "en": "01 · The Puzzle" },
+        "heading": { "zh": "选班长时怎么防止「暗箱计票」？扩大到全国几千万人呢？", "en": "How do you prove a count is honest—from a classroom ballot to millions of voters?" },
+        "body": {
+          "zh": "班级投票时，大家盯着黑板画「正」字就能当场核对；可当一个国家有上万个投票站、数千万张选票，如果缺少透明可核查的公共机制，普通人怎么知道公布出来的数字是真的？",
+          "en": "In a school election, everyone watches tally marks go up on the board. Across tens of thousands of polling stations nationwide, how can ordinary citizens peacefully verify whether announced totals match real paper ballots?"
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 前人卡点", "en": "02 · The Bottleneck" },
+        "heading": { "zh": "面对高压与分裂，暴力冲突只会让平民陷入更深的痛苦", "en": "Under pressure and division, violence only deepens civilian suffering" },
+        "body": {
+          "zh": "在制度受阻、信息受限的环境里，社会很容易走向绝望或极端对抗。怎样既拒绝暴力，又能把分散的普通民众组织成有纪律、拿得出铁证的和平公民力量？",
+          "en": "When civic space narrows, societies risk fracturing into apathy or destructive violence. The hardest challenge is uniting diverse citizens around disciplined, non-violent verification and documented facts."
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 核心突破", "en": "03 · The Breakthrough" },
+        "heading": { "zh": "培训公民观察员 + 系统收集逐站纸质计票凭证", "en": "Training peaceful citizen observers to archive station-by-station paper tallies" },
+        "body": {
+          "zh": "从 2002 年参与创立推动自由公正选举的公民组织 Súmate 开始，玛丽亚·科里纳·马查多二十余年持续推动非暴力公民参与与选举监督。面对重重阻力，公民网络通过和平组织海量志愿者，在各个投票站现场保存并汇总可独立查验的计票凭证，用有据可查的事实替代空口争论。",
+          "en": "Starting with co-founding the election-monitoring group Súmate in 2002, María Corina Machado spent over two decades organizing peaceful civic participation. Through networks of trained volunteers collecting verifiable station-level tally sheets, ordinary citizens turned abstract promises into documented, auditable evidence."
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "挪威诺贝尔委员会重申：法治、公民权利与和平密不可分", "en": "Reaffirming the link between verifiable civic rights and durable peace" },
+        "body": {
+          "zh": "2025 年 10 月 10 日，挪威诺贝尔委员会授予马查多和平奖，指出自由表达、可核查选举与代表权是国内与国际持久和平的重要基石，表彰公民在逆境中坚持非暴力与制度透明的勇气。",
+          "en": "On 10 October 2025, the Norwegian Nobel Committee awarded Machado the Peace Prize, underscoring that protected civic rights, transparent voting, and peaceful participation form durable tools of peace."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "2002", "who": { "zh": "创立 Súmate", "en": "Co-Founds Súmate" }, "what": { "zh": "发起独立选举监测与公民监督培训组织。", "en": "Launches citizen training and independent election monitoring." } },
+      { "year": "2010–2017", "who": { "zh": "跨派别公民联盟", "en": "Cross-Party Civic Coalition" }, "what": { "zh": "当选国会议员并推动跨派别非暴力公民联合。", "en": "Serves in the National Assembly and builds broad non-violent civic coalitions." } },
+      { "year": "2024", "who": { "zh": "全国计票核查存档", "en": "Nationwide Tally Documentation" }, "what": { "zh": "公民志愿者系统汇总可独立核验的现场计票凭证。", "en": "Volunteer observers systematically compile verifiable polling-station records." } },
+      { "year": "2025", "who": { "zh": "诺贝尔和平奖", "en": "2025 Nobel Peace Prize" }, "what": { "zh": "挪威诺贝尔委员会授予 2025 年诺贝尔和平奖。", "en": "Awarded the 2025 Nobel Peace Prize in Oslo." } }
+    ],
+    "limits": {
+      "zh": "和平奖往往颁给仍在演进中的历史进程，而非已经画上句号的终点——现实政治远比单次颁奖复杂，持续的和平过渡与制度建设仍充满争议与漫长考验。",
+      "en": "Peace prizes often recognize struggles still unfolding in real time—lasting democratic stability and peaceful transition remain complex, contested, and long-term works in progress."
+    },
+    "open_question": {
+      "zh": "如果让你为学校学生会设计一套「人人可当场复核、既保密个人投票又防作弊」的计票流程，你会加入哪两条关键规则？",
+      "en": "If you designed a student-council election that kept every individual ballot secret while letting anyone verify the final count, what two safeguards would you build in?"
+    }
+  },
+  {
+    "id": "economics-2025",
+    "category": "economics",
+    "year": 2025,
+    "announcement_date": "2025-10-13",
+    "prize_sek": "11 million SEK (1/2 Mokyr; 1/4 Aghion; 1/4 Howitt)",
+    "source_url": "https://www.nobelprize.org/prizes/economic-sciences/2025/press-release/",
+    "popular_url": "https://www.nobelprize.org/prizes/economic-sciences/2025/popular-information/",
+    "laureates": [
+      { "name": "Joel Mokyr", "name_zh": "乔尔·莫基尔", "affiliation": "Northwestern University, USA", "affiliation_zh": "美国西北大学" },
+      { "name": "Philippe Aghion", "name_zh": "菲利普·阿吉翁", "affiliation": "Collège de France & LSE", "affiliation_zh": "法兰西公学院 / 伦敦政治经济学院" },
+      { "name": "Peter Howitt", "name_zh": "彼得·豪伊特", "affiliation": "Brown University, USA", "affiliation_zh": "美国布朗大学" }
+    ],
+    "citation": {
+      "zh": "表彰他们阐明了创新驱动的经济增长（莫基尔：识别技术进步带来持续增长的前提条件；阿吉翁与豪伊特：提出通过创造性破坏实现持续增长的理论）。",
+      "en": "for having explained innovation-driven economic growth (Mokyr: prerequisites for sustained growth through technological progress; Aghion & Howitt: sustained growth through creative destruction)"
+    },
+    "cat_label": { "zh": "经济学", "en": "Economics" },
+    "title": {
+      "zh": "人类几千年几乎原地踏步，为什么最近两百年突然起飞？",
+      "en": "Humans barely grew richer for millennia—why did progress suddenly take off?"
+    },
+    "steps": [
+      {
+        "kicker": { "zh": "01 · 身边谜题", "en": "01 · The Puzzle" },
+        "heading": { "zh": "停滞才是人类历史常态，持续进步反而是奇迹", "en": "Stagnation was history's default—continuous growth is the real mystery" },
+        "body": {
+          "zh": "从古罗马到 18 世纪，哪怕历史上每隔一阵就有精彩发明（风车、活字、指南针），普通人的平均生活水平却几乎停在一条平线上。为什么直到近两百年，人类经济才画出一条陡峭向上的「曲棍球杆曲线」？",
+          "en": "For thousands of years, brilliant inventions appeared now and then—waterwheels, printing presses, compasses—yet average living standards stayed nearly flat. Why did sustained, generation-after-generation economic growth suddenly ignite over the last two centuries?"
+        }
+      },
+      {
+        "kicker": { "zh": "02 · 前人卡点", "en": "02 · The Bottleneck" },
+        "heading": { "zh": "知道「怎么做」却不懂「为什么」，加上既得垄断扼杀新人", "en": "Craft without science stalls out—and entrenched monopolies block newcomers" },
+        "body": {
+          "zh": "过去工匠只靠经验摸索出「怎么做」，却不知道背后的科学原理，一项好技术很快撞到天花板；同时，一旦老巨头靠垄断躺赢并排挤新发明，创新引擎就会立刻熄火。",
+          "en": "Without knowing WHY a technique worked scientifically, craft improvements hit dead ends. Worse, when dominant incumbents lock out rivals to protect old profits, fresh inventions stop arriving."
+        }
+      },
+      {
+        "kicker": { "zh": "03 · 核心突破", "en": "03 · The Breakthrough" },
+        "heading": { "zh": "开放科学 × 实践反馈循环（莫基尔）+ 创造性破坏模型（阿吉翁 & 豪伊特）", "en": "Science-meets-craft feedback (Mokyr) + Creative Destruction math (Aghion & Howitt)" },
+        "body": {
+          "zh": "经济史学家乔尔·莫基尔发现，持续增长需要两类知识打通闭环：「为什么成立」的科学理论与「怎么造出来」的工程技术互相喂养，并配以包容新思想的社会文化。菲利普·阿吉翁与彼得·豪伊特则在 1992 年写出数学模型刻画「创造性破坏」：企业因短期创新回报投入研发，但更先进的新技术会不断取代旧产品——既不能毫无专利激励，也不能让老巨头垄断锁死竞争！",
+          "en": "Economic historian Joel Mokyr showed sustained growth needs a feedback loop between scientific understanding ('why it works') and practical engineering ('how to build it'), supported by a society open to change. In 1992, Philippe Aghion and Peter Howitt built the mathematical model of 'creative destruction': firms invest in R&D for temporary rewards, only to be surpassed by even better newcomers—requiring smart competition rather than permanent monopoly."
+        }
+      },
+      {
+        "kicker": { "zh": "04 · 为何获奖", "en": "04 · Why It Won" },
+        "heading": { "zh": "警示今天的世界：持续增长不是理所当然的免费午餐", "en": "A timely reminder that innovation and open science must be actively guarded" },
+        "body": {
+          "zh": "三位得主提醒今天正处在 AI 与能源转型浪潮中的人们：一旦学术自由受限、知识共享中断、市场被少数巨头锁死或忽视受冲击劳动者的再培训转型，经济增长随时可能重新陷入停滞。",
+          "en": "Their combined insights warn today's world that growth is never guaranteed: protecting academic freedom, open knowledge exchange, fair competition, and worker support during transitions is essential to keep progress alive."
+        }
+      }
+    ],
+    "relay": [
+      { "year": "1942", "who": { "zh": "熊彼特", "en": "Joseph Schumpeter" }, "what": { "zh": "首次提出「创造性破坏」概念，指出创新会不断淘汰旧产业。", "en": "Coins 'creative destruction' to describe how innovation constantly replaces old industries." } },
+      { "year": "1992", "who": { "zh": "阿吉翁 & 豪伊特", "en": "Aghion & Howitt" }, "what": { "zh": "发表经典论文，用严密数学模型刻画竞争、研发与创造性破坏增长机制。", "en": "Publish the landmark mathematical growth model driven by creative destruction." } },
+      { "year": "2002–2016", "who": { "zh": "乔尔·莫基尔", "en": "Joel Mokyr" }, "what": { "zh": "系统考证科学启蒙与开放知识文化如何成为工业革命持续起飞的土壤。", "en": "Documents how open scientific knowledge and craft feedback unlocked sustained industrial growth." } },
+      { "year": "2025", "who": { "zh": "诺贝尔经济学奖", "en": "2025 Nobel Prize" }, "what": { "zh": "三人共享 2025 年诺贝尔经济学奖。", "en": "Mokyr, Aghion, and Howitt share the 2025 Economics Prize." } }
+    ],
+    "limits": {
+      "zh": "「创造性破坏」带来整体效率提升的同时，也会短期冲击旧岗位并可能拉大差距或带来环境代价——怎样设计教育转型与绿色创新激励，是政策制定者永恒的平衡题。",
+      "en": "Creative destruction raises overall living standards yet disrupts existing jobs and can strain inequality or the environment—demanding thoughtful retraining and green-innovation policies."
+    },
+    "open_question": {
+      "zh": "AI 正在替代很多重复性工作，同时也在催生全新职业：用 2025 经济学奖的眼光看，怎样防止少数大公司垄断 AI 创新，又能帮普通人顺利搭上新技术的船？",
+      "en": "AI is disrupting familiar jobs while inventing new fields—through the lens of the 2025 Economics Prize, how can societies keep AI competition open while helping people transition?"
+    }
+  }
+]

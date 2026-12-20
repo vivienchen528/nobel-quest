@@ -1,9 +1,12 @@
 /* ============================================================================
-   NOBEL QUEST v3.5 — SIX TACTILE PLAYABLE SCIENTIFIC LAB INSTRUMENTS
-   Continuous sliders, live physical telemetry HUDs, direct Canvas click zones
-   (IceCube Cherenkov DOMs, 3D chiral molecule rotation, Sappho torn papyrus,
-   Optogenetics spectrum oscilloscope, Tribunal evidence & appeal stress-test,
-   Hall-Woodford 12-quarter macro expectations simulator).
+   NOBEL QUEST v4.0 — TWELVE TACTILE PLAYABLE SCIENTIFIC LAB INSTRUMENTS
+   6 Flagship 2026 Fog-of-War Instruments + 6 Verified 2025 Nobel Instruments:
+   - 2025 Physics: Superconducting Josephson Junction Quantum Tunnelling & Artificial Atom Lab
+   - 2025 Chemistry: MOF Molecular Hotel (Reticular Pore Designer)
+   - 2025 Medicine: Treg x FOXP3 Immune Peacekeeper Arena
+   - 2025 Literature: Krasznahorkai Unbroken Syntax Rhythm Desk
+   - 2025 Peace: Citizen Verifiable Ballot & Non-Violent Audit Desk
+   - 2025 Economics: Mokyr + Aghion-Howitt 200-Year Growth Engine
    ============================================================================ */
 
 function getLabPalette(worldId) {
@@ -56,6 +59,18 @@ function wavelengthToRgb(nm) {
   return "#f87171";
 }
 
+// Exponential cryogenic cooling helper: coolPct 0 -> 300 K, 66 -> ~0.52 K, 100 -> 0.02 K
+function coolPctToKelvin(coolPct) {
+  const p = Math.max(0, Math.min(100, Number(coolPct || 0))) / 100;
+  return 300 * Math.pow(0.02 / 300, p);
+}
+
+function formatKelvin(k) {
+  if (k >= 10) return `${Math.round(k)} K`;
+  if (k >= 1) return `${k.toFixed(1)} K`;
+  return `${k.toFixed(2)} K`;
+}
+
 // Physical sensor coordinates for IceCube interactive Canvas clicks (in 580x310 coordinate space)
 const PHYSICS_DOM_NODES = [
   { id: 1, x: 175, y: 232, ns: "+0 ns" },
@@ -70,9 +85,142 @@ const LIT_GAP_BOXES = [
   { id: 2, x: 326, y: 184, w: 118, h: 30 }
 ];
 
-// Compute real-time scientific metrics for HUD display and win checks
+// Compute real-time scientific metrics for HUD display and win checks (all 12 labs)
 function evaluateLabState(missionId, cfg, lang) {
   const zh = lang === "zh";
+
+  // ===================== 2025 NOBEL INSTRUMENTS =====================
+  if (missionId === "physics-2025") {
+    const tempK = coolPctToKelvin(cfg.coolPct);
+    const bias = Number(cfg.bias); // 0..96%
+    const ghz = Number(cfg.ghz);   // 2.0..14.0 GHz
+    const pulsed = Boolean(cfg.pulsed);
+    const ultraCold = tempK <= 0.5;
+    const classicalSpill = bias >= 94;
+    const goodBias = bias >= 72 && bias <= 92;
+    const resonance = Math.max(0, Math.round(100 * Math.exp(-Math.pow((ghz - 8.6) / 0.72, 2))));
+    const resonantOk = ghz >= 8.0 && ghz <= 9.2;
+    const tunnelled = ultraCold && goodBias && resonantOk && pulsed;
+    const voltageMv = classicalSpill ? 2.4 : (tunnelled ? 2.4 : 0.0);
+    const win = tunnelled;
+    return {
+      win, tempK, bias, ghz, pulsed, ultraCold, classicalSpill, goodBias, resonance, resonantOk, tunnelled, voltageMv,
+      hud: [
+        { lbl: zh ? "稀释制冷温度" : "CRYOSTAGE TEMP", val: formatKelvin(tempK), cls: ultraCold ? "good" : (tempK < 10 ? "warn" : "err") },
+        { lbl: zh ? "E₀→E₁ 微波共振" : "E₀→E₁ RESONANCE", val: `${resonance}% (${ghz.toFixed(1)} GHz)`, cls: resonantOk ? "good" : (resonance > 35 ? "warn" : "err") },
+        { lbl: zh ? "约瑟夫森结电压" : "JUNCTION VOLTAGE", val: `${voltageMv.toFixed(2)} mV`, cls: tunnelled ? "good" : (classicalSpill ? "err" : "warn") }
+      ],
+      cue: ultraCold && goodBias && resonantOk && !pulsed
+        ? (zh ? "量子台阶已对准！点击画布发射微波脉冲触发穿墙" : "Energy step aligned! Click canvas to fire microwave pulse")
+        : ""
+    };
+  }
+
+  if (missionId === "chemistry-2025") {
+    const target = cfg.target || "co2"; // "co2" | "h2o"
+    const strut = Number(cfg.strut);    // 0.4..2.4 nm
+    const hooks = cfg.hooks === "on";
+    const ideal = target === "h2o" ? 0.9 : 1.3;
+    const minOk = target === "h2o" ? 0.7 : 1.1;
+    const maxOk = target === "h2o" ? 1.1 : 1.5;
+    const sizeMatch = Math.max(0, Math.round(100 * Math.exp(-Math.pow((strut - ideal) / 0.42, 2))));
+    const tooTight = strut < minOk;
+    const tooLoose = strut > maxOk;
+    const selectivity = Math.min(99, Math.round(sizeMatch * (hooks ? 0.99 : 0.52)));
+    const surfaceArea = Math.round(900 + strut * 2600);
+    const win = !tooTight && !tooLoose && hooks && selectivity >= 90;
+    return {
+      win, target, strut, hooks, ideal, minOk, maxOk, tooTight, tooLoose, selectivity, surfaceArea,
+      hud: [
+        { lbl: zh ? "晶格比表面积" : "SURFACE AREA", val: `${surfaceArea.toLocaleString()} m²/g`, cls: "good" },
+        { lbl: zh ? "目标分子选择性" : "SELECTIVE CAPTURE", val: `${selectivity}%`, cls: selectivity >= 90 ? "good" : (selectivity >= 55 ? "warn" : "err") },
+        { lbl: zh ? "孔径匹配诊断" : "PORE FIT", val: tooTight ? (zh ? "过窄卡住" : "Too Tight") : (tooLoose ? (zh ? "过宽混入氮气" : "N₂ Floods In") : (zh ? "精确契合" : "Exact Fit")), cls: (!tooTight && !tooLoose) ? "good" : "err" }
+      ],
+      cue: ""
+    };
+  }
+
+  if (missionId === "medicine-2025") {
+    const foxOn = cfg.foxp3 === "on";
+    const treg = Number(cfg.treg); // 0..30%
+    const effectiveTreg = foxOn ? treg : 0;
+    const selfSafety = effectiveTreg >= 10
+      ? Math.min(99, Math.round(95 + (effectiveTreg - 10) * 0.25))
+      : Math.round(22 + effectiveTreg * 7.2);
+    const pathogenClear = effectiveTreg <= 18
+      ? Math.min(99, Math.round(98 - effectiveTreg * 0.35))
+      : Math.max(18, Math.round(92 - (effectiveTreg - 18) * 6.5));
+    const win = foxOn && treg >= 10 && treg <= 18;
+    return {
+      win, foxOn, treg, effectiveTreg, selfSafety, pathogenClear,
+      hud: [
+        { lbl: zh ? "FOXP3 维和总开关" : "FOXP3 MASTER GENE", val: foxOn ? "ON" : "OFF", cls: foxOn ? "good" : "err" },
+        { lbl: zh ? "自身细胞安全度" : "SELF-CELL SAFETY", val: `${selfSafety}%`, cls: selfSafety >= 95 ? "good" : (selfSafety >= 65 ? "warn" : "err") },
+        { lbl: zh ? "病菌清除率" : "GERM CLEARANCE", val: `${pathogenClear}%`, cls: pathogenClear >= 90 ? "good" : (pathogenClear >= 60 ? "warn" : "err") }
+      ],
+      cue: ""
+    };
+  }
+
+  if (missionId === "literature-2025") {
+    const flow = Number(cfg.flow); // 0..100
+    const lens = cfg.lens || "spectacle";
+    const unbroken = flow >= 78;
+    const artLens = lens === "art_witness";
+    const hypnosis = Math.round(18 + flow * 0.8);
+    const dignity = artLens ? Math.min(99, Math.round(62 + flow * 0.37)) : (lens === "numb" ? 30 : 22);
+    const win = unbroken && artLens;
+    return {
+      win, flow, lens, unbroken, artLens, hypnosis, dignity,
+      hud: [
+        { lbl: zh ? "长句呼吸沉浸度" : "SYNTAX IMMERSION", val: `${hypnosis}%`, cls: unbroken ? "good" : (flow >= 45 ? "warn" : "err") },
+        { lbl: zh ? "艺术尊严与凝视" : "ARTISTIC WITNESS", val: `${dignity}%`, cls: dignity >= 90 ? "good" : (dignity >= 50 ? "warn" : "err") },
+        { lbl: zh ? "句式结构" : "SENTENCE FORM", val: unbroken ? (zh ? "绵长单句旋涡" : "Unbroken Vortex") : (zh ? "零碎短句切分" : "Choppy Fragments"), cls: unbroken ? "good" : "warn" }
+      ],
+      cue: ""
+    };
+  }
+
+  if (missionId === "peace-2025") {
+    const picks = cfg.picks || [];
+    const hasTally = picks.includes("p1");
+    const hasObs = picks.includes("p2");
+    const hasNonViol = picks.includes("p3");
+    const hasRumor = picks.includes("p4");
+    const verif = Math.max(0, Math.min(100, (hasTally ? 52 : 0) + (hasObs ? 46 : 0) - (hasRumor ? 45 : 0)));
+    const trust = Math.max(0, Math.min(100, (hasNonViol ? 46 : 12) + (hasTally ? 26 : 0) + (hasObs ? 26 : 0) - (hasRumor ? 52 : 0)));
+    const win = hasTally && hasObs && hasNonViol && !hasRumor;
+    return {
+      win, hasTally, hasObs, hasNonViol, hasRumor, verif, trust,
+      hud: [
+        { lbl: zh ? "逐站可核验度" : "AUDIT VERIFIABILITY", val: `${verif}%`, cls: verif >= 95 ? "good" : (verif >= 45 ? "warn" : "err") },
+        { lbl: zh ? "非暴力公信力" : "CIVIC TRUST", val: `${trust}%`, cls: trust >= 92 ? "good" : (trust >= 50 ? "warn" : "err") },
+        { lbl: zh ? "谣言风险检测" : "RUMOR CHECK", val: hasRumor ? (zh ? "混入谣言风险" : "Rumor Alert") : (zh ? "零谣言污染" : "Clean Proof"), cls: hasRumor ? "err" : "good" }
+      ],
+      cue: ""
+    };
+  }
+
+  if (missionId === "economics-2025") {
+    const eras = cfg.eras || [{ yr: 1800, gdp: 1.0, churn: 8, noteZh: "1800 年起点：人类过去两千年人均产出几乎走平。", noteEn: "1800 baseline: living standards stayed nearly flat for two millennia." }];
+    const last = eras[eras.length - 1];
+    const stepCount = eras.length - 1;
+    const sciOn = cfg.scienceLoop === "on";
+    const comp = Number(cfg.comp);
+    const compHealthy = comp >= 40 && comp <= 68;
+    const win = stepCount >= 3 && last.gdp >= 6.0 && sciOn && compHealthy;
+    return {
+      win, eras, last, stepCount, sciOn, comp, compHealthy,
+      hud: [
+        { lbl: zh ? "人均生活水平指数" : "LIVING STANDARD", val: `${last.gdp.toFixed(1)}×`, cls: last.gdp >= 6.0 ? "good" : (last.gdp >= 2.4 ? "warn" : "err") },
+        { lbl: zh ? "创造性破坏活力" : "INNOVATION CHURN", val: `${last.churn}%`, cls: last.churn >= 65 ? "good" : (last.churn >= 35 ? "warn" : "err") },
+        { lbl: zh ? "已推演历史时代" : "ERAS SIMULATED", val: `${last.yr} (${stepCount}/3)`, cls: stepCount >= 3 ? "good" : "warn" }
+      ],
+      cue: ""
+    };
+  }
+
+  // ===================== 2026 FOG-OF-WAR INSTRUMENTS =====================
   if (missionId === "physics") {
     const depth = Number(cfg.depth);
     const angle = Number(cfg.angle); // +90 sky to -90 through Earth
@@ -193,7 +341,7 @@ function evaluateLabState(missionId, cfg, lang) {
     };
   }
 
-  // economics: 4-step macro expectations simulator
+  // economics (2026): 4-step macro expectations simulator
   const hist = cfg.history || [{ q: 0, inf: 7.8, jobs: 96, noteZh: "能源涨价突发冲击，物价飙升至 7.8%！", noteEn: "Energy shock hits! Inflation jumps to 7.8%." }];
   const last = hist[hist.length - 1];
   const stepCount = hist.length - 1;
@@ -209,7 +357,44 @@ function evaluateLabState(missionId, cfg, lang) {
   };
 }
 
-// Compute next macro quarter when stepping Economics Lab
+// Compute next historical era for 2025 Economics Growth Engine (1800 -> 1870 -> 1950 -> 2025)
+function computeNextEcon2025Era(cfg) {
+  const years = [1800, 1870, 1950, 2025];
+  const eras = (cfg.eras || [{ yr: 1800, gdp: 1.0, churn: 8, noteZh: "1800 年起点：人类过去两千年人均产出几乎走平。", noteEn: "1800 baseline: living standards stayed nearly flat for two millennia." }]).slice();
+  if (eras.length >= years.length) return eras;
+  const prev = eras[eras.length - 1];
+  const nextYr = years[eras.length];
+  const sciOn = cfg.scienceLoop === "on";
+  const comp = Number(cfg.comp);
+  let gdp = prev.gdp, churn = prev.churn, noteZh = "", noteEn = "";
+
+  if (!sciOn) {
+    gdp = Number((prev.gdp * 1.16).toFixed(2));
+    churn = 18;
+    noteZh = `${nextYr} 年：理论科学和工匠作坊彼此隔绝，偶尔有零星发明却无法持续迭代，生活水平几乎原地踏步。`;
+    noteEn = `${nextYr}: Theory and craft workshops stay disconnected—isolated inventions fizzle out and growth stalls.`;
+  } else if (comp < 40) {
+    gdp = Number((prev.gdp * 1.24).toFixed(2));
+    churn = 28;
+    noteZh = `${nextYr} 年：创新刚出来就被直接抄走，没人愿意砸多年时间做硬核研发，技术突破放缓。`;
+    noteEn = `${nextYr}: Weak protection lets rivals copy inventions instantly, discouraging long-term R&D.`;
+  } else if (comp > 68) {
+    gdp = Number((prev.gdp * 1.28).toFixed(2));
+    churn = 24;
+    noteZh = `${nextYr} 年：老巨头靠垄断围墙把更聪明的后来者锁在门外，创造性破坏引擎熄火了。`;
+    noteEn = `${nextYr}: Entrenched monopolies lock out bolder challengers—the creative-destruction engine stalls.`;
+  } else {
+    const mult = eras.length === 1 ? 1.85 : (eras.length === 2 ? 2.15 : 2.35);
+    gdp = Number((prev.gdp * mult).toFixed(2));
+    churn = Math.min(92, 68 + eras.length * 8);
+    noteZh = `${nextYr} 年：开放科学不断喂给工程师新原理，良性竞争推动更优技术接棒旧技术，人类生活水平跃升至 ${gdp.toFixed(1)}×！`;
+    noteEn = `${nextYr}: Open science feeds craft workshops while fair competition rewards bolder breakthroughs—living standards climb to ${gdp.toFixed(1)}×!`;
+  }
+  eras.push({ yr: nextYr, gdp, churn, noteZh, noteEn });
+  return eras;
+}
+
+// Compute next macro quarter when stepping Economics Lab (2026)
 function computeNextEconQuarter(cfg) {
   const hist = (cfg.history || [{ q: 0, inf: 7.8, jobs: 96, noteZh: "能源涨价突发冲击，物价飙升至 7.8%！", noteEn: "Energy shock hits! Inflation jumps to 7.8%." }]).slice();
   if (hist.length > 4) return hist;
@@ -261,8 +446,552 @@ function drawBossLabCanvas(canvas, mission, cfg, lang, worldId, tick) {
   for (let x = 24; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
   for (let y = 24; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
+  // ==================================================================
+  // 2025 LAB 1: PHYSICS · SUPERCONDUCTING JOSEPHSON JUNCTION TUNNELLING
+  // ==================================================================
+  if (mission.id === "physics-2025") {
+    const tiltVis = ev.classicalSpill ? 1.04 : (0.12 + (ev.bias / 100) * 0.62);
+    const coldFrac = Math.min(1, Number(cfg.coolPct || 0) / 100);
+    // Left stage: Tilted Washboard Potential U(φ) = -cos(φ) - tiltVis * φ (Y points UP for higher energy!)
+    const plotL = 22, plotR = 398, plotT = 44, plotB = 266;
+    ctx.fillStyle = pal.band1;
+    ctx.fillRect(plotL, plotT, plotR - plotL, plotB - plotT);
+    ctx.strokeStyle = pal.grid;
+    ctx.strokeRect(plotL, plotT, plotR - plotL, plotB - plotT);
+
+    ctx.fillStyle = pal.muted; ctx.font = "600 10.5px monospace";
+    ctx.fillText(zh ? "约瑟夫森结「搓衣板势能」与宏观量子穿墙" : "JOSEPHSON WASHBOARD POTENTIAL · QUANTUM TUNNELLING", 22, 24);
+
+    // Map phase phi in [-1.4, 6.4] -> x in [plotL+10, plotR-10]
+    const phiMin = -1.4, phiMax = 6.4;
+    const xOfPhi = (p) => plotL + 10 + ((p - phiMin) / (phiMax - phiMin)) * (plotR - plotL - 20);
+    const uVal = (p) => -Math.cos(p) - tiltVis * p;
+    const phiWell = ev.classicalSpill ? 1.0 : Math.asin(Math.min(0.95, tiltVis));
+    const phiPeak = ev.classicalSpill ? 1.8 : (Math.PI - phiWell);
+    const uWell = uVal(phiWell);
+    const uPeak = uVal(phiPeak);
+    const scaleY = 64;
+    // Higher potential energy = smaller Canvas y (points UP!)
+    const yOfU = (u) => 168 - (u - uWell) * scaleY;
+
+    // Shaded translucent barrier wall between local minimum & escape hill
+    if (!ev.classicalSpill) {
+      ctx.fillStyle = ev.tunnelled ? pal.band2 : pal.band3;
+      ctx.beginPath();
+      const bx1 = xOfPhi(phiWell + 0.45), bx2 = xOfPhi(phiPeak + 0.95);
+      ctx.moveTo(bx1, plotB - 2);
+      for (let px = bx1; px <= bx2; px += 4) {
+        const p = phiMin + ((px - (plotL + 10)) / (plotR - plotL - 20)) * (phiMax - phiMin);
+        ctx.lineTo(px, Math.min(plotB - 2, Math.max(plotT + 8, yOfU(uVal(p)))));
+      }
+      ctx.lineTo(bx2, plotB - 2);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Draw sculpted Washboard Potential curve (well -> upward barrier hill -> steep downhill escape slope!)
+    ctx.beginPath();
+    for (let i = 0; i <= 160; i++) {
+      const p = phiMin + (i / 160) * (phiMax - phiMin);
+      const x = xOfPhi(p);
+      const y = Math.min(plotB - 4, Math.max(plotT + 8, yOfU(uVal(p))));
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = pal.primary;
+    ctx.lineWidth = 2.8;
+    ctx.stroke();
+
+    // Draw quantized energy staircase rungs E0 & E1 inside the well when cold!
+    const wellX = xOfPhi(phiWell);
+    const wellY = yOfU(uWell);
+    const peakY = yOfU(uPeak);
+    const barrierPx = Math.max(18, wellY - peakY);
+    const e0Y = wellY - Math.round(barrierPx * 0.24);
+    const e1Y = wellY - Math.round(barrierPx * 0.56);
+    if (ev.ultraCold && !ev.classicalSpill) {
+      ctx.strokeStyle = pal.good; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(wellX - 20, e0Y); ctx.lineTo(wellX + 20, e0Y); ctx.stroke();
+      ctx.strokeStyle = ev.resonantOk ? pal.warn : pal.muted;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(wellX - 24, e1Y); ctx.lineTo(wellX + 24, e1Y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = pal.good; ctx.font = "700 9.5px monospace";
+      ctx.fillText("E₀", wellX - 40, e0Y + 3);
+      ctx.fillStyle = ev.resonantOk ? pal.warn : pal.muted;
+      ctx.fillText("E₁", wellX - 40, e1Y + 3);
+    }
+
+    // Incoming microwave beam aimed down into the well
+    if (ev.pulsed || ev.resonance >= 55) {
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const mx = plotL + 40 + i * 2.1;
+        const my = plotT + 20 + Math.sin(i * 0.65 - tick * 0.25) * (ev.pulsed ? 6 : 3.5) + i * 1.4;
+        if (i === 0) ctx.moveTo(mx, my); else ctx.lineTo(mx, my);
+      }
+      ctx.strokeStyle = ev.resonantOk ? pal.warn : pal.muted;
+      ctx.lineWidth = ev.pulsed ? 2.4 : 1.4;
+      ctx.stroke();
+      ctx.fillStyle = ev.resonantOk ? pal.warn : pal.muted;
+      ctx.font = "700 9.5px monospace";
+      ctx.fillText(`${ev.ghz.toFixed(1)} GHz`, plotL + 16, plotT + 15);
+    }
+
+    // Cooper-pair macroscopic phase wavepacket OR Tunnelled / Classical runaway!
+    if (ev.tunnelled) {
+      // Solve exact horizontal exit phi on the downhill side of the barrier at energy level E1!
+      const uE1 = uWell + (wellY - e1Y) / scaleY;
+      let exitPhi = phiPeak + 1.1;
+      for (let p = phiPeak + 0.1; p <= phiMax - 0.5; p += 0.04) {
+        if (uVal(p) <= uE1) { exitPhi = p; break; }
+      }
+      const prog = (tick % 84) / 84;
+      const startX = wellX + 8;
+      const exitX = xOfPhi(exitPhi);
+      // Horizontal evanescent quantum tunnel straight THROUGH the translucent hill!
+      ctx.strokeStyle = pal.good;
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(startX, e1Y);
+      ctx.lineTo(exitX, e1Y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Moving phase wavepacket
+      let bx, by;
+      if (prog < 0.5) {
+        const f = prog / 0.5;
+        bx = startX + (exitX - startX) * f;
+        by = e1Y;
+      } else {
+        const f = (prog - 0.5) / 0.5;
+        const p = exitPhi + f * Math.min(1.6, phiMax - exitPhi - 0.25);
+        bx = xOfPhi(p);
+        by = Math.min(plotB - 10, yOfU(uVal(p)) - 7);
+      }
+      ctx.beginPath(); ctx.arc(bx, by, 13, 0, Math.PI * 2);
+      ctx.fillStyle = pal.good; ctx.globalAlpha = 0.24; ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(bx, by, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = pal.good; ctx.fill();
+      ctx.fillStyle = pal.good; ctx.font = "700 10.5px sans-serif";
+      ctx.fillText(zh ? "宏观量子穿墙成功！穿过势垒 → 电压跳变" : "MACROSCOPIC QUANTUM TUNNELLING!", plotL + 14, plotB - 12);
+    } else if (ev.classicalSpill) {
+      // Classical rolling down a vanished barrier
+      const prog = (tick % 70) / 70;
+      const p = 0.4 + prog * 4.4;
+      const bx = xOfPhi(p), by = Math.min(plotB - 10, Math.max(plotT + 14, yOfU(uVal(p)) - 7));
+      ctx.beginPath(); ctx.arc(bx, by, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = pal.err; ctx.fill();
+      ctx.fillStyle = pal.err; ctx.font = "700 10px sans-serif";
+      ctx.fillText(zh ? "势垒被电流推平：经典滑坡（非量子穿墙）" : "BARRIER FLATTENED: CLASSICAL SPILLOVER", plotL + 14, plotB - 12);
+    } else {
+      // Trapped inside the 0 V well (jittering if warm, serene standing wave if ultra-cold)
+      const jitterX = (1 - coldFrac) * Math.sin(tick * 0.72) * 14;
+      const jitterY = (1 - coldFrac) * Math.cos(tick * 0.95) * 12;
+      const px = wellX + jitterX;
+      const py = (ev.ultraCold ? e0Y : wellY - 12) + jitterY;
+      ctx.beginPath();
+      ctx.arc(px, py, ev.ultraCold ? 14 + Math.sin(tick * 0.14) * 3 : 10, 0, Math.PI * 2);
+      ctx.strokeStyle = ev.ultraCold ? pal.primary : pal.err;
+      ctx.lineWidth = 1.8;
+      ctx.globalAlpha = 0.72;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = ev.ultraCold ? pal.primary : pal.err;
+      ctx.fill();
+      ctx.fillStyle = ev.ultraCold ? pal.muted : pal.err;
+      ctx.font = "600 10px sans-serif";
+      ctx.fillText(
+        !ev.ultraCold
+          ? (zh ? "热噪声剧烈震荡：先把稀释制冷机降到 0.5 K 以下" : "THERMAL NOISE: COOL CRYOSTAGE BELOW 0.5 K")
+          : (!ev.goodBias
+              ? (zh ? "零电压锁定中：调高偏置电流至 72–92% 压薄势垒" : "TRAPPED AT 0 V: TILT BIAS CURRENT TO 72–92%")
+              : (zh ? "势垒已压薄！对准 8.6 GHz 台阶并点画布发射脉冲" : "READY: TUNE TO ~8.6 GHz & CLICK TO FIRE PULSE")),
+        plotL + 14, plotB - 12
+      );
+    }
+
+    // Right panel: Superconducting Circuit Chip + Live Millivoltmeter
+    const rx = 414, ry = 44, rw = 148, rh = 222;
+    ctx.fillStyle = pal.paper; ctx.fillRect(rx, ry, rw, rh);
+    ctx.strokeStyle = ev.tunnelled ? pal.good : pal.muted;
+    ctx.globalAlpha = ev.tunnelled ? 0.85 : 0.35;
+    ctx.strokeRect(rx, ry, rw, rh);
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = pal.muted; ctx.font = "700 9.5px monospace";
+    ctx.fillText(zh ? "1 cm 超导芯片" : "1 CM SUPERCONDUCTOR", rx + 12, ry + 20);
+    // Superconductor - Insulator - Superconductor sandwich schematic
+    ctx.fillStyle = pal.primary; ctx.fillRect(rx + 20, ry + 42, 44, 24);
+    ctx.fillStyle = pal.warn;    ctx.fillRect(rx + 66, ry + 40, 14, 28);
+    ctx.fillStyle = pal.primary; ctx.fillRect(rx + 82, ry + 42, 44, 24);
+    ctx.fillStyle = pal.ink; ctx.font = "700 9px monospace";
+    ctx.fillText("S", rx + 39, ry + 57);
+    ctx.fillText("I", rx + 70, ry + 57);
+    ctx.fillText("S", rx + 101, ry + 57);
+    ctx.fillStyle = pal.muted; ctx.font = "600 9px sans-serif";
+    ctx.fillText(zh ? "约瑟夫森三明治结" : "Josephson Sandwich", rx + 26, ry + 84);
+
+    // Digital Millivoltmeter box
+    ctx.fillStyle = pal.bg; ctx.fillRect(rx + 14, ry + 104, rw - 28, 66);
+    ctx.strokeStyle = ev.tunnelled ? pal.good : (ev.classicalSpill ? pal.err : pal.grid);
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(rx + 14, ry + 104, rw - 28, 66);
+    ctx.fillStyle = pal.muted; ctx.font = "600 9px monospace";
+    ctx.fillText("VOLTMETER (mV)", rx + 24, ry + 122);
+    ctx.fillStyle = ev.tunnelled ? pal.good : (ev.classicalSpill ? pal.err : pal.ink);
+    ctx.font = "700 22px monospace";
+    ctx.fillText(`${ev.voltageMv > 0 ? "+" : ""}${ev.voltageMv.toFixed(2)}`, rx + 24, ry + 154);
+
+    ctx.fillStyle = ev.tunnelled ? pal.good : pal.muted;
+    ctx.font = "600 9.5px sans-serif";
+    ctx.fillText(
+      ev.tunnelled ? (zh ? "✓ 宏观量子逃逸已捕获" : "✓ QUANTUM ESCAPE")
+      : (ev.classicalSpill ? (zh ? "✗ 经典滑坡无效" : "✗ CLASSICAL SPILL") : (zh ? "零电压超导态" : "ZERO-VOLTAGE STATE")),
+      rx + 16, ry + 196
+    );
+    return;
+  }
+
+  // ==================================================================
+  // 2025 LAB 2: CHEMISTRY · MOF MOLECULAR HOTEL (POROUS LATTICE)
+  // ==================================================================
+  if (mission.id === "chemistry-2025") {
+    const pitch = 44 + (ev.strut - 0.4) * 32; // expands/shrinks live with strut slider!
+    const targetName = ev.target === "h2o" ? (zh ? "沙漠水分子 H₂O" : "Desert H₂O") : (zh ? "二氧化碳 CO₂" : "Carbon CO₂");
+    ctx.fillStyle = pal.muted; ctx.font = "600 10.5px monospace";
+    ctx.fillText(zh ? `MOF 金属有机框架 · 孔径 ${ev.strut.toFixed(1)} nm · 目标：${targetName}` : `MOF CRYSTAL FRAMEWORK · PORE ${ev.strut.toFixed(1)} NM · TARGET: ${targetName}`, 16, 22);
+
+    // Draw glowing crystalline MOF lattice centered on Canvas
+    const cols = 4, rows = 2;
+    const totalW = (cols - 1) * pitch, totalH = (rows - 1) * pitch;
+    const ox = (W - totalW) / 2, oy = 166 - totalH / 2;
+
+    // Organic struts (links between metal cornerstones)
+    ctx.strokeStyle = ev.win ? pal.good : pal.primary;
+    ctx.lineWidth = 2.6;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = ox + c * pitch, y = oy + r * pitch;
+        if (c < cols - 1) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + pitch, y); ctx.stroke(); }
+        if (r < rows - 1) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + pitch); ctx.stroke(); }
+        // Diagonal subtle depth strut
+        if (c < cols - 1 && r < rows - 1) {
+          ctx.fillStyle = ev.win ? pal.band2 : pal.band1;
+          ctx.fillRect(x + 4, y + 4, pitch - 8, pitch - 8);
+          if (ev.hooks) {
+            // Polar binding hooks pointing inward inside each pore room
+            ctx.strokeStyle = pal.warn; ctx.lineWidth = 1.6;
+            const cx = x + pitch / 2, cy = y + pitch / 2;
+            ctx.beginPath();
+            ctx.moveTo(cx, y + 5); ctx.lineTo(cx, y + 14);
+            ctx.moveTo(cx, y + pitch - 5); ctx.lineTo(cx, y + pitch - 14);
+            ctx.stroke();
+            ctx.strokeStyle = ev.win ? pal.good : pal.primary; ctx.lineWidth = 2.6;
+          }
+        }
+      }
+    }
+    // Metal cornerstone nodes
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = ox + c * pitch, y = oy + r * pitch;
+        ctx.beginPath(); ctx.arc(x, y, 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = pal.warn; ctx.fill();
+        ctx.strokeStyle = pal.bg; ctx.lineWidth = 1.8; ctx.stroke();
+      }
+    }
+
+    // Animated Gas Molecules: Neutral grey N2 (air) + Bright Target molecules (H2O / CO2)
+    for (let i = 0; i < 9; i++) {
+      const mx = ((i * 78 + tick * 2.1) % (W - 40)) + 20;
+      const my = 48 + ((i * 53) % 210);
+      const isTarget = i % 2 === 0;
+      if (isTarget && !ev.tooTight && ev.hooks && i < 6) {
+        // Dock neatly inside the 3 central MOF rooms!
+        const roomIdx = Math.floor(i / 2);
+        const rx = ox + roomIdx * pitch + pitch / 2 + Math.sin(tick * 0.08 + i) * 3;
+        const ry = oy + pitch / 2 + Math.cos(tick * 0.09 + i) * 3;
+        ctx.beginPath(); ctx.arc(rx, ry, ev.target === "h2o" ? 7 : 8.5, 0, Math.PI * 2);
+        ctx.fillStyle = ev.win ? pal.good : pal.primary; ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.font = "700 8px monospace";
+        ctx.fillText(ev.target === "h2o" ? "H₂O" : "CO₂", rx - 8, ry + 3);
+      } else if (!isTarget && ev.tooLoose && i < 6) {
+        // Unwanted N2 floods into oversized pores!
+        const roomIdx = Math.floor(i / 2);
+        const rx = ox + roomIdx * pitch + pitch / 2 + Math.cos(tick * 0.1 + i) * 10;
+        const ry = oy + pitch / 2 + Math.sin(tick * 0.1 + i) * 10;
+        ctx.beginPath(); ctx.arc(rx, ry, 7, 0, Math.PI * 2);
+        ctx.fillStyle = pal.err; ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.font = "700 8px monospace";
+        ctx.fillText("N₂", rx - 5, ry + 3);
+      } else {
+        // Drifting outside / bouncing past
+        const bounceY = ev.tooTight && isTarget ? (my < 155 ? 58 : 268) : my;
+        ctx.beginPath(); ctx.arc(mx, bounceY, isTarget ? 6.5 : 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = isTarget ? pal.primary : pal.muted;
+        ctx.globalAlpha = isTarget ? 0.88 : 0.45;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    ctx.fillStyle = ev.win ? pal.good : (ev.tooTight || ev.tooLoose ? pal.err : pal.warn);
+    ctx.font = "600 11px sans-serif";
+    ctx.fillText(
+      ev.win
+        ? (zh ? "精准捕获！目标分子整齐住进 MOF 分子旅馆，普通氮气自动放行" : "EXACT FIT! TARGET MOLECULES DOCK INSIDE MOF PORES WHILE N₂ PASSES BY")
+        : (ev.tooTight
+            ? (zh ? "孔径太窄：目标分子被挡在门外，拉长有机分子杆试试" : "PORES TOO NARROW: TARGET MOLECULES BOUNCE OUTSIDE")
+            : (ev.tooLoose
+                ? (zh ? "孔径太大：空气里大量无用氮气（N₂）涌进房间占满空间！" : "PORES TOO WIDE: ORDINARY N₂ FLOODS THE MOLECULAR HOTEL!")
+                : (zh ? "孔径刚合适！再打开「极性吸附钩」把目标分子稳稳留住" : "GREAT PORE SIZE! SWITCH POLAR BINDING HOOKS ON TO LOCK MOLECULES IN"))),
+      16, 294
+    );
+    return;
+  }
+
+  // ==================================================================
+  // 2025 LAB 3: MEDICINE · TREG × FOXP3 IMMUNE PEACEKEEPER ARENA
+  // ==================================================================
+  if (mission.id === "medicine-2025") {
+    ctx.fillStyle = pal.muted; ctx.font = "600 10.5px monospace";
+    ctx.fillText(zh ? "外周免疫耐受显微台 · 保护健康细胞（绿）并清除入侵病菌（红）" : "PERIPHERAL IMMUNE ARENA · PROTECT SELF-CELLS (GREEN) & CLEAR GERMS (RED)", 16, 22);
+
+    // Healthy self-cells along bottom-left tissue bed
+    const underAttack = ev.selfSafety < 80;
+    for (let i = 0; i < 8; i++) {
+      const cx = 54 + (i % 4) * 66, cy = 194 + Math.floor(i / 4) * 52;
+      const shake = underAttack ? Math.sin(tick * 0.55 + i) * 3.5 : 0;
+      ctx.beginPath(); ctx.arc(cx + shake, cy, 17, 0, Math.PI * 2);
+      ctx.fillStyle = underAttack ? pal.err : pal.good;
+      ctx.globalAlpha = underAttack ? 0.28 : 0.22;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = underAttack ? pal.err : pal.good;
+      ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + shake, cy, 5, 0, Math.PI * 2);
+      ctx.fillStyle = underAttack ? pal.err : pal.good; ctx.fill();
+    }
+    ctx.fillStyle = underAttack ? pal.err : pal.good; ctx.font = "600 10px sans-serif";
+    ctx.fillText(zh ? "自身健康器官细胞" : "HEALTHY SELF-CELLS", 38, 282);
+
+    // Invading bacteria on right side
+    const germCount = ev.pathogenClear >= 90 ? 2 : (ev.pathogenClear >= 60 ? 6 : 11);
+    for (let i = 0; i < germCount; i++) {
+      const gx = 352 + (i % 4) * 54 + Math.sin(tick * 0.08 + i) * 8;
+      const gy = 84 + Math.floor(i / 4) * 58 + Math.cos(tick * 0.07 + i) * 6;
+      ctx.beginPath(); ctx.arc(gx, gy, 9, 0, Math.PI * 2);
+      ctx.fillStyle = pal.err; ctx.globalAlpha = ev.pathogenClear >= 90 ? 0.35 : 0.9; ctx.fill();
+      ctx.globalAlpha = 1;
+      // Spikes
+      ctx.strokeStyle = pal.err; ctx.lineWidth = 1.4;
+      for (let a = 0; a < 6; a++) {
+        const ang = (a / 6) * Math.PI * 2 + tick * 0.03;
+        ctx.beginPath(); ctx.moveTo(gx + Math.cos(ang) * 9, gy + Math.sin(ang) * 9);
+        ctx.lineTo(gx + Math.cos(ang) * 13, gy + Math.sin(ang) * 13); ctx.stroke();
+      }
+    }
+    ctx.fillStyle = pal.err; ctx.font = "600 10px sans-serif";
+    ctx.fillText(ev.pathogenClear >= 90 ? (zh ? "入侵病菌已肃清" : "GERMS CLEARED") : (zh ? "入侵病菌正在繁殖！" : "BACTERIA MULTIPLYING!"), 354, 282);
+
+    // Killer T cells patrolling
+    for (let i = 0; i < 5; i++) {
+      const tx = underAttack ? (90 + (i * 42) + Math.sin(tick * 0.14 + i) * 18) : (325 + Math.cos(tick * 0.09 + i) * 44);
+      const ty = underAttack ? (175 + Math.cos(tick * 0.16 + i) * 28) : (104 + i * 28);
+      ctx.beginPath(); ctx.arc(tx, ty, 7, 0, Math.PI * 2);
+      ctx.fillStyle = pal.warn; ctx.fill();
+    }
+
+    // Blue Treg Peacekeeper Shields orbiting self-cells when FOXP3 ON!
+    const tregDots = ev.foxOn ? Math.max(0, Math.round(ev.treg / 3)) : 0;
+    for (let i = 0; i < tregDots; i++) {
+      const ang = (i / Math.max(1, tregDots)) * Math.PI * 2 + tick * 0.04;
+      const sx = 160 + Math.cos(ang) * (95 + (i % 2) * 20);
+      const sy = 152 + Math.sin(ang) * 62;
+      ctx.beginPath(); ctx.arc(sx, sy, 9.5, 0, Math.PI * 2);
+      ctx.strokeStyle = pal.primary; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = pal.primary; ctx.fill();
+    }
+
+    ctx.fillStyle = ev.win ? pal.good : pal.warn; ctx.font = "700 11px sans-serif";
+    ctx.fillText(
+      ev.win
+        ? (zh ? "黄金平衡达成：FOXP3 驱动 Treg 护住自己人，杀手 T 细胞精准消灭病菌！" : "BALANCE ACHIEVED: FOXP3 TREGS PROTECT SELF WHILE KILLER CELLS CLEAR GERMS!")
+        : (!ev.foxOn
+            ? (zh ? "警报：FOXP3 基因关闭，无维和部队——发生自身免疫误伤！" : "ALERT: FOXP3 OFF — ZERO PEACEKEEPERS, AUTOIMMUNE FRIENDLY FIRE!")
+            : (ev.treg < 10
+                ? (zh ? "维和 Treg 比例偏低：健康细胞仍在遭误伤，请调高至 10%–18%" : "TOO FEW TREGS: SELF-CELLS STILL HIT — RAISE TO 10%–18%")
+                : (zh ? "维和刹车踩得太死：杀手 T 细胞全被按住，病菌趁机暴增！" : "TOO MANY TREGS: IMMUNE BRAKES LOCKED, BACTERIA OVERRUN!"))),
+      16, 44
+    );
+    return;
+  }
+
+  // ==================================================================
+  // 2025 LAB 4: LITERATURE · KRASZNAHORKAI UNBROKEN SYNTAX RHYTHM DESK
+  // ==================================================================
+  if (mission.id === "literature-2025") {
+    ctx.fillStyle = pal.paper; ctx.fillRect(20, 18, W - 40, H - 36);
+    ctx.strokeStyle = ev.win ? pal.good : pal.muted;
+    ctx.globalAlpha = ev.win ? 0.78 : 0.35;
+    ctx.strokeRect(20, 18, W - 40, H - 36);
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = pal.primary; ctx.font = "700 10px monospace";
+    ctx.fillText(zh ? "克拉斯诺霍尔卡伊 · 句法呼吸波与废墟凝视实验台" : "KRASZNAHORKAI · UNBROKEN SYNTAX WAVE & ARTISTIC GAZE", 38, 42);
+
+    // Draw syntax waveform: choppy broken shards at low flow, hypnotic unbroken ribbon at high flow!
+    if (!ev.unbroken) {
+      const segs = 12 - Math.floor(ev.flow / 14);
+      ctx.strokeStyle = pal.muted; ctx.lineWidth = 2.4;
+      for (let i = 0; i < segs; i++) {
+        const sx = 44 + i * (490 / segs);
+        const sw = (490 / segs) * 0.56;
+        const sy = 148 + Math.sin(i * 1.9) * 28;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + sw, sy + (i % 2 ? -14 : 14)); ctx.stroke();
+        ctx.beginPath(); ctx.arc(sx + sw + 5, sy + (i % 2 ? -14 : 14), 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = pal.err; ctx.fill(); // hard periods chopping flow
+      }
+      ctx.fillStyle = pal.muted; ctx.font = "600 13px Georgia, serif";
+      ctx.fillText(zh ? "雨下着。钟停了。街上没人。一切很糟。" : "Rain fell. Clocks stopped. Empty street. Bad day.", 46, 224);
+    } else {
+      // Continuous unbroken hypnotic breath wave across the entire page!
+      ctx.beginPath();
+      for (let x = 38; x <= W - 38; x += 3) {
+        const y = 142 + Math.sin((x + tick * 1.6) * 0.028) * 34 + Math.cos((x - tick) * 0.015) * 14;
+        if (x === 38) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = ev.artLens ? pal.good : pal.warn;
+      ctx.lineWidth = 3.2; ctx.stroke();
+
+      ctx.fillStyle = ev.artLens ? pal.ink : pal.muted;
+      ctx.font = "italic 13.5px Georgia, serif";
+      ctx.fillText(
+        ev.artLens
+          ? (zh ? "……连绵的秋雨穿过空荡广场，仿佛整座小镇屏住呼吸，在崩塌边缘仍凝视着微弱却不肯熄灭的艺术之光……" : "...as autumn rain sweeps the quiet square without a single pause, holding fast to art's stubborn light amid the storm...")
+          : (zh ? "（虽然句子拉长了，但叙事视角仍停留在猎奇或麻木逃避，缺少直面命运的艺术力量）" : "(Unbroken rhythm is flowing, yet the lens still leans on spectacle or numb escape rather than art's witness)"),
+        38, 228
+      );
+    }
+
+    ctx.fillStyle = ev.win ? pal.good : pal.warn; ctx.font = "600 11px sans-serif";
+    ctx.fillText(
+      ev.win
+        ? (zh ? "共鸣达成：绵长单句旋涡 + 废墟中的艺术凝视，让文学在动荡年代安顿人心" : "RESONANCE: UNBROKEN RHYTHM + ARTISTIC WITNESS REAFFIRM HUMAN DIGNITY")
+        : (zh ? "提示：将句流推至 78%+ 消除断裂句号，并选择「废墟中的艺术凝视」视角" : "TIP: PUSH SYNTAX FLOW ABOVE 78% AND SELECT 'VISIONARY ART WITNESS'"),
+      38, 266
+    );
+    return;
+  }
+
+  // ==================================================================
+  // 2025 LAB 5: PEACE · CITIZEN VERIFIABLE BALLOT & NON-VIOLENT AUDIT
+  // ==================================================================
+  if (mission.id === "peace-2025") {
+    ctx.fillStyle = pal.muted; ctx.font = "600 10.5px monospace";
+    ctx.fillText(zh ? "公民和平核验台 · 逐站原始票单与非暴力公信力检验" : "CITIZEN VERIFICATION DESK · OPEN TALLIES & NON-VIOLENT TRUST", 16, 22);
+
+    // Top row: 8 mini polling station receipt tiles
+    const verifiedStations = ev.hasTally && ev.hasObs && !ev.hasRumor ? 8 : (ev.hasTally ? 5 : (ev.hasObs ? 3 : 0));
+    for (let i = 0; i < 8; i++) {
+      const sx = 24 + i * 67, sy = 42, sw = 58, sh = 46;
+      const ok = i < verifiedStations;
+      ctx.fillStyle = ok ? pal.band2 : pal.band1;
+      ctx.fillRect(sx, sy, sw, sh);
+      ctx.strokeStyle = ok ? pal.good : (ev.hasRumor ? pal.err : pal.grid);
+      ctx.strokeRect(sx, sy, sw, sh);
+      ctx.fillStyle = ok ? pal.good : pal.muted;
+      ctx.font = "700 9.5px monospace";
+      ctx.fillText(`ST-0${i + 1}`, sx + 10, sy + 19);
+      ctx.font = "700 11px sans-serif";
+      ctx.fillText(ok ? "✓ OK" : (ev.hasRumor ? "✗ ?" : "—"), sx + 12, sy + 36);
+    }
+
+    // Two large bars: Audit Verifiability & Non-Violent Civic Trust
+    const bars = [
+      { lbl: zh ? "独立逐站可核验度" : "AUDIT VERIFIABILITY", val: ev.verif / 100 },
+      { lbl: zh ? "跨群体非暴力公信力" : "NON-VIOLENT CIVIC TRUST", val: ev.trust / 100 }
+    ];
+    bars.forEach((b, idx) => {
+      const bx = 92 + idx * 236, bw = 160, maxH = 128, bh = Math.max(8, maxH * b.val), by = 244 - bh;
+      ctx.fillStyle = pal.band1; ctx.fillRect(bx, 116, bw, maxH);
+      ctx.fillStyle = b.val >= 0.9 ? pal.good : (b.val >= 0.45 ? pal.warn : pal.err);
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.fillStyle = pal.ink; ctx.font = "700 13px monospace"; ctx.textAlign = "center";
+      ctx.fillText(`${Math.round(b.val * 100)}%`, bx + bw / 2, by - 8);
+      ctx.fillStyle = pal.muted; ctx.font = "600 11px sans-serif";
+      ctx.fillText(b.lbl, bx + bw / 2, 266);
+    });
+    ctx.textAlign = "left";
+    if (ev.hasRumor) {
+      ctx.fillStyle = pal.err; ctx.font = "700 11px sans-serif";
+      ctx.fillText(zh ? "警报：转发未经核实的谣言会瞬间摧毁和平行动的公信力！请立刻取消勾选。" : "ALERT: UNVERIFIED RUMORS DESTROY CIVIC CREDIBILITY — UNCHECK IMMEDIATELY!", 34, 294);
+    }
+    return;
+  }
+
+  // ==================================================================
+  // 2025 LAB 6: ECONOMICS · MOKYR + AGHION-HOWITT 200-YEAR GROWTH ENGINE
+  // ==================================================================
+  if (mission.id === "economics-2025") {
+    const padL = 56, padR = 548, padT = 40, padB = 248;
+    const maxGdp = 11.0;
+    const yOf = (val) => padB - (Math.min(maxGdp, Math.max(0, val)) / maxGdp) * (padB - padT);
+
+    ctx.strokeStyle = pal.muted; ctx.globalAlpha = 0.42;
+    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padB); ctx.lineTo(padR, padB); ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Dashed stagnation baseline (1.2x)
+    const yStag = yOf(1.5);
+    ctx.strokeStyle = pal.err; ctx.setLineDash([5, 5]); ctx.globalAlpha = 0.65;
+    ctx.beginPath(); ctx.moveTo(padL, yStag); ctx.lineTo(padR, yStag); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    ctx.fillStyle = pal.muted; ctx.font = "600 10px sans-serif";
+    ctx.fillText(zh ? "前两千年停滞天花板 (~1.5×)" : "PRE-1800 STAGNATION TRAP (~1.5×)", padL + 8, yStag - 7);
+
+    // Sustained takeoff zone (6.0x+)
+    ctx.fillStyle = pal.band2; ctx.fillRect(padL, padT, padR - padL, yOf(6.0) - padT);
+    ctx.fillStyle = pal.good; ctx.font = "600 10px sans-serif";
+    ctx.fillText(zh ? "持续经济增长起飞带 (≥ 6.0×)" : "SUSTAINED GROWTH TAKEOFF (≥ 6.0×)", padL + 8, padT + 15);
+
+    ctx.fillStyle = pal.muted; ctx.font = "600 10px monospace";
+    [1, 3, 6, 9].forEach(v => ctx.fillText(`${v}×`, 20, yOf(v) + 4));
+    ["1800", "1870", "1950", "2025"].forEach((yl, idx) => {
+      const x = padL + (idx / 3) * (padR - padL);
+      ctx.fillText(yl, x - 14, padB + 20);
+    });
+
+    // Plot era trajectory
+    const eras = ev.eras;
+    ctx.beginPath();
+    eras.forEach((pt, idx) => {
+      const x = padL + (idx / 3) * (padR - padL);
+      const y = yOf(pt.gdp);
+      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = ev.win ? pal.good : (ev.last.gdp >= 3.0 ? pal.warn : pal.err);
+    ctx.lineWidth = 3.2; ctx.stroke();
+
+    eras.forEach((pt, idx) => {
+      const x = padL + (idx / 3) * (padR - padL);
+      const y = yOf(pt.gdp);
+      ctx.beginPath(); ctx.arc(x, y, 5.8, 0, Math.PI * 2);
+      ctx.fillStyle = pt.gdp >= 6.0 ? pal.good : (pt.gdp >= 2.2 ? pal.warn : pal.primary);
+      ctx.fill();
+      ctx.fillStyle = pal.ink; ctx.font = "700 10px monospace";
+      ctx.fillText(`${pt.gdp.toFixed(1)}×`, x - 14, y - 10);
+    });
+    return;
+  }
+
   // ------------------------------------------------------------------
-  // 1. PHYSICS · ICECUBE DEPTH + AIMING ANGLE + CLICKABLE CHERENKOV DOMS
+  // 2026 LAB 1. PHYSICS · ICECUBE DEPTH + AIMING ANGLE + CLICKABLE CHERENKOV DOMS
   // ------------------------------------------------------------------
   if (mission.id === "physics") {
     const depth = Number(cfg.depth);
@@ -652,6 +1381,12 @@ function handleBossCanvasClick(canvas, missionId, cfg, clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
   const sx = (clientX - rect.left) * (canvas.width / rect.width);
   const sy = (clientY - rect.top) * (canvas.height / rect.height);
+
+  if (missionId === "physics-2025") {
+    cfg.pulsed = true;
+    const ev = evaluateLabState("physics-2025", cfg, "zh");
+    return { changed: true, autoCheck: ev.win };
+  }
 
   if (missionId === "physics") {
     const ev = evaluateLabState("physics", cfg, "zh");
