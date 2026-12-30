@@ -46,6 +46,9 @@ __LAYOUT_CSS__
     <div class="pill-group" id="worldPills"></div>
     <div class="atmo-right">
       <div class="pill-group" id="weatherPills"></div>
+      <button type="button" class="vault-pill" id="btnProjectorMode" aria-pressed="false">
+        <span id="lblProjectorBtn">投影大屏</span>
+      </button>
       <button type="button" class="vault-pill" id="btnOpenVault">
         <span id="lblVaultBtn">破案解锁皮肤 · 0/6</span>
       </button>
@@ -57,6 +60,9 @@ __LAYOUT_CSS__
     <span id="previewBannerText"></span>
     <button type="button" class="btn-ghost" id="btnExitPreview" style="padding:5px 12px;font-size:12px;"></button>
   </div>
+
+  <!-- 3-Step Club / Take-Home Pilot Quest Bar (activates when ?pilot=CODE is used) -->
+  <div class="pilot-quest-bar" id="pilotQuestBar" role="region" aria-label="Pilot Mission Bar"></div>
 
   <!-- ======================================================================
        VIEW 1: EXPLORE (5-WORLD HERO + INTEREST DOCK + 18 LABS + 24 SPARKS + 60 FULL DOSSIERS)
@@ -184,6 +190,9 @@ __LAYOUT_CSS__
             <div class="lab-feedback" id="labFeedback" aria-live="polite"></div>
           </div>
         </div>
+
+        <!-- INLINE 3-SLOT SCIENTIFIC OBSERVATION JOURNAL (BRIDGES LAB PLAY -> REAL RESEARCH QUESTION) -->
+        <div class="lab-journal" id="labJournalHost"></div>
       </div>
 
       <!-- POST-VICTORY / STUDY-ALONGSIDE FULL VERIFIED DOSSIER + PRINCIPLE SVG + STAGE 2 FRONTIER CHALLENGE -->
@@ -241,19 +250,28 @@ __LAYOUT_CSS__
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
             <div>
               <span class="eyebrow" id="passIdKicker"></span>
-              <div id="passIdDisplay" style="font-family:var(--font-cos-mono);font-size:22px;font-weight:600;margin-top:4px;"></div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;">
+                <div id="passIdDisplay" style="font-family:var(--font-cos-mono);font-size:22px;font-weight:600;"></div>
+                <span class="demo-badge" id="passCohortBadge"></span>
+              </div>
             </div>
-            <button type="button" class="btn-ghost" id="btnCopySync" style="font-size:12px;"></button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" id="btnGenCertificate" style="padding:8px 15px;font-size:12px;"></button>
+              <button type="button" class="btn-ghost" id="btnCopySync" style="font-size:12px;"></button>
+            </div>
           </div>
           <div class="stat-strip" id="passStats"></div>
-          <p id="passPrivacyNote" style="font-size:12.5px;color:var(--ink-dim);margin-bottom:12px;"></p>
+          <p id="passPrivacyNote" style="font-size:12.5px;color:var(--ink-dim);margin-bottom:6px;"></p>
+          <code class="code-copy-box" id="syncCodePreviewBox" title="Click to select full NQ3 receipt code"></code>
 
-          <label class="field-label" for="syncCodeInput" id="lblSyncImport"></label>
+          <label class="field-label" for="syncCodeInput" id="lblSyncImport" style="margin-top:12px;"></label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <input type="text" class="input-ctrl" id="syncCodeInput" style="flex:1;min-width:200px;margin-bottom:0;" />
             <button type="button" class="btn-primary" id="btnImportSync" style="padding:10px 18px;"></button>
           </div>
         </div>
+
+        <div class="surface-card" id="pilotPulseCard"></div>
 
         <div class="surface-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -367,20 +385,50 @@ __LAYOUT_CSS__
       </div>
     </div>
 
-    <div class="surface-card" style="margin-bottom:24px;">
+    <div class="surface-card" style="margin-bottom:24px;" id="pilotHandoutBuilder">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
         <div>
           <span class="eyebrow" id="circleEyebrow"></span>
           <h3 id="circleTitle" style="font-family:var(--display-font);font-size:21px;margin-top:4px;"></h3>
-          <p id="circleSub" style="font-size:13.5px;color:var(--ink-soft);max-width:720px;margin-top:6px;"></p>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;" class="no-print">
-          <input type="text" class="input-ctrl" id="circleCodeInput" style="width:150px;margin-bottom:0;" />
-          <button type="button" class="btn-primary" id="btnJoinCircle" style="padding:10px 16px;"></button>
+          <p id="circleSub" style="font-size:13.5px;color:var(--ink-soft);max-width:740px;margin-top:6px;"></p>
         </div>
       </div>
-      <div class="clinic-grid" id="circlePromptsGrid" style="margin-top:16px;"></div>
+
+      <div class="qr-studio-grid no-print">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <label class="field-label" for="circleCodeInput" id="lblPilotCohort"></label>
+              <input type="text" class="input-ctrl" id="circleCodeInput" style="margin-bottom:0;" />
+            </div>
+            <div>
+              <label class="field-label" for="pilotLabSelect" id="lblPilotEntry"></label>
+              <select class="select-ctrl" id="pilotLabSelect" style="margin-bottom:0;"></select>
+            </div>
+          </div>
+
+          <code class="code-copy-box" id="pilotUrlPreview" style="margin-top:0;"></code>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="btnPrintStudentHandout" style="padding:9px 16px;font-size:12.5px;"></button>
+            <button type="button" class="btn-ghost" id="btnPrintSchoolBrief" style="padding:9px 15px;font-size:12.5px;"></button>
+            <button type="button" class="btn-ghost" id="btnCopyPilotUrl" style="padding:9px 15px;font-size:12.5px;"></button>
+            <button type="button" class="btn-ghost" id="btnJoinCircle" style="padding:9px 15px;font-size:12.5px;"></button>
+            <a class="btn-ghost" id="btnDownloadOffline" href="__OFFLINE_HREF__" download="nobel-quest-classroom-offline.html" style="padding:9px 15px;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;"></a>
+          </div>
+        </div>
+
+        <div class="qr-preview-card" id="pilotQrCard">
+          <div id="pilotQrSlot"></div>
+          <div id="pilotQrCaption" style="font-size:11px;font-weight:600;line-height:1.45;"></div>
+        </div>
+      </div>
+
+      <div class="clinic-grid" id="circlePromptsGrid" style="margin-top:18px;"></div>
     </div>
+
+    <!-- ZERO-LOGIN TEACHER PILOT RECEIPT AGGREGATOR (LOCAL BROWSER ANALYTICS + EXCEL CSV) -->
+    <div class="surface-card no-print" style="margin-bottom:24px;" id="pilotAggregatorCard"></div>
 
     <div style="margin-bottom:28px;">
       <span class="eyebrow" id="lessonsEyebrow"></span>
@@ -417,6 +465,9 @@ __LAYOUT_CSS__
   </footer>
 </div>
 
+<!-- DEDICATED WHITE-PAPER A4 PRINT MOUNT (FOR STUDENT TAKE-HOME HANDOUT & SCHOOL BRIEF) -->
+<div id="printSheetMount" aria-hidden="true"></div>
+
 <!-- ================= UNLOCKABLE NOBEL FIELD SKINS VAULT MODAL ================= -->
 <div class="modal-backdrop" id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="vaultTitle">
   <div class="modal-box">
@@ -437,12 +488,12 @@ __LAYOUT_CSS__
   <div class="modal-box" id="deepModalBody"></div>
 </div>
 
-<!-- ================= YOUTH INQUIRY POSTCARD PNG + FEISHU/EMAIL DISPATCH MODAL ================= -->
+<!-- ================= YOUTH INQUIRY POSTCARD / CERTIFICATE PNG + EMAIL DISPATCH MODAL ================= -->
 <div class="modal-backdrop" id="postcardModal" role="dialog" aria-modal="true" aria-labelledby="postcardModalTitle">
   <div class="modal-box" id="postcardModalBody"></div>
 </div>
 
-<!-- ================= 60-TERM SCIENCE DICTIONARY & NO-SPOILER SOCRATIC DRAWER ================= -->
+<!-- ================= 96-TERM SCIENCE DICTIONARY & NO-SPOILER SOCRATIC DRAWER ================= -->
 <div class="drawer-backdrop" id="kbBackdrop" role="dialog" aria-modal="true" aria-labelledby="kbDrawerTitle">
   <aside class="kb-drawer">
     <div class="kb-drawer-head">
@@ -482,11 +533,11 @@ const DEEP_READS_48 = __DEEP_READS_48_JSON__;
 const SPARKS_TIMELESS = __SPARKS_TIMELESS_JSON__;
 const SPARKS_TEACHERS = __SPARKS_TEACHERS_JSON__;
 
-// Optional runtime overrides (can be configured via inline config or Cloudflare Worker deployment)
+// Runtime pilot & submission configuration (dedicated pilot inbox pre-wired; Worker URLs optional)
 window.NOBEL_QUEST_CONFIG = Object.assign({
-  agentApi: "",          // e.g. "https://nobel-quest-kb-agent.<subdomain>.workers.dev/api/guide"
-  submitApi: "",         // e.g. "https://nobel-quest-kb-agent.<subdomain>.workers.dev/api/submit-inquiry"
-  clinicEmail: "",       // e.g. "clinic@your-domain.org" (for 1-click zero-backend email dispatch)
+  agentApi: "",                    // Optional Cloudflare Worker: https://<worker>.workers.dev/api/guide
+  submitApi: "",                   // Optional Cloudflare Worker: https://<worker>.workers.dev/api/submit-inquiry
+  clinicEmail: "2684840998@qq.com",
   errataRepoUrl: "https://github.com/vivienchen528/nobel-quest/issues/new?labels=scientific-errata"
 }, window.NOBEL_QUEST_CONFIG || {});
 
@@ -495,6 +546,7 @@ __VISUAL_ENGINE_JS__
 __DIAGRAMS_SVG_JS__
 __CANVAS_LABS_JS__
 __POSTCARD_SUBMIT_JS__
+__QR_AND_PILOT_JS__
 __APP_CORE_JS__
 </script>
 </body>

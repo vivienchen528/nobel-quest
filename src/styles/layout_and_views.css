@@ -1304,10 +1304,160 @@ input[type="range"].nq-slider::-webkit-slider-thumb {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
 }
 
+/* ================= v6.0 SCHOOL PILOT: PROJECTOR, QUEST BAR, JOURNAL, PULSE, QR & AGGREGATOR ================= */
+.pilot-quest-bar {
+  display: none;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: calc(var(--radius-card) - 4px);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.pilot-quest-bar.show { display: flex; }
+.pilot-steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pilot-step-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border-card); background: var(--surface);
+  font-size: 12px; color: var(--ink-soft); cursor: pointer;
+}
+.pilot-step-pill.done { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+/* 3-Slot Inline Lab Observation Journal */
+.lab-journal {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lab-journal-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.lab-journal-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.journal-slot {
+  display: flex; flex-direction: column; gap: 5px;
+}
+.journal-slot label {
+  font-family: var(--label-font); font-size: 11px; font-weight: 600; color: var(--accent);
+}
+.journal-slot textarea {
+  width: 100%; min-height: 66px; resize: vertical;
+  border: 1px solid var(--border-card); background: var(--surface); color: var(--ink);
+  font-family: var(--body-font); font-size: 12.5px; line-height: 1.55;
+  padding: 8px 11px; border-radius: calc(var(--radius-card) / 2); outline: none;
+}
+.journal-slot textarea:focus { border-color: var(--border-strong); }
+
+/* Copyable Receipt Code Box & 30s Pilot Pulse */
+.code-copy-box {
+  display: block; width: 100%; padding: 8px 11px; margin-top: 8px;
+  border-radius: calc(var(--radius-card) / 2);
+  border: 1px dashed var(--border-strong); background: var(--surface);
+  color: var(--accent); font-family: var(--font-cos-mono); font-size: 11px;
+  word-break: break-all; user-select: all;
+}
+.pulse-grid { display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 12px; }
+.pulse-chip {
+  border: 1px solid var(--border-card); background: var(--surface); color: var(--ink-soft);
+  font-size: 12px; padding: 6px 12px; border-radius: var(--radius-pill); cursor: pointer;
+  transition: all 0.18s ease;
+}
+.pulse-chip:hover { border-color: var(--border-strong); color: var(--ink); }
+.pulse-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+/* Scholar Echo Reply Card */
+.scholar-echo-box {
+  margin-top: 10px; padding: 12px 14px;
+  border-radius: calc(var(--radius-card) - 8px);
+  border-left: 3px solid var(--accent); background: var(--accent-soft);
+  font-size: 12.5px; line-height: 1.66; color: var(--ink);
+}
+
+/* Teacher QR Handout Builder & Zero-Login Aggregator */
+.qr-studio-grid {
+  display: grid; grid-template-columns: 1fr 220px; gap: 22px; align-items: start; margin-top: 14px;
+}
+.qr-preview-card {
+  padding: 14px; border-radius: calc(var(--radius-card) - 4px);
+  border: 1px solid var(--border-strong); background: #ffffff; color: #0f172a;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+}
+.qr-preview-card svg { display: block; width: 176px; height: 176px; }
+.agg-heatmap {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0;
+}
+.heat-cell {
+  padding: 9px 10px; border-radius: calc(var(--radius-card) - 8px);
+  border: 1px solid var(--border-hair); background: var(--surface);
+  display: flex; flex-direction: column; gap: 3px; font-size: 11px;
+}
+.heat-cell.hot { border-color: var(--accent); background: var(--accent-soft); }
+.heat-val { font-family: var(--font-cos-mono); font-size: 14px; font-weight: 700; color: var(--accent); }
+
+/* Classroom Projector Mode (High-Contrast Large Display for Whiteboards & Back Row) */
+body.projector-mode #atmoCanvas,
+body.projector-mode .grain-veil { opacity: 0.14 !important; }
+body.projector-mode .app-shell { max-width: 1440px; }
+body.projector-mode .sec-title { font-size: clamp(32px, 3.6vw, 44px); }
+body.projector-mode .sec-sub,
+body.projector-mode #labBrief,
+body.projector-mode .lab-feedback,
+body.projector-mode .step-card p { font-size: 16px !important; line-height: 1.75 !important; }
+body.projector-mode .ctrl-label { font-size: 14.5px; }
+body.projector-mode .ctrl-btn,
+body.projector-mode .lab-tab,
+body.projector-mode .year-deck-btn { font-size: 14.5px; padding: 10px 16px; }
+body.projector-mode .hud-val { font-size: 17px; }
+body.projector-mode .hud-lbl { font-size: 11px; }
+body.projector-mode .lab-shell { grid-template-columns: 1.15fr 0.85fr; gap: 28px; }
+body.projector-mode .vault-pill#btnProjectorMode { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+
+/* Dedicated A4 Print Mount (Hidden on screen, sole white-paper sheet when printing Handout/Brief) */
+#printSheetMount { display: none; }
+.a4-sheet {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #0f172a; background: #ffffff;
+  max-width: 780px; margin: 0 auto; padding: 12px 6px;
+}
+.a4-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding-bottom: 10px; border-bottom: 2px solid #0f172a; margin-bottom: 12px;
+}
+.a4-qr-band {
+  display: flex; gap: 16px; align-items: center;
+  padding: 12px 14px; border: 1.5px solid #0f766e; border-radius: 10px;
+  background: #f8fafc; margin-bottom: 12px;
+}
+.a4-qr-box { flex-shrink: 0; background: #ffffff; padding: 4px; border: 1px solid #cbd5e1; border-radius: 6px; }
+.a4-section { margin-bottom: 11px; }
+.a4-sec-title {
+  font-size: 13px; font-weight: 700; color: #0f172a;
+  background: #f1f5f9; padding: 5px 10px; border-left: 3.5px solid #0f766e; margin-bottom: 8px;
+}
+.a4-checks { display: flex; flex-direction: column; gap: 5px; font-size: 12px; line-height: 1.55; padding-left: 4px; }
+.a4-note-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.a4-box { border: 1px solid #94a3b8; border-radius: 8px; padding: 9px 11px; }
+.a4-box-lbl { font-size: 11.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.a4-lines { height: 22px; border-bottom: 1px dashed #cbd5e1; }
+.a4-foot {
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid #cbd5e1;
+  font-size: 11px; line-height: 1.6; color: #334155;
+}
+
 @media print {
-  #atmoCanvas, .grain-veil, header.topbar, .atmosphere-bar, .drawer-backdrop, .modal-backdrop, .toast, .no-print { display: none !important; }
+  #atmoCanvas, .grain-veil, header.topbar, .atmosphere-bar, .drawer-backdrop, .modal-backdrop, .toast, .no-print, .pilot-quest-bar { display: none !important; }
   body, .surface-card, .flip-card { background: #fff !important; color: #111 !important; box-shadow: none !important; border-color: #bbb !important; }
   .app-shell { padding: 0 !important; max-width: 100% !important; }
+  body.printing-a4-sheet .app-shell { display: none !important; }
+  body.printing-a4-sheet #printSheetMount { display: block !important; }
 }
 
 /* ================= RESPONSIVE (TABLET & IPHONE 390px) ================= */
@@ -1317,9 +1467,10 @@ input[type="range"].nq-slider::-webkit-slider-thumb {
   .hero-airy, .hero-academia, .hero-cosmic { flex-direction: column; align-items: stretch; }
   .bot-stones { grid-template-columns: repeat(3, 1fr); }
   .bot-stone:nth-child(even) { margin-top: 0; }
-  .riso-spread, .lab-shell, .two-col, .lesson-grid { grid-template-columns: 1fr; }
+  .riso-spread, .lab-shell, .two-col, .lesson-grid, .qr-studio-grid { grid-template-columns: 1fr; }
   .reveal-steps, .relay-strip { grid-template-columns: repeat(2, 1fr); }
-  .sparks-grid, .atlas-grid, .flip-grid, .vault-grid { grid-template-columns: repeat(2, 1fr); }
+  .sparks-grid, .atlas-grid, .flip-grid, .vault-grid, .lab-journal-grid { grid-template-columns: repeat(2, 1fr); }
+  .agg-heatmap { grid-template-columns: repeat(3, 1fr); }
   .cos-sky { height: 420px; }
 }
 @media (max-width: 720px) {
@@ -1328,9 +1479,10 @@ input[type="range"].nq-slider::-webkit-slider-thumb {
   nav.primary-nav { order: 3; width: 100%; overflow-x: auto; padding-bottom: 2px; }
   .atmosphere-bar { gap: 8px; }
   .pill-group { overflow-x: auto; max-width: 100%; }
-  .airy-grid, .bot-stones, .riso-grid, .sparks-grid, .atlas-grid, .flip-grid, .vault-grid, .reveal-steps, .relay-strip, .rubric-grid, .stat-strip, .relic-grid, .clinic-grid, .policy-grid, .evidence-grid {
+  .airy-grid, .bot-stones, .riso-grid, .sparks-grid, .atlas-grid, .flip-grid, .vault-grid, .reveal-steps, .relay-strip, .rubric-grid, .stat-strip, .relic-grid, .clinic-grid, .policy-grid, .evidence-grid, .lab-journal-grid {
     grid-template-columns: 1fr;
   }
+  .agg-heatmap { grid-template-columns: repeat(2, 1fr); }
   .riso-poster { grid-template-columns: 1fr; }
   .acad-row { grid-template-columns: 28px 92px 1fr; }
   .acad-row > span:last-child { display: none; }

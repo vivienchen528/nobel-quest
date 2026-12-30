@@ -100,6 +100,21 @@
   "teacher_pack": {
     "lessons": [
       {
+        "num": "00",
+        "duration": { "zh": "15–45 分钟 · 社团导引 + 居家自主（推荐首试）", "en": "15–45 min · Club Kickoff + Take-Home (Recommended)" },
+        "title": { "zh": "课上点亮好奇 × 发纸质任务单 × 回家自由深学", "en": "Spark Curiosity in Class × Printed Handout × Self-Directed Home Discovery" },
+        "goal": {
+          "zh": "最轻负担、最高效率的校园试点模式：课上用大屏演示 1 台硬核仪器点燃兴趣，发纸质 A4 扫码任务单让学生回家按自己兴趣自由探索，下周带回真问题做 15 分钟画廊分享。",
+          "en": "The lowest-friction, highest-efficiency pilot format: spark awe on a classroom projector with 1 live instrument, hand out the printed A4 QR worksheet for self-directed home discovery, and celebrate standout questions next week."
+        },
+        "flow": [
+          { "min": { "zh": "课上 0–5'", "en": "0–5'" }, "zh": "教师点右上角「投影大屏」，打开 2 道「30 秒反直觉科学热身」（推荐 2025 超导穿墙或 2021 辣椒热痛），全班举手盲猜，制造惊呼。", "en": "Toggle Classroom Projector Mode and run 2 quick Curiosity Sparks (e.g., 2025 Quantum Tunnelling or 2021 Chili Heat) by show of hands." },
+          { "min": { "zh": "课上 5–15'", "en": "5–15'" }, "zh": "现场拖动 1 台互动仪器演示（推荐 2019 锂电池防枝晶起火 或 2025 约瑟夫森结超导穿墙），请一位同学上台调滑块，演示下方「3 格观察单」怎么记。", "en": "Demo 1 tactile instrument live (e.g., 2019 Li-Ion Dendrite Sandbox or 2025 Superconducting Chip), invite a student to drag controls, and model the 3-slot Observation Log." },
+          { "min": { "zh": "发单 15–20'", "en": "15–20'" }, "zh": "下发打印好的 A4《少年自主学习任务单》（自带班级专属二维码），约定回家 30 分钟内按兴趣任选 1 台仪器 + 2 道热身 + 写下 1 个真问题。", "en": "Distribute the printed A4 Take-Home Inquiry Handout (with cohort QR code); students choose their own topics at home across 18 labs & 60 dossiers." },
+          { "min": { "zh": "下周回流", "en": "Next Wk" }, "zh": "学生把「探索者成长证书 PNG」或匿名 NQ3- 回执码交回群里，老师粘进本页「免登录汇总台」1 秒看全班热力图，并把最亮眼的 3–5 个真问题发往学者问题诊所。", "en": "Next session, paste students' anonymous NQ3- receipt codes into the Zero-Login Aggregator for instant heatmaps and select 3–5 standout questions for scholar review." }
+        ]
+      },
+      {
         "num": "01",
         "duration": { "zh": "45 分钟 · 破冰课", "en": "45 min · Kickoff" },
         "title": { "zh": "打破「孤胆天才」神话：科学是一场几十年接力", "en": "Breaking the Lone-Genius Myth: Science as a Multi-Decade Relay" },
@@ -108,10 +123,10 @@
           "en": "Help students see the 15–35 years of collaboration, dead ends, and persistence behind Nobel breakthroughs."
         },
         "flow": [
-          { "min": "0–10'", "zh": "全班同玩首页 2 道「30 秒科学直觉挑战」，收集最意外的直觉翻车瞬间。", "en": "Run two 30-second Curiosity Sparks together and capture surprising misconceptions." },
-          { "min": "10–25'", "zh": "分组读 2026 物理（南极 38 年）或医学（池塘绿藻到大脑开关）四棒科学接力。", "en": "In small groups, trace the 4-leg scientific relay in Physics 2026 or Medicine 2026." },
-          { "min": "25–40'", "zh": "每组找出一个「如果当时没跨过去就会彻底放弃的卡点」，上台用 1 分钟讲清。", "en": "Each group identifies one critical bottleneck and explains in 60 seconds how researchers got around it." },
-          { "min": "40–45'", "zh": "每位同学在探究单写下 1 个「我今天最想继续追问的为什么」。", "en": "Each student writes one genuine follow-up question on their inquiry sheet." }
+          { "min": "0–10'", "zh": "全班同玩 2 道「30 秒反直觉科学热身」（24 题任选），收集最意外的直觉翻车瞬间。", "en": "Run two 30-second Curiosity Sparks together from the 24-question deck and capture surprising misconceptions." },
+          { "min": "10–25'", "zh": "分组按兴趣挑 1 篇深度档案（如 2017 LIGO 引力波、2019 锂电池三代接力、2025 超导穿墙或 2026 南极冰立方），梳理四棒科学接力。", "en": "In small groups, trace the 4-leg scientific relay in LIGO 2017, Li-Ion 2019, Superconducting Chip 2025, or IceCube 2026." },
+          { "min": "25–40'", "zh": "每组找出一个「如果当时没跨过去就会彻底放弃的卡点」，结合站内 SVG 原理图上台用 1 分钟讲清。", "en": "Each group identifies one critical bottleneck using the SVG principle plate and explains in 60 seconds how researchers broke through." },
+          { "min": "40–45'", "zh": "每位同学在纸质任务单或站内「★ 想看清单」选出 3 个回家想深挖的主题。", "en": "Each student stars 3 topics in their personal Watchlist or writes 1 genuine follow-up question to explore at home." }
         ]
       },
       {
@@ -119,14 +134,14 @@
         "duration": { "zh": "45 分钟 · 动手实验课", "en": "45 min · Hands-On Lab" },
         "title": { "zh": "走进实验台：自己调参数，看见因果怎么成立", "en": "Inside the Lab: Manipulate Variables to See Causality" },
         "goal": {
-          "zh": "通过操作网站内置互动模拟器，掌握「控制变量」「区分相关与因果」「记录异常现象」。",
-          "en": "Use the site's interactive simulators to practice controlling variables and separating correlation from causality."
+          "zh": "通过操作网站内置 18 台诺奖互动仪器与「3 格观察单」，掌握控制变量、区分相关与因果、记录反常现象。",
+          "en": "Use the 18 interactive Nobel instruments and 3-slot Observation Log to practice controlling variables and separating correlation from causality."
         },
         "flow": [
-          { "min": "0–8'", "zh": "教师投影演示「光遗传学 470nm 示波器」或「Soai 手性放大器」，先让学生猜结果再点按钮。", "en": "Project the Optogenetics or Soai lab—ask students to predict outcomes BEFORE pressing run." },
-          { "min": "8–28'", "zh": "学生两人一组，用实验台做对照测试（如蓝光 vs 红光、50.00% vs 50.05%），填好 6 栏观察表。", "en": "In pairs, run controlled comparisons (e.g., 470 nm vs 620 nm; 50.00% vs 50.05%) and log observations." },
-          { "min": "28–40'", "zh": "讨论：「如果我们把模拟器当成教学模型，它和真实南极冰层/真实神经元还差哪些复杂因素？」", "en": "Discuss: 'What real-world complexities does this teaching simulation leave out?'" },
-          { "min": "40–45'", "zh": "用自己的一句话总结「这项发现最巧妙的一步绕过了什么困难」。", "en": "Summarize the cleverest workaround in one plain-language sentence." }
+          { "min": "0–8'", "zh": "教师投影演示「2025 约瑟夫森超导穿墙」或「2020 CRISPR 基因剪刀」或「2018 激光光镊」，先让学生猜结果再调滑块。", "en": "Project the 2025 Josephson Chip, 2020 CRISPR-Cas9, or 2018 Optical Tweezers—ask students to predict outcomes BEFORE running." },
+          { "min": "8–28'", "zh": "学生两人一组，从 18 台仪器中自选 2 台做对照测试（如纯金属锂 vs 石墨负极、常温清水 vs 辣椒素），填好仪器下方「3 格观察单」。", "en": "In pairs, pick 2 of the 18 labs to run controlled comparisons (e.g., pure lithium vs. graphite; water vs. capsaicin) and fill the 3-slot Observation Log." },
+          { "min": "28–40'", "zh": "讨论：「如果我们把互动模拟器当成教学模型，它和真实实验室还省去了哪些复杂干扰因素？」", "en": "Discuss: 'What real-world noise and complexity does this teaching simulation simplify?'" },
+          { "min": "40–45'", "zh": "点「一键带入一页纸研究提案」，保存自己的匿名 NQ3- 回执码。", "en": "Click 'Send to 1-Page Research Proposal' and save your anonymous NQ3- receipt code." }
         ]
       },
       {
@@ -138,25 +153,25 @@
           "en": "Bridge STEM and humanities (Literature, Peace, Economics) by separating verified facts, interpretations, and open frontiers."
         },
         "flow": [
-          { "min": "0–12'", "zh": "选取 2026 经济学「家庭冰箱预期沙盘」或和平奖「从证言到判例」，观察不同假设下结果如何变化。", "en": "Run the Economics 2026 credibility scenarios or Peace 2026 evidence timeline." },
-          { "min": "12–30'", "zh": "小组抽选 2 张课堂讨论卡（可翻转看引导提示），开展 10 分钟无标准答案讨论。", "en": "Draw two Discussion Cards per group for a 10-minute open evidence-based debate." },
-          { "min": "30–40'", "zh": "每组列出 2 条「这个结论目前不能外推到哪里（边界）」。", "en": "Each group names two limits where the finding cannot be over-generalized." },
-          { "min": "40–45'", "zh": "对照 4 维自评量规（探索、证据、解释、协作）完成同行互评。", "en": "Peer-reflect using the 4-dimension inquiry rubric." }
+          { "min": "0–12'", "zh": "选取 2025 经济学「科学×工匠两百年增长引擎」或 2026 和平奖「国际法庭证据链」，观察不同变量下结果如何反转。", "en": "Run the 2025 Growth Engine or 2026 Tribunal Evidence lab to see how evidence quality changes outcomes." },
+          { "min": "12–30'", "zh": "小组抽选 2 张翻转讨论卡，结合 96 词防剧透词典开展 10 分钟无标准答案讨论。", "en": "Draw two flippable Discussion Cards per group for a 10-minute open evidence-based debate." },
+          { "min": "30–40'", "zh": "每组列出 2 条「这个结论目前不能外推到哪里（诚实边界）」。", "en": "Each group states two clear boundaries where the finding cannot be over-generalized." },
+          { "min": "40–45'", "zh": "对照 4 维无排名成长量规（探索、证据、解释、协作）完成同行互评。", "en": "Peer-reflect using the 4-dimension non-ranking inquiry rubric." }
         ]
       },
       {
         "num": "04",
-        "duration": { "zh": "45 分钟 · 提案共创课", "en": "45 min · Research Proposal" },
-        "title": { "zh": "写出人生第一份「一页纸少年研究提案」", "en": "Drafting Your First One-Page Youth Research Proposal" },
+        "duration": { "zh": "45 分钟 · 提案与证书共创课", "en": "45 min · Proposal & Certificate Showcase" },
+        "title": { "zh": "写出人生第一份「一页纸少年研究提案」与成长证书", "en": "Drafting Your First One-Page Research Proposal & Explorer Certificate" },
         "goal": {
-          "zh": "把好奇心变成可执行的一页纸探究问题与实验设想，并生成「少年提问明信片」提交季度百问池。",
-          "en": "Turn curiosity into a clear one-page inquiry proposal and a shareable question postcard."
+          "zh": "把好奇心变成可执行的一页纸探究提案，生成「少年提问明信片 PNG」与「探索者成长证书 PNG」，精选匿名投递给大学教授与学者。",
+          "en": "Turn curiosity into a structured one-page proposal, generate shareable Postcard & Certificate PNGs, and submit standout anonymous questions to scholars."
         },
         "flow": [
-          { "min": "0–10'", "zh": "使用「好问题教练」对比什么是宽泛的「百科问句」vs 可探究的「真问题」。", "en": "Compare vague encyclopedia prompts against testable, stuck-point questions in the Inquiry Workbench." },
-          { "min": "10–30'", "zh": "学生独立或 2 人合作，在网站填完「一页纸研究提案」并导出打印或 Markdown。", "en": "Draft and export a one-page proposal locally (zero login required)." },
-          { "min": "30–40'", "zh": "画廊漫步（Gallery Walk）：互相在同伴提案下写一条「我帮你想到一个反例或延伸实验」。", "en": "Gallery walk: classmates add one constructive counter-example or follow-up check." },
-          { "min": "40–45'", "zh": "导出匿名化提问明信片，经教师与家长同意后精选投递至季度学者问题诊所。", "en": "Export anonymized postcards; with teacher/guardian consent, submit standout questions to the quarterly Question Clinic." }
+          { "min": "0–10'", "zh": "对照「学者问题诊所」示范样题与回信结构，区分宽泛百科问句 vs 有卡点的真问题。", "en": "Compare the Scholar Question Clinic demo seeds against broad search prompts to spot what earns a professor's reply." },
+          { "min": "10–30'", "zh": "学生从仪器观察单出发，打磨完 5 步「一页纸提案」并生成高清明信片 PNG 与成长证书 PNG。", "en": "Refine all 5 steps in the Proposal Workbench and generate both Inquiry Postcard and Explorer Certificate PNGs." },
+          { "min": "30–40'", "zh": "画廊漫步（Gallery Walk）：互相在同伴提案下写一条「我帮你想到一个反例或延伸实验」。", "en": "Gallery walk: classmates add one constructive counterexample or follow-up check." },
+          { "min": "40–45'", "zh": "老师在「免登录试点汇总台」汇出全班报告，经师生与家长确认匿名后投递至公益诊所邮箱。", "en": "Teachers aggregate anonymous NQ3- receipts locally and forward selected anonymized inquiries to the clinic inbox." }
         ]
       }
     ],

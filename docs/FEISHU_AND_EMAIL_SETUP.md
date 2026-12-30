@@ -30,14 +30,14 @@
    - `FEISHU_WEBHOOK_URL` = 第一步复制的飞书 Webhook 地址
    - `CLINIC_EMAIL` = 你的专用接收邮箱
    - `RESEND_API_KEY` = （可选）免费 Resend 账号的 API Key（每月 3,000 封免费额度，绑定后自动直发结构化邮件到 `CLINIC_EMAIL`）
-3. 在网站配置 `src/index_template.html` 中的 `window.NOBEL_QUEST_CONFIG` 填入：
+3. 网站默认已在 `src/index_template.html` 的 `window.NOBEL_QUEST_CONFIG` 预置好试点接收邮箱 **`2684840998@qq.com`**；部署 Cloudflare Worker 后只需填入 `agentApi` 与 `submitApi`：
    ```js
    window.NOBEL_QUEST_CONFIG = {
      agentApi: "https://你的worker域名.workers.dev/api/guide",
      submitApi: "https://你的worker域名.workers.dev/api/submit-inquiry",
-     clinicEmail: "你的专用接收邮箱@example.com"
+     clinicEmail: "2684840998@qq.com"
    };
    ```
    然后执行 `python3 build.py` 并 `git push` 即可全站生效。
 
-> **零配置即时可用兜底**：在还未绑定 Cloudflare Secrets 之前，孩子点击「生成少年提问明信片 PNG」已可在微信里直接长按保存精美 3:4 卡片，且点击「用邮件发送至诊所」可立即唤起预填好全部 5 步内容的匿名邮件，今天就能让 11.5 岁的首位小测试员完整走通！
+> **零配置即时可用兜底**：无需等待绑定 Cloudflare Secrets，学生点击「生成少年提问明信片 PNG」或「探索者成长证书 PNG」已可在微信里长按保存，点击「唤起邮件发至 2684840998@qq.com」或「一键复制邮箱 + 投稿正文」即可零障碍投递；同时支持把全班匿名 `NQ3-` 回执码直接粘进站内「老师端免登录汇总台」导出 Excel CSV！

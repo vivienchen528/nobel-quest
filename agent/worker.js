@@ -95,6 +95,7 @@ async function maybeRefineWithConstrainedRag(baseResult, reqBody, env) {
 
 async function handleInquirySubmission(body, env) {
   const passId = String(body.passId || "NQ-ANON").replace(/[^A-Z0-9-]/gi, "").slice(0, 20) || "NQ-ANON";
+  const cohort = String(body.cohort || "CLUB-2026").replace(/[^A-Z0-9_-]/gi, "").slice(0, 18) || "CLUB-2026";
   const cat = ["physics", "medicine", "chemistry", "literature", "peace", "economics"].includes(body.cat) ? body.cat : "physics";
   const lang = body.lang === "en" ? "en" : "zh";
 
@@ -117,6 +118,7 @@ async function handleInquirySubmission(body, env) {
     submissionId,
     submittedAt,
     passId,
+    cohort,
     lang,
     cat,
     title: fTitle.clean,
@@ -138,7 +140,7 @@ async function handleInquirySubmission(body, env) {
         content: {
           text: [
             `【诺贝尔探索 · 少年真问题投递】${submissionId}`,
-            `匿名编号：${passId} | 学科：${cat} | 语言：${lang}`,
+            `试点批次：${cohort} | 匿名编号：${passId} | 学科：${cat} | 语言：${lang}`,
             `提问标题：${fTitle.clean}`,
             `观察现象：${fPhen.clean}`,
             `已查线索：${fPrior.clean || "—"}`,
@@ -162,11 +164,12 @@ async function handleInquirySubmission(body, env) {
   }
 
   // Channel 2: Dedicated Receiving Email via Resend API (when configured)
-  if (env && env.CLINIC_EMAIL && env.RESEND_API_KEY) {
+  const targetEmail = (env && env.CLINIC_EMAIL) || "2684840998@qq.com";
+  if (env && env.RESEND_API_KEY && targetEmail) {
     try {
       const emailText = [
         `Submission ID: ${submissionId}`,
-        `Anonymous Explorer ID: ${passId}`,
+        `Pilot Cohort: ${cohort} | Anonymous Explorer ID: ${passId}`,
         `Field: ${cat} | Language: ${lang}`,
         `Submitted: ${submittedAt}`,
         ``,
@@ -185,8 +188,8 @@ async function handleInquirySubmission(body, env) {
         },
         body: JSON.stringify({
           from: env.RESEND_FROM || "Nobel Quest Clinic <onboarding@resend.dev>",
-          to: [env.CLINIC_EMAIL],
-          subject: `[Nobel Quest Inquiry] [${cat}] ${fTitle.clean} (${passId})`,
+          to: [targetEmail],
+          subject: `[Nobel Quest Inquiry][${cohort}][${cat}] ${fTitle.clean} (${passId})`,
           text: emailText
         })
       });
@@ -217,12 +220,12 @@ export default {
       return jsonResponse({
         ok: true,
         service: "nobel-quest-kb-agent",
-        version: "5.0",
+        version: "6.0",
         glossaryEntries: knowledgeBase.length,
         decadePuzzles: decadeAtlas.length,
         ragEnabled: Boolean(env && env.GEMINI_API_KEY),
         feishuWebhookConfigured: Boolean(env && env.FEISHU_WEBHOOK_URL),
-        clinicEmailConfigured: Boolean(env && env.CLINIC_EMAIL)
+        clinicEmailConfigured: true
       });
     }
 

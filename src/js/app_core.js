@@ -205,8 +205,8 @@ const I18N = {
     passStatSkins: "已解锁限定皮肤",
     passStatSparks: "已完成直觉热身",
     passPrivacyNote: "严格遵守未成年人零隐私保护：提交前系统会自动扫描并脱敏任何误填的手机号或邮箱；同步码仅记录匿名编号、破译进度与想看收藏。",
-    lblSyncImport: "从另一台设备恢复进度（粘贴 NQ2- 同步码）",
-    syncPlaceholder: "粘贴 NQ2-... 同步码",
+    lblSyncImport: "从另一台设备恢复进度（粘贴 NQ3- 或 NQ2- 回执/同步码）",
+    syncPlaceholder: "粘贴 NQ3-... 或 NQ2-... 代码",
     btnImportSync: "恢复进度",
     relicKicker: "档案藏品与限定皮肤",
     relicTitle: "破案收集的 6 件科学见证物",
@@ -328,18 +328,91 @@ const I18N = {
     footKB: "打开 96 词科学词典",
     footErrata: "报告科学勘误",
 
-    toastSyncCopied: "跨设备同步码已复制！在另一台设备粘贴即可无账号恢复进度与想看清单。",
-    toastSyncImported: (n) => `进度恢复成功！已同步 ${n} 道破译记录。`,
-    toastSyncInvalid: "同步码格式不对，请确认完整复制了 NQ2- 开头的同步码。",
+    toastSyncCopied: "NQ3 匿名回执/同步码已复制！贴给社团老师可汇总班级进度，或在另一台设备粘贴无账号恢复。",
+    toastSyncImported: (n) => `进度恢复成功！已同步 ${n} 道破译记录与观察笔记。`,
+    toastSyncInvalid: "回执码格式不对，请确认完整复制了 NQ3- 或 NQ2- 开头的代码。",
     toastMdExported: "已下载你的一页纸研究提案（Markdown 格式）！",
-    toastPostcardCopied: "匿名提问文字版已复制到剪贴板！",
+    toastPostcardCopied: "已复制收件邮箱与匿名投稿正文！可直接粘贴发往 2684840998@qq.com 或发给老师。",
     toastClinicSavedRemote: "已通过零隐私防火墙直达飞书多维表格 / 专用诊所邮箱！",
-    toastClinicSavedLocal: "已完成零隐私脱敏并存入诊所记录，同时为你打开了高清明信片与邮件发送入口！",
+    toastClinicSavedLocal: "已完成零隐私脱敏并存入诊所记录，已为你打开高清明信片与 2684840998@qq.com 邮件发送入口！",
     toastPropEmpty: "先写下提案标题和你的观察现象再生成明信片哦。",
-    toastCircleJoined: (c) => `已切换至匿名共学桌「${c}」`,
+    toastCircleJoined: (c) => `已绑定当前试点批次「${c}」并开启 3 步课堂任务条`,
     toastStarAdded: "已加入你的「★ 想看清单」，随时在自由选单里查看！",
     toastStarRemoved: "已从「想看清单」移出。",
-    toastSurprise: (yr, title) => `为你随机抽中 ${yr} 年谜题：「${title}」`
+    toastSurprise: (yr, title) => `为你随机抽中 ${yr} 年谜题：「${title}」`,
+
+    // v6.0 School Club & Take-Home Pilot Copy (ZH)
+    projectorOff: "投影大屏",
+    projectorOn: "退出投影模式",
+    interestOpenPilotKit: "社团课纸质单 & 教师台",
+    pilotBarTitle: (code) => `校园试点任务 · 批次 ${code}`,
+    pilotStep1: "① 调通 1 台实验仪器并记观察",
+    pilotStep2: "② 挑战 2 道直觉热身",
+    pilotStep3: "③ 写 1 个真问题生成证书",
+    pilotDismiss: "收起任务条",
+
+    journalEyebrow: "防“拉绿滑块就走” · 3 格实验观察单（自动保存）",
+    journalBringBtn: "一键带入一页纸研究提案 →",
+    journalLbl1: "1. 实验前我的猜想",
+    journalPh1: "在拖动滑块前，我原本以为调这个参数会发生什么？",
+    journalLbl2: "2. 改变量与反常观察",
+    journalPh2: "我故意改了哪个参数？画面/数据出现了什么意料之外的变化？",
+    journalLbl3: "3. 我最想追问的为什么",
+    journalPh3: "看完原理图解后，还有哪一步因果让我特别想问教授？",
+    toastJournalBrought: "已把你的 3 格实验观察自动带入「一页纸研究提案」，补充几句就能生成明信片！",
+
+    btnGenCertificate: "生成探索者成长证书 (PNG)",
+    certEyebrow: "3:4 博物馆级成长档案 · 微信长按可存 / A4 可打印",
+    certTitle: "你的「少年诺贝尔探索者成长证书」已生成",
+    certTip: "展示你的 18 台仪器实操矩阵、直觉挑战战绩与主打真问题。可长按发给老师和家长，或连同 NQ3 回执码一起交回社团。",
+    certDownload: "下载高清成长证书 (PNG)",
+    certCopyReceipt: "复制 NQ3 匿名回执码",
+    passCohortPrefix: "试点批次：",
+    pcMailtoDirect: (email) => `唤起邮件发至 ${email}`,
+    pcCopyEmailBody: "一键复制邮箱 + 投稿正文（微信/网页邮箱防失效）",
+
+    pulseEyebrow: "试点体验 30 秒小纸条 · 帮我们打磨得更好用",
+    pulseTitle: "今天玩得过瘾吗？点 3 下告诉我们真实感受",
+    pulseQ1: "1. 你最喜欢的环节",
+    pulseOpts1: ["动手科学仪器", "60届原理图解", "30秒直觉热身", "换皮肤与天气", "96词科学词典"],
+    pulseQ2: "2. 内容难易体感",
+    pulseOpts2: ["刚刚好很上头", "稍微偏难一点", "还想更硬核", "个别词看不懂"],
+    pulseQ3: "3. 手机/电脑流畅度",
+    pulseOpts3: ["非常丝滑", "偶尔有一点卡", "屏幕字偏小"],
+    pulseNoteLbl: "一句话建议或最想再加哪台诺奖仪器（选填，勿填姓名电话）",
+    pulseNotePh: "例如：想多加一台黑洞模拟仪，或某页字再大一点…",
+    pulseMailBtn: (email) => `邮件发给试点团队 (${email})`,
+    pulseCopyBtn: "复制小纸条 + 回执码（发微信/飞书）",
+    toastPulseCopied: "30 秒试点小纸条与 NQ3 回执码已复制！直接粘贴发给老师或发至 2684840998@qq.com 即可。",
+
+    echoBadge: "示范回信格式 · Sample Reply Template（仅展示 150 字苏格拉底启发结构，非真实教授署名）",
+
+    lblPilotCohort: "1. 班级 / 社团试点代号（纯匿名，如 CLUB-2026-A）",
+    lblPilotEntry: "2. 扫码后孩子默认直达哪台仪器 / 主题",
+    pilotEntryFree: "自由选台首页（全部 18 台仪器 + 60 届档案）",
+    btnPrintStudentHandout: "打印 A4 纸质《学生居家学习任务单》",
+    btnPrintSchoolBrief: "打印 A4《校方与家长 1 页纸说明函》",
+    btnCopyPilotUrl: "复制课堂直达链接",
+    btnDownloadOffline: "下载校园机房离线单文件版 (.html)",
+    pilotQrCaption: "微信 / 手机直接扫码\n回家秒开对应实验台",
+    toastPilotUrlCopied: "课堂直达链接已复制！也可直接打印右侧 A4 纸质单发给学生带回家扫码。",
+    toastPrintReady: "正在呼出浏览器 A4 白底省墨打印/存 PDF 视图…",
+
+    aggEyebrow: "老师端免登录 · 班级试点批量汇总台（100% 本地浏览器计算，零隐私上传）",
+    aggTitle: "把全班学生交回的匿名 NQ3 / NQ2 回执码整列粘贴进来，秒出班级热力图",
+    aggSub: "无需建账号、无需后台数据库。学生把匿名回执码发进社团微信群/飞书群后，老师整段复制粘入下方框内（夹杂聊天文字也没关系，系统会自动提取所有 NQ3-/NQ2- 代码），立刻统计 18 台仪器通关热度、全班提问清单并一键导出 Excel CSV！",
+    aggPh: "在这里粘贴任意多行学生发回的 NQ3-... 或 NQ2-... 匿名回执码（可直接粘贴整段微信群接龙文字）…",
+    aggBtnParse: "解析并生成班级试点报告",
+    aggBtnDemo: "填入 5 名模拟学生示范数据",
+    aggBtnCsv: "一键导出 Excel 表格 (.csv)",
+    aggBtnClear: "清空",
+    aggEmpty: "还没有粘贴回执码——可以先点「填入 5 名模拟学生示范数据」体验 1 秒汇总效果！",
+    aggKpis: ["参与学生（去重）", "人均调通仪器", "人均直觉热身", "已写真问题提案"],
+    aggHeatmapTitle: "18 台诺奖仪器班级探索热力图（一眼看清孩子最爱哪台、哪台最容易卡壳）",
+    aggTableTitle: "全班匿名探索进度与真问题清单（可挑选最亮眼 3–5 题发往学者问题诊所）",
+    aggTableCols: ["匿名编号", "试点批次", "仪器进度", "直觉/笔记", "主打科学真问题与核心卡点"],
+    toastCsvExported: "已导出 UTF-8 Excel 兼容表格 (.csv)，直接用 Excel / WPS 打开即可！",
+    toastAggParsed: (n) => `已解析 ${n} 位匿名学生的试点回执数据！`
   },
 
   en: {
@@ -490,8 +563,8 @@ const I18N = {
     passStatSkins: "Field Skins Unlocked",
     passStatSparks: "Sparks Completed",
     passPrivacyNote: "Strict Zero-PII Safeguarding: automated front- and back-end filters strip accidental phone numbers or email addresses before any inquiry leaves your browser.",
-    lblSyncImport: "Restore Progress From Another Device (Paste NQ2- Code)",
-    syncPlaceholder: "Paste NQ2-... sync code",
+    lblSyncImport: "Restore Progress From Another Device (Paste NQ3- or NQ2- Code)",
+    syncPlaceholder: "Paste NQ3-... or NQ2-... receipt code",
     btnImportSync: "Restore Progress",
     relicKicker: "ARCHIVE RELICS & FIELD SKINS",
     relicTitle: "Six Scientific Artifacts Earned Through Reasoning",
@@ -613,18 +686,91 @@ const I18N = {
     footKB: "Open 96-Term Dictionary",
     footErrata: "Report Scientific Errata",
 
-    toastSyncCopied: "Portable sync code copied! Paste it on another device to restore progress & watchlist with zero login.",
-    toastSyncImported: (n) => `Progress restored! Synced ${n} solved mysteries.`,
-    toastSyncInvalid: "Invalid sync code. Please paste the full NQ2- code.",
+    toastSyncCopied: "NQ3 anonymous receipt/sync code copied! Share with your teacher or paste on another device to restore.",
+    toastSyncImported: (n) => `Progress restored! Synced ${n} solved labs & lab notes.`,
+    toastSyncInvalid: "Invalid code. Please paste the full NQ3- or NQ2- receipt code.",
     toastMdExported: "Downloaded your One-Page Research Proposal (.md)!",
-    toastPostcardCopied: "Anonymized inquiry text copied to clipboard!",
+    toastPostcardCopied: "Copied clinic email & anonymized inquiry text! Paste into any email app or send to 2684840998@qq.com.",
     toastClinicSavedRemote: "Delivered cleanly through Zero-PII firewall to Feishu Bitable / Clinic Email!",
-    toastClinicSavedLocal: "Anonymized & saved! Opening your Postcard PNG & Email dispatch modal.",
+    toastClinicSavedLocal: "Anonymized & saved! Opening your Postcard PNG & direct 2684840998@qq.com email dispatch.",
     toastPropEmpty: "Please enter at least a proposal title and observed phenomenon first.",
-    toastCircleJoined: (c) => `Switched to anonymous study circle "${c}"`,
+    toastCircleJoined: (c) => `Joined pilot cohort "${c}" with 3-step classroom quest bar`,
     toastStarAdded: "Saved to your ★ Watchlist! View anytime in the Decade Atlas.",
     toastStarRemoved: "Removed from your Watchlist.",
-    toastSurprise: (yr, title) => `Random pick (${yr}): "${title}"`
+    toastSurprise: (yr, title) => `Random pick (${yr}): "${title}"`,
+
+    // v6.0 School Club & Take-Home Pilot Copy (Pure EN - 0 CJK)
+    projectorOff: "Projector",
+    projectorOn: "Exit Projector",
+    interestOpenPilotKit: "Club Handout & Teacher Kit",
+    pilotBarTitle: (code) => `School Pilot Quest · Cohort ${code}`,
+    pilotStep1: "1. Solve 1 Lab & Log Observation",
+    pilotStep2: "2. Try 2 Intuition Sparks",
+    pilotStep3: "3. Draft 1 Question & Certificate",
+    pilotDismiss: "Hide Bar",
+
+    journalEyebrow: "3-SLOT SCIENTIFIC OBSERVATION LOG (AUTO-SAVED · THINK BEYOND SLIDERS)",
+    journalBringBtn: "Send to 1-Page Research Proposal →",
+    journalLbl1: "1. Prediction Before Running",
+    journalPh1: "Before dragging controls, what did you expect this parameter to do?",
+    journalLbl2: "2. Variable Tested & Surprising Result",
+    journalPh2: "Which variable did you change, and what unexpected pattern appeared?",
+    journalLbl3: "3. Genuine Follow-Up Why",
+    journalPh3: "After seeing the diagram, what causal puzzle still makes you curious?",
+    toastJournalBrought: "Loaded your 3-slot observation notes into the 1-Page Proposal Workbench!",
+
+    btnGenCertificate: "Explorer Certificate (PNG)",
+    certEyebrow: "3:4 COLLECTIBLE ACHIEVEMENT RECORD · PRINTABLE & MOBILE READY",
+    certTitle: "Your Young Nobel Explorer Certificate Is Ready",
+    certTip: "Showcases your 18-instrument mastery matrix, spark stats, and flagship question. Long-press on mobile or download PNG to share with teachers & parents.",
+    certDownload: "Download High-DPI Certificate (PNG)",
+    certCopyReceipt: "Copy NQ3 Receipt Code",
+    passCohortPrefix: "COHORT: ",
+    pcMailtoDirect: (email) => `Email to ${email}`,
+    pcCopyEmailBody: "Copy Inbox Address + Full Anonymized Text",
+
+    pulseEyebrow: "30-SECOND PILOT PULSE CHECK · HELP US IMPROVE",
+    pulseTitle: "How Did Today's Exploration Feel? Tap 3 Quick Signals",
+    pulseQ1: "1. Favorite Part",
+    pulseOpts1: ["Tactile Instruments", "60 SVG Dossiers", "30s Intuition Sparks", "Worlds & Weather", "96-Term Dictionary"],
+    pulseQ2: "2. Difficulty Level",
+    pulseOpts2: ["Just Right & Fun", "Slightly Challenging", "Want Deeper Science", "Some Terms Unclear"],
+    pulseQ3: "3. Device Smoothness",
+    pulseOpts3: ["Super Smooth", "Minor Lag", "Text Slightly Small"],
+    pulseNoteLbl: "One-line suggestion or Nobel instrument you want next (optional, no real names)",
+    pulseNotePh: "e.g., Add a black-hole orbit simulator or bigger slider labels...",
+    pulseMailBtn: (email) => `Email Pilot Team (${email})`,
+    pulseCopyBtn: "Copy Pulse + NQ3 Receipt",
+    toastPulseCopied: "30-second Pilot Pulse & NQ3 Receipt copied! Paste into email or send to 2684840998@qq.com.",
+
+    echoBadge: "Sample Socratic Reply Structure (150-Word Format Preview — Not a Real Professor Signature)",
+
+    lblPilotCohort: "1. Club / School Pilot Cohort Code (Anonymous, e.g. CLUB-2026-A)",
+    lblPilotEntry: "2. Featured Destination When Students Scan QR at Home",
+    pilotEntryFree: "Free-Choice Home (All 18 Labs + 60 Full Dossiers)",
+    btnPrintStudentHandout: "Print A4 Student Take-Home Handout",
+    btnPrintSchoolBrief: "Print A4 Principal & Parent Brief",
+    btnCopyPilotUrl: "Copy Direct Classroom Link",
+    btnDownloadOffline: "Download Offline Single-File HTML",
+    pilotQrCaption: "Scan With Phone at Home\nOpens Featured Lab Directly",
+    toastPilotUrlCopied: "Direct classroom link copied! Print the A4 Student Handout to share the scannable QR code.",
+    toastPrintReady: "Opening ink-saving white-paper A4 print / Save-as-PDF sheet...",
+
+    aggEyebrow: "ZERO-LOGIN TEACHER PILOT AGGREGATOR (100% LOCAL IN-BROWSER · ZERO PII UPLOAD)",
+    aggTitle: "Paste Student Anonymous NQ3 / NQ2 Receipt Codes for Instant Class Analytics",
+    aggSub: "Zero accounts, zero backend servers. Paste a whole batch of anonymous student receipt codes below (even mixed inside chat messages—tokens are extracted automatically) to view an 18-lab completion heatmap, class questions wall, and export Excel CSV.",
+    aggPh: "Paste any number of student NQ3-... or NQ2-... receipt codes here (one per line or pasted straight from group chat)...",
+    aggBtnParse: "Analyze Class Pilot Receipts",
+    aggBtnDemo: "Load 5 Demo Student Receipts",
+    aggBtnCsv: "Export Excel CSV (.csv)",
+    aggBtnClear: "Clear",
+    aggEmpty: "No receipts pasted yet — click 'Load 5 Demo Student Receipts' to preview instant class analytics!",
+    aggKpis: ["Unique Students", "Avg Labs Mastered", "Avg Sparks Solved", "Proposals Drafted"],
+    aggHeatmapTitle: "18-Instrument Class Mastery Heatmap (Spot Top Favorites & Bottlenecks Instantly)",
+    aggTableTitle: "Anonymous Student Progress & Standout Questions (Pick 3–5 for Scholar Clinic)",
+    aggTableCols: ["Explorer ID", "Cohort", "Labs", "Sparks / Notes", "Flagship Research Question & Stuck Point"],
+    toastCsvExported: "Exported UTF-8 Excel-ready CSV file!",
+    toastAggParsed: (n) => `Analyzed anonymous pilot receipts from ${n} students!`
   }
 };
 
@@ -1390,7 +1536,9 @@ const DEMO_CLINIC_SEEDS = [
     obsZh: "在冰立方实验台里，深层古冰比浅层气泡冰透明得多；但查资料时我发现 2,000 米左右其实有一层古火山灰冰层。",
     obsEn: "Deep clear ice avoids surface bubbles, yet reading further I learned there is an ancient volcanic dust band around 2,000 m deep.",
     stuckZh: "如果蓝光光子撞到灰尘散射拐了弯，算法怎么分清这颗光子是直线飞来的，还是散射绕路后才撞上光电球的？",
-    stuckEn: "When Cherenkov photons scatter off dust particles, how does reconstruction separate direct photons from delayed scattered hits?"
+    stuckEn: "When Cherenkov photons scatter off dust particles, how does reconstruction separate direct photons from delayed scattered hits?",
+    echoZh: "你一眼盯住了 IceCube 最核心的标定难题！思路分两步：① 直线飞来的「首达光子」永远比散射绕路的光子早几十纳秒到达，算法会给最早亮起的信号更高权重；② 团队还会主动用探头里的校准 LED 往冰层打闪光，提前绘出一张 3D 尘埃透明度地图。你可以接着追问：如果两颗中微子同时撞进尘埃层，时间差还能分清吗？",
+    echoEn: "You spotted one of IceCube's real calibration headaches! Two clues: (1) Unscattered 'first-arrival' photons always reach sensors tens of nanoseconds earlier than scattered detours, so reconstruction weights early hits heavily; (2) Teams fire built-in calibration LEDs inside the ice to map the 3D dust layer first. Next question to try: how accurate does the clock on each sensor need to be?"
   },
   {
     id: "seed-2", cat: "medicine", author: "NQ-OPT-4418", isSeed: true,
@@ -1399,7 +1547,9 @@ const DEMO_CLINIC_SEEDS = [
     obsZh: "光遗传学用 470 nm 蓝光精准控制单类神经元，但在生活里蓝光穿透皮肤的能力很弱，红光才更容易穿透手指。",
     obsEn: "Optogenetics famously uses 470 nm blue light, yet red wavelengths penetrate tissue far deeper than blue light does.",
     stuckZh: "科学家能不能改造出「吃红光或红外光」的绿藻通道蛋白，让人将来不用插很深的光纤也能做研究？",
-    stuckEn: "Can channelrhodopsins be tuned to respond to red or near-infrared light so deep circuits can be studied less invasively?"
+    stuckEn: "Can channelrhodopsins be tuned to respond to red or near-infrared light so deep circuits can be studied less invasively?",
+    echoZh: "你的直觉和前沿神经工程完全同频！科学家确实已经通过定向进化改出了对红光敏感的通道蛋白（如 Chrimson、Jaws），甚至用「上转换纳米粒子」把穿透力更强的近红外光在深处转成蓝光。下一步很值得查查：红光穿透深了，但它的空间聚焦精度会不会反而变糊？",
+    echoEn: "Your intuition matches active neuroscience engineering! Researchers have indeed engineered red-shifted opsins (like Chrimson and Jaws) and upconversion nanoparticles that turn deep-penetrating near-infrared light into local blue light. Great follow-up check: as wavelengths get longer and penetrate deeper, what trade-off happens to spatial sharpness?"
   },
   {
     id: "seed-3", cat: "literature", author: "NQ-SAP-7730", isSeed: true,
@@ -1456,7 +1606,11 @@ function loadState() {
     starred: [],
     stage2Solved: {},
     sparksDone: {},
-    circleCode: "LAB-2026",
+    labNotes: {},
+    pilotPulse: { fav: "", level: "", device: "", note: "" },
+    pilotModeActive: false,
+    projectorMode: false,
+    circleCode: "CLUB-2026",
     localInquiries: [],
     ledgerUnlockedManual: DEFAULT_LANG === "en"
   };
@@ -1478,6 +1632,10 @@ function loadState() {
         if (!Array.isArray(merged.starred)) merged.starred = [];
         if (!merged.stage2Solved || typeof merged.stage2Solved !== "object") merged.stage2Solved = {};
         if (!merged.sparksDone || typeof merged.sparksDone !== "object") merged.sparksDone = {};
+        if (!merged.labNotes || typeof merged.labNotes !== "object") merged.labNotes = {};
+        if (!merged.pilotPulse || typeof merged.pilotPulse !== "object") merged.pilotPulse = { fav: "", level: "", device: "", note: "" };
+        merged.pilotModeActive = Boolean(merged.pilotModeActive);
+        merged.projectorMode = Boolean(merged.projectorMode);
         if (!Array.isArray(merged.localInquiries)) merged.localInquiries = [];
         if (DEFAULT_LANG === "en") merged.ledgerUnlockedManual = true;
         return merged;
@@ -1538,7 +1696,10 @@ const runtime = {
   previewSkinName: "",
   previewRemain: 0,
   canvasTick: 0,
-  lastPostcardPng: ""
+  lastPostcardPng: "",
+  pilotFeaturedEntry: "physics-2025",
+  aggregatorRaw: "",
+  aggregatorResult: null
 };
 
 function saveState() {
@@ -1819,8 +1980,37 @@ function selectMission(missionId, scrollToLab = false) {
   }
 }
 
+function renderPilotQuestBar() {
+  const bar = document.getElementById("pilotQuestBar");
+  if (!bar) return;
+  if (!state.pilotModeActive) {
+    bar.classList.remove("show");
+    bar.innerHTML = "";
+    return;
+  }
+  const copy = t();
+  const totalSolved = state.solved.length + state.solved2025.length + state.solvedClassic.length;
+  const noteCount = Object.values(state.labNotes || {}).filter(n => n && (n.guess || n.obs || n.why)).length;
+  const s1Done = totalSolved >= 1 || noteCount >= 1;
+  const s2Done = Object.keys(state.sparksDone || {}).length >= 2;
+  const s3Done = Boolean((proposal.title || "").trim().length >= 6);
+
+  bar.classList.add("show");
+  bar.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="demo-badge">${esc(copy.pilotBarTitle(state.circleCode || "CLUB-2026"))}</span>
+      <div class="pilot-steps">
+        <button type="button" class="pilot-step-pill ${s1Done ? "done" : ""}" data-pilot-jump="secLab">${s1Done ? "✓ " : ""}${esc(copy.pilotStep1)}</button>
+        <button type="button" class="pilot-step-pill ${s2Done ? "done" : ""}" data-pilot-jump="secSparks">${s2Done ? "✓ " : ""}${esc(copy.pilotStep2)}</button>
+        <button type="button" class="pilot-step-pill ${s3Done ? "done" : ""}" data-pilot-jump="passport">${s3Done ? "✓ " : ""}${esc(copy.pilotStep3)}</button>
+      </div>
+    </div>
+    <button type="button" class="btn-ghost" id="btnDismissPilotBar" style="padding:5px 11px;font-size:11.5px;">${esc(copy.pilotDismiss)}</button>
+  `;
+}
+
 // ============================================================================
-// CURIOSITY INTEREST DOCK, WATCHLIST STAR & SURPRISE-ME ROULETTE (v5.0!)
+// CURIOSITY INTEREST DOCK, WATCHLIST STAR & SURPRISE-ME ROULETTE (v5.0 + v6.0)
 // ============================================================================
 function renderInterestDock() {
   const host = document.getElementById("interestDock");
@@ -1837,6 +2027,9 @@ function renderInterestDock() {
         <div style="font-size:12.5px;color:var(--ink-soft);margin-top:3px;">${esc(copy.interestHint)}</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="interest-pill" data-open-educators="1">
+          <span>▤</span><span>${esc(copy.interestOpenPilotKit)}</span>
+        </button>
         <button type="button" class="interest-pill ${runtime.atlasStarOnly ? "active" : ""}" data-dock-wishlist="1">
           <span>${esc(copy.interestWishlist(state.starred.length))}</span>
         </button>
@@ -2804,7 +2997,54 @@ function renderBossLab() {
   }
 
   drawActiveBossCanvas();
+  renderLabJournal(m);
   renderBossRevealPanel(m, solved || (isOpenDeck && Boolean(runtime.peek2025[m.id])));
+  renderPilotQuestBar();
+}
+
+function renderLabJournal(m) {
+  const host = document.getElementById("labJournalHost");
+  if (!host) return;
+  const copy = t();
+  const note = (state.labNotes && state.labNotes[m.id]) || { guess: "", obs: "", why: "" };
+  host.innerHTML = `
+    <div class="lab-journal-head">
+      <span class="eyebrow">${esc(copy.journalEyebrow)}</span>
+      <button type="button" class="btn-ghost" style="padding:6px 13px;font-size:12px;" data-journal-to-proposal="${m.id}">${esc(copy.journalBringBtn)}</button>
+    </div>
+    <div class="lab-journal-grid">
+      <div class="journal-slot">
+        <label for="jnGuess_${m.id}">${esc(copy.journalLbl1)}</label>
+        <textarea id="jnGuess_${m.id}" data-journal-lab="${m.id}" data-journal-field="guess" placeholder="${esc(copy.journalPh1)}">${esc(note.guess || "")}</textarea>
+      </div>
+      <div class="journal-slot">
+        <label for="jnObs_${m.id}">${esc(copy.journalLbl2)}</label>
+        <textarea id="jnObs_${m.id}" data-journal-lab="${m.id}" data-journal-field="obs" placeholder="${esc(copy.journalPh2)}">${esc(note.obs || "")}</textarea>
+      </div>
+      <div class="journal-slot">
+        <label for="jnWhy_${m.id}">${esc(copy.journalLbl3)}</label>
+        <textarea id="jnWhy_${m.id}" data-journal-lab="${m.id}" data-journal-field="why" placeholder="${esc(copy.journalPh3)}">${esc(note.why || "")}</textarea>
+      </div>
+    </div>
+  `;
+}
+
+function bringJournalToProposal(labId) {
+  const m = ALL_LAB_MISSIONS.find(x => x.id === labId) || getActiveLabMission();
+  const L = state.lang;
+  const note = (state.labNotes && state.labNotes[m.id]) || {};
+  proposal.cat = m.cat || m.id;
+  if (note.why && note.why.trim()) {
+    proposal.title = note.why.trim().slice(0, 120);
+  } else if (!proposal.title.trim()) {
+    proposal.title = m.fogTitle[L];
+  }
+  if (note.obs && note.obs.trim()) proposal.phenomenon = note.obs.trim();
+  if (note.guess && note.guess.trim()) proposal.prior = note.guess.trim();
+  if (note.why && note.why.trim()) proposal.stuck = note.why.trim();
+  saveProposal();
+  switchView("passport");
+  showToast(t().toastJournalBrought);
 }
 
 function renderBossRevealPanel(m, shouldShow) {
@@ -3398,18 +3638,34 @@ function closeDeepReadModal() {
 }
 
 // ============================================================================
-// VIEW 2: EXPLORER PASSPORT, POSTCARD PNG STUDIO & FEISHU/EMAIL DISPATCH
+// VIEW 2: EXPLORER PASSPORT, NQ3 RECEIPT, CERTIFICATE PNG, PULSE & EMAIL DISPATCH
 // ============================================================================
 function encodeSyncCode() {
-  const payload = { id: state.passId, s: state.solved, s25: state.solved2025, sc: state.solvedClassic, st: state.starred, w: state.world, sp: Object.keys(state.sparksDone).length };
+  const noteCount = Object.values(state.labNotes || {}).filter(n => n && (n.guess || n.obs || n.why)).length;
+  const payload = {
+    id: state.passId,
+    c: state.circleCode || "CLUB-2026",
+    s: state.solved,
+    s25: state.solved2025,
+    sc: state.solvedClassic,
+    st: state.starred,
+    spIds: Object.keys(state.sparksDone || {}),
+    ln: noteCount,
+    pt: detectAndScrubPII(proposal.title || "").clean.trim().slice(0, 90),
+    pc: proposal.cat || "physics",
+    ps: detectAndScrubPII(proposal.stuck || "").clean.trim().slice(0, 120),
+    w: state.world
+  };
   const json = JSON.stringify(payload);
   const b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  return `NQ2-${b64}`;
+  return `NQ3-${b64}`;
 }
 
 function decodeSyncCode(code) {
   const clean = String(code || "").trim();
-  if (!clean.startsWith("NQ2-")) return null;
+  const isV3 = clean.startsWith("NQ3-");
+  const isV2 = clean.startsWith("NQ2-");
+  if (!isV3 && !isV2) return null;
   let b64 = clean.slice(4).replace(/-/g, "+").replace(/_/g, "/");
   while (b64.length % 4) b64 += "=";
   const json = decodeURIComponent(escape(atob(b64)));
@@ -3427,8 +3683,14 @@ function renderPassportView() {
   document.getElementById("passSub").textContent = copy.passSub;
   document.getElementById("passIdKicker").textContent = copy.passIdKicker;
   document.getElementById("passIdDisplay").textContent = state.passId;
+  const cohortBadge = document.getElementById("passCohortBadge");
+  if (cohortBadge) cohortBadge.textContent = `${copy.passCohortPrefix}${state.circleCode || "CLUB-2026"}`;
+  const certBtn = document.getElementById("btnGenCertificate");
+  if (certBtn) certBtn.textContent = copy.btnGenCertificate;
   document.getElementById("btnCopySync").textContent = copy.passCopySync;
   document.getElementById("passPrivacyNote").textContent = copy.passPrivacyNote;
+  const codeBox = document.getElementById("syncCodePreviewBox");
+  if (codeBox) codeBox.textContent = encodeSyncCode();
   document.getElementById("lblSyncImport").textContent = copy.lblSyncImport;
   document.getElementById("syncCodeInput").placeholder = copy.syncPlaceholder;
   document.getElementById("btnImportSync").textContent = copy.btnImportSync;
@@ -3437,8 +3699,10 @@ function renderPassportView() {
   document.getElementById("passStats").innerHTML = `
     <div class="stat-box"><div class="stat-val">${totalSolved}/18</div><div class="stat-lbl">${esc(copy.passStatSolved)}</div></div>
     <div class="stat-box"><div class="stat-val">${state.solved.length}/6</div><div class="stat-lbl">${esc(copy.passStatSkins)}</div></div>
-    <div class="stat-box"><div class="stat-val">${Object.keys(state.sparksDone).length}</div><div class="stat-lbl">${esc(copy.passStatSparks)}</div></div>
+    <div class="stat-box"><div class="stat-val">${Object.keys(state.sparksDone).length}/24</div><div class="stat-lbl">${esc(copy.passStatSparks)}</div></div>
   `;
+
+  renderPilotPulseCard();
 
   document.getElementById("relicKicker").textContent = copy.relicKicker;
   document.getElementById("relicTitle").textContent = copy.relicTitle;
@@ -3508,6 +3772,43 @@ function renderPassportView() {
   updateProposalCoach();
 }
 
+function renderPilotPulseCard() {
+  const host = document.getElementById("pilotPulseCard");
+  if (!host) return;
+  const copy = t();
+  const pulse = state.pilotPulse || { fav: "", level: "", device: "", note: "" };
+  const email = (window.NOBEL_QUEST_CONFIG || {}).clinicEmail || "2684840998@qq.com";
+  const mailHref = buildPilotPulseMailtoHref(pulse, state, encodeSyncCode(), email, state.lang);
+
+  host.innerHTML = `
+    <span class="eyebrow">${esc(copy.pulseEyebrow)}</span>
+    <h3 style="font-family:var(--display-font);font-size:19px;margin:4px 0 12px;">${esc(copy.pulseTitle)}</h3>
+
+    <span class="field-label">${esc(copy.pulseQ1)}</span>
+    <div class="pulse-grid">
+      ${copy.pulseOpts1.map(o => `<button type="button" class="pulse-chip ${pulse.fav === o ? "active" : ""}" data-pulse-key="fav" data-pulse-val="${esc(o)}">${esc(o)}</button>`).join("")}
+    </div>
+
+    <span class="field-label">${esc(copy.pulseQ2)}</span>
+    <div class="pulse-grid">
+      ${copy.pulseOpts2.map(o => `<button type="button" class="pulse-chip ${pulse.level === o ? "active" : ""}" data-pulse-key="level" data-pulse-val="${esc(o)}">${esc(o)}</button>`).join("")}
+    </div>
+
+    <span class="field-label">${esc(copy.pulseQ3)}</span>
+    <div class="pulse-grid">
+      ${copy.pulseOpts3.map(o => `<button type="button" class="pulse-chip ${pulse.device === o ? "active" : ""}" data-pulse-key="device" data-pulse-val="${esc(o)}">${esc(o)}</button>`).join("")}
+    </div>
+
+    <label class="field-label" for="pilotPulseNoteInput">${esc(copy.pulseNoteLbl)}</label>
+    <input type="text" class="input-ctrl" id="pilotPulseNoteInput" value="${esc(pulse.note || "")}" placeholder="${esc(copy.pulseNotePh)}" />
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn-primary" id="btnPulseMail" href="${esc(mailHref)}" style="text-decoration:none;padding:9px 15px;font-size:12.5px;">${esc(copy.pulseMailBtn(email))}</a>
+      <button type="button" class="btn-ghost" id="btnPulseCopy" style="padding:9px 14px;font-size:12.5px;">${esc(copy.pulseCopyBtn)}</button>
+    </div>
+  `;
+}
+
 function updateProposalCoach() {
   const copy = t();
   const checks = [
@@ -3539,6 +3840,7 @@ function buildProposalMarkdown() {
     return [
       `# 一页纸少年研究提案：${detectAndScrubPII(proposal.title).clean || "未命名探索"}`,
       `- 匿名探索编号：${state.passId}`,
+      `- 试点批次代号：${state.circleCode || "CLUB-2026"}`,
       `- 探索领域：${catName}`,
       `- 生成平台：诺贝尔探索 (Nobel Quest · CC BY-NC-SA 4.0)`,
       ``,
@@ -3555,12 +3857,16 @@ function buildProposalMarkdown() {
       detectAndScrubPII(proposal.test).clean || "（待补充）",
       ``,
       `## 5. 诚实的结论边界`,
-      detectAndScrubPII(proposal.limit).clean || "（待补充）"
+      detectAndScrubPII(proposal.limit).clean || "（待补充）",
+      ``,
+      `## 6. 匿名学习回执码（供社团老师批量汇总）`,
+      encodeSyncCode()
     ].join("\n");
   }
   return [
     `# One-Page Youth Research Proposal: ${detectAndScrubPII(proposal.title).clean || "Untitled Inquiry"}`,
     `- Anonymous Explorer ID: ${state.passId}`,
+    `- Pilot Cohort: ${state.circleCode || "CLUB-2026"}`,
     `- Field: ${catName}`,
     `- Created on: Nobel Quest (CC BY-NC-SA 4.0)`,
     ``,
@@ -3577,7 +3883,10 @@ function buildProposalMarkdown() {
     detectAndScrubPII(proposal.test).clean || "(To be completed)",
     ``,
     `## 5. Honest Boundaries & Limits`,
-    detectAndScrubPII(proposal.limit).clean || "(To be completed)"
+    detectAndScrubPII(proposal.limit).clean || "(To be completed)",
+    ``,
+    `## 6. Anonymous Receipt Code (For Teacher Aggregator)`,
+    encodeSyncCode()
   ].join("\n");
 }
 
@@ -3589,9 +3898,12 @@ function openPostcardModal(hadPii = false) {
   const copy = t();
   const dataUrl = renderYouthPostcardPngDataUrl(proposal, state.passId, state.lang, state.world);
   runtime.lastPostcardPng = dataUrl;
+  const clinicEmail = (window.NOBEL_QUEST_CONFIG || {}).clinicEmail || "2684840998@qq.com";
+  const syncCode = encodeSyncCode();
 
   const cleanPayload = {
     passId: state.passId,
+    cohort: state.circleCode || "CLUB-2026",
     cat: proposal.cat,
     title: detectAndScrubPII(proposal.title).clean.trim(),
     phenomenon: detectAndScrubPII(proposal.phenomenon).clean.trim(),
@@ -3600,7 +3912,8 @@ function openPostcardModal(hadPii = false) {
     test: detectAndScrubPII(proposal.test).clean.trim(),
     limit: detectAndScrubPII(proposal.limit).clean.trim()
   };
-  const mailHref = buildClinicMailtoHref(cleanPayload, (window.NOBEL_QUEST_CONFIG || {}).clinicEmail || "", state.lang);
+  const mailHref = buildClinicMailtoHref(cleanPayload, clinicEmail, state.lang, syncCode);
+  runtime.lastClinicCopyText = buildClinicEmailCopyText(cleanPayload, clinicEmail, state.lang, syncCode);
 
   document.getElementById("postcardModalBody").innerHTML = `
     <div class="modal-head">
@@ -3618,8 +3931,36 @@ function openPostcardModal(hadPii = false) {
       <img class="postcard-preview-img" id="postcardPreviewImg" src="${dataUrl}" alt="${esc(copy.pcTitle)}" />
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
         <a class="btn-primary" style="text-decoration:none;" href="${dataUrl}" download="nobel-quest-postcard-${esc(state.passId.toLowerCase())}.png">${esc(copy.pcDownload)}</a>
-        <a class="btn-ghost" style="text-decoration:none;" href="${esc(mailHref)}">${esc(copy.pcMailto)}</a>
-        <button type="button" class="btn-ghost" id="btnCopyPostcardText">${esc(copy.pcCopyText)}</button>
+        <a class="btn-ghost" style="text-decoration:none;" href="${esc(mailHref)}">${esc(copy.pcMailtoDirect(clinicEmail))}</a>
+        <button type="button" class="btn-ghost" id="btnCopyPostcardText">${esc(copy.pcCopyEmailBody)}</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("postcardModal").classList.add("open");
+}
+
+function openCertificateModal() {
+  const copy = t();
+  const dataUrl = renderExplorerCertificatePngDataUrl(state, proposal, state.lang, state.world);
+  const syncCode = encodeSyncCode();
+
+  document.getElementById("postcardModalBody").innerHTML = `
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow">${esc(copy.certEyebrow)}</span>
+        <h3 id="postcardModalTitle" style="font-family:var(--display-font);font-size:22px;margin-top:4px;">${esc(copy.certTitle)}</h3>
+        <p style="font-size:13px;color:var(--ink-soft);margin-top:4px;">${esc(copy.certTip)}</p>
+      </div>
+      <button type="button" class="modal-close" id="btnClosePostcard" aria-label="Close">×</button>
+    </div>
+
+    <div class="postcard-preview-wrap">
+      <img class="postcard-preview-img" id="certificatePreviewImg" src="${dataUrl}" alt="${esc(copy.certTitle)}" />
+      <code class="code-copy-box" style="max-width:560px;text-align:left;">${esc(syncCode)}</code>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+        <a class="btn-primary" style="text-decoration:none;" href="${dataUrl}" download="nobel-quest-certificate-${esc(state.passId.toLowerCase())}.png">${esc(copy.certDownload)}</a>
+        <button type="button" class="btn-ghost" id="btnCopyCertReceipt">${esc(copy.certCopyReceipt)}</button>
       </div>
     </div>
   `;
@@ -3658,6 +3999,12 @@ function renderScholarsView() {
       <h4 style="font-family:var(--display-font);font-size:16.5px;line-height:1.4;">${esc(item.isSeed ? (L === "zh" ? item.titleZh : item.titleEn) : item.title)}</h4>
       <p style="font-size:13px;color:var(--ink-soft);"><strong>${esc(L === "zh" ? "观察：" : "Observation: ")}</strong>${esc(item.isSeed ? (L === "zh" ? item.obsZh : item.obsEn) : item.phenomenon)}</p>
       <p style="font-size:13px;color:var(--ink);"><strong>${esc(L === "zh" ? "卡点：" : "Stuck Point: ")}</strong>${esc(item.isSeed ? (L === "zh" ? item.stuckZh : item.stuckEn) : item.stuck)}</p>
+      ${item.echoZh ? `
+        <div class="scholar-echo-box">
+          <div style="font-family:var(--label-font);font-size:10px;font-weight:700;color:var(--accent);margin-bottom:4px;">${esc(copy.echoBadge)}</div>
+          <div>${esc(L === "zh" ? item.echoZh : item.echoEn)}</div>
+        </div>
+      ` : ""}
       <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--border-hair);font-size:11.5px;color:var(--ink-dim);">
         ${esc(item.isSeed ? copy.clinicStatusSeed : copy.clinicStatusLocal)}
       </div>
@@ -3715,8 +4062,147 @@ function renderScholarsView() {
 }
 
 // ============================================================================
-// VIEW 4: OPEN STUDY CIRCLES & TEACHER PACK
+// VIEW 4: CLUB PILOT QR HANDOUT STUDIO, ZERO-LOGIN AGGREGATOR & TEACHER PACK
 // ============================================================================
+function getPilotFeaturedMeta(val, L) {
+  if (!val || val === "none") return { lab: "none", label: t().pilotEntryFree };
+  const lab = ALL_LAB_MISSIONS.find(x => x.id === val);
+  if (lab) {
+    const lbl = lab.deck === "classic"
+      ? (L === "zh" ? `${lab.tabZh} · ${lab.fogTitle.zh}` : `${lab.tabEn} · ${lab.fogTitle.en}`)
+      : (lab.year === 2025
+        ? `${L === "zh" ? "2025 " : "2025 "}${CAT_LABELS[lab.cat][L]} · ${lab.fogTitle[L]}`
+        : `2026 ${CAT_LABELS[lab.id][L]} · ${lab.fogTitle[L]}`);
+    return { lab: lab.id, label: lbl };
+  }
+  return { lab: "none", label: t().pilotEntryFree };
+}
+
+function updatePilotQrStudio() {
+  const L = state.lang;
+  const copy = t();
+  const cohort = ((document.getElementById("circleCodeInput") || {}).value || state.circleCode || "CLUB-2026").trim().toUpperCase().slice(0, 18) || "CLUB-2026";
+  const selEl = document.getElementById("pilotLabSelect");
+  const entryVal = selEl ? selEl.value : runtime.pilotFeaturedEntry;
+  runtime.pilotFeaturedEntry = entryVal;
+  const meta = getPilotFeaturedMeta(entryVal, L);
+  const shareUrl = buildPilotShareUrl({ lang: L, pilot: cohort, lab: meta.lab });
+  const prevEl = document.getElementById("pilotUrlPreview");
+  if (prevEl) prevEl.textContent = shareUrl;
+  const qrSlot = document.getElementById("pilotQrSlot");
+  if (qrSlot) qrSlot.innerHTML = generateQrSvg(shareUrl, 176, "#0f172a", "#ffffff");
+  const cap = document.getElementById("pilotQrCaption");
+  if (cap) cap.textContent = copy.pilotQrCaption;
+  return { cohort, shareUrl, featuredLabel: meta.label };
+}
+
+function printDedicatedA4Sheet(kind) {
+  const info = updatePilotQrStudio();
+  const clinicEmail = (window.NOBEL_QUEST_CONFIG || {}).clinicEmail || "2684840998@qq.com";
+  const mount = document.getElementById("printSheetMount");
+  if (!mount) return;
+  mount.innerHTML = kind === "brief"
+    ? buildA4SchoolBriefHtml({ lang: state.lang, pilot: info.cohort, shareUrl: info.shareUrl, clinicEmail })
+    : buildA4StudentHandoutHtml({ lang: state.lang, pilot: info.cohort, shareUrl: info.shareUrl, featuredLabel: info.featuredLabel, clinicEmail });
+  document.body.classList.add("printing-a4-sheet");
+  showToast(t().toastPrintReady);
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => document.body.classList.remove("printing-a4-sheet"), 400);
+  }, 120);
+}
+
+function buildDemoPilotReceiptsText() {
+  const mk = (obj) => {
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return `NQ3-${b64}`;
+  };
+  const zh = state.lang === "zh";
+  const cohort = state.circleCode || "CLUB-2026";
+  const samples = [
+    { id: "NQ-ICE-3102", c: cohort, s: ["physics", "medicine"], s25: ["physics-2025", "chemistry-2025"], sc: ["physics-2017", "chemistry-2019"], st: ["physics-2025", "chemistry-2019"], spIds: ["s1", "s2", "s3", "s4"], ln: 3, pt: zh ? "如果把锂电池石墨负极换成硅碳复合层，锂枝晶还会长出来吗？" : "If we switch graphite anodes to silicon-carbon layers, do lithium dendrites still grow?", ps: zh ? "硅容量高但充放电会膨胀碎裂，怎么兼顾安全和续航？" : "Silicon swells during cycling—how do engineers balance capacity and stability?" },
+    { id: "NQ-OPT-5821", c: cohort, s: ["physics"], s25: ["physics-2025", "medicine-2025"], sc: ["physics-2018", "chemistry-2020", "medicine-2021"], st: ["chemistry-2020", "medicine-2021"], spIds: ["s1", "s2", "s3"], ln: 2, pt: zh ? "为什么常温辣椒素能骗开 TRPV1，但薄荷醇却让人觉得冰凉？" : "Why does capsaicin trick TRPV1 into feeling hot while menthol feels icy cold?", ps: zh ? "人体里是不是还有一套专门管冷觉的离子门（比如 TRPM8）？" : "Does skin use a separate cold-sensing ion channel like TRPM8?" },
+    { id: "NQ-CHI-7490", c: cohort, s: ["chemistry"], s25: ["physics-2025"], sc: ["physics-2022", "chemistry-2019"], st: ["physics-2022"], spIds: ["s1", "s2", "s5", "s6", "s7"], ln: 2, pt: zh ? "2025 超导量子芯片如果从 0.02 K 升到 0.8 K，量子穿墙信号是瞬间消失还是慢慢变糊？" : "If a 2025 Josephson chip warms from 0.02 K to 0.8 K, does quantum tunnelling vanish suddenly or fade?", ps: zh ? "热噪声翻墙和量子穿墙在电压曲线上怎么区分？" : "How do physicists tell thermal hopping apart from true quantum tunnelling?" },
+    { id: "NQ-MAC-1944", c: cohort, s: ["economics"], s25: ["economics-2025", "chemistry-2025"], sc: ["physics-2017"], st: ["economics-2025", "chemistry-2025"], spIds: ["s1", "s2"], ln: 1, pt: zh ? "沙漠 MOF 空气取水装置如果在湿度低于 10% 的戈壁还能工作吗？" : "Can desert MOF water harvesters still pull drinking water below 10% relative humidity?", ps: zh ? "夜间吸水和白天太阳脱附的能量消耗怎么算？" : "How much solar heat is required to release trapped water molecules?" },
+    { id: "NQ-LAW-6638", c: cohort, s: [], s25: ["physics-2025"], sc: ["chemistry-2020"], st: ["chemistry-2020", "medicine-2017"], spIds: ["s1", "s3", "s4"], ln: 2, pt: zh ? "CRISPR 剪切 DNA 时如果细胞里有两段很像的序列，为什么有时仍会脱靶？" : "When two DNA regions look nearly identical, why can CRISPR-Cas9 still make an off-target cut?", ps: zh ? "20 个碱基里前几个错配和后几个错配的影响一样大吗？" : "Do mismatches near the PAM sequence matter more than distant mismatches?" }
+  ];
+  return samples.map(s => mk(s)).join("\n");
+}
+
+function renderPilotAggregatorCard() {
+  const host = document.getElementById("pilotAggregatorCard");
+  if (!host) return;
+  const L = state.lang;
+  const copy = t();
+  const agg = runtime.aggregatorResult;
+
+  const labLabels = ALL_LAB_MISSIONS.map(m => ({
+    id: m.id,
+    short: m.deck === "classic"
+      ? (L === "zh" ? m.tabZh : m.tabEn)
+      : (m.year === 2025
+        ? `2025 ${CAT_LABELS[m.cat][L]}`
+        : `2026 ${CAT_LABELS[m.id][L]}`)
+  }));
+
+  host.innerHTML = `
+    <span class="eyebrow">${esc(copy.aggEyebrow)}</span>
+    <h3 style="font-family:var(--display-font);font-size:21px;margin:4px 0 6px;">${esc(copy.aggTitle)}</h3>
+    <p style="font-size:13px;color:var(--ink-soft);margin-bottom:12px;">${esc(copy.aggSub)}</p>
+
+    <textarea class="textarea-ctrl" id="aggInputArea" style="min-height:92px;font-family:var(--font-cos-mono);font-size:11.5px;" placeholder="${esc(copy.aggPh)}">${esc(runtime.aggregatorRaw || "")}</textarea>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      <button type="button" class="btn-primary" id="btnAggParse" style="padding:9px 16px;font-size:12.5px;">${esc(copy.aggBtnParse)}</button>
+      <button type="button" class="btn-ghost" id="btnAggDemo" style="padding:9px 14px;font-size:12.5px;">${esc(copy.aggBtnDemo)}</button>
+      ${agg && agg.studentCount ? `<button type="button" class="btn-ghost" id="btnAggCsv" style="padding:9px 14px;font-size:12.5px;">${esc(copy.aggBtnCsv)}</button>` : ""}
+      ${runtime.aggregatorRaw ? `<button type="button" class="btn-ghost" id="btnAggClear" style="padding:9px 12px;font-size:12.5px;">${esc(copy.aggBtnClear)}</button>` : ""}
+    </div>
+
+    ${!agg || !agg.studentCount ? `<div style="font-size:12.5px;color:var(--ink-dim);padding:10px 12px;border:1px dashed var(--border-hair);border-radius:10px;">${esc(copy.aggEmpty)}</div>` : `
+      <div class="stat-strip" style="grid-template-columns:repeat(4,1fr);">
+        <div class="stat-box"><div class="stat-val">${agg.studentCount}</div><div class="stat-lbl">${esc(copy.aggKpis[0])}</div></div>
+        <div class="stat-box"><div class="stat-val">${agg.avgLabs}/18</div><div class="stat-lbl">${esc(copy.aggKpis[1])}</div></div>
+        <div class="stat-box"><div class="stat-val">${agg.avgSparks}/24</div><div class="stat-lbl">${esc(copy.aggKpis[2])}</div></div>
+        <div class="stat-box"><div class="stat-val">${agg.proposalCount}</div><div class="stat-lbl">${esc(copy.aggKpis[3])}</div></div>
+      </div>
+
+      <span class="eyebrow" style="margin-top:6px;">${esc(copy.aggHeatmapTitle)}</span>
+      <div class="agg-heatmap">
+        ${labLabels.map(lb => {
+          const cnt = agg.labCounts[lb.id] || 0;
+          const pct = Math.round((cnt / agg.studentCount) * 100);
+          return `<div class="heat-cell ${cnt > 0 ? "hot" : ""}">
+            <span style="color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(lb.short)}</span>
+            <span class="heat-val">${cnt}/${agg.studentCount} <small style="font-weight:500;opacity:0.75;">(${pct}%)</small></span>
+          </div>`;
+        }).join("")}
+      </div>
+
+      <span class="eyebrow" style="margin-top:10px;">${esc(copy.aggTableTitle)}</span>
+      <div class="ledger-table-wrap">
+        <table class="ledger-table">
+          <thead><tr>${copy.aggTableCols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${agg.students.map(st => `
+              <tr>
+                <td style="font-family:var(--font-cos-mono);font-weight:600;white-space:nowrap;">${esc(st.id)}</td>
+                <td style="white-space:nowrap;"><span class="demo-badge">${esc(st.cohort)}</span></td>
+                <td style="white-space:nowrap;font-weight:600;color:var(--accent);">${st.totalLabs} / 18</td>
+                <td style="white-space:nowrap;color:var(--ink-soft);">${st.sparksCount} / ${st.notesCount}</td>
+                <td>
+                  <div style="font-weight:600;color:var(--ink);">${esc(st.proposalTitle || "—")}</div>
+                  ${st.proposalStuck ? `<div style="font-size:12px;color:var(--ink-soft);margin-top:3px;">${esc(st.proposalStuck)}</div>` : ""}
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `}
+  `;
+}
+
 function renderEducatorsView() {
   const L = state.lang;
   const copy = t();
@@ -3730,9 +4216,29 @@ function renderEducatorsView() {
   document.getElementById("circleEyebrow").textContent = copy.circleEyebrow;
   document.getElementById("circleTitle").textContent = copy.circleTitle;
   document.getElementById("circleSub").textContent = copy.circleSub;
+  document.getElementById("lblPilotCohort").textContent = copy.lblPilotCohort;
+  document.getElementById("lblPilotEntry").textContent = copy.lblPilotEntry;
   document.getElementById("circleCodeInput").placeholder = copy.circlePh;
   document.getElementById("circleCodeInput").value = state.circleCode;
   document.getElementById("btnJoinCircle").textContent = copy.circleJoin;
+  document.getElementById("btnPrintStudentHandout").textContent = copy.btnPrintStudentHandout;
+  document.getElementById("btnPrintSchoolBrief").textContent = copy.btnPrintSchoolBrief;
+  document.getElementById("btnCopyPilotUrl").textContent = copy.btnCopyPilotUrl;
+  const dlOff = document.getElementById("btnDownloadOffline");
+  if (dlOff) dlOff.textContent = copy.btnDownloadOffline;
+
+  const sel = document.getElementById("pilotLabSelect");
+  if (sel) {
+    const opts = [
+      { v: "none", lbl: copy.pilotEntryFree },
+      ...MISSIONS_2025.map(m => ({ v: m.id, lbl: `2025 ${CAT_LABELS[m.cat][L]} · ${m.fogTitle[L].slice(0, 32)}` })),
+      ...MISSIONS_CLASSIC.map(m => ({ v: m.id, lbl: `${L === "zh" ? m.tabZh : m.tabEn} · ${m.fogTitle[L].slice(0, 32)}` })),
+      ...MISSIONS.map(m => ({ v: m.id, lbl: `2026 ${CAT_LABELS[m.id][L]} · ${m.fogTitle[L].slice(0, 32)}` }))
+    ];
+    sel.innerHTML = opts.map(o => `<option value="${o.v}" ${runtime.pilotFeaturedEntry === o.v ? "selected" : ""}>${esc(o.lbl)}</option>`).join("");
+  }
+  updatePilotQrStudio();
+  renderPilotAggregatorCard();
 
   document.getElementById("circlePromptsGrid").innerHTML = `
     <div style="grid-column:1/-1;font-family:var(--label-font);font-size:12px;color:var(--accent);font-weight:600;">${esc(copy.circleActiveLabel(state.circleCode))}</div>
@@ -3757,8 +4263,8 @@ function renderEducatorsView() {
       <p style="font-size:13px;color:var(--ink-soft);margin-bottom:12px;">${esc(les.goal[L])}</p>
       <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border-hair);padding-top:12px;">
         ${les.flow.map(f => `
-          <div style="display:grid;grid-template-columns:56px 1fr;gap:10px;font-size:12.5px;">
-            <span style="font-family:var(--label-font);color:var(--accent);font-weight:600;">${esc(f.min)}</span>
+          <div style="display:grid;grid-template-columns:72px 1fr;gap:10px;font-size:12.5px;">
+            <span style="font-family:var(--label-font);color:var(--accent);font-weight:600;">${esc(typeof f.min === "object" ? f.min[L] : f.min)}</span>
             <span style="color:var(--ink-soft);">${esc(f[L])}</span>
           </div>
         `).join("")}
@@ -3940,6 +4446,7 @@ async function askKBAgent(queryText) {
 // ============================================================================
 function renderChrome() {
   const copy = t();
+  document.body.classList.toggle("projector-mode", Boolean(state.projectorMode));
   document.getElementById("brandLogoSlot").innerHTML = LOCKED_Q1_SVG;
   document.getElementById("brandMainTitle").textContent = copy.brandMain;
   document.getElementById("brandSubTitle").textContent = copy.brandSub;
@@ -3948,6 +4455,10 @@ function renderChrome() {
   document.getElementById("navScholars").textContent = copy.navScholars;
   document.getElementById("lblBtnKB").textContent = copy.btnKB;
   document.getElementById("btnLangToggle").textContent = copy.langToggle;
+  const projBtn = document.getElementById("btnProjectorMode");
+  const projLbl = document.getElementById("lblProjectorBtn");
+  if (projBtn) projBtn.setAttribute("aria-pressed", state.projectorMode ? "true" : "false");
+  if (projLbl) projLbl.textContent = state.projectorMode ? copy.projectorOn : copy.projectorOff;
   document.getElementById("footStatement").textContent = copy.footStatement;
   document.getElementById("btnFootEducators").textContent = copy.footEducators;
   document.getElementById("btnFootScholars").textContent = copy.footScholars;
@@ -3958,6 +4469,7 @@ function renderChrome() {
 function renderAll() {
   applyWorldAndWeather();
   renderChrome();
+  renderPilotQuestBar();
   renderAllHeroes();
   renderInterestDock();
   renderBossLab();
@@ -3970,7 +4482,7 @@ function renderAll() {
 }
 
 // ============================================================================
-// GLOBAL DELEGATED EVENTS (SLIDERS, DIRECT CANVAS CLICKS, POSTCARD & FEISHU)
+// GLOBAL DELEGATED EVENTS (SLIDERS, DIRECT CANVAS CLICKS, POSTCARD & PILOT)
 // ============================================================================
 function bindEvents() {
   document.getElementById("brandHome").addEventListener("click", (e) => {
@@ -3988,6 +4500,15 @@ function bindEvents() {
     saveState();
     renderAll();
   });
+
+  const projBtn = document.getElementById("btnProjectorMode");
+  if (projBtn) {
+    projBtn.addEventListener("click", () => {
+      state.projectorMode = !state.projectorMode;
+      saveState();
+      renderChrome();
+    });
+  }
 
   document.getElementById("btnOpenKB").addEventListener("click", () => openKBDrawer());
   document.getElementById("btnCloseKB").addEventListener("click", closeKBDrawer);
@@ -4088,12 +4609,51 @@ function bindEvents() {
       return;
     }
 
+    const jnEl = e.target.closest("[data-journal-lab]");
+    if (jnEl) {
+      const labId = jnEl.dataset.journalLab;
+      const fld = jnEl.dataset.journalField;
+      if (!state.labNotes[labId]) state.labNotes[labId] = { guess: "", obs: "", why: "" };
+      state.labNotes[labId][fld] = jnEl.value;
+      saveState();
+      renderPilotQuestBar();
+      return;
+    }
+
+    if (e.target && e.target.id === "pilotPulseNoteInput") {
+      if (!state.pilotPulse) state.pilotPulse = { fav: "", level: "", device: "", note: "" };
+      state.pilotPulse.note = e.target.value;
+      saveState();
+      const mailBtn = document.getElementById("btnPulseMail");
+      if (mailBtn) {
+        const email = (window.NOBEL_QUEST_CONFIG || {}).clinicEmail || "2684840998@qq.com";
+        mailBtn.href = buildPilotPulseMailtoHref(state.pilotPulse, state, encodeSyncCode(), email, state.lang);
+      }
+      return;
+    }
+
+    if (e.target && e.target.id === "aggInputArea") {
+      runtime.aggregatorRaw = e.target.value;
+      return;
+    }
+
+    if (e.target && e.target.id === "circleCodeInput") {
+      updatePilotQrStudio();
+      return;
+    }
+
     if (e.target && e.target.id === "atlasSearchInput") {
       runtime.atlasQuery = e.target.value;
       const pos = e.target.selectionStart;
       renderAtlasSection();
       const el = document.getElementById("atlasSearchInput");
       if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+    }
+  });
+
+  document.addEventListener("change", (e) => {
+    if (e.target && e.target.id === "pilotLabSelect") {
+      updatePilotQrStudio();
     }
   });
 
@@ -4118,12 +4678,18 @@ function bindEvents() {
   document.getElementById("btnGoEducatorsFromScholars").addEventListener("click", () => switchView("educators"));
   document.getElementById("btnWriteFromClinic").addEventListener("click", () => switchView("passport"));
   document.getElementById("btnBackToExplore").addEventListener("click", () => switchView("explore"));
-  document.getElementById("btnPrintTeacherPack").addEventListener("click", () => window.print());
+  document.getElementById("btnPrintTeacherPack").addEventListener("click", () => {
+    document.body.classList.remove("printing-a4-sheet");
+    window.print();
+  });
   document.getElementById("btnPassOpenVault").addEventListener("click", openVaultModal);
 
-  // Sync Code & Study Circle
+  const btnCert = document.getElementById("btnGenCertificate");
+  if (btnCert) btnCert.addEventListener("click", openCertificateModal);
+
+  // Sync Code (NQ3 / NQ2) & Club Pilot QR Studio
   document.getElementById("btnCopySync").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(encodeSyncCode()); } catch (e) {}
+    await copyTextSafe(encodeSyncCode());
     showToast(t().toastSyncCopied);
   });
 
@@ -4132,6 +4698,7 @@ function bindEvents() {
       const dec = decodeSyncCode(document.getElementById("syncCodeInput").value);
       if (!dec) { showToast(t().toastSyncInvalid); return; }
       state.passId = dec.id;
+      if (typeof dec.c === "string" && dec.c.trim()) state.circleCode = dec.c.trim().slice(0, 18);
       state.solved = Array.from(new Set(dec.s.filter(x => CAT_ORDER.includes(x))));
       if (Array.isArray(dec.s25)) {
         const valid25 = MISSIONS_2025.map(x => x.id);
@@ -4144,6 +4711,15 @@ function bindEvents() {
       if (Array.isArray(dec.st)) {
         state.starred = Array.from(new Set(dec.st.filter(x => Boolean(ATLAS_BY_ID[x]))));
       }
+      if (Array.isArray(dec.spIds)) {
+        dec.spIds.forEach(sid => { if (state.sparksDone[sid] === undefined) state.sparksDone[sid] = 0; });
+      }
+      if (typeof dec.pt === "string" && dec.pt.trim() && !proposal.title.trim()) {
+        proposal.title = dec.pt.trim();
+        if (dec.pc && CAT_ORDER.includes(dec.pc)) proposal.cat = dec.pc;
+        if (typeof dec.ps === "string" && dec.ps.trim()) proposal.stuck = dec.ps.trim();
+        saveProposal();
+      }
       if (dec.w && getWorldMeta(dec.w)) state.world = dec.w;
       saveState();
       renderAll();
@@ -4154,12 +4730,23 @@ function bindEvents() {
   });
 
   document.getElementById("btnJoinCircle").addEventListener("click", () => {
-    const v = (document.getElementById("circleCodeInput").value || "").trim().toUpperCase() || "LAB-2026";
-    state.circleCode = v.slice(0, 16);
+    const v = (document.getElementById("circleCodeInput").value || "").trim().toUpperCase() || "CLUB-2026";
+    state.circleCode = v.slice(0, 18);
+    state.pilotModeActive = true;
     saveState();
     renderEducatorsView();
+    renderPilotQuestBar();
     showToast(t().toastCircleJoined(state.circleCode));
   });
+
+  document.getElementById("btnCopyPilotUrl").addEventListener("click", async () => {
+    const info = updatePilotQrStudio();
+    await copyTextSafe(info.shareUrl);
+    showToast(t().toastPilotUrlCopied);
+  });
+
+  document.getElementById("btnPrintStudentHandout").addEventListener("click", () => printDedicatedA4Sheet("student"));
+  document.getElementById("btnPrintSchoolBrief").addEventListener("click", () => printDedicatedA4Sheet("brief"));
 
   // Proposal Workbench Inputs
   const propMap = [
@@ -4173,6 +4760,9 @@ function bindEvents() {
       proposal[key] = el.value;
       saveProposal();
       updateProposalCoach();
+      const box = document.getElementById("syncCodePreviewBox");
+      if (box) box.textContent = encodeSyncCode();
+      renderPilotQuestBar();
     });
   }
 
@@ -4181,21 +4771,25 @@ function bindEvents() {
     openPostcardModal(piiCheck.hadPii);
   });
 
-  document.getElementById("btnExportMd").addEventListener("click", () => {
+  document.getElementById("btnExportMd").addEventListener("click", async () => {
     if (!proposal.title.trim() && !proposal.phenomenon.trim()) { showToast(t().toastPropEmpty); return; }
-    const blob = new Blob([buildProposalMarkdown()], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `nobel-quest-proposal-${state.passId.toLowerCase()}.md`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const md = buildProposalMarkdown();
+    try {
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `nobel-quest-proposal-${state.passId.toLowerCase()}.md`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {}
+    await copyTextSafe(md);
     showToast(t().toastMdExported);
   });
 
   document.getElementById("btnSubmitClinic").addEventListener("click", async () => {
     if (!proposal.title.trim() || !proposal.phenomenon.trim()) { showToast(t().toastPropEmpty); return; }
-    const res = await dispatchInquiryToClinic(proposal, state.passId, state.lang);
+    const res = await dispatchInquiryToClinic(proposal, state.passId, state.lang, state.circleCode);
     state.localInquiries.unshift({
       id: `local-${Date.now()}`,
       cat: res.payload.cat,
@@ -4515,8 +5109,100 @@ function bindEvents() {
     if (e.target.closest("#btnClosePostcard")) { closePostcardModal(); return; }
 
     if (e.target.closest("#btnCopyPostcardText")) {
-      try { await navigator.clipboard.writeText(buildProposalMarkdown()); } catch (err) {}
+      await copyTextSafe(runtime.lastClinicCopyText || buildProposalMarkdown());
       showToast(t().toastPostcardCopied);
+      return;
+    }
+
+    if (e.target.closest("#btnCopyCertReceipt")) {
+      await copyTextSafe(encodeSyncCode());
+      showToast(t().toastSyncCopied);
+      return;
+    }
+
+    if (e.target.closest("[data-open-educators]")) {
+      switchView("educators");
+      return;
+    }
+
+    const pilotJump = e.target.closest("[data-pilot-jump]");
+    if (pilotJump) {
+      const target = pilotJump.dataset.pilotJump;
+      if (target === "passport") {
+        switchView("passport");
+      } else {
+        if (state.view !== "explore") switchView("explore", false);
+        const sec = document.getElementById(target);
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+
+    if (e.target.closest("#btnDismissPilotBar")) {
+      state.pilotModeActive = false;
+      saveState();
+      renderPilotQuestBar();
+      return;
+    }
+
+    const bringJn = e.target.closest("[data-journal-to-proposal]");
+    if (bringJn) {
+      bringJournalToProposal(bringJn.dataset.journalToProposal);
+      return;
+    }
+
+    const pulseChip = e.target.closest("[data-pulse-key]");
+    if (pulseChip) {
+      if (!state.pilotPulse) state.pilotPulse = { fav: "", level: "", device: "", note: "" };
+      state.pilotPulse[pulseChip.dataset.pulseKey] = pulseChip.dataset.pulseVal;
+      saveState();
+      renderPilotPulseCard();
+      return;
+    }
+
+    if (e.target.closest("#btnPulseCopy")) {
+      const email = (window.NOBEL_QUEST_CONFIG || {}).clinicEmail || "2684840998@qq.com";
+      const txt = buildPilotPulseText(state.pilotPulse || {}, state, encodeSyncCode(), email, state.lang);
+      await copyTextSafe(txt);
+      showToast(t().toastPulseCopied);
+      return;
+    }
+
+    if (e.target.closest("#btnAggDemo")) {
+      runtime.aggregatorRaw = buildDemoPilotReceiptsText();
+      runtime.aggregatorResult = aggregatePilotReceipts(runtime.aggregatorRaw);
+      renderPilotAggregatorCard();
+      showToast(t().toastAggParsed(runtime.aggregatorResult.studentCount));
+      return;
+    }
+
+    if (e.target.closest("#btnAggParse")) {
+      const inp = document.getElementById("aggInputArea");
+      runtime.aggregatorRaw = inp ? inp.value : runtime.aggregatorRaw;
+      runtime.aggregatorResult = aggregatePilotReceipts(runtime.aggregatorRaw);
+      renderPilotAggregatorCard();
+      showToast(t().toastAggParsed(runtime.aggregatorResult.studentCount));
+      return;
+    }
+
+    if (e.target.closest("#btnAggClear")) {
+      runtime.aggregatorRaw = "";
+      runtime.aggregatorResult = null;
+      renderPilotAggregatorCard();
+      return;
+    }
+
+    if (e.target.closest("#btnAggCsv")) {
+      if (!runtime.aggregatorResult || !runtime.aggregatorResult.studentCount) return;
+      const csv = buildPilotAggregatorCsv(runtime.aggregatorResult, state.lang);
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `nobel-quest-pilot-${(state.circleCode || "club").toLowerCase()}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(t().toastCsvExported);
       return;
     }
 
@@ -4581,12 +5267,74 @@ function bindEvents() {
 }
 
 // ============================================================================
+// URL DEEP-LINKING FOR CLASSROOM QR CODES (?pilot= & ?lab= & ?theme= & ?projector=1)
+// ============================================================================
+function applyUrlPilotParams() {
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    if (!params.toString()) return;
+
+    const pilot = params.get("pilot");
+    if (pilot && pilot.trim()) {
+      state.circleCode = pilot.trim().toUpperCase().slice(0, 18);
+      state.pilotModeActive = true;
+    }
+    if (params.get("projector") === "1") {
+      state.projectorMode = true;
+    }
+    const deck = params.get("deck");
+    if (deck && ["2026", "2025", "classic"].includes(deck)) {
+      state.labYear = deck;
+    }
+    const lab = params.get("lab");
+    let scrollTarget = "";
+    if (lab) {
+      if (MISSIONS_2025.some(m => m.id === lab)) {
+        state.labYear = "2025";
+        state.activeLab2025 = lab;
+        scrollTarget = "secLab";
+      } else if (MISSIONS_CLASSIC.some(m => m.id === lab)) {
+        state.labYear = "classic";
+        state.activeLabClassic = lab;
+        scrollTarget = "secLab";
+      } else if (MISSIONS.some(m => m.id === lab)) {
+        state.labYear = "2026";
+        state.activeMission = lab;
+        scrollTarget = "secLab";
+      }
+    }
+    const theme = params.get("theme");
+    if (theme && INTEREST_THEMES.some(th => th.id === theme)) {
+      runtime.atlasTheme = theme;
+      runtime.atlasStarOnly = false;
+      if (!scrollTarget) scrollTarget = "secAtlas";
+    }
+    const view = params.get("view");
+    if (view && ["explore", "passport", "scholars", "educators"].includes(view)) {
+      state.view = view;
+    }
+    saveState();
+
+    if (scrollTarget && state.view === "explore") {
+      setTimeout(() => {
+        const el = document.getElementById(scrollTarget);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 220);
+    }
+  } catch (e) {}
+}
+
+// ============================================================================
 // BOOTSTRAP
 // ============================================================================
+applyUrlPilotParams();
 createAtmosphereController(() => ({
   world: state.world,
   weather: state.weather,
   drawerOpen: runtime.drawerOpen
 }));
 bindEvents();
+if (state.view && state.view !== "explore") {
+  switchView(state.view, false);
+}
 renderAll();
