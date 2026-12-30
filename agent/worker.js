@@ -60,10 +60,10 @@ async function maybeRefineWithConstrainedRag(baseResult, reqBody, env) {
   }).join("\n");
 
   const systemPrompt = lang === "zh"
-    ? "你是「诺贝尔探索」面向 11–18 岁青少年的防剧透科学小助教。硬性规则：1）只能基于下方提供的核验词条作答，绝不编造；2）绝不泄露任何 2026 年诺奖得主姓名或关卡答案；3）全篇用 12 岁能秒懂的纯地道中文，不超过 120 字，附一个生活比喻。"
-    : "You are Nobel Quest's No-Spoiler Science Guide for ages 11–18. Hard rules: 1) Answer ONLY from the verified knowledge snippets below; 2) NEVER reveal any 2026 Nobel laureate name or puzzle answer; 3) Use crisp, friendly Grade 6–8 native English under 80 words with one everyday analogy.";
+    ? "你是「诺贝尔探索」的防剧透科学小助教。硬性规则：1）只能基于下方提供的核验词条作答，绝不编造；2）绝不泄露任何 2026 年诺奖得主姓名或关卡答案；3）全篇用 12 岁孩子听得懂的自然大白话，不超过 120 字，附一个生活比喻。"
+    : "You are Nobel Quest's No-Spoiler Science Guide for ages 12+. Hard rules: 1) Answer ONLY from the verified knowledge snippets below; 2) NEVER reveal any 2026 Nobel laureate name or puzzle answer; 3) Use crisp, friendly Grade 6–7 everyday English under 80 words with one simple analogy.";
 
-  const userPrompt = `Student question: ${reqBody.query}\n\nVerified knowledge snippets:\n${contextBlock || "(None matched — honestly say it is outside our curated library and encourage asking a real scientist after solving a lab.)"}`;
+  const userPrompt = `Student question: ${reqBody.query}\n\nVerified knowledge snippets:\n${contextBlock || "(None matched — honestly say it is outside our library and encourage asking a real scientist after solving a lab.)"}`;
 
   try {
     const model = env.GEMINI_MODEL || "gemini-2.5-flash";
@@ -107,7 +107,7 @@ async function handleInquirySubmission(body, env) {
   const fLimit = scrubPiiText(body.limit, 500);
 
   if (!fTitle.clean || !fPhen.clean) {
-    return jsonResponse({ ok: false, error: "Title and observed phenomenon are required." }, 400);
+    return jsonResponse({ ok: false, error: "Question title and observation are required." }, 400);
   }
 
   const piiScrubbed = fTitle.hadPii || fPhen.hadPii || fPrior.hadPii || fStuck.hadPii || fTest.hadPii || fLimit.hadPii;
@@ -139,17 +139,16 @@ async function handleInquirySubmission(body, env) {
         msg_type: "text",
         content: {
           text: [
-            `【诺贝尔探索 · 少年真问题投递】${submissionId}`,
-            `试点批次：${cohort} | 匿名编号：${passId} | 学科：${cat} | 语言：${lang}`,
-            `提问标题：${fTitle.clean}`,
-            `观察现象：${fPhen.clean}`,
+            `【诺贝尔探索 · 科学问题投递】${submissionId}`,
+            `小组：${cohort} | 编号：${passId} | 领域：${cat} | 语言：${lang}`,
+            `我的问题：${fTitle.clean}`,
+            `发现的现象：${fPhen.clean}`,
             `已查线索：${fPrior.clean || "—"}`,
-            `核心卡点：${fStuck.clean || "—"}`,
-            `对照设想：${fTest.clean || "—"}`,
-            `边界意识：${fLimit.clean || "—"}`
+            `最没想明白的一步：${fStuck.clean || "—"}`,
+            `验证想法：${fTest.clean || "—"}`,
+            `还没覆盖的地方：${fLimit.clean || "—"}`
           ].join("\n")
         },
-        // Flat structured fields for Feishu Bitable / 飞书多维表格自动化直接映射写入各列!
         record: cleanRecord
       };
       const r = await fetch(env.FEISHU_WEBHOOK_URL, {
@@ -169,16 +168,16 @@ async function handleInquirySubmission(body, env) {
     try {
       const emailText = [
         `Submission ID: ${submissionId}`,
-        `Pilot Cohort: ${cohort} | Anonymous Explorer ID: ${passId}`,
+        `Group: ${cohort} | Explorer ID: ${passId}`,
         `Field: ${cat} | Language: ${lang}`,
         `Submitted: ${submittedAt}`,
         ``,
-        `Question Title: ${fTitle.clean}`,
-        `1. Observed Phenomenon:\n${fPhen.clean}`,
-        `2. Prior Clues Checked:\n${fPrior.clean || "-"}`,
-        `3. Exact Stuck Point:\n${fStuck.clean || "-"}`,
-        `4. Controlled Test Plan:\n${fTest.clean || "-"}`,
-        `5. Honest Limits:\n${fLimit.clean || "-"}`
+        `Question: ${fTitle.clean}`,
+        `1. What I Noticed:\n${fPhen.clean}`,
+        `2. What I Already Checked:\n${fPrior.clean || "-"}`,
+        `3. Where I Got Stuck:\n${fStuck.clean || "-"}`,
+        `4. How I Would Test It:\n${fTest.clean || "-"}`,
+        `5. What This Cannot Prove Yet:\n${fLimit.clean || "-"}`
       ].join("\n\n");
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",

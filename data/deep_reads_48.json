@@ -132,7 +132,7 @@
     "title_zh": "新闻数字冷冰冰，文学怎样替普通人记住受伤的历史？",
     "title_en": "News reports list cold statistics—how does literature keep fragile human memory alive?",
     "puzzle_zh": "历史课本里，一场巨大悲剧常常只占半页纸和一串冰冷的年份与人数。但对活下来的人来说，那段记忆几十年后依然像雪一样落在呼吸里——文字怎样既不煽情消费苦难，又让遥远的读者真正感同身受？",
-    "puzzle_en": "In a textbook, a historic tragedy can shrink into two dates and a cold headcount. For survivors, it lingers in everyday breath decades later—how can writing honor pain honestly without turning it into spectacle?",
+    "puzzle_en": "In a textbook, a historic tragedy can shrink into two dates and a cold headcount. For survivors, it stays in everyday life decades later—how can a writer honor real pain honestly without turning it into cheap shock value?",
     "bottleneck_zh": "直接控诉容易流于口号，过度冷静又显得麻木。面对无法言说的历史创伤，传统全知视角的宏大叙事常常失语。",
     "bottleneck_en": "Loud speeches can feel preachy, while clinical detachment feels numb. Traditional all-knowing storytelling often falls flat when confronting unspoken collective trauma.",
     "breakthrough_zh": "韩国作家韩江在《少年来了》《素食者》《白》等作品中，放弃高高在上的评判者视角，改用极其克制、充满身体触感与诗意留白的微观声音——让一个 15 岁少年、一袭白衣、一片落雪甚至逝者的低语交替开口。读者不是被「教育」要同情谁，而是通过感官的细微震颤，亲身触摸到人类生命的脆弱与尊严。",
@@ -197,7 +197,7 @@
     ],
     "limits_zh": "「核禁忌」不是自动锁死的物理定律，而是脆弱的人类共识——当下地缘紧张加剧、亲历者逐渐离世，年轻一代如何接过历史记忆是真实挑战。",
     "limits_en": "A social taboo is not a physical law—it only lasts if people keep defending it. As geopolitical tensions rise and eyewitnesses pass on, keeping that memory real falls to a new generation.",
-    "open_question_zh": "当亲身经历过一场历史灾难的老人渐渐离去，我们这一代青少年可以用什么真诚、不流于形式的方式，把「绝不能重演」的教训传下去？",
+    "open_question_zh": "当亲身经历过一场历史灾难的老人渐渐离去，我们这一代可以用什么真诚、不走过场的方式，把「绝不能重演」的教训传下去？",
     "open_question_en": "Once the last firsthand eyewitnesses of a historic catastrophe are gone, how can teenagers keep those lessons vivid and honest instead of letting them turn into dusty textbook lines?",
     "related_kb": [
       "nuclear_taboo",
@@ -237,7 +237,7 @@
       }
     ],
     "limits_zh": "制度理论能解释长期平均趋势，但现实中不同国家的改革路径、技术浪潮与地理贸易条件也会与制度发生复杂互动，不能把一切问题简化成单一模板。",
-    "limits_en": "Institutional analysis explains broad historical divergence, yet real reforms also interact heavily with geography, trade shifts, and new technologies—no single blueprint fits everywhere.",
+    "limits_en": "Looking at laws and rules explains big gaps between countries over centuries, yet real reforms also depend on geography, trade, and new tech—no single recipe fits every place.",
     "open_question_zh": "如果是你来设计一所新学校的社团或图书角规则，怎样设计才能既鼓励大家积极贡献、又防止少数人把资源全占为己有？",
     "open_question_en": "If you designed the rules for a brand-new school makerspace, what safeguards would keep it inclusive for newcomers instead of captured by a tiny group?",
     "related_kb": [
@@ -444,7 +444,7 @@
       }
     ],
     "limits_zh": "国际和平奖项能带来全球关注与道义声援，但真正的制度平等与安全保障，仍需要长期的社会共识与法治建设。",
-    "limits_en": "Global recognition shines a protective spotlight, yet lasting equality and legal safety require steady civic and institutional change over time.",
+    "limits_en": "World attention shines a protective spotlight, yet lasting fairness and safety still take steady change in everyday laws and communities.",
     "open_question_zh": "为什么在历史上许多看似势单力薄的非暴力倡导者，往往都把「准确记录真实姓名与日期」当成最重要的第一步？",
     "open_question_en": "Why do peaceful human-rights advocates across history treat accurate documentation of names, dates, and facts as their most vital first step?",
     "related_kb": [
@@ -513,7 +513,7 @@
       {
         "year": "1964",
         "zh": "约翰·贝尔推导出可检验「隐变量手套假说」的贝尔不等式。",
-        "en": "John Bell derives his famous inequality turning a philosophical debate into an experiment."
+        "en": "John Bell writes his famous inequality, turning a big thought debate into a real lab test."
       },
       {
         "year": "1972–1982",
@@ -673,7 +673,7 @@
     "puzzle_zh": "战争、动荡与压迫发生时，官方通报里往往只剩下冰冷的模糊数字。普通公民社会组织没有军队也没有法院，怎样为真相和和平守住底线？",
     "puzzle_en": "During war and repression, human lives get reduced to vague statistics. Without armies or courts, how can civil society groups still defend truth and accountability?",
     "bottleneck_zh": "没有一手档案、目击证词和交叉核验，多年之后施害者就可以轻松否认一切历史事实，让伤害一次次重演。",
-    "bottleneck_en": "Without rigorous archives and cross-checked witness logs, abuses can be denied years later, leaving societies vulnerable to repeating the same tragedy.",
+    "bottleneck_en": "Without careful records and double-checked witness notes, abuses can be denied years later, making it easier for the same harm to happen again.",
     "breakthrough_zh": "来自白俄罗斯、俄罗斯与乌克兰的个人与两家公民组织，数十年如一日坚持最朴素却最硬核的工作：核查姓名、保存档案、为被不公正关押者提供法律援助、系统记录战时伤害。他们证明，跨越国界的民间事实记录本身就是和平与法治的基石。",
     "breakthrough_en": "Honorees from Belarus, Russia, and Ukraine devoted decades to disciplined civic archiving—verifying names, documenting historical and wartime abuses, and offering legal aid. Together they showed that cross-border civil documentation is an irreplaceable foundation for peace.",
     "relay": [
@@ -969,7 +969,7 @@
     "bottleneck_zh": "物理学家可以随时在桌子上重复对照实验，可政府不可能为了做科研就随机强迫一半孩子退学、或随机给一半城市涨最低工资。",
     "bottleneck_en": "Unlike physicists running tabletop trials, society cannot ethically force half of all kids to drop out of school just to create a clean control group.",
     "breakthrough_zh": "戴维·卡德巧妙利用现实世界里自然发生的政策边界变化——例如 1992 年新泽西州提高最低工资而一河之隔的宾夕法尼亚州保持不变——把真实社会变成精密的「自然实验」，发现适度提高最低工资并没有像旧教科书断定的那样立刻导致大规模失业！安格里斯特与因本斯则补齐了严谨的数学工具箱，教全世界如何从生日入学门槛、抽签顺序等天然随机差异里算出真正的因果效应。",
-    "breakthrough_en": "David Card harnessed real-world policy borders as 'natural experiments'—comparing fast-food jobs across New Jersey and neighboring Pennsylvania after a minimum-wage hike, overturning simple textbook assumptions. Joshua Angrist and Guido Imbens built the rigorous math showing exactly what causal conclusions can—and cannot—be drawn from natural experiments like school-age cutoff dates.",
+    "breakthrough_en": "David Card used real-world state borders as 'natural experiments'—comparing fast-food jobs in New Jersey and nearby Pennsylvania after a minimum-wage rise, flipping old textbook guesses. Joshua Angrist and Guido Imbens built the careful math showing what real cause-and-effect lessons we can—and cannot—draw from natural experiments like school-age cutoff dates.",
     "relay": [
       {
         "year": "1994",
@@ -988,7 +988,7 @@
       }
     ],
     "limits_zh": "自然实验测出的因果效应只严格适用于「受该政策变化直接影响的那批人」，不能未经验证就生搬硬套到完全不同的行业或极端幅度上。",
-    "limits_en": "Natural experiments rigorously measure effects on the specific group nudged by a rule change—extrapolating blindly to completely different settings can still mislead.",
+    "limits_en": "Natural experiments measure what happened to the exact group affected by a rule change—copying that result blindly to a totally different city or time can still mislead.",
     "open_question_zh": "你们学校如果想知道「午休多加 15 分钟能不能提高下午数学课专注度」，在不能强迫大家吃药的情况下，你能设计一个公平的对比观察方案吗？",
     "open_question_en": "How could you fairly test whether an extra 15 minutes of recess improves afternoon focus at school without mixing up cause and coincidence?",
     "related_kb": [
@@ -1136,7 +1136,7 @@
     "bottleneck_zh": "把个人伤痛直接倾泻在纸上容易流于私密宣泄，读者往往觉得「那是你的故事，和我无关」。",
     "bottleneck_en": "Pouring out raw private grief directly can shut readers out—how do you transform an intimate moment into something every human recognizes?",
     "breakthrough_zh": "美国诗人露易丝·格丽克在代表诗集《野鸢尾》里，把一座普通花园变成了多重声音交织的舞台：冬眠醒来的野鸢尾、俯身劳作的园丁、头顶沉默的苍穹轮流开口对话。她用极度清澈、毫无赘字的日常词汇与古希腊神话意象，把个人的失落与复苏升华成全人类共同的生命经验。",
-    "breakthrough_en": "In The Wild Iris, Louise Glück turned an ordinary garden into a polyphonic chorus where waking flowers, a gardener, and the sky answer one another across changing seasons. Through austere, crystal-clear language and mythic resonance, she lifts private vulnerability into universal truth.",
+    "breakthrough_en": "In The Wild Iris, Louise Glück turned an ordinary garden into a chorus of voices where blooming flowers, a gardener, and the sky talk back and forth across the seasons. With clean, spare words, she lifts private sadness into feelings everyone recognizes.",
     "relay": [
       {
         "year": "1968",
@@ -1151,7 +1151,7 @@
       {
         "year": "2020",
         "zh": "因「以朴素之美让个体存在具备普遍性的独特诗声」获诺贝尔文学奖。",
-        "en": "Awarded the 2020 Nobel Prize in Literature for her unmistakable, austere poetic voice."
+        "en": "Awarded the 2020 Nobel Prize in Literature for her unmistakable, clear poetic voice."
       }
     ],
     "limits_zh": "格丽克的诗句极其凝练、常带有冷静的哲思与秋日般的清冽感，往往需要朗读出声、放慢语速，才能听见字里行间的反讽与温柔。",
@@ -1527,7 +1527,7 @@
       },
       {
         "year": "2018",
-        "zh": "光镊成为生物物理测量神器、飞秒激光赋能近视手术与阿秒物理，三人共享物理学奖。",
+        "zh": "光镊成为研究活细胞的神奇工具，飞秒激光带动了近视手术和阿秒物理，三人共享物理学奖。",
         "en": "Powering biophysics, laser eye surgery, and attosecond science, all three share the 2018 Prize."
       }
     ],
@@ -1676,16 +1676,16 @@
     "title_zh": "当暴行试图让幸存者羞愧沉默，医生与亲历者怎样携手夺回尊严与正义？",
     "title_en": "When War Crimes Try to Silence Survivors, How Do a Surgeon and a Survivor Reclaim Justice?",
     "puzzle_zh": "在武装冲突里，针对平民的残忍暴行长期被当成「无法追责的战争附带悲剧」，受害者甚至因为社会偏见不敢发声。怎样才能把耻辱还给施害者、把尊严和选择权还给幸存者？",
-    "puzzle_en": "For centuries, wartime abuses against civilians were brushed aside as 'unavoidable tragedy,' leaving survivors silenced by stigma. How can courage and medical care flip that script?",
+    "puzzle_en": "For centuries, wartime harm against civilians was brushed aside as 'unavoidable tragedy,' leaving survivors silenced by shame. How can courage and real medical care flip that script?",
     "bottleneck_zh": "一方面，受害者急需专业的外科修复、心理重建与经济独立支持；另一方面，如果没有亲历者挺身作证，国际法律和公众就很容易对遥远的苦难视而不见。",
     "bottleneck_en": "Survivors urgently need both specialized medical/psychological healing and courageous public testimony so global courts and citizens cannot look away.",
     "breakthrough_zh": "刚果（金）妇科外科医生德尼·穆奎格在潘齐医院冒着生命危险，数十年来带领团队救治了数万名战乱创伤幸存者，并建立起涵盖医疗、心理、法律与职业技能的「一站式重生模型」；伊拉克雅兹迪年轻幸存者纳迪娅·穆拉德则拒绝被羞耻束缚，亲自站在联合国与国际舞台公开讲述真相，成为推动国际问责的和平大使。",
-    "breakthrough_en": "Congolese surgeon Denis Mukwege risked his life at Panzi Hospital to treat tens of thousands of survivors through holistic medical, psychological, legal, and livelihood care. Yazidi survivor Nadia Murad refused silence, testifying openly before the UN to shift shame from victims onto perpetrators and demand accountability.",
+    "breakthrough_en": "Congolese surgeon Denis Mukwege risked his life at Panzi Hospital to treat tens of thousands of survivors with full medical, emotional, legal, and job support. Yazidi survivor Nadia Murad refused to stay silent, speaking before the UN to put the shame back on the attackers and demand justice.",
     "relay": [
       {
         "year": "1999",
         "zh": "穆奎格医生创立潘齐医院，建立医疗—心理—法律—生计四维康复体系。",
-        "en": "Dr. Mukwege founds Panzi Hospital, pioneering holistic four-pillar survivor care."
+        "en": "Dr. Mukwege opens Panzi Hospital, building four-part medical, emotional, legal, and job care for survivors."
       },
       {
         "year": "2015–2016",
@@ -1722,7 +1722,7 @@
     "bottleneck_zh": "旧经济模型把「技术进步」当成天上掉下来的黑箱外生变量，又把「大气碳排放」当成不用付钱的免费垃圾桶，导致两笔最重要的未来大账全算漏了。",
     "bottleneck_en": "Older growth models treated innovation as mysterious luck falling from the sky—and ignored atmospheric pollution as a free side effect.",
     "breakthrough_zh": "保罗·罗默开创了「内生增长理论」：一颗苹果你吃了我就没了，但一个科学公式、一段好算法可以同时被十亿人复用而不磨损（「非竞争性」）！所以投资科研、教育与合理保护创新激励，就能让经济持续长出新想法。威廉·诺德豪斯则率先把物理气候方程和全球经济联立起来（DICE 模型），证明要让市场把温室气体造成的未来损害算进今天的价格里，最有效率的工具之一就是全球协调的「碳定价」。",
-    "breakthrough_en": "Paul Romer proved that unlike apples or steel, ideas are 'non-rival'—billions can use a scientific insight simultaneously—so intentional investment in research and education drives long-run growth from within. William Nordhaus coupled climate physics with macroeconomics (the DICE model), showing how carbon pricing brings hidden future climate costs into today's decisions.",
+    "breakthrough_en": "Paul Romer proved that unlike apples or steel, ideas don't get used up—billions of people can share the same discovery at the exact same time—so investing in research and schools powers growth from inside. William Nordhaus joined climate physics with economics (the DICE model), showing how carbon pricing brings hidden future climate costs into today's choices.",
     "relay": [
       {
         "year": "1990",
@@ -1742,7 +1742,7 @@
     ],
     "limits_zh": "学者们对未来气候灾难风险的「贴现率」（今天该花多大代价保护一百年后的孩子）和极端临界点（如冰盖坍塌）仍有热烈争论，新一代模型正不断加入更高风险权重。",
     "limits_en": "Economists actively debate how steeply to weigh future generations' risks and sudden climate tipping points—modern models keep refining Nordhaus's early estimates.",
-    "open_question_zh": "罗默说「想法可以被全世界同时复用」：如果全世界的青少年都能免费共享开源科学实验和知识库，你觉得这对地球应对气候问题会带来怎样的乘数效应？",
+    "open_question_zh": "罗默说「好点子可以被全世界同时复用」：如果全世界的学生都能免费共享开源科学实验和知识库，你觉得这对地球应对气候问题会带来多大的力量？",
     "open_question_en": "If scientific ideas can be shared by millions without running out, how could open-source youth science accelerate clean-energy breakthroughs?",
     "related_kb": [
       "carbon_pricing",
@@ -1929,7 +1929,7 @@
     "puzzle_zh": "地雷、化学武器和生物武器早就有了国际禁止条约，唯独杀伤力最恐怖的核武器几十年来一直缺少一份明确宣布其非法的国际公约。手无寸铁的普通市民联盟怎么可能撬动大国博弈？",
     "puzzle_en": "Landmines, chemical weapons, and biological weapons all had global bans—yet the most destructive weapons on Earth did not. How could ordinary citizen coalitions change international law?",
     "bottleneck_zh": "过去几十年核谈判一直被「军事威慑与大国战略平衡」的冷硬术语垄断，非核国家与普通公民几乎插不上话。",
-    "bottleneck_en": "For decades, nuclear talks were locked inside technical military deterrence jargon dominated by nuclear-armed powers.",
+    "bottleneck_en": "For decades, nuclear talks were stuck inside heavy military strategy terms controlled mainly by nuclear-armed countries.",
     "breakthrough_zh": "2007 年起步于墨尔本、随后连结起 100 多个国家数百个草根组织的 ICAN，彻底换了讨论视角：不再只算导弹数量，而是联合红十字会、医生、广岛长崎幸存者与科学家，把焦点拉回核爆炸引发的医疗崩溃、全球核冬天与人道灾难。这股强大的人道共识最终推动 122 个国家于 2017 年在联合国通过《禁止核武器条约（TPNW）》。",
     "breakthrough_en": "Linking hundreds of grassroots groups across 100+ nations, ICAN reframed nuclear weapons away from cold military math toward undeniable humanitarian reality—uniting doctors, scientists, and survivors to spotlight medical collapse and climate devastation. That coalition helped 122 nations adopt the UN Treaty on the Prohibition of Nuclear Weapons (TPNW) in 2017.",
     "relay": [
@@ -1991,7 +1991,7 @@
         "en": "Bringing realistic human psychology into economics, Thaler wins the 2017 Prize."
       }
     ],
-    "limits_zh": "「助推」如果被商业软件反过来滥用，就会变成诱导沉迷或隐藏退订键的「暗黑模式（Sludge）」；因此行为经济学也提醒青少年要学会一眼识破设计陷阱！",
+    "limits_zh": "「助推」如果被软件反过来滥用，就会变成诱导沉迷或把退订键藏起来的「暗黑套路（Sludge）」；所以行为经济学也在提醒大家，上网时要学会一眼识破这些设计陷阱！",
     "limits_en": "Nudge techniques cut both ways: when apps abuse defaults to trap attention or hide 'cancel' buttons, it becomes 'sludge'—making nudge literacy a superpower for teens!",
     "open_question_zh": "你平时用的学习工具或游戏里，有没有见过让你「不知不觉多刷半小时」的默认设置？如果反过来给自己设计一个「写作业助推开关」，你会怎么布置书桌？",
     "open_question_en": "Have you spotted an app default designed to keep you scrolling? How could you design a positive 'nudge' on your own desk to make starting a tough science project effortless?",

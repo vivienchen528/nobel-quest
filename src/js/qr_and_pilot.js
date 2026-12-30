@@ -463,8 +463,8 @@ function buildPilotAggregatorCsv(agg, lang) {
   const zh = lang === "zh";
   const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const header = zh
-    ? ["匿名编号", "试点代号", "已完成仪器总数(18)", "2026迷雾关", "2025热门仪器", "经典传奇仪器", "直觉热身题", "观察笔记条数", "收藏想看数", "主打研究问题", "核心卡点"]
-    : ["Explorer_ID", "Cohort", "Labs_Solved_18", "Labs_2026", "Labs_2025", "Labs_Classic", "Sparks_Done", "Lab_Notes", "Watchlist", "Proposal_Title", "Stuck_Point"];
+    ? ["探索编号", "小组代号", "跑通仪器总数(18)", "2026迷雾关", "2025热门仪器", "经典传奇仪器", "脑筋热身题", "实验笔记数", "收藏想看数", "主打科学问题", "最没想明白的一步"]
+    : ["Explorer_ID", "Group", "Labs_Solved_18", "Labs_2026", "Labs_2025", "Labs_Classic", "Brain_Teasers", "Lab_Notes", "Saved", "Top_Question", "Stuck_Point"];
 
   const rows = [header.map(csvEsc).join(",")];
   for (const s of agg.students) {
@@ -483,7 +483,7 @@ function buildA4StudentHandoutHtml(opts) {
   const qrSvg = generateQrSvg(url, 156, "#111827", "#ffffff");
   const email = opts.clinicEmail || "2684840998@qq.com";
   const cohort = opts.pilot || "CLUB-2026";
-  const featuredTitle = opts.featuredLabel || (zh ? "自由探索 18 台诺奖仪器与 60 届档案" : "Explore 18 Nobel Instruments & 60 Full Dossiers");
+  const featuredTitle = opts.featuredLabel || (zh ? "自由探索 18 台诺奖仪器与 60 届科学故事" : "Explore 18 Nobel Labs & 60 Science Stories");
   const q1Logo = `<svg viewBox="0 0 240 240" width="40" height="40" aria-hidden="true"><path fill="#111827" d="M 157.91 185.76 A 85.50 85.50 0 1 1 187.28 155.34 L 175.38 142.49 A 69.00 69.00 0 1 0 144.65 174.31 Z"/><path fill="#111827" d="M 135.59 161.50 A 53.50 53.50 0 1 1 162.26 133.88 L 149.86 125.74 A 39.00 39.00 0 1 0 127.02 149.39 Z"/><path fill="#111827" d="M 111.56 111.61 L 175.38 153.50 L 155.65 173.92 Z"/><path fill="#b8860b" d="M 175.38 153.50 L 204.72 201.57 L 155.65 173.92 Z"/></svg>`;
 
   if (zh) {
@@ -493,72 +493,72 @@ function buildA4StudentHandoutHtml(opts) {
           <div style="display:flex;align-items:center;gap:12px;">
             ${q1Logo}
             <div>
-              <div style="font-size:20px;font-weight:700;letter-spacing:0.04em;">诺贝尔探索 · 少年自主学习任务单</div>
-              <div style="font-size:11px;color:#475569;letter-spacing:0.08em;">NOBEL QUEST · CLUB & TAKE-HOME SCIENTIFIC INQUIRY SHEET (A4)</div>
+              <div style="font-size:20px;font-weight:700;letter-spacing:0.04em;">诺贝尔探索 · 居家自主探索单</div>
+              <div style="font-size:11px;color:#475569;letter-spacing:0.08em;">NOBEL QUEST · CLUB & TAKE-HOME EXPLORATION SHEET (A4)</div>
             </div>
           </div>
           <div style="text-align:right;font-size:11.5px;color:#334155;">
-            <div><strong>试点代号：</strong>${esc(cohort)}</div>
-            <div>我的匿名探索号：<code>NQ-</code><span style="display:inline-block;width:68px;border-bottom:1px solid #334155;"></span></div>
+            <div><strong>小组代号：</strong>${esc(cohort)}</div>
+            <div>我的探索编号：<code>NQ-</code><span style="display:inline-block;width:68px;border-bottom:1px solid #334155;"></span></div>
           </div>
         </div>
 
         <div class="a4-qr-band">
           <div class="a4-qr-box">${qrSvg}</div>
           <div style="flex:1;">
-            <div style="font-size:11px;font-weight:700;color:#0f766e;letter-spacing:0.08em;">扫码回家直达 · 零注册零广告 · 微信/平板/电脑秒开</div>
+            <div style="font-size:11px;font-weight:700;color:#0f766e;letter-spacing:0.08em;">手机 / 平板 / 电脑扫码即开 · 无需建账号</div>
             <div style="font-size:15.5px;font-weight:700;margin:4px 0 6px;">本期推荐入口：${esc(featuredTitle)}</div>
             <div style="font-size:12px;line-height:1.65;color:#334155;">
-              打开后不需要排队按顺序做——你可以先按兴趣选 <strong>宇宙、量子、AI/锂电池、基因与人体、神奇材料、人类与博弈</strong>，亲手操作 18 台诺奖级仪器、翻看 60 届全深度原理图解；遇到看不懂的名词直接点虚线词呼出 96 词防剧透词典。
+              打开后不用按顺序排队——先挑你最好奇的主题（<strong>宇宙、量子、AI 与电池、大脑与基因、神奇材料、人类与规则</strong>），亲手操作 18 台诺奖互动实验台、看懂 60 届科学原理图解；遇到不认识的词，直接点虚线词就能查 96 词科学词典。
             </div>
-            <div style="margin-top:6px;font-size:10.5px;color:#64748b;word-break:break-all;">直达网址：${esc(url)}</div>
+            <div style="margin-top:6px;font-size:10.5px;color:#64748b;word-break:break-all;">网址：${esc(url)}</div>
           </div>
         </div>
 
         <div class="a4-section">
-          <div class="a4-sec-title">第一步 · 居家 30 分钟探索打卡（任选你最心痒的）</div>
+          <div class="a4-sec-title">第一步 · 回家 30 分钟探索小目标（先挑最吸引你的）</div>
           <div class="a4-checks">
-            <span>☐ 亲手调通至少 1 台诺奖互动仪器（推荐：2025 超导量子穿墙 / 2017 LIGO 引力波 / 2019 锂离子电池 / 2020 CRISPR 剪刀 / 2021 辣椒与触觉）</span>
-            <span>☐ 挑战 2 道「30 秒反直觉科学热身题」，记住最颠覆你直觉的那一题</span>
-            <span>☐ 在十年 60 届图谱里点亮 3 颗「★ 想看清单」星星，精读其中 1 篇带 SVG 原理图的深度档案</span>
+            <span>☐ 亲手跑通至少 1 台互动实验台（推荐：2025 超导量子穿墙 / 2017 LIGO 引力波 / 2019 锂电池 / 2020 CRISPR 基因剪刀 / 2021 辣椒与触觉）</span>
+            <span>☐ 玩 2 道「30 秒脑筋反转题」，记住最出乎你意料的那一道</span>
+            <span>☐ 在十年 60 届列表里收藏 3 颗「★ 想看」星星，细看其中 1 篇带原理图解的故事</span>
           </div>
         </div>
 
         <div class="a4-section">
-          <div class="a4-sec-title">第二步 · 实验观察单（不要只把滑块拉绿就走——像真实科学家一样记录！）</div>
+          <div class="a4-sec-title">第二步 · 实验记录本（边试边记，像真正的科学家一样观察）</div>
           <div class="a4-note-grid">
             <div class="a4-box">
-              <div class="a4-box-lbl">1. 我选的仪器 / 诺奖主题与实验前猜想</div>
+              <div class="a4-box-lbl">1. 我选的实验台 / 主题，以及动手前我的猜想</div>
               <div class="a4-lines"></div><div class="a4-lines"></div><div class="a4-lines"></div>
             </div>
             <div class="a4-box">
-              <div class="a4-box-lbl">2. 我故意改了哪个变量？画面或数字出现了什么意外？</div>
+              <div class="a4-box-lbl">2. 我特意改了哪个旋钮？画面或数字出现了什么意外？</div>
               <div class="a4-lines"></div><div class="a4-lines"></div><div class="a4-lines"></div>
             </div>
           </div>
         </div>
 
         <div class="a4-section">
-          <div class="a4-sec-title">第三步 · 写下属于我的 1 个「科学真问题」（下节社团课分享 & 精选递交学者诊所）</div>
+          <div class="a4-sec-title">第三步 · 写下我最想追问的 1 个科学问题（带回社团分享 & 寄给学者诊所）</div>
           <div class="a4-box" style="margin-bottom:8px;">
-            <div class="a4-box-lbl">我的问题标题（不要问“什么是XX”，试试问“为什么在 XX 条件下会反常……”）</div>
+            <div class="a4-box-lbl">我的问题（尽量不问“XX是什么”，试着问“为什么在 XX 情况下会这样……”）</div>
             <div class="a4-lines"></div>
           </div>
           <div class="a4-note-grid">
             <div class="a4-box">
-              <div class="a4-box-lbl">我已查过的线索 / 我真正卡住的地方</div>
+              <div class="a4-box-lbl">我已经查过的线索 & 最没想明白的一步</div>
               <div class="a4-lines"></div><div class="a4-lines"></div><div class="a4-lines"></div>
             </div>
             <div class="a4-box">
-              <div class="a4-box-lbl">如果让我设计对照检验，我会怎么测？（及结论边界）</div>
+              <div class="a4-box-lbl">如果让我设计小实验来检验，我打算怎么测？</div>
               <div class="a4-lines"></div><div class="a4-lines"></div><div class="a4-lines"></div>
             </div>
           </div>
         </div>
 
         <div class="a4-foot">
-          <div><strong>如何交回给老师或参与学者问题诊所：</strong>在网站「我的档案」生成 <strong>少年提问明信片 PNG</strong> 或 <strong>探索者成长证书 PNG</strong>，复制你的 <strong><code>NQ3-</code> 匿名回执码</strong> 交给社团老师，或发送匿名提问至公益试点接收邮箱：<strong>${esc(email)}</strong>。</div>
-          <div style="margin-top:4px;color:#64748b;">未成年人保护承诺：全站零注册、零广告、不采集真实姓名与手机号 · CC BY-NC-SA 4.0 独立公益开放教育资源</div>
+          <div><strong>怎么交回给老师或寄给学者：</strong>在网站「我的档案」生成 <strong>提问明信片图片</strong> 或 <strong>探索者成长证书</strong>，复制你的 <strong><code>NQ3-</code> 进度码</strong> 发给老师，或把问题发至接收邮箱：<strong>${esc(email)}</strong>。</div>
+          <div style="margin-top:4px;color:#64748b;">温馨提示：请勿填写个人真实姓名与手机号 · 诺贝尔探索开放科学公益项目</div>
         </div>
       </div>
     `;
@@ -570,72 +570,72 @@ function buildA4StudentHandoutHtml(opts) {
         <div style="display:flex;align-items:center;gap:12px;">
           ${q1Logo}
           <div>
-            <div style="font-size:20px;font-weight:700;">Nobel Quest · Youth Self-Directed Inquiry Handout</div>
-            <div style="font-size:11px;color:#475569;letter-spacing:0.08em;">CLUB & TAKE-HOME SCIENTIFIC EXPLORATION WORKSHEET (A4)</div>
+            <div style="font-size:20px;font-weight:700;">Nobel Quest · Take-Home Exploration Sheet</div>
+            <div style="font-size:11px;color:#475569;letter-spacing:0.08em;">SCIENCE CLUB & SELF-GUIDED STUDY SHEET (A4)</div>
           </div>
         </div>
         <div style="text-align:right;font-size:11.5px;color:#334155;">
-          <div><strong>Cohort:</strong> ${esc(cohort)}</div>
-          <div>Anonymous Pass ID: <code>NQ-</code><span style="display:inline-block;width:68px;border-bottom:1px solid #334155;"></span></div>
+          <div><strong>Group:</strong> ${esc(cohort)}</div>
+          <div>Explorer ID: <code>NQ-</code><span style="display:inline-block;width:68px;border-bottom:1px solid #334155;"></span></div>
         </div>
       </div>
 
       <div class="a4-qr-band">
         <div class="a4-qr-box">${qrSvg}</div>
         <div style="flex:1;">
-          <div style="font-size:11px;font-weight:700;color:#0f766e;letter-spacing:0.08em;">SCAN AT HOME · ZERO LOGIN · ZERO ADS · WORKS ON TABLET, PHONE & PC</div>
-          <div style="font-size:15.5px;font-weight:700;margin:4px 0 6px;">Featured Entry: ${esc(featuredTitle)}</div>
+          <div style="font-size:11px;font-weight:700;color:#0f766e;letter-spacing:0.08em;">SCAN AT HOME · FREE TO USE · WORKS ON PHONE, TABLET & PC</div>
+          <div style="font-size:15.5px;font-weight:700;margin:4px 0 6px;">Recommended Start: ${esc(featuredTitle)}</div>
           <div style="font-size:12px;line-height:1.65;color:#334155;">
-            Follow your own curiosity—pick any of 6 interest trails, operate 18 interactive Nobel instruments, inspect all 60 full-depth Nobel dossiers with principle diagrams, and click dotted science terms anytime to open the 96-term spoiler-free dictionary.
+            Start with whatever excites you most—pick from 6 science themes, try 18 interactive Nobel labs, read 60 clear science stories with visual diagrams, and tap any dotted word to open the 96-word science dictionary.
           </div>
-          <div style="margin-top:6px;font-size:10.5px;color:#64748b;word-break:break-all;">Direct URL: ${esc(url)}</div>
+          <div style="margin-top:6px;font-size:10.5px;color:#64748b;word-break:break-all;">Link: ${esc(url)}</div>
         </div>
       </div>
 
       <div class="a4-section">
         <div class="a4-sec-title">Step 1 · 30-Minute Take-Home Exploration Checklist</div>
         <div class="a4-checks">
-          <span>☐ Operate at least 1 tactile Nobel instrument (e.g., 2025 Superconducting Chip, LIGO Waves, Li-Ion Battery, CRISPR-Cas9, or Chili/Touch TRPV1)</span>
-          <span>☐ Try 2 thirty-second Curiosity Sparks and note which result surprised your intuition most</span>
-          <span>☐ Star 3 topics into your personal Watchlist and read 1 full dossier with its SVG principle plate</span>
+          <span>☐ Run at least 1 interactive Nobel lab (try 2025 Superconducting Chip, LIGO Waves, Li-Ion Battery, CRISPR, or Chili/Touch Sensors)</span>
+          <span>☐ Try 2 quick Brain Teasers and note which answer surprised you most</span>
+          <span>☐ Star 3 topics to your Saved list and read 1 full story with its picture diagram</span>
         </div>
       </div>
 
       <div class="a4-section">
-        <div class="a4-sec-title">Step 2 · Lab Observation Log (Think Like a Scientist—Don't Just Drag Sliders!)</div>
+        <div class="a4-sec-title">Step 2 · Lab Notebook (Observe Like a Real Scientist)</div>
         <div class="a4-note-grid">
           <div class="a4-box">
-            <div class="a4-box-lbl">1. Instrument / Prize Chosen & Prediction Before Running</div>
+            <div class="a4-box-lbl">1. Which lab did I pick? What did I guess would happen?</div>
             <div class="a4-lines"></div><div class="a4-lines"></div><div class="a4-lines"></div>
           </div>
           <div class="a4-box">
-            <div class="a4-box-lbl">2. Variable Changed & Surprising Observation</div>
+            <div class="a4-box-lbl">2. What slider did I change, and what surprised me?</div>
             <div class="a4-lines"></div><div class="a4-lines"></div><div class="a4-lines"></div>
           </div>
         </div>
       </div>
 
       <div class="a4-section">
-        <div class="a4-sec-title">Step 3 · Draft 1 Genuine Research Question (For Next Club Discussion & Scholar Clinic)</div>
+        <div class="a4-sec-title">Step 3 · Write 1 Real Science Question (For Next Club Session & Scholars)</div>
         <div class="a4-box" style="margin-bottom:8px;">
-          <div class="a4-box-lbl">Question Title (Go beyond "What is X?" — ask why an anomaly happens under a specific condition)</div>
+          <div class="a4-box-lbl">My Question (Skip "What is X?" — ask why something surprising happens under a certain condition)</div>
           <div class="a4-lines"></div>
         </div>
         <div class="a4-note-grid">
           <div class="a4-box">
-            <div class="a4-box-lbl">Clues Already Checked & Exact Stuck Point</div>
+            <div class="a4-box-lbl">What I Already Checked & Where I Got Stuck</div>
             <div class="a4-lines"></div><div class="a4-lines"></div><div class="a4-lines"></div>
           </div>
           <div class="a4-box">
-            <div class="a4-box-lbl">Controlled Test Idea & Honest Limits</div>
+            <div class="a4-box-lbl">How I Would Test My Idea</div>
             <div class="a4-lines"></div><div class="a4-lines"></div><div class="a4-lines"></div>
           </div>
         </div>
       </div>
 
       <div class="a4-foot">
-        <div><strong>How to share back:</strong> Generate your <strong>Inquiry Postcard PNG</strong> or <strong>Explorer Certificate PNG</strong> under Passport, copy your anonymous <strong><code>NQ3-</code> Receipt Code</strong> for your teacher, or email your anonymized question to <strong>${esc(email)}</strong>.</div>
-        <div style="margin-top:4px;color:#64748b;">Youth Safeguarding Promise: Zero login, zero trackers, zero real names or phone numbers collected · CC BY-NC-SA 4.0 Open Educational Resource</div>
+        <div><strong>How to share back:</strong> Save your <strong>Question Postcard</strong> or <strong>Explorer Certificate</strong> under My Passport, copy your <strong><code>NQ3-</code> Progress Code</strong> for your teacher, or email your question to <strong>${esc(email)}</strong>.</div>
+        <div style="margin-top:4px;color:#64748b;">Privacy Reminder: Please do not write your real name or phone number · Nobel Quest Open Science Project</div>
       </div>
     </div>
   `;
@@ -656,45 +656,45 @@ function buildA4SchoolBriefHtml(opts) {
           <div style="display:flex;align-items:center;gap:12px;">
             ${q1Logo}
             <div>
-              <div style="font-size:19px;font-weight:700;">致校长、指导教师与家长：诺贝尔探索公益试点说明函</div>
-              <div style="font-size:11px;color:#475569;">NOBEL QUEST · ONE-PAGE SCHOOL PILOT & YOUTH SAFEGUARDING BRIEF</div>
+              <div style="font-size:19px;font-weight:700;">致老师与家长：诺贝尔探索校园试用说明</div>
+              <div style="font-size:11px;color:#475569;">NOBEL QUEST · ONE-PAGE SCHOOL & FAMILY GUIDE</div>
             </div>
           </div>
           <div style="text-align:right;font-size:11.5px;color:#334155;">
-            <div>试点批次：<strong>${esc(cohort)}</strong></div>
-            <div>协议：CC BY-NC-SA 4.0</div>
+            <div>小组代号：<strong>${esc(cohort)}</strong></div>
+            <div>开放公益项目</div>
           </div>
         </div>
 
         <div class="a4-qr-band">
           <div class="a4-qr-box">${qrSvg}</div>
           <div style="flex:1;font-size:12.5px;line-height:1.7;color:#1e293b;">
-            <strong>项目初衷：</strong>在 AI 一秒生成答案的时代，「诺贝尔探索（Nobel Quest）」致力于帮 12–18 岁青少年静下心来走近真实科学方法——通过亲手操作 <strong>18 台诺奖级互动科学仪器</strong>、研读 <strong>2017–2026 全部 60 届诺贝尔奖核验深度档案与 60 幅原理图解</strong>，训练「控制变量、辨别证据、划清边界、提出真问题」的底层科学素养。
+            <strong>我们在做什么：</strong>在 AI 随时能给出标准答案的今天，「诺贝尔探索（Nobel Quest）」希望帮孩子们静下心来亲近真实的科学思维——通过亲手操作 <strong>18 台诺奖互动实验台</strong>、读懂 <strong>2017–2026 全部 60 届诺贝尔奖故事与原理图解</strong>，慢慢养成「自己做猜想、动手试变量、讲清道理、敢提好问题」的习惯。
           </div>
         </div>
 
         <div class="a4-note-grid" style="margin-top:12px;">
           <div class="a4-box">
-            <div class="a4-box-lbl">推荐试点方式（最轻负担、最高效）</div>
+            <div class="a4-box-lbl">推荐的社团课与居家衔接方式</div>
             <div style="font-size:12px;line-height:1.7;color:#334155;">
-              1. <strong>社团课/课堂 15 分钟导引</strong>：老师开启网站「大屏投影模式」，现场演示 1 台仪器（如 2025 物理超导穿墙或 2019 锂电池），下发纸质《自主学习任务单》；<br/>
-              2. <strong>居家 30 分钟自由深学</strong>：孩子扫码直达，按兴趣自由选台，记录实验观察并写下 1 个真问题；<br/>
-              3. <strong>课后回流与学者联动</strong>：老师用站内「免登录试点汇总台」一眼看清全班探索热度，精选优秀匿名提问发往合作学者问题诊所。
+              1. <strong>社团课 15 分钟引入</strong>：老师开启网站「大屏投影模式」，带大家现场操作 1 台实验台（如 2025 物理超导穿墙或 2019 锂电池），发下纸质《居家自主探索单》；<br/>
+              2. <strong>回家 30 分钟自由探索</strong>：孩子扫码就能直接开始，挑自己喜欢的主题做实验、记观察、写下 1 个真正好奇的问题；<br/>
+              3. <strong>课后交流与学者互动</strong>：老师在「老师汇总工具」里粘贴进度码即可了解全班兴趣分布，把最精彩的问题发给合作学者交流。
             </div>
           </div>
           <div class="a4-box">
-            <div class="a4-box-lbl">未成年人零隐私与学术严谨承诺</div>
+            <div class="a4-box-lbl">隐私安全与科学严谨承诺</div>
             <div style="font-size:12px;line-height:1.7;color:#334155;">
-              • <strong>100% 公益免费</strong>，永久无广告、无付费墙、无商业导流；<br/>
-              • <strong>零账号零隐私采集</strong>：不要求注册登录，不收集学生真实姓名、手机号、照片或学号，全站仅用匿名探索编号（如 <code>NQ-XXXX</code>）；<br/>
-              • <strong>100% 官方事实核验</strong>：所有 60 届获奖信息均直链 <code>NobelPrize.org</code>，并支持校园机房纯离线单文件运行（零外部字体阻塞）。
+              • <strong>纯公益免费开放</strong>，无广告、无收费内容、无排名压力；<br/>
+              • <strong>保护孩子隐私</strong>：不需要建账号，不收集学生真实姓名、手机号或学校信息，仅使用随机探索编号（如 <code>NQ-XXXX</code>）；<br/>
+              • <strong>来源可靠</strong>：全部 60 届诺奖内容均核对自 <code>NobelPrize.org</code>，并支持下载离线版本供校园机房使用。
             </div>
           </div>
         </div>
 
         <div class="a4-foot" style="margin-top:16px;">
-          <div><strong>公益试点联络与匿名提问接收邮箱：</strong>${esc(email)} · <strong>项目官网：</strong>${esc(url)}</div>
-          <div style="margin-top:4px;color:#64748b;">家长知情提示：如您的孩子希望将匿名科学问题参与「季度学者问题诊所」公开汇编，请确认问题正文中不含真实姓名与联系方式（系统亦已内置自动脱敏拦截）。</div>
+          <div><strong>试用联络与提问接收邮箱：</strong>${esc(email)} · <strong>网站地址：</strong>${esc(url)}</div>
+          <div style="margin-top:4px;color:#64748b;">家长提示：请提醒孩子在分享科学问题时不要写真实姓名和电话，系统也会自动遮蔽误填的联系方式。</div>
         </div>
       </div>
     `;
@@ -706,45 +706,45 @@ function buildA4SchoolBriefHtml(opts) {
         <div style="display:flex;align-items:center;gap:12px;">
           ${q1Logo}
           <div>
-            <div style="font-size:19px;font-weight:700;">For Principals, Teachers & Guardians: Nobel Quest Pilot Brief</div>
-            <div style="font-size:11px;color:#475569;">ONE-PAGE SCHOOL PILOT & ZERO-PII YOUTH SAFEGUARDING STATEMENT</div>
+            <div style="font-size:19px;font-weight:700;">For Teachers & Parents: Nobel Quest School Guide</div>
+            <div style="font-size:11px;color:#475569;">ONE-PAGE SCHOOL PILOT & PRIVACY GUIDE</div>
           </div>
         </div>
         <div style="text-align:right;font-size:11.5px;color:#334155;">
-          <div>Cohort: <strong>${esc(cohort)}</strong></div>
-          <div>License: CC BY-NC-SA 4.0</div>
+          <div>Group: <strong>${esc(cohort)}</strong></div>
+          <div>Open Non-Profit</div>
         </div>
       </div>
 
       <div class="a4-qr-band">
         <div class="a4-qr-box">${qrSvg}</div>
         <div style="flex:1;font-size:12.5px;line-height:1.7;color:#1e293b;">
-          <strong>Mission:</strong> In an era of instant AI answers, Nobel Quest is an open, non-profit inquiry platform helping youth ages 12–18 practice real scientific thinking—through <strong>18 tactile Nobel instruments</strong>, <strong>all 60 verified Nobel dossiers (2017–2026) with 60 original SVG principle plates</strong>, and a structured question-coaching workbench.
+          <strong>Our Goal:</strong> In an era of instant AI answers, Nobel Quest is a free non-profit site helping students ages 12–18 slow down and practice real scientific thinking—through <strong>18 interactive Nobel labs</strong>, <strong>60 clear science stories (2017–2026) with visual diagrams</strong>, and a step-by-step question notebook.
         </div>
       </div>
 
       <div class="a4-note-grid" style="margin-top:12px;">
         <div class="a4-box">
-          <div class="a4-box-lbl">Recommended Low-Friction Pilot Model</div>
+          <div class="a4-box-lbl">Simple Way to Run a School Pilot</div>
           <div style="font-size:12px;line-height:1.7;color:#334155;">
-            1. <strong>15-Min Club Kickoff:</strong> Teacher toggles Classroom Projector Mode, demos 1 live instrument, and distributes the printed A4 Take-Home Inquiry Handout;<br/>
-            2. <strong>30-Min Self-Directed Home Discovery:</strong> Students scan the QR code, pick themes freely, log lab observations, and draft 1 testable question;<br/>
-            3. <strong>Zero-Login Class Recap:</strong> Teachers paste anonymous <code>NQ3-</code> receipt codes into the local Aggregator to view mastery heatmaps and select standout questions for scholar review.
+            1. <strong>15-Min Club Kickoff:</strong> Turn on Classroom Projector Mode, try 1 live lab together, and hand out the printed A4 Take-Home Sheet;<br/>
+            2. <strong>30-Min Home Exploration:</strong> Students scan the QR code, pick what interests them, write down what surprised them, and ask 1 real question;<br/>
+            3. <strong>Easy Class Summary:</strong> Paste student <code>NQ3-</code> progress codes into the Teacher Summary Tool to see favorite labs and pick top questions for scholars.
           </div>
         </div>
         <div class="a4-box">
-          <div class="a4-box-lbl">Youth Safeguarding & Scientific Rigor</div>
+          <div class="a4-box-lbl">Student Privacy & Verified Science</div>
           <div style="font-size:12px;line-height:1.7;color:#334155;">
-            • <strong>100% Non-Profit & Ad-Free:</strong> Open under CC BY-NC-SA 4.0, no paywalls or commercial funnels;<br/>
-            • <strong>Zero Login & Zero PII:</strong> No accounts, real names, phone numbers, or cookies—only anonymous Explorer IDs (<code>NQ-XXXX</code>) and automatic PII scrubbing;<br/>
-            • <strong>Primary-Source Verified:</strong> Every dossier links directly to <code>NobelPrize.org</code>, and an offline single-file HTML version runs even without internet access.
+            • <strong>Free Non-Profit Project:</strong> No ads, no paid upgrades, and no public rankings;<br/>
+            • <strong>Private by Design:</strong> No accounts, real names, or phone numbers are ever collected—only random Explorer IDs (<code>NQ-XXXX</code>);<br/>
+            • <strong>Trusted Sources:</strong> Every Nobel story links straight to <code>NobelPrize.org</code>, and an offline version is available for school computer rooms.
           </div>
         </div>
       </div>
 
       <div class="a4-foot" style="margin-top:16px;">
-        <div><strong>Pilot Coordination & Anonymous Inquiry Inbox:</strong> ${esc(email)} · <strong>Platform URL:</strong> ${esc(url)}</div>
-        <div style="margin-top:4px;color:#64748b;">Guardian Note: Students are reminded never to include real names or contact details in shared questions; automatic client-side and server-side PII redaction is active at all times.</div>
+        <div><strong>Contact & Question Inbox:</strong> ${esc(email)} · <strong>Website:</strong> ${esc(url)}</div>
+        <div style="margin-top:4px;color:#64748b;">Parent Note: Please remind students not to include real names or phone numbers in shared questions; our site also hides contact info automatically.</div>
       </div>
     </div>
   `;

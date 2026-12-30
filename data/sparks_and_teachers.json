@@ -55,14 +55,14 @@
       "cat_zh": "经济直觉",
       "cat_en": "Economics Spark",
       "q_zh": "家庭手头存款一分没少，为什么央行一次含糊摇摆的表态，就可能让很多人推迟买新冰箱？",
-      "q_en": "Why can a vague central bank statement make families postpone buying a fridge even when their paycheck hasn't changed?",
+      "q_en": "Why can a vague statement from a central bank make families hold off on buying a fridge even when their pay hasn't changed?",
       "options": [
         { "zh": "冰箱工厂当天立刻停产了", "en": "Fridge factories immediately shut down that afternoon", "correct": false },
-        { "zh": "家庭做消费决策会「向前看」，政策不可信会立刻改变未来预期", "en": "Households are forward-looking—losing policy credibility shifts expectations immediately", "correct": true },
+        { "zh": "家庭花钱时会「往前看」，规则说不清、让人心里没底就会改变打算", "en": "Families plan ahead—when rules lose public trust, people change spending right away", "correct": true },
         { "zh": "大家都只看去年的物价表决定今天花多少钱", "en": "People only look at last year's prices when spending", "correct": false }
       ],
-      "explain_zh": "2026 经济学奖得主霍尔与伍德福德把「前瞻性的家庭与企业」装回宏观模型底座，证明透明可信的政策沟通本身就是稳定经济的关键力量。",
-      "explain_en": "2026 Economics laureates Robert Hall and Michael Woodford built forward-looking household and firm expectations into macroeconomic models, showing why credible guidance stabilizes economies."
+      "explain_zh": "2026 经济学奖得主霍尔与伍德福德把「会往前看的普通家庭和企业」放回经济模型里，证明把规则说清、说到做到本身就能帮经济稳下来。",
+      "explain_en": "2026 Economics winners Robert Hall and Michael Woodford showed that families plan ahead—so clear, trusted rules help keep prices and jobs steady."
     },
     {
       "id": "spark-literature",
@@ -71,14 +71,14 @@
       "cat_zh": "文学直觉",
       "cat_en": "Literature Spark",
       "q_zh": "翻译残缺了两千年的古希腊诗稿时，2026 诺贝尔文学奖得主安妮·卡森对缺失文字怎么处理？",
-      "q_en": "When translating torn 2,500-year-old Greek poetry scraps, what did 2026 Literature laureate Anne Carson do with missing words?",
+      "q_en": "When translating torn 2,500-year-old Greek poetry scraps, what did 2026 Literature winner Anne Carson do with missing words?",
       "options": [
         { "zh": "把残缺符号 [ ] 原样留白在纸上，让缺口本身成为诗歌的呼吸", "en": "Kept empty brackets [ ] right on the page so silence itself speaks", "correct": true },
-        { "zh": "用现代韵律全部补写完整，不留一点破损痕迹", "en": "Rewrote every missing line seamlessly to hide any damage", "correct": false },
+        { "zh": "用现代韵律全部补写完整，不留一点破损痕迹", "en": "Rewrote every missing line smoothly to hide any damage", "correct": false },
         { "zh": "只保留完整句子，把所有残缺诗行直接删掉", "en": "Deleted every damaged line and kept only intact sentences", "correct": false }
       ],
-      "explain_zh": "安妮·卡森把古典学功底与大胆跨文体实验结合起来，用留白、方括号和手风琴折页书证明：缺口与沉默也能创造极具力量的当代文学形式。",
-      "explain_en": "Anne Carson combines classical scholarship with bold hybrid book forms—showing that brackets, gaps, and playful dialogue with antiquity can invent new literary language."
+      "explain_zh": "安妮·卡森把古典文学功底和大胆的新书形式结合起来，用留白、方括号和折页书证明：缺口和沉默也能写出打动今天读者的好作品。",
+      "explain_en": "Anne Carson mixes deep knowledge of ancient Greek with bold new book designs—showing that empty brackets and gaps can make modern poetry come alive."
     },
     {
       "id": "spark-peace",
@@ -87,128 +87,128 @@
       "cat_zh": "和平直觉",
       "cat_en": "Peace Spark",
       "q_zh": "2026 诺贝尔和平奖得主纳维·皮莱在卢旺达国际刑事法庭参与推动了哪项改写国际法的先例？",
-      "q_en": "Which watershed international-law precedent did 2026 Peace laureate Navi Pillay help establish at the Rwanda Tribunal?",
+      "q_en": "Which historic international-law rule did 2026 Peace winner Navi Pillay help establish at the Rwanda court?",
       "options": [
-        { "zh": "确立战时系统性性暴力与仇恨宣传煽动均可构成国际法可追责重罪", "en": "Establishing wartime sexual violence and hate-propaganda incitement as prosecutable international crimes", "correct": true },
-        { "zh": "废除所有国家之间的关税协定", "en": "Abolishing trade tariffs between neighboring countries", "correct": false },
-        { "zh": "规定国际争议必须由抽签决定胜负", "en": "Requiring international disputes to be settled by lottery", "correct": false }
+        { "zh": "确立战时系统性性暴力与仇恨宣传煽动均可构成国际法可追责重罪", "en": "Ruling that wartime sexual violence and hate-radio broadcasts are punishable international crimes", "correct": true },
+        { "zh": "废除所有国家之间的关税协定", "en": "Ending trade taxes between neighboring countries", "correct": false },
+        { "zh": "规定国际争议必须由抽签决定胜负", "en": "Requiring countries to settle disputes by lottery", "correct": false }
       ],
-      "explain_zh": "哪怕国际法庭没有自己的军队，把证词变成严谨的法律先例，也在持续为约束强权、保护平民筑起长期的法治底线。",
-      "explain_en": "Even without an international police force, turning rigorous testimony into binding legal precedents slowly strengthens the rule of law against wartime impunity."
+      "explain_zh": "哪怕国际法庭没有自己的军队，把经得起核实的证词变成清楚的法律判例，也在一步步为普通人筑起长久的保护底线。",
+      "explain_en": "Even without a world police force, turning checked witness proof into clear world laws helps stop wartime crimes from going unpunished."
     }
   ],
   "teacher_pack": {
     "lessons": [
       {
         "num": "00",
-        "duration": { "zh": "15–45 分钟 · 社团导引 + 居家自主（推荐首试）", "en": "15–45 min · Club Kickoff + Take-Home (Recommended)" },
-        "title": { "zh": "课上点亮好奇 × 发纸质任务单 × 回家自由深学", "en": "Spark Curiosity in Class × Printed Handout × Self-Directed Home Discovery" },
+        "duration": { "zh": "15–45 分钟 · 社团引入 + 回家探索（推荐首选）", "en": "15–45 min · Club Kickoff + Home Exploration (Recommended)" },
+        "title": { "zh": "课上点燃好奇 × 发纸质探索单 × 回家自由深学", "en": "Spark Curiosity in Class × Printed Sheet × Free Home Exploration" },
         "goal": {
-          "zh": "最轻负担、最高效率的校园试点模式：课上用大屏演示 1 台硬核仪器点燃兴趣，发纸质 A4 扫码任务单让学生回家按自己兴趣自由探索，下周带回真问题做 15 分钟画廊分享。",
-          "en": "The lowest-friction, highest-efficiency pilot format: spark awe on a classroom projector with 1 live instrument, hand out the printed A4 QR worksheet for self-directed home discovery, and celebrate standout questions next week."
+          "zh": "最轻松、最高效的社团玩法：课上用大屏带大家玩 1 台诺奖实验台点燃兴趣，发纸质 A4 扫码单让孩子回家按自己兴趣接着探索，下周带回好问题一起分享。",
+          "en": "An easy, high-impact club flow: spark excitement on the big screen with 1 live lab, hand out the printed A4 QR sheet for home exploration, and share top questions next week."
         },
         "flow": [
-          { "min": { "zh": "课上 0–5'", "en": "0–5'" }, "zh": "教师点右上角「投影大屏」，打开 2 道「30 秒反直觉科学热身」（推荐 2025 超导穿墙或 2021 辣椒热痛），全班举手盲猜，制造惊呼。", "en": "Toggle Classroom Projector Mode and run 2 quick Curiosity Sparks (e.g., 2025 Quantum Tunnelling or 2021 Chili Heat) by show of hands." },
-          { "min": { "zh": "课上 5–15'", "en": "5–15'" }, "zh": "现场拖动 1 台互动仪器演示（推荐 2019 锂电池防枝晶起火 或 2025 约瑟夫森结超导穿墙），请一位同学上台调滑块，演示下方「3 格观察单」怎么记。", "en": "Demo 1 tactile instrument live (e.g., 2019 Li-Ion Dendrite Sandbox or 2025 Superconducting Chip), invite a student to drag controls, and model the 3-slot Observation Log." },
-          { "min": { "zh": "发单 15–20'", "en": "15–20'" }, "zh": "下发打印好的 A4《少年自主学习任务单》（自带班级专属二维码），约定回家 30 分钟内按兴趣任选 1 台仪器 + 2 道热身 + 写下 1 个真问题。", "en": "Distribute the printed A4 Take-Home Inquiry Handout (with cohort QR code); students choose their own topics at home across 18 labs & 60 dossiers." },
-          { "min": { "zh": "下周回流", "en": "Next Wk" }, "zh": "学生把「探索者成长证书 PNG」或匿名 NQ3- 回执码交回群里，老师粘进本页「免登录汇总台」1 秒看全班热力图，并把最亮眼的 3–5 个真问题发往学者问题诊所。", "en": "Next session, paste students' anonymous NQ3- receipt codes into the Zero-Login Aggregator for instant heatmaps and select 3–5 standout questions for scholar review." }
+          { "min": { "zh": "课上 0–5'", "en": "0–5'" }, "zh": "老师点右上角「投影大屏」，挑 2 道「30 秒脑筋反转题」（推荐 2025 超导穿墙或 2021 吃辣椒为什么觉得烫），全班举手盲猜，立刻热场。", "en": "Turn on Projector Mode and run 2 quick Brain Teasers (like 2025 Quantum Tunnelling or 2021 Chili Heat) by show of hands." },
+          { "min": { "zh": "课上 5–15'", "en": "5–15'" }, "zh": "现场操作 1 台互动实验台（推荐 2019 锂电池防起火 或 2025 超导量子穿墙），请一位同学上台拖滑块，顺手演示下方「实验记录本」怎么记。", "en": "Demo 1 live lab (such as 2019 Li-Ion Battery or 2025 Superconducting Chip), invite a student to drag the sliders, and show how the Lab Notebook works." },
+          { "min": { "zh": "发单 15–20'", "en": "15–20'" }, "zh": "发下打印好的 A4《居家自主探索单》（印着小组专属二维码），约定回家花 30 分钟按兴趣选 1 台实验台 + 2 道反转题 + 写下 1 个真正好奇的问题。", "en": "Hand out the printed A4 Take-Home Sheet (with your group QR code); students explore freely at home across 18 labs and 60 science stories." },
+          { "min": { "zh": "下周分享", "en": "Next Wk" }, "zh": "学生把「探索者成长证书」或 NQ3- 进度码交回群里，老师粘进「老师汇总工具」一眼看清全班探索热度，再挑出最亮眼的 3–5 个问题寄给学者诊所。", "en": "Next week, paste students' NQ3- progress codes into the Teacher Summary Tool to see favorite labs and pick 3–5 great questions for scholars." }
         ]
       },
       {
         "num": "01",
         "duration": { "zh": "45 分钟 · 破冰课", "en": "45 min · Kickoff" },
-        "title": { "zh": "打破「孤胆天才」神话：科学是一场几十年接力", "en": "Breaking the Lone-Genius Myth: Science as a Multi-Decade Relay" },
+        "title": { "zh": "打破「天才灵光一现」误解：科学是一场几十年接力", "en": "Beyond the Lone Genius: How Scientists Pass the Baton Over Decades" },
         "goal": {
-          "zh": "让学生看清诺奖背后平均 15–35 年的协作、试错与失败，不再把科研当作遥不可及的天赋竞赛。",
-          "en": "Help students see the 15–35 years of collaboration, dead ends, and persistence behind Nobel breakthroughs."
+          "zh": "让学生看到诺奖背后往往有 15–35 年的合作、弯路与坚持，发现科学不是遥不可及的天赋比赛。",
+          "en": "Help students see the 15–35 years of teamwork, failed tries, and patience behind Nobel discoveries."
         },
         "flow": [
-          { "min": "0–10'", "zh": "全班同玩 2 道「30 秒反直觉科学热身」（24 题任选），收集最意外的直觉翻车瞬间。", "en": "Run two 30-second Curiosity Sparks together from the 24-question deck and capture surprising misconceptions." },
-          { "min": "10–25'", "zh": "分组按兴趣挑 1 篇深度档案（如 2017 LIGO 引力波、2019 锂电池三代接力、2025 超导穿墙或 2026 南极冰立方），梳理四棒科学接力。", "en": "In small groups, trace the 4-leg scientific relay in LIGO 2017, Li-Ion 2019, Superconducting Chip 2025, or IceCube 2026." },
-          { "min": "25–40'", "zh": "每组找出一个「如果当时没跨过去就会彻底放弃的卡点」，结合站内 SVG 原理图上台用 1 分钟讲清。", "en": "Each group identifies one critical bottleneck using the SVG principle plate and explains in 60 seconds how researchers broke through." },
-          { "min": "40–45'", "zh": "每位同学在纸质任务单或站内「★ 想看清单」选出 3 个回家想深挖的主题。", "en": "Each student stars 3 topics in their personal Watchlist or writes 1 genuine follow-up question to explore at home." }
+          { "min": "0–10'", "zh": "全班一起玩 2 道「30 秒脑筋反转题」（24 题里任选），聊聊哪道题最出乎意料。", "en": "Try two quick Brain Teasers together from the 24-card deck and talk about the biggest surprises." },
+          { "min": "10–25'", "zh": "分组按兴趣挑 1 个诺奖故事（如 2017 引力波、2019 锂电池三代接力、2025 超导穿墙或 2026 南极冰立方），画出四代人的接力线。", "en": "In small groups, trace the 4-step team history in LIGO 2017, Li-Ion 2019, Superconducting Chip 2025, or IceCube 2026." },
+          { "min": "25–40'", "zh": "每组找出一个「当时最难跨过去的坎」，对照站内原理图解上台用 1 分钟讲明白科学家是怎么绕过去的。", "en": "Each group picks the hardest roadblock in their story and uses the visual diagram to explain in 60 seconds how scientists solved it." },
+          { "min": "40–45'", "zh": "每位同学在探索单或站内「★ 想看清单」收藏 3 个回家最想细看的主题。", "en": "Each student stars 3 topics to their Saved List or writes 1 question they want to explore at home." }
         ]
       },
       {
         "num": "02",
         "duration": { "zh": "45 分钟 · 动手实验课", "en": "45 min · Hands-On Lab" },
-        "title": { "zh": "走进实验台：自己调参数，看见因果怎么成立", "en": "Inside the Lab: Manipulate Variables to See Causality" },
+        "title": { "zh": "走进实验台：自己调旋钮，亲眼看见为什么", "en": "Inside the Lab: Change One Thing at a Time to See Why" },
         "goal": {
-          "zh": "通过操作网站内置 18 台诺奖互动仪器与「3 格观察单」，掌握控制变量、区分相关与因果、记录反常现象。",
-          "en": "Use the 18 interactive Nobel instruments and 3-slot Observation Log to practice controlling variables and separating correlation from causality."
+          "zh": "通过玩网站里的 18 台诺奖实验台和「实验记录本」，练习控制变量、分清巧合与真正原因，并记下意外发现。",
+          "en": "Use the 18 interactive labs and Lab Notebook to practice changing one variable at a time and spotting real cause and effect."
         },
         "flow": [
-          { "min": "0–8'", "zh": "教师投影演示「2025 约瑟夫森超导穿墙」或「2020 CRISPR 基因剪刀」或「2018 激光光镊」，先让学生猜结果再调滑块。", "en": "Project the 2025 Josephson Chip, 2020 CRISPR-Cas9, or 2018 Optical Tweezers—ask students to predict outcomes BEFORE running." },
-          { "min": "8–28'", "zh": "学生两人一组，从 18 台仪器中自选 2 台做对照测试（如纯金属锂 vs 石墨负极、常温清水 vs 辣椒素），填好仪器下方「3 格观察单」。", "en": "In pairs, pick 2 of the 18 labs to run controlled comparisons (e.g., pure lithium vs. graphite; water vs. capsaicin) and fill the 3-slot Observation Log." },
-          { "min": "28–40'", "zh": "讨论：「如果我们把互动模拟器当成教学模型，它和真实实验室还省去了哪些复杂干扰因素？」", "en": "Discuss: 'What real-world noise and complexity does this teaching simulation simplify?'" },
-          { "min": "40–45'", "zh": "点「一键带入一页纸研究提案」，保存自己的匿名 NQ3- 回执码。", "en": "Click 'Send to 1-Page Research Proposal' and save your anonymous NQ3- receipt code." }
+          { "min": "0–8'", "zh": "老师投屏演示「2025 超导穿墙」「2020 CRISPR 基因剪刀」或「2018 激光光镊」，先让大家猜结果再动手拖滑块。", "en": "Project the 2025 Superconducting Chip, 2020 CRISPR-Cas9, or 2018 Optical Tweezers—ask everyone to guess BEFORE pressing run." },
+          { "min": "8–28'", "zh": "两人一组，从 18 台实验台里自选 2 台做对比测试（比如纯锂 vs 石墨、清水 vs 辣椒素），顺手写好「实验记录本」。", "en": "In pairs, pick 2 of the 18 labs to compare settings (like pure lithium vs. graphite, or water vs. chili) and fill in the Lab Notebook." },
+          { "min": "28–40'", "zh": "一起讨论：「屏幕上的模拟实验，和真实的实验室相比省掉了哪些麻烦因素？」", "en": "Discuss: 'What messy real-world details does this screen model leave out compared to a real lab?'" },
+          { "min": "40–45'", "zh": "点「带进一页纸提问工坊」，顺手复制存好自己的 NQ3- 进度码。", "en": "Click 'Copy Into Question Builder' and save your NQ3- progress code." }
         ]
       },
       {
         "num": "03",
-        "duration": { "zh": "45 分钟 · 跨学科思辨课", "en": "45 min · Evidence & Limits" },
-        "title": { "zh": "像科学家和法官一样：找证据、划边界、认「不知道」", "en": "Think Like a Scientist & Jurist: Evidence, Limits, and Saying 'We Don't Know Yet'" },
+        "duration": { "zh": "45 分钟 · 跨学科讨论课", "en": "45 min · Evidence & Limits" },
+        "title": { "zh": "像科学家和法官一样：讲证据、知边界、敢说「还不知道」", "en": "Think Like a Scientist & Judge: Check Proof and Know Where Answers Stop" },
         "goal": {
-          "zh": "打通理科与人文社科（文学/和平/经济），训练学生区分「已知事实」「合理解释」与「尚未解决」。",
-          "en": "Bridge STEM and humanities (Literature, Peace, Economics) by separating verified facts, interpretations, and open frontiers."
+          "zh": "打通理科和文学、和平、经济，练习分清「已经核实的事实」「合理猜测」和「目前还没答案的问题」。",
+          "en": "Connect science with literature, peace, and economics by separating checked facts, guesses, and questions still left open."
         },
         "flow": [
-          { "min": "0–12'", "zh": "选取 2025 经济学「科学×工匠两百年增长引擎」或 2026 和平奖「国际法庭证据链」，观察不同变量下结果如何反转。", "en": "Run the 2025 Growth Engine or 2026 Tribunal Evidence lab to see how evidence quality changes outcomes." },
-          { "min": "12–30'", "zh": "小组抽选 2 张翻转讨论卡，结合 96 词防剧透词典开展 10 分钟无标准答案讨论。", "en": "Draw two flippable Discussion Cards per group for a 10-minute open evidence-based debate." },
-          { "min": "30–40'", "zh": "每组列出 2 条「这个结论目前不能外推到哪里（诚实边界）」。", "en": "Each group states two clear boundaries where the finding cannot be over-generalized." },
-          { "min": "40–45'", "zh": "对照 4 维无排名成长量规（探索、证据、解释、协作）完成同行互评。", "en": "Peer-reflect using the 4-dimension non-ranking inquiry rubric." }
+          { "min": "0–12'", "zh": "试试 2025 经济学「科学与工匠增长引擎」或 2026 和平奖「国际法庭证据台」，看看证据靠不靠谱会怎样改变结局。", "en": "Try the 2025 Growth Engine or 2026 Court Evidence lab to see how good or bad proof changes the result." },
+          { "min": "12–30'", "zh": "每组抽 2 张翻转讨论卡，结合 96 词科学词典展开 10 分钟自由辩论。", "en": "Draw two Discussion Cards per group and run a 10-minute open debate using the 96-word dictionary if needed." },
+          { "min": "30–40'", "zh": "每组写出 2 条「这个结论在什么情况下不一定适用」。", "en": "Each group lists two limits where the conclusion might NOT hold true." },
+          { "min": "40–45'", "zh": "对照「四步思考自查表」（提问、证据、讲清道理、合作）互相提一条建议。", "en": "Use the 4-Step Self-Check Guide to give a classmate one helpful tip." }
         ]
       },
       {
         "num": "04",
-        "duration": { "zh": "45 分钟 · 提案与证书共创课", "en": "45 min · Proposal & Certificate Showcase" },
-        "title": { "zh": "写出人生第一份「一页纸少年研究提案」与成长证书", "en": "Drafting Your First One-Page Research Proposal & Explorer Certificate" },
+        "duration": { "zh": "45 分钟 · 提问与证书分享课", "en": "45 min · Question & Certificate Showcase" },
+        "title": { "zh": "写下我的「一页纸科学提问」并领取成长证书", "en": "Write Your First One-Page Science Question & Explorer Certificate" },
         "goal": {
-          "zh": "把好奇心变成可执行的一页纸探究提案，生成「少年提问明信片 PNG」与「探索者成长证书 PNG」，精选匿名投递给大学教授与学者。",
-          "en": "Turn curiosity into a structured one-page proposal, generate shareable Postcard & Certificate PNGs, and submit standout anonymous questions to scholars."
+          "zh": "把心里最好奇的问题写成清楚的一页纸提问，保存「科学提问明信片」和「探索者成长证书」，把最精彩的问题匿名寄给大学教授和学者。",
+          "en": "Turn curiosity into a clear one-page question, save your Question Postcard and Explorer Certificate, and email standout questions to scholars."
         },
         "flow": [
-          { "min": "0–10'", "zh": "对照「学者问题诊所」示范样题与回信结构，区分宽泛百科问句 vs 有卡点的真问题。", "en": "Compare the Scholar Question Clinic demo seeds against broad search prompts to spot what earns a professor's reply." },
-          { "min": "10–30'", "zh": "学生从仪器观察单出发，打磨完 5 步「一页纸提案」并生成高清明信片 PNG 与成长证书 PNG。", "en": "Refine all 5 steps in the Proposal Workbench and generate both Inquiry Postcard and Explorer Certificate PNGs." },
-          { "min": "30–40'", "zh": "画廊漫步（Gallery Walk）：互相在同伴提案下写一条「我帮你想到一个反例或延伸实验」。", "en": "Gallery walk: classmates add one constructive counterexample or follow-up check." },
-          { "min": "40–45'", "zh": "老师在「免登录试点汇总台」汇出全班报告，经师生与家长确认匿名后投递至公益诊所邮箱。", "en": "Teachers aggregate anonymous NQ3- receipts locally and forward selected anonymized inquiries to the clinic inbox." }
+          { "min": "0–10'", "zh": "看看「学者问题诊所」的示例好问题，比一比「一搜就有的百科题」和「让人眼前一亮的真问题」差在哪里。", "en": "Compare the sample questions in the Scholar Clinic against quick search questions to see what makes a scientist eager to reply." },
+          { "min": "10–30'", "zh": "从实验记录本出发，写完 5 步提问，生成高清明信片图片和探索者成长证书。", "en": "Finish all 5 steps in the Question Builder and download both your Question Postcard and Explorer Certificate." },
+          { "min": "30–40'", "zh": "全班走动互相看作品：在同学的问题下写一条「我帮你想到一个新测试点子或反面例子」。", "en": "Gallery walk: classmates add one fresh test idea or what-if example under each other's questions." },
+          { "min": "40–45'", "zh": "老师用「老师汇总工具」看全班进度，确认不含姓名电话后，把精选好问题发往学者诊所邮箱。", "en": "Teachers paste NQ3- codes into the Teacher Summary Tool and email selected private questions to the Scholar Clinic." }
         ]
       }
     ],
     "cards": [
-      { "cat": "physics", "front_zh": "为什么 IceCube 要看「穿过地球脚底」飞上来的中微子，而不是只看头顶天空？", "back_zh": "引导提示：地球挡住了几乎所有大气层产生的杂散 μ 子，却挡不住中微子——把整个地球当成了一块巨型滤镜。", "front_en": "Why does IceCube look DOWN through Earth for neutrinos instead of only up at the sky?", "back_en": "Prompt: Earth filters out atmospheric muons while letting neutrinos pass right through—turning our whole planet into a shield." },
-      { "cat": "physics", "front_zh": "一个项目从 1988 年构想到 2011 年建成再到 2026 年获奖花了 38 年，换作你愿意接力吗？", "back_zh": "引导提示：讨论大科学工程中的分工、阶段性成果与「为什么基础研究需要耐心」。", "front_en": "IceCube took 38 years from 1988 vision to 2026 Prize—what keeps teams going across decades?", "back_en": "Prompt: Explore incremental milestones, international teamwork, and patience in basic science." },
-      { "cat": "chemistry", "front_zh": "既然普通烧瓶天生五五开，制药厂如果不管分子的「左右手」，可能发生什么后果？", "back_zh": "引导提示：引导联想到鼻腔的「手性手套」——人体里的受体本身是手性的，镜像分子效果可能截然不同。", "front_en": "If a factory ignores left- vs. right-handed molecules when making medicine, what can go wrong?", "back_en": "Prompt: Connect to chiral receptors ('molecular gloves') inside the human body." },
-      { "cat": "chemistry", "front_zh": "为什么「混搭的左+右催化剂互相卡死」反而能让剩下的纯右手大获全胜？", "back_zh": "引导提示：用生活比喻「淘汰配对」解释卡根非线性效应，再用「滚雪球」区分硖合宪三的自催化。", "front_en": "How can mixed left+right catalysts locking each other out actually INCREASE final chiral purity?", "back_en": "Prompt: Distinguish Kagan's non-linear lock-out from Soai's self-multiplying snowball." },
-      { "cat": "medicine", "front_zh": "如果当年评审认为「研究池塘绿藻向光游动太冷门、不治病」，今天脑科学会失去什么？", "back_zh": "引导提示：讨论基础科研的「意外跨界价值」，区分实用导向与好奇心导向。", "front_en": "If funders had dismissed pond-algae research as 'irrelevant to medicine,' what would neuroscience have lost?", "back_en": "Prompt: Discuss unexpected cross-disciplinary breakthroughs born from pure curiosity." },
-      { "cat": "medicine", "front_zh": "在小鼠身上用光开关神经元成功了，为什么不能立刻宣称「明年就能治愈所有人类脑疾病」？", "back_zh": "引导提示：训练区分「机制研究工具」与「安全临床疗法」，关注递送、伦理与长期安全性。", "front_en": "Optogenetics works brilliantly in mice—why doesn't that mean an instant cure for human brain disorders?", "back_en": "Prompt: Separate a foundational research tool from safe, ethical clinical treatments." },
-      { "cat": "literature", "front_zh": "把古诗里的残缺故意留白 [ ]，和把它补写完整相比，读者大脑的参与感有什么不同？", "back_zh": "引导提示：让学生试着朗读带停顿与空白的句子，感受「未说完」激发的想象空间。", "front_en": "How does your brain react differently when a translator keeps empty [ ] brackets instead of filling them in?", "back_en": "Prompt: Read a bracketed line aloud and feel how silence invites the reader's imagination." },
-      { "cat": "literature", "front_zh": "如果 AI 三秒钟能续写一首工整押韵的古风诗，为什么人类还需要安妮·卡森这样打破文体的人？", "back_zh": "引导提示：对比「顺滑统计拼接」与「带着真实生命体验去创造新表达形式」。", "front_en": "If AI can rhyme in three seconds, why do humans still need writers like Anne Carson inventing new forms?", "back_en": "Prompt: Contrast statistical fluency with lived experience reshaping language itself." },
-      { "cat": "peace", "front_zh": "在法庭上，「我亲眼看到」「我听说」「我推测他有动机」这三句话的证据效力有什么区别？", "back_zh": "引导提示：用证据分级训练批判性阅读，理解国际法庭为何要花数年核查证言。", "front_en": "In court, how do 'I witnessed,' 'I heard,' and 'I assume' differ as evidence?", "back_en": "Prompt: Practice distinguishing verified primary facts from inference." },
-      { "cat": "peace", "front_zh": "国际法有时执行不完美，那它还有存在的必要吗？", "back_zh": "引导提示：引用挪威诺贝尔委员会原话，比较「有不完美规则的世界」与「完全没有规则的世界」。", "front_en": "If international law is enforced unevenly, why does it still matter?", "back_en": "Prompt: Compare an imperfect rules-based order against a world governed purely by force." },
-      { "cat": "economics", "front_zh": "如果你听说学校食堂下周起要涨价，但其实还没涨，你这周会怎么做？全校两千人同时这么做呢？", "back_zh": "引导提示：用校园日常瞬间把「微观个体前瞻预期 → 宏观集体波动」讲透。", "front_en": "If rumor says the school cafeteria raises prices next week, how does your choice today—multiplied by 2,000 students—change today's lines?", "back_en": "Prompt: Bridge micro household/student expectations directly to macro swings." },
-      { "cat": "economics", "front_zh": "为什么老师或央行「言而有信」本身就能省掉很多激烈的临时补救措施？", "back_zh": "引导提示：关联伍德福德的可信政策承诺，讨论信任如何降低整个系统的运行摩擦。", "front_en": "Why does credibility—keeping promises—save a teacher or central bank from harsh emergency measures?", "back_en": "Prompt: Connect Woodford's credible guidance to everyday trust and stability." }
+      { "cat": "physics", "front_zh": "为什么 IceCube 要看「穿过地球脚底」飞上来的中微子，而不是只看头顶天空？", "back_zh": "引导提示：地球挡住了几乎所有大气层产生的杂散 μ 子，却挡不住中微子——把整个地球当成了一块巨型滤镜。", "front_en": "Why does IceCube look DOWN through Earth for neutrinos instead of only up at the sky?", "back_en": "Tip: Earth blocks noisy sky particles while letting neutrinos fly right through—turning our whole planet into a giant shield." },
+      { "cat": "physics", "front_zh": "一个项目从 1988 年构想到 2011 年建成再到 2026 年获奖花了 38 年，换作你愿意接力吗？", "back_zh": "引导提示：讨论大科学工程中的分工、阶段性成果与「为什么基础研究需要耐心」。", "front_en": "IceCube took 38 years from 1988 idea to 2026 Prize—what keeps teams going across decades?", "back_en": "Tip: Talk about small wins along the way, global teamwork, and why basic science takes patience." },
+      { "cat": "chemistry", "front_zh": "既然普通烧瓶天生五五开，制药厂如果不管分子的「左右手」，可能发生什么后果？", "back_zh": "引导提示：引导联想到鼻腔的「手性手套」——人体里的受体本身是手性的，镜像分子效果可能截然不同。", "front_en": "If a factory ignores left- vs. right-handed molecules when making medicine, what can go wrong?", "back_en": "Tip: Connect to the 'molecular glove' idea—your body's receptors only fit one mirror hand cleanly." },
+      { "cat": "chemistry", "front_zh": "为什么「混搭的左+右催化剂互相卡死」反而能让剩下的纯右手大获全胜？", "back_zh": "引导提示：用生活比喻「淘汰配对」解释卡根非线性效应，再用「滚雪球」区分硖合宪三的自催化。", "front_en": "How can mixed left+right pairs canceling each other out actually make the winning side purer?", "back_en": "Tip: Compare Kagan's pair lock-out (removing both sides equally) with Soai's snowball (the extra side copies itself)." },
+      { "cat": "medicine", "front_zh": "如果当年评审认为「研究池塘绿藻向光游动太冷门、不治病」，今天脑科学会失去什么？", "back_zh": "引导提示：讨论基础科研的「意外跨界价值」，区分实用导向与好奇心导向。", "front_en": "If funders had said 'studying pond algae won't cure disease,' what would brain science have missed?", "back_en": "Tip: Talk about how pure curiosity often sparks surprise breakthroughs in totally different fields." },
+      { "cat": "medicine", "front_zh": "在小鼠身上用光开关神经元成功了，为什么不能立刻宣称「明年就能治愈所有人类脑疾病」？", "back_zh": "引导提示：训练区分「研究工具」与「安全临床疗法」，关注安全、伦理和长期测试。", "front_en": "Optogenetics works great in mice—why doesn't that mean an instant cure for human brain illness?", "back_en": "Tip: Separate a great lab tool from a safe, tested medical treatment for people." },
+      { "cat": "literature", "front_zh": "把古诗里的残缺故意留白 [ ]，和把它补写完整相比，读者大脑的参与感有什么不同？", "back_zh": "引导提示：让学生试着朗读带停顿与空白的句子，感受「未说完」激发的想象空间。", "front_en": "How does your brain react differently when a translator keeps empty [ ] brackets instead of filling them in?", "back_en": "Tip: Read a bracketed line aloud and feel how silence invites your own imagination." },
+      { "cat": "literature", "front_zh": "如果 AI 三秒钟能续写一首工整押韵的古风诗，为什么人类还需要安妮·卡森这样打破文体的人？", "back_zh": "引导提示：对比「顺滑套话拼接」与「带着真实生活经历创造新表达」。", "front_en": "If AI can rhyme in three seconds, why do we still need writers like Anne Carson inventing new forms?", "back_en": "Tip: Compare smooth word-guessing with real life experiences reshaping how we use language." },
+      { "cat": "peace", "front_zh": "在法庭上，「我亲眼看到」「我听说」「我猜他有动机」这三句话的分量有什么区别？", "back_zh": "引导提示：用证据分级练习仔细阅读，理解国际法庭为什么要花几年核实证言。", "front_en": "In court, how do 'I saw it,' 'I heard about it,' and 'I guess why' differ as proof?", "back_en": "Tip: Practice telling first-hand checked facts apart from rumors and guesses." },
+      { "cat": "peace", "front_zh": "国际法有时执行不完美，那它还有存在的必要吗？", "back_zh": "引导提示：引用挪威诺贝尔委员会的话，比较「有不完美规则的世界」与「完全没有规则的世界」。", "front_en": "If world laws aren't enforced perfectly everywhere, why do they still matter?", "back_en": "Tip: Compare an imperfect world with clear rules against a world run only by raw force." },
+      { "cat": "economics", "front_zh": "如果你听说学校食堂下周起要涨价，但其实还没涨，你这周会怎么做？全校两千人同时这么做呢？", "back_zh": "引导提示：用校园日常瞬间把「每个人的提前打算 → 整个市场波动」讲明白。", "front_en": "If rumor says the school cafeteria raises prices next week, how does your choice today—times 2,000 students—change today's lines?", "back_en": "Tip: Connect one student's smart guess directly to big crowd waves." },
+      { "cat": "economics", "front_zh": "为什么老师或央行「言而有信」本身就能省掉很多激烈的临时补救？", "back_zh": "引导提示：关联伍德福德的规则沟通，聊聊信任怎么让大家少折腾。", "front_en": "Why does keeping promises save a teacher or central bank from harsh emergency steps later?", "back_en": "Tip: Connect Woodford's clear rules to everyday trust and calm planning." }
     ],
     "rubric": [
       {
-        "dim_zh": "提出好问题", "dim_en": "Questioning",
-        "l1": "只复述标题或问「是什么」", "l2": "能指出一个让我困惑的具体现象", "l3": "能说清前人卡点与我自己查过的线索", "l4": "能提出可验证、有边界意识的延伸追问",
-        "l1_en": "Repeats a headline or asks a basic 'what is' query", "l2_en": "Spots a concrete phenomenon that genuinely puzzles them", "l3_en": "Explains the prior bottleneck and clues already checked", "l4_en": "Poses a testable follow-up question with clear limits"
+        "dim_zh": "提出好问题", "dim_en": "Asking Questions",
+        "l1": "只复述标题或问「是什么」", "l2": "能指出一个让我好奇的具体现象", "l3": "能说清哪里难懂，以及我自己查过的线索", "l4": "能提出可动手验证、知道边界的新追问",
+        "l1_en": "Repeats a title or asks a simple 'what is' question", "l2_en": "Points to one clear surprise that made them curious", "l3_en": "Explains what was tricky and what they already checked", "l4_en": "Asks a testable follow-up question with clear limits"
       },
       {
-        "dim_zh": "辨别证据", "dim_en": "Evidence",
-        "l1": "凭直觉或单句结论直接下判断", "l2": "能引用站内 1 处数字或实验观察", "l3": "能区分原始事实、模型模拟与个人推测", "l4": "能主动寻找反例并标出结论适用边界",
-        "l1_en": "Jumps to conclusions from intuition or a single headline", "l2_en": "Cites at least one number or lab observation from the archive", "l3_en": "Separates primary facts, teaching models, and hypotheses", "l4_en": "Actively seeks counterexamples and states where conclusions stop"
+        "dim_zh": "辨别证据", "dim_en": "Checking Proof",
+        "l1": "光靠第一感觉或一句话下结论", "l2": "能引用网站里的 1 个数字或实验观察", "l3": "能分清真实事实、屏幕模拟和个人猜测", "l4": "会主动想反例，也知道结论在哪里停住",
+        "l1_en": "Jumps to an answer from a first guess or headline", "l2_en": "Uses at least one number or lab result from the site", "l3_en": "Separates real facts, screen models, and personal guesses", "l4_en": "Looks for exceptions and notes what the test can't prove"
       },
       {
-        "dim_zh": "讲清因果", "dim_en": "Explanation",
-        "l1": "只记住获奖者名字或奖项口号", "l2": "能说出解决了什么问题", "l3": "能用自己的话讲清「怎么绕过难题」", "l4": "能迁移到身边生活或另一学科做类比",
-        "l1_en": "Only memorizes laureate names or prize slogans", "l2_en": "Names the core problem that needed solving", "l3_en": "Explains in plain own words how the clever workaround works", "l4_en": "Connects the mechanism to everyday life or another field"
+        "dim_zh": "讲清道理", "dim_en": "Explaining Why",
+        "l1": "只记住了获奖者名字或口号", "l2": "能说出科学家当年想解决什么问题", "l3": "能用自己的大白话讲清「怎么绕过难题」", "l4": "能用生活例子打比方，或联想到别的学科",
+        "l1_en": "Only remembers winner names or a prize slogan", "l2_en": "Names the puzzle scientists needed to solve", "l3_en": "Explains in plain own words how the clever trick works", "l4_en": "Uses an everyday example or links it to another topic"
       },
       {
-        "dim_zh": "真人协作", "dim_en": "Collaboration",
-        "l1": "全程单独完成、未听取同伴观点", "l2": "能分工查资料并汇报各自部分", "l3": "能互相核查漏洞、修正彼此误解", "l4": "能整合不同意见产出更严谨的共同提案",
-        "l1_en": "Works alone without testing ideas with peers", "l2_en": "Splits research tasks and shares findings clearly", "l3_en": "Stress-tests each other's reasoning and spots blind spots", "l4_en": "Synthesizes diverse views into a sharper shared proposal"
+        "dim_zh": "互相启发", "dim_en": "Teamwork",
+        "l1": "全程自己做，没听同伴想法", "l2": "能分工查资料并分享各自发现", "l3": "能互相找漏洞、帮对方把问题问得更准", "l4": "能把大家的好点子合起来，做出更扎实的问题",
+        "l1_en": "Works solo without checking ideas with classmates", "l2_en": "Shares tasks and explains findings clearly", "l3_en": "Checks each other's logic and spots blind spots", "l4_en": "Blends classmates' ideas into one stronger question"
       }
     ]
   }

@@ -89,13 +89,30 @@ def build():
     app_js = JS_APP.read_text(encoding="utf-8")
     engine_js = re.sub(r"(?m)^export\s+", "", AGENT_ENGINE.read_text(encoding="utf-8"))
 
-    # Hard quality, pilot & brand locks
+    # Hard quality, pilot, plain-language & brand locks
     assert "fonts.googleapis.com" not in tpl, "China-blocking Google Fonts reference detected in template!"
     assert "M 157.91 185.76" in visual_js, "Locked Q1-1 master SVG geometry missing from visual_engine.js!"
     assert "M 157.91 185.76" in postcard_js, "Locked Q1-1 master SVG geometry missing from postcard_and_submit.js!"
     assert "M 157.91 185.76" in qr_pilot_js, "Locked Q1-1 master SVG geometry missing from qr_and_pilot.js!"
     assert "2684840998@qq.com" in tpl, "Dedicated pilot clinicEmail missing from index_template.html!"
     assert "function generateQrSvg" in qr_pilot_js, "Pure-JS QR SVG generator missing!"
+
+    # v7.0 Plain-language & No-Internal-Jargon Guards on UI modules (excluding code comments)
+    def strip_comments(src: str) -> str:
+        return "\n".join(ln for ln in src.splitlines() if not ln.strip().startswith(("//", "<!--", "*")))
+
+    ui_bundle_text = "\n".join(strip_comments(x) for x in [tpl, app_js, postcard_js, qr_pilot_js, diagrams_js])
+    banned_ui_terms = [
+        "少年", "拉绿滑块", "零空卡", "零外部字体", "本地浏览器计算", "防失效", "双通道",
+        "示范种子", "Demo Seed", "Sample Reply", "非真实教授", "批量汇总", "脱敏", "去重",
+        "零 AI 编造", "反 AI 敷衍", "零注册", "零广告", "零隐私", "前后端双重", "游戏化审美",
+        "第一手出处核验总账", "无排名成长量规", "前人卡点", "呼出", "回流",
+        "interdisciplinary", "safeguarding", "asynchronous", "pedagogy", "surveillance",
+        "unmoderated", "impunity", "Youth Science", "Youth Research", "Youth Inquiry",
+        "Young Nobel Explorer"
+    ]
+    for term in banned_ui_terms:
+        assert term not in ui_bundle_text, f"Plain-language guard failed — banned UI term '{term}' found in src/!"
 
     # Load and purity-verify all 7 datasets
     atlas, atlas_json = load_json_minified("atlas_60.json")
@@ -145,9 +162,9 @@ def build():
         replacements = {
             "__HTML_LANG__": "zh-CN" if lang == "zh" else "en",
             "__PAGE_TITLE__": (
-                "诺贝尔探索 — 少年科学迷雾档案馆"
+                "诺贝尔探索 — 科学迷雾档案馆"
                 if lang == "zh"
-                else "Nobel Quest — Open Youth Science Mystery Archive"
+                else "Nobel Quest — Open Science Mystery Archive"
             ),
             "__DEFAULT_LANG__": lang,
             "__FAVICON_TAGS__": fav_tags,
@@ -220,9 +237,9 @@ def build():
         tmp_js.unlink(missing_ok=True)
 
     print(
-        f"Built Nobel Quest v6.0 cleanly "
-        f"(School Club & Take-Home Pilot Edition · 18 tactile labs, 60/60 dossiers, 60 SVGs, "
-        f"24 sparks, 96 KB, QR Handout Studio, A4 Print, NQ3 Aggregator, Offline Bundle, 2684840998@qq.com):"
+        f"Built Nobel Quest v7.0 cleanly "
+        f"(Visual Physics Storyboards + Plain ZH & 12yo EN + Zero Internal Jargon · "
+        f"18 labs, 60/60 stories, 60 SVGs, 24 teasers, 96 KB, QR Handouts, NQ3 Summary, Offline HTML):"
     )
     for p in outputs:
         print(f" - {p} ({p.stat().st_size:,}B)")

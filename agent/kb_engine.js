@@ -126,7 +126,7 @@ const MISSION_CLUES = {
     ],
     en: [
       "Why do Krasznahorkai's novels flow for pages inside a single sentence? Slide syntax toward unbroken vortex flow and feel how rhythm mirrors relentless reality.",
-      "One step closer: pair unbroken rhythmic flow with an honest artistic gaze that refuses both cheap spectacle and numb escape."
+      "One step closer: pair unbroken rhythmic flow with an honest artistic voice that refuses both cheap shock value and numb escape."
     ]
   },
   "peace-2025": {
@@ -447,8 +447,8 @@ export class NobelQuestAgent {
       const isSolved = solvedSet.has(activeMission);
       const reply = isSolved
         ? (safeLang === "zh"
-            ? "这一关你已经亲手解开啦！可以往下翻看正式诺奖档案卡，或者点进「学者与共建」向真实科学家提一个更深的追问。"
-            : "You already cracked this mystery! Scroll down to inspect your unlocked Nobel dossier, or use your ticket in Ask a Scientist.")
+            ? "这一关你已经亲手解开啦！往下翻就能看到完整诺奖故事与图解，也可以去「学者与共建」写下你最想追问的新问题。"
+            : "You already cracked this mystery! Scroll down to read the full Nobel story, or send a deeper question to a scientist.")
         : (safeLang === "zh"
             ? `哈哈，我守着「绝不剧透」的铁律——亲手破案才最过瘾！不过关于你正在做的这一关，送你一条启发线索：${clueText}`
             : `Nice try—I strictly keep the spoiler lock shut so you get the thrill of solving it! Here's a nudge for your current lab instead: ${clueText}`);

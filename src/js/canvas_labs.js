@@ -226,7 +226,7 @@ function evaluateLabState(missionId, cfg, lang) {
       hud: [
         { lbl: zh ? "TRPV1 热痛通道" : "TRPV1 HEAT GATE", val: chiliTrick ? (zh ? "辣椒素骗开 ✓" : "Chili-Tricked ✓") : (trpv1Open ? (zh ? "高温烫开" : "Heat-Open") : (zh ? "关闭" : "Closed")), cls: chiliTrick ? "good" : (trpv1Open ? "warn" : "err") },
         { lbl: zh ? "PIEZO2 触觉通道" : "PIEZO2 TOUCH GATE", val: piezoOpen ? (zh ? "精准弹开 ✓" : "Touch-Open ✓") : (tooHard ? (zh ? "按压过重!" : "Overload!") : (zh ? "压力不足" : "Too Light")), cls: piezoOpen ? "good" : "err" },
-        { lbl: zh ? "神经动作电位" : "NERVE SPIKES", val: (trpv1Open && piezoOpen) ? (zh ? "双通道齐发!" : "Both Firing!") : (trpv1Open || piezoOpen ? (zh ? "单通道放电" : "1 Channel") : (zh ? "静息" : "Silent")), cls: win ? "good" : ((trpv1Open || piezoOpen) ? "warn" : "err") }
+        { lbl: zh ? "神经电信号" : "NERVE SPIKES", val: (trpv1Open && piezoOpen) ? (zh ? "两路信号齐发!" : "Both Firing!") : (trpv1Open || piezoOpen ? (zh ? "只有一路响" : "1 Channel") : (zh ? "静息" : "Silent")), cls: win ? "good" : ((trpv1Open || piezoOpen) ? "warn" : "err") }
       ],
       cue: ""
     };
@@ -1138,7 +1138,7 @@ function drawBossLabCanvas(canvas, mission, cfg, lang, worldId, tick) {
     ctx.fillStyle = ev.win ? pal.good : pal.muted; ctx.font = "600 10.5px sans-serif";
     ctx.fillText(
       ev.win
-        ? (zh ? "双通道实证成功！常温辣椒素骗开了 TRPV1 热警报，轻压撑开了 PIEZO2 触觉门！" : "Both pathways verified! Capsaicin tricked TRPV1 at cool temp & gentle touch popped PIEZO2!")
+        ? (zh ? "两路信号都通了！常温辣椒素骗开了 TRPV1 热警报，轻压撑开了 PIEZO2 触觉门！" : "Both pathways worked! Chili tricked TRPV1 at cool temp & gentle touch popped PIEZO2!")
         : (zh ? "目标：保持常温 (≤37°C) 用辣椒素骗开 TRPV1，同时调按压力到 35–80 mN 撑开 PIEZO2" : "Goal: Keep cool (≤37°C) + add Capsaicin to trick TRPV1, AND press 35–80 mN to open PIEZO2"),
       18, 294
     );
@@ -1573,7 +1573,7 @@ function drawBossLabCanvas(canvas, mission, cfg, lang, worldId, tick) {
       ctx.fillText(
         ev.artLens
           ? (zh ? "……连绵的秋雨穿过空荡广场，仿佛整座小镇屏住呼吸，在崩塌边缘仍凝视着微弱却不肯熄灭的艺术之光……" : "...as autumn rain sweeps the quiet square without a single pause, holding fast to art's stubborn light amid the storm...")
-          : (zh ? "（虽然句子拉长了，但叙事视角仍停留在猎奇或麻木逃避，缺少直面命运的艺术力量）" : "(Unbroken rhythm is flowing, yet the lens still leans on spectacle or numb escape rather than art's witness)"),
+          : (zh ? "（虽然句子拉长了，但还是偏向猎奇刺激或麻木逃避，缺少直面命运的艺术力量）" : "(The flow is smooth, yet the story still leans on cheap shock value or numb escape rather than honest art)"),
         38, 228
       );
     }

@@ -111,7 +111,7 @@ function renderYouthPostcardPngDataUrl(prop, passId, lang, worldId) {
   ctx.fillText(zh ? "诺贝尔探索" : "Nobel Quest", 154, 102);
   ctx.fillStyle = dim;
   ctx.font = "600 13px 'SF Mono', Menlo, monospace";
-  ctx.fillText(zh ? "NOBEL QUEST · 少年真问题明信片" : "YOUTH RESEARCH INQUIRY POSTCARD", 154, 126);
+  ctx.fillText(zh ? "NOBEL QUEST · 科学提问明信片" : "SCIENCE QUESTION POSTCARD", 154, 126);
 
   // Explorer Pass ID Pill on right
   ctx.fillStyle = dark ? "rgba(114,234,224,0.12)" : "rgba(44,100,216,0.09)";
@@ -133,22 +133,22 @@ function renderYouthPostcardPngDataUrl(prop, passId, lang, worldId) {
   const catLbl = (CAT_LABELS[prop.cat] || CAT_LABELS.physics)[lang];
   ctx.fillStyle = accent;
   ctx.font = "700 17px 'PingFang SC', 'Avenir Next', sans-serif";
-  ctx.fillText(zh ? `— ${catLbl} · 少年科学追问` : `— ${catLbl.toUpperCase()} · YOUTH INQUIRY`, 74, 214);
+  ctx.fillText(zh ? `— ${catLbl} · 我的科学追问` : `— ${catLbl.toUpperCase()} · MY SCIENCE QUESTION`, 74, 214);
 
-  const cleanTitle = detectAndScrubPII(prop.title).clean || (zh ? "我的科学真问题" : "My Research Question");
+  const cleanTitle = detectAndScrubPII(prop.title).clean || (zh ? "我的科学真问题" : "My Science Question");
   ctx.fillStyle = ink;
   ctx.font = "700 34px 'PingFang SC', 'Avenir Next', sans-serif";
   const titleLines = wrapCanvasLines(ctx, cleanTitle, 750, 3);
   let y = 266;
   titleLines.forEach(line => { ctx.fillText(line, 74, y); y += 48; });
 
-  // 4. Structured Three-Step Inquiry Blocks (Observation -> Prior Check -> Stuck Point -> Test Plan)
+  // 4. Structured Inquiry Blocks
   y += 16;
   const sections = [
-    { k: zh ? "01 · 观察到的具体现象" : "01 · OBSERVED PHENOMENON", v: detectAndScrubPII(prop.phenomenon).clean || "—" },
-    { k: zh ? "02 · 已查证线索与排除项" : "02 · PRIOR CLUES CHECKED", v: detectAndScrubPII(prop.prior).clean || "—" },
-    { k: zh ? "03 · 真正卡住的核心问题" : "03 · EXACT STUCK POINT", v: detectAndScrubPII(prop.stuck).clean || "—" },
-    { k: zh ? "04 · 对照验证设想与边界" : "04 · TEST PLAN & LIMITS", v: [detectAndScrubPII(prop.test).clean, detectAndScrubPII(prop.limit).clean].filter(Boolean).join(" / ") || "—" }
+    { k: zh ? "01 · 我发现的奇怪现象" : "01 · WHAT I NOTICED", v: detectAndScrubPII(prop.phenomenon).clean || "—" },
+    { k: zh ? "02 · 我已经查过或试过的线索" : "02 · WHAT I ALREADY CHECKED", v: detectAndScrubPII(prop.prior).clean || "—" },
+    { k: zh ? "03 · 我最没想明白的一步" : "03 · WHERE I GOT STUCK", v: detectAndScrubPII(prop.stuck).clean || "—" },
+    { k: zh ? "04 · 我打算怎么测 & 还没覆盖的地方" : "04 · HOW I WOULD TEST IT & LIMITS", v: [detectAndScrubPII(prop.test).clean, detectAndScrubPII(prop.limit).clean].filter(Boolean).join(" / ") || "—" }
   ];
 
   sections.forEach(sec => {
@@ -169,15 +169,15 @@ function renderYouthPostcardPngDataUrl(prop, passId, lang, worldId) {
     y += 186;
   });
 
-  // 5. Footer Attribution & Zero-PII Seal
+  // 5. Clean Footer
   ctx.strokeStyle = dark ? "rgba(132,216,242,0.22)" : "rgba(44,100,216,0.18)";
   ctx.beginPath(); ctx.moveTo(74, 1142); ctx.lineTo(826, 1142); ctx.stroke();
 
   ctx.fillStyle = dim;
   ctx.font = "500 15px 'PingFang SC', sans-serif";
   ctx.fillText(
-    zh ? "匿名零隐私采集 · CC BY-NC-SA 4.0 公益开放共享 · 欢迎递交季度学者问题诊所"
-       : "Zero-PII Anonymous Inquiry · CC BY-NC-SA 4.0 Open Resource · Nobel Quest Question Clinic",
+    zh ? "诺贝尔探索 · 开放科学公益项目 · 不含真实姓名与联系方式"
+       : "Nobel Quest · Open Science Non-Profit Project · Private (No Real Names)",
     74, 1180
   );
   ctx.fillStyle = gold;
@@ -236,10 +236,10 @@ function renderExplorerCertificatePngDataUrl(st, prop, lang, worldId) {
   ctx.fillText(zh ? "诺贝尔探索" : "Nobel Quest", 156, 102);
   ctx.fillStyle = gold;
   ctx.font = "600 13px 'SF Mono', Menlo, monospace";
-  ctx.fillText(zh ? "YOUTH SCIENTIFIC EXPLORER CERTIFICATE · 少年探索成长档案" : "YOUTH SCIENTIFIC EXPLORER RECORD · OPEN ARCHIVE", 156, 127);
+  ctx.fillText(zh ? "NOBEL QUEST · 探索者成长档案" : "NOBEL QUEST · EXPLORER RECORD", 156, 127);
 
   // Pass ID + Cohort Pill
-  const cohortTag = (st.circleCode && st.circleCode !== "LAB-2026") ? st.circleCode : (zh ? "自主探索" : "OPEN");
+  const cohortTag = (st.circleCode && st.circleCode !== "LAB-2026") ? st.circleCode : (zh ? "自由探索" : "OPEN");
   ctx.fillStyle = dark ? "rgba(114,234,224,0.11)" : "rgba(27,108,168,0.08)";
   ctx.fillRect(616, 76, 212, 56);
   ctx.strokeStyle = accent;
@@ -251,7 +251,7 @@ function renderExplorerCertificatePngDataUrl(st, prop, lang, worldId) {
   ctx.fillText(st.passId || "NQ-GUEST", 722, 102);
   ctx.fillStyle = dim;
   ctx.font = "600 11.5px 'PingFang SC', 'SF Mono', sans-serif";
-  ctx.fillText(`${zh ? "试点批次" : "COHORT"}: ${cohortTag}`, 722, 123);
+  ctx.fillText(`${zh ? "小组代号" : "GROUP"}: ${cohortTag}`, 722, 123);
   ctx.textAlign = "left";
 
   ctx.strokeStyle = dark ? "rgba(132,216,242,0.22)" : "rgba(44,100,216,0.18)";
@@ -260,10 +260,10 @@ function renderExplorerCertificatePngDataUrl(st, prop, lang, worldId) {
   // Main Certificate Headline
   ctx.fillStyle = gold;
   ctx.font = "700 15px 'SF Mono', 'PingFang SC', sans-serif";
-  ctx.fillText(zh ? "— 科学探索实证档案 · 2017–2026 十年诺贝尔奖" : "— SCIENTIFIC INQUIRY RECORD · 2017–2026 NOBEL ARCHIVE", 74, 204);
+  ctx.fillText(zh ? "— 2017–2026 十年诺贝尔奖探索记录" : "— 2017–2026 NOBEL SCIENCE EXPLORATION RECORD", 74, 204);
   ctx.fillStyle = ink;
   ctx.font = "700 36px 'PingFang SC', 'Avenir Next', sans-serif";
-  ctx.fillText(zh ? "少年诺贝尔探索者成长证书" : "Young Nobel Explorer Certificate", 74, 254);
+  ctx.fillText(zh ? "诺贝尔探索者成长证书" : "Nobel Explorer Certificate", 74, 254);
 
   const totalSolved = (st.solved || []).length + (st.solved2025 || []).length + (st.solvedClassic || []).length;
   const sparksDone = Object.keys(st.sparksDone || {}).length;
@@ -274,16 +274,16 @@ function renderExplorerCertificatePngDataUrl(st, prop, lang, worldId) {
   ctx.font = "400 18px 'PingFang SC', sans-serif";
   const dateStr = new Date().toISOString().slice(0, 10);
   ctx.fillText(
-    zh ? `致敬每一位敢于亲手验证变量、直面未知并提出真问题的少年 · 记录日期 ${dateStr}`
-       : `Honoring hands-on curiosity, controlled testing, and genuine questioning · ${dateStr}`,
+    zh ? `献给每一位肯静下心来动手做实验、认真追问「为什么」的探索者 · ${dateStr}`
+       : `For every curious mind who tests ideas by hand and asks honest questions · ${dateStr}`,
     74, 290
   );
 
   // 3 KPI Cards
   const kpis = [
-    { val: `${totalSolved} / 18`, lbl: zh ? "亲手调通诺奖仪器" : "Nobel Instruments Mastered" },
-    { val: `${sparksDone} / 24`, lbl: zh ? "完成反直觉热身挑战" : "Intuition Sparks Solved" },
-    { val: `${notesDone} / ${starredCnt}`, lbl: zh ? "实验观察单 / 收藏想看" : "Lab Notes / Watchlist" }
+    { val: `${totalSolved} / 18`, lbl: zh ? "亲手跑通的实验仪器" : "Labs Solved" },
+    { val: `${sparksDone} / 24`, lbl: zh ? "答完的脑筋反转题" : "Brain Teasers Done" },
+    { val: `${notesDone} / ${starredCnt}`, lbl: zh ? "实验笔记 / 想看收藏" : "Lab Notes / Saved" }
   ];
   kpis.forEach((k, idx) => {
     const bx = 74 + idx * 256;
@@ -303,30 +303,30 @@ function renderExplorerCertificatePngDataUrl(st, prop, lang, worldId) {
   // 18-Lab Mastery Matrix (3 rows x 6 badges)
   ctx.fillStyle = gold;
   ctx.font = "700 15px 'SF Mono', 'PingFang SC', sans-serif";
-  ctx.fillText(zh ? "— 18 台诺奖科学仪器实操徽章矩阵" : "— 18-INSTRUMENT MASTERY MATRIX", 74, 468);
+  ctx.fillText(zh ? "— 18 台诺奖科学仪器实操徽章" : "— 18 NOBEL LAB BADGES", 74, 468);
 
   const deckRows = [
     {
-      lbl: zh ? "2026 迷雾关" : "2026 Fog",
+      lbl: zh ? "2026 迷雾关" : "2026 Labs",
       items: [
         ["physics", zh ? "南极中微子" : "IceCube"],
         ["medicine", zh ? "光遗传" : "Optogen"],
         ["chemistry", zh ? "手性镜像" : "Chirality"],
         ["literature", zh ? "残卷留白" : "Brackets"],
         ["peace", zh ? "国际法庭" : "Tribunal"],
-        ["economics", zh ? "宏观预期" : "Macro"]
+        ["economics", zh ? "物价规则" : "Prices"]
       ],
       solvedArr: st.solved || []
     },
     {
-      lbl: zh ? "2025 热门" : "2025 Live",
+      lbl: zh ? "2025 热门" : "2025 Labs",
       items: [
         ["physics-2025", zh ? "超导穿墙" : "Q-Tunnel"],
         ["chemistry-2025", zh ? "MOF旅馆" : "MOF"],
         ["medicine-2025", zh ? "Treg维和" : "Treg"],
         ["literature-2025", zh ? "绵长句流" : "LongFlow"],
         ["peace-2025", zh ? "计票核验" : "Tallies"],
-        ["economics-2025", zh ? "增长引擎" : "Growth"]
+        ["economics-2025", zh ? "创新增长" : "Growth"]
       ],
       solvedArr: st.solved2025 || []
     },
@@ -378,16 +378,17 @@ function renderExplorerCertificatePngDataUrl(st, prop, lang, worldId) {
 
   ctx.fillStyle = gold;
   ctx.font = "700 15px 'SF Mono', 'PingFang SC', sans-serif";
-  ctx.fillText(zh ? "— 我的主打科学真问题（My Flagship Research Question）" : "— MY FLAGSHIP RESEARCH QUESTION", 98, qBoxY + 36);
+  ctx.fillText(zh ? "— 我最想追问的一个科学问题" : "— MY TOP SCIENCE QUESTION", 98, qBoxY + 36);
 
-  const cleanQ = detectAndScrubPII(prop && prop.title).clean || (zh ? "正在探索中：用实验观察酝酿属于我的第一个真问题！" : "In progress: turning lab observations into my first testable question!");
+  const cleanQ = detectAndScrubPII(prop && prop.title).clean || (zh ? "正在探索中：在做实验时记下让我最好奇的那个问题！" : "In progress: turning my lab discoveries into a great question!");
   ctx.fillStyle = ink;
   ctx.font = "700 26px 'PingFang SC', 'Avenir Next', sans-serif";
   const qLines = wrapCanvasLines(ctx, cleanQ, 704, 2);
   qLines.forEach((ln, idx) => ctx.fillText(ln, 98, qBoxY + 80 + idx * 38));
 
-  const cleanStuck = detectAndScrubPII((prop && (prop.stuck || prop.phenomenon)) || "").clean
-    || (zh ? "提示：在每台实验台下方的「3 格观察单」记录你的猜想与反常发现，一键带入即可印在此证书上。" : "Tip: Log your prediction and anomaly inside any lab's 3-slot Observation Journal to feature it here.");
+  const rawStuck = (prop && prop.stuck && prop.stuck.trim() !== (prop.title || "").trim()) ? prop.stuck : (prop && prop.phenomenon);
+  const cleanStuck = detectAndScrubPII(rawStuck || "").clean
+    || (zh ? "小提示：在任意实验台下方的「实验记录本」记下你的猜想和发现，点一下就能带进这张证书。" : "Tip: Jot your guesses and surprises in any lab's Notebook to print them right here.");
   ctx.fillStyle = soft;
   ctx.font = "400 19px 'PingFang SC', 'Segoe UI', sans-serif";
   const sLines = wrapCanvasLines(ctx, cleanStuck, 704, 3);
@@ -399,8 +400,8 @@ function renderExplorerCertificatePngDataUrl(st, prop, lang, worldId) {
   ctx.fillStyle = dim;
   ctx.font = "500 14.5px 'PingFang SC', sans-serif";
   ctx.fillText(
-    zh ? "零注册 · 未成年人零隐私保护 · 100% 公益开放科学教育资源（CC BY-NC-SA 4.0）"
-       : "Zero-Login · Zero-PII Youth Safeguarding · Open Non-Profit Science Archive (CC BY-NC-SA 4.0)",
+    zh ? "诺贝尔探索 · 开放科学公益项目 · 不收集真实姓名与联系方式"
+       : "Nobel Quest · Open Science Non-Profit Project · Private (No Real Names)",
     74, 1164
   );
   ctx.fillStyle = gold;
@@ -410,7 +411,7 @@ function renderExplorerCertificatePngDataUrl(st, prop, lang, worldId) {
   return c.toDataURL("image/png");
 }
 
-// Dual-channel Zero-PII Submission Helper (Cloudflare Worker -> Feishu Bitable + Dedicated Email, with instant fallback!)
+// Inquiry Submission Helper
 async function dispatchInquiryToClinic(prop, passId, lang, cohort = "") {
   const scrubFields = {
     title: detectAndScrubPII(prop.title),
@@ -463,54 +464,54 @@ function buildClinicEmailCopyText(payload, clinicEmail, lang, syncCode = "") {
   if (lang === "zh") {
     return [
       `收件邮箱：${clinicEmail || "2684840998@qq.com"}`,
-      `邮件主题：[诺贝尔探索·少年提问][${payload.cohort || "OPEN"}][${catLbl}] ${payload.title} (${payload.passId})`,
+      `邮件主题：[诺贝尔探索·提问][${payload.cohort || "OPEN"}][${catLbl}] ${payload.title} (${payload.passId})`,
       ``,
-      `匿名探索编号：${payload.passId}`,
-      `试点批次代号：${payload.cohort || "OPEN"}`,
-      `学科领域：${catLbl}`,
-      `提问标题：${payload.title}`,
+      `探索编号：${payload.passId}`,
+      `小组代号：${payload.cohort || "OPEN"}`,
+      `探索领域：${catLbl}`,
+      `我的问题：${payload.title}`,
       ``,
-      `1. 观察到的现象：\n${payload.phenomenon}`,
+      `1. 我发现的奇怪现象：\n${payload.phenomenon}`,
       ``,
-      `2. 已查线索：\n${payload.prior}`,
+      `2. 我已经查过或试过的线索：\n${payload.prior}`,
       ``,
-      `3. 真正卡住的地方：\n${payload.stuck}`,
+      `3. 我最没想明白的一步：\n${payload.stuck}`,
       ``,
-      `4. 对照验证设想：\n${payload.test}`,
+      `4. 我打算怎么测试验证：\n${payload.test}`,
       ``,
-      `5. 诚实边界：\n${payload.limit}`,
-      syncCode ? `\n6. 我的匿名学习回执码（供老师汇总）：\n${syncCode}` : "",
-      `\n（注：已按未成年人保护红线匿名脱敏，不含真实姓名与手机号）`
+      `5. 暂时还没法证明的地方：\n${payload.limit}`,
+      syncCode ? `\n6. 我的学习进度码（供老师查看）：\n${syncCode}` : "",
+      `\n（请勿填写个人真实姓名与手机号）`
     ].filter(Boolean).join("\n");
   }
   return [
     `To: ${clinicEmail || "2684840998@qq.com"}`,
-    `Subject: [Nobel Quest Inquiry][${payload.cohort || "OPEN"}][${catLbl}] ${payload.title} (${payload.passId})`,
+    `Subject: [Nobel Quest Question][${payload.cohort || "OPEN"}][${catLbl}] ${payload.title} (${payload.passId})`,
     ``,
-    `Anonymous Explorer ID: ${payload.passId}`,
-    `Pilot Cohort: ${payload.cohort || "OPEN"}`,
+    `Explorer ID: ${payload.passId}`,
+    `Group Code: ${payload.cohort || "OPEN"}`,
     `Field: ${catLbl}`,
-    `Question Title: ${payload.title}`,
+    `Question: ${payload.title}`,
     ``,
-    `1. Observed Phenomenon:\n${payload.phenomenon}`,
+    `1. What I Noticed:\n${payload.phenomenon}`,
     ``,
-    `2. Prior Clues Checked:\n${payload.prior}`,
+    `2. What I Already Checked:\n${payload.prior}`,
     ``,
-    `3. Exact Stuck Point:\n${payload.stuck}`,
+    `3. Where I Got Stuck:\n${payload.stuck}`,
     ``,
-    `4. Controlled Test Plan:\n${payload.test}`,
+    `4. How I Would Test It:\n${payload.test}`,
     ``,
-    `5. Honest Boundaries:\n${payload.limit}`,
-    syncCode ? `\n6. Anonymous Receipt Code (for Teacher Aggregator):\n${syncCode}` : "",
-    `\n(Zero-PII anonymized submission under CC BY-NC-SA 4.0)`
+    `5. What This Cannot Prove Yet:\n${payload.limit}`,
+    syncCode ? `\n6. Progress Code (for Teacher Summary):\n${syncCode}` : "",
+    `\n(Sent privately without real names or contact info)`
   ].filter(Boolean).join("\n");
 }
 
 function buildClinicMailtoHref(payload, clinicEmail, lang, syncCode = "") {
   const catLbl = (CAT_LABELS[payload.cat] || CAT_LABELS.physics)[lang];
   const subj = lang === "zh"
-    ? `[诺贝尔探索·少年提问][${payload.cohort || "OPEN"}][${catLbl}] ${payload.title} (${payload.passId})`
-    : `[Nobel Quest Inquiry][${payload.cohort || "OPEN"}][${catLbl}] ${payload.title} (${payload.passId})`;
+    ? `[诺贝尔探索·提问][${payload.cohort || "OPEN"}][${catLbl}] ${payload.title} (${payload.passId})`
+    : `[Nobel Quest Question][${payload.cohort || "OPEN"}][${catLbl}] ${payload.title} (${payload.passId})`;
   const body = buildClinicEmailCopyText(payload, clinicEmail, lang, syncCode);
   return `mailto:${encodeURIComponent(clinicEmail || "2684840998@qq.com")}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
 }
@@ -521,39 +522,39 @@ function buildPilotPulseText(pulse, st, syncCode, clinicEmail, lang) {
   if (lang === "zh") {
     return [
       `收件邮箱：${clinicEmail || "2684840998@qq.com"}`,
-      `邮件主题：[诺贝尔探索·试点30秒小纸条][${st.circleCode || "OPEN"}] ${st.passId}`,
+      `邮件主题：[诺贝尔探索·体验小纸条][${st.circleCode || "OPEN"}] ${st.passId}`,
       ``,
-      `匿名编号：${st.passId} · 试点代号：${st.circleCode || "OPEN"}`,
-      `当前进度：已完成 ${totalSolved}/18 台仪器 · ${Object.keys(st.sparksDone || {}).length}/24 道直觉热身`,
+      `探索编号：${st.passId} · 小组代号：${st.circleCode || "OPEN"}`,
+      `当前进度：跑通 ${totalSolved}/18 台仪器 · 答完 ${Object.keys(st.sparksDone || {}).length}/24 道热身题`,
       `最喜欢的环节：${pulse.fav || "未选"}`,
-      `内容难度体感：${pulse.level || "未选"}`,
-      `设备流畅体验：${pulse.device || "未选"}`,
-      `一句话建议/想加的主题：${cleanNote}`,
+      `内容难易感受：${pulse.level || "未选"}`,
+      `使用顺畅度：${pulse.device || "未选"}`,
+      `一句建议 / 最想加什么实验：${cleanNote}`,
       ``,
-      `匿名回执码（老师可直接粘贴进汇总台）：`,
+      `学习进度码（老师可粘贴查看）：`,
       syncCode
     ].join("\n");
   }
   return [
     `To: ${clinicEmail || "2684840998@qq.com"}`,
-    `Subject: [Nobel Quest Pilot Pulse][${st.circleCode || "OPEN"}] ${st.passId}`,
+    `Subject: [Nobel Quest Quick Feedback][${st.circleCode || "OPEN"}] ${st.passId}`,
     ``,
-    `Anonymous ID: ${st.passId} · Cohort: ${st.circleCode || "OPEN"}`,
-    `Progress: ${totalSolved}/18 instruments · ${Object.keys(st.sparksDone || {}).length}/24 sparks`,
+    `Explorer ID: ${st.passId} · Group: ${st.circleCode || "OPEN"}`,
+    `Progress: ${totalSolved}/18 labs · ${Object.keys(st.sparksDone || {}).length}/24 brain teasers`,
     `Favorite Part: ${pulse.fav || "N/A"}`,
-    `Difficulty Feel: ${pulse.level || "N/A"}`,
-    `Device Smoothness: ${pulse.device || "N/A"}`,
-    `One-Line Suggestion / Desired Topic: ${cleanNote}`,
+    `Reading & Lab Level: ${pulse.level || "N/A"}`,
+    `Device Speed: ${pulse.device || "N/A"}`,
+    `Idea or Next Lab Wish: ${cleanNote}`,
     ``,
-    `Anonymous Receipt Code (for Teacher Aggregator):`,
+    `Progress Code (for Teacher Summary):`,
     syncCode
   ].join("\n");
 }
 
 function buildPilotPulseMailtoHref(pulse, st, syncCode, clinicEmail, lang) {
   const subj = lang === "zh"
-    ? `[诺贝尔探索·试点30秒小纸条][${st.circleCode || "OPEN"}] ${st.passId}`
-    : `[Nobel Quest Pilot Pulse][${st.circleCode || "OPEN"}] ${st.passId}`;
+    ? `[诺贝尔探索·体验小纸条][${st.circleCode || "OPEN"}] ${st.passId}`
+    : `[Nobel Quest Quick Feedback][${st.circleCode || "OPEN"}] ${st.passId}`;
   const body = buildPilotPulseText(pulse, st, syncCode, clinicEmail, lang);
   return `mailto:${encodeURIComponent(clinicEmail || "2684840998@qq.com")}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
 }
