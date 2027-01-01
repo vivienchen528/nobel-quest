@@ -1,0 +1,152 @@
+[
+  {
+    "id": "chemistry-2012",
+    "year": 2012,
+    "cat": "chemistry",
+    "collection": "landmark-classics",
+    "title_zh": "为什么细胞能听见激素的信号？",
+    "title_en": "How Do Cells Hear Hormone Signals?",
+    "laureates_zh": "罗伯特·莱夫科维茨、布莱恩·科比尔卡",
+    "laureates": "Robert J. Lefkowitz & Brian K. Kobilka",
+    "citation_en": "for studies of G-protein-coupled receptors",
+    "metaphor_zh": "细胞膜像一扇严实的房门；穿膜 7 次的 G 蛋白偶联受体（GPCR）像装在门上的「细胞门铃」；当门外的激素或气味分子按响它，门内的 G 蛋白立刻接力把消息传遍细胞内部。",
+    "metaphor_en": "Picture a cell wall as a closed front door. A G-protein-coupled receptor (GPCR) weaves 7 times across that wall like a cell doorbell. When a hormone or scent molecule presses it from outside, a G protein inside wakes up and passes the message along.",
+    "puzzle_zh": "吃完饭后，肠胃和血液里的激素在细胞外面流动，可真正负责做出反应的细胞内部却被一层油性的细胞膜严严实实包住。激素进不去门，细胞究竟怎么「听见」外面传来的饱腹、心跳、光线和气味信号？",
+    "puzzle_en": "After a meal, hormones travel outside your cells, yet the inside of every cell sits behind a sealed oily membrane. If the hormone cannot walk through the wall, how does the cell hear messages about fullness, heartbeat, light, or scent?",
+    "bottleneck_zh": "20 世纪 60 年代，科学家早就知道肾上腺素等激素能改变细胞行为，却一直找不到细胞膜上的接收器。这类受体藏在细胞膜里、数量极少，一离开油性膜就会塌掉，根本没法像普通蛋白那样轻易提纯或拍出 3D 照片。",
+    "bottleneck_en": "In the 1960s, scientists knew hormones changed how cells act, yet nobody could find the receiver on the cell wall. These receptors are tiny, scarce, and collapse as soon as you pull them out of the oily membrane, making 3D imaging seem almost impossible.",
+    "breakthrough_zh": "罗伯特·莱夫科维茨先用放射性同位素给激素贴上「荧光追踪标签」，顺藤摸瓜在细胞膜上揪出了这批神秘受体；布莱恩·科比尔卡加入后，先破译出编码受体的基因，惊奇地发现它们与眼睛里感光的视紫红质一样，都像一条丝带在细胞膜里来回穿过 7 次。2011 年，科比尔卡团队终于拍到了受体被激素按响、正把信号交给 G 蛋白那一瞬间的 3D 晶体结构，两人于 2012 年共获诺贝尔化学奖。2017 年，科比尔卡团队又借助冷冻电镜技术（2017 诺贝尔化学奖），合作解析出活化状态下的 GLP-1R 与 G 蛋白复合物 3D 结构（RCSB PDB 5VAI），为现代代谢信号研究架起关键结构桥梁。",
+    "breakthrough_en": "Robert Lefkowitz attached harmless radioactive tags to hormones and followed them straight to the hidden receptors on the cell surface. Brian Kobilka then decoded the receptor's gene and spotted a stunning family trait: just like the light sensor in our eyes, it weaves 7 times across the cell membrane. In 2011, Kobilka's team captured a 3D crystal snapshot of the receptor right at the moment it hands a signal to its G protein, earning both scientists the 2012 Nobel Prize in Chemistry. In 2017, Kobilka co-authored a cryo-EM 3D structure of the activated GLP-1 receptor bound to its G protein (RCSB PDB 5VAI), connecting basic receptor biology to modern metabolic signaling research.",
+    "relay": [
+      {
+        "year": "1968–1986",
+        "zh": "莱夫科维茨用同位素追踪锁住细胞膜受体；科比尔卡破译基因，发现「7 次跨膜」家族共性。",
+        "en": "Lefkowitz tracked down membrane receptors with radioactive tags; Kobilka decoded the gene and spotted the 7-loop family pattern."
+      },
+      {
+        "year": "2011–2012",
+        "zh": "科比尔卡团队拍到受体激活 G 蛋白瞬间的 3D 晶体结构；两人获 2012 年诺贝尔化学奖。",
+        "en": "Kobilka's team captured a 3D crystal view of a GPCR waking up its G protein; Lefkowitz and Kobilka won the 2012 Nobel Prize in Chemistry."
+      },
+      {
+        "year": "2017–2024",
+        "zh": "结合冷冻电镜（2017 化学奖）解析活化 GLP-1R 复合物实验结构模型（PDB 5VAI）；2024 拉斯克临床医学奖表彰多团队 GLP-1 接力研究。",
+        "en": "Using cryo-EM (2017 Chemistry Prize), teams solved the activated GLP-1R experimental 3D model (PDB 5VAI); the 2024 Lasker Award honored multi-team GLP-1 research."
+      }
+    ],
+    "boundaries_zh": [
+      "比喻与实测边界：「房门、门铃和钥匙」只是帮助理解的教学比喻；真实细胞里没有硬邦邦的金属按钮，信号传递靠的是蛋白质三维构象（立体形状）在毫秒间的精准变化。",
+      "奖项归属边界：2012 年诺贝尔化学奖奖励的是 GPCR 这一庞大家族的基础信号接收机制发现，而不是发明减重药物。",
+      "分子模型边界：2017 年发表的活化 GLP-1R 与 G 蛋白复合物结构（RCSB PDB 5VAI / PubMed 28538729）是在实验条件下、含跨物种组分解析出的「实验解析三维分子结构模型」，不是从活人身体里直接拍出来的原位照片。",
+      "生理复杂性边界：人的饥饿、饱腹与食欲由肠道激素、大脑神经、睡眠节律、心理压力与生活环境共同调节，不能简单归结为「关掉胃」或「单靠意志力」。"
+    ],
+    "boundaries_en": [
+      "Metaphor vs. reality: 'Doorbell' and 'key' are teaching analogies only. Inside a living cell there is no metal switch; signaling works through rapid 3D shape changes in the protein itself.",
+      "What the 2012 Prize rewarded: Lefkowitz and Kobilka won the 2012 Nobel Prize in Chemistry for discovering how GPCRs receive signals across cell membranes, not for inventing any obesity drug.",
+      "How to read 3D models: The 2017 activated GLP-1R/G-protein complex (RCSB PDB 5VAI / PubMed 28538729) is an experimentally solved 3D molecular model built under lab conditions with cross-species components, not a live snapshot taken inside a human body.",
+      "Body complexity: Hunger and fullness involve gut hormones, brain circuits, sleep, stress, and environment working together—never just a single 'off switch' or willpower alone."
+    ],
+    "safety_notice_zh": "本页仅作细胞信号基础科普，不提供减重指导、医疗诊断或用药建议；尊重身体差异，反对体重污名。",
+    "safety_notice_en": "This page explains basic cell-signaling science only. It does not offer weight-loss advice, medical diagnosis, or medication guidance. We respect body diversity and reject weight stigma.",
+    "open_question_zh": "人体里有大约 800 种不同的 GPCR 受体，各自负责视觉、嗅觉、心跳、情绪和代谢。如果同一个受体在不同器官里都被按响，科学家要怎样才能让新药只唤醒想要的那一条信号、不误触旁边的铃声？",
+    "open_question_en": "Humans have roughly 800 different GPCRs guiding sight, smell, heartbeat, mood, and metabolism. If the same receptor sits in several organs, how can scientists wake up only one signal without accidentally ringing others?",
+    "checks": [
+      {
+        "id": "gpcr-q1",
+        "q_zh": "辨析 1（比喻 vs 实测）：我们常把 GPCR 比喻成「7 次跨膜的细胞门铃」，但在真实细胞膜上，门外激素结合后究竟发生了什么？",
+        "q_en": "Check 1 (Metaphor vs. Reality): We call a GPCR a '7-loop cell doorbell.' In a real cell membrane, what actually happens when a hormone binds outside?",
+        "options_zh": [
+          "激素像钻头一样把细胞膜打出一个洞，自己钻进细胞里传话",
+          "受体蛋白质自身发生三维构象（立体形状）变化，从而唤醒门内的 G 蛋白接力传递信号",
+          "细胞膜上真的装有一个刚性金属小开关，按下去就会发出电流响声"
+        ],
+        "options_en": [
+          "The hormone drills a hole through the membrane and walks inside itself",
+          "The receptor protein bends into a new 3D shape across the wall, waking up the G protein inside",
+          "A tiny rigid mechanical button clicks shut inside the membrane"
+        ],
+        "answer": 1,
+        "explain_zh": "正确！「门铃」只是直观比喻。激素并不需要穿墙进入细胞，而是与受体外侧结合，引发受体蛋白质三维立体形状重排，把信号隔墙交给门内的 G 蛋白。",
+        "explain_en": "Spot on! 'Doorbell' is just an analogy. The hormone stays outside while its binding shifts the GPCR protein's 3D shape across the wall, waking up the G protein inside."
+      },
+      {
+        "id": "gpcr-q2",
+        "q_zh": "辨析 2（看清奖项归属）：罗伯特·莱夫科维茨与布莱恩·科比尔卡获得 2012 年诺贝尔化学奖的真正原因是什么？",
+        "q_en": "Check 2 (What the Prize Awarded): What did Robert Lefkowitz and Brian Kobilka actually win the 2012 Nobel Prize in Chemistry for?",
+        "options_zh": [
+          "因为发明了一款针对减重的口服药物",
+          "因为揭示了 G 蛋白偶联受体（GPCR）接收并跨膜传递细胞信号的基础机制与关键结构",
+          "因为首次证明人的食欲完全只由大脑意志力决定"
+        ],
+        "options_en": [
+          "For inventing an oral weight-loss medicine",
+          "For uncovering how G-protein-coupled receptors sense signals outside cells and pass them across the membrane",
+          "For proving appetite depends only on willpower"
+        ],
+        "answer": 1,
+        "explain_zh": "准确！2012 年诺贝尔化学奖表彰的是 GPCR 家族的基础信号机制研究；它像一张底层地图，后来帮助全球多个研究团队逐步看清视觉、嗅觉、心跳与代谢相关的各类受体。",
+        "explain_en": "Exactly right! The 2012 Chemistry Prize honored basic research into how the GPCR family receives cell signals—a foundation later used across vision, scent, heart, and metabolism research."
+      },
+      {
+        "id": "gpcr-q3",
+        "q_zh": "辨析 3（科学读图素养）：在科研资料里看到 2017 年发表的活化 GLP-1R 复合物 3D 图（PDB 5VAI）时，下面哪种说法最严谨？",
+        "q_en": "Check 3 (Reading 3D Models): When you view the 2017 3D cryo-EM structure of activated GLP-1R with a G protein (PDB 5VAI), which description is scientifically accurate?",
+        "options_zh": [
+          "它是用显微镜在活人胃里直接拍出来的高清彩照",
+          "它是实验条件下、含跨物种组分通过冷冻电镜解析出来的三维分子结构模型",
+          "它是画家凭想象随手画出来的卡通示意图，没有任何实验数据支撑"
+        ],
+        "options_en": [
+          "It is a live color photograph taken directly inside a living human stomach",
+          "It is an experimentally solved 3D molecular model built by cryo-EM under lab conditions with cross-species components",
+          "It is pure cartoon artwork made with no lab data at all"
+        ],
+        "answer": 1,
+        "explain_zh": "非常严谨！PDB 5VAI 是基于真实冷冻电镜实验数据算出的三维分子结构模型，既不是凭空想象，也不是人体原位实拍——标注清楚实验条件与模型属性，是科学证据素养的关键一步。",
+        "explain_en": "Sharp scientific reading! PDB 5VAI is built from real cryo-EM experimental data, yet it is a lab-solved 3D model with engineered conditions—not a live photo inside a person."
+      }
+    ],
+    "related_kb": [
+      "gpcr",
+      "glp1_receptor",
+      "conformational_change",
+      "cryo_em"
+    ],
+    "related_topics": [
+      "medicine-2021",
+      "chemistry-2017"
+    ],
+    "sources": [
+      {
+        "label_zh": "2012 年诺贝尔化学奖官方新闻公报（瑞典皇家科学院 PDF）",
+        "label_en": "2012 Nobel Prize in Chemistry Official Press Release (PDF)",
+        "url": "https://www.nobelprize.org/uploads/2018/06/press-19.pdf"
+      },
+      {
+        "label_zh": "2012 年诺贝尔化学奖官方科普背景（PDF）",
+        "label_en": "2012 Nobel Prize in Chemistry Popular Science Background (PDF)",
+        "url": "https://www.nobelprize.org/uploads/2018/06/popular-chemistryprize2012.pdf"
+      },
+      {
+        "label_zh": "2017 年活化 GLP-1R/G 蛋白冷冻电镜论文（PubMed 28538729）",
+        "label_en": "2017 Activated GLP-1R/G-Protein Cryo-EM Study (PubMed 28538729)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28538729/"
+      },
+      {
+        "label_zh": "RCSB PDB 5VAI 实验解析三维分子结构模型档案",
+        "label_en": "RCSB PDB 5VAI Solved 3D Molecular Structure Entry",
+        "url": "https://www.rcsb.org/structure/5VAI"
+      },
+      {
+        "label_zh": "2017 年诺贝尔化学奖冷冻电镜技术公报（方法旁注 PDF）",
+        "label_en": "2017 Nobel Prize in Chemistry Cryo-EM Press Release (Method Note, PDF)",
+        "url": "https://www.nobelprize.org/uploads/2018/06/press-41.pdf"
+      },
+      {
+        "label_zh": "2024 年拉斯克临床医学研究奖官方说明（多团队科研接力）",
+        "label_en": "2024 Lasker Clinical Medical Research Award Citation",
+        "url": "https://laskerfoundation.org/winners/glp-1-based-therapy-for-obesity/"
+      }
+    ]
+  }
+]

@@ -2981,5 +2981,100 @@
       "international_tribunal",
       "food_peace"
     ]
+  },
+  {
+    "id": "gpcr",
+    "cat": "chemistry",
+    "decade_ids": [
+      "chemistry-2012",
+      "medicine-2021"
+    ],
+    "aliases_zh": [
+      "GPCR",
+      "G蛋白偶联受体",
+      "细胞门铃",
+      "7次跨膜受体",
+      "七次跨膜"
+    ],
+    "aliases_en": [
+      "gpcr",
+      "g protein coupled receptor",
+      "cell doorbell",
+      "7 loop receptor",
+      "hormone receptor"
+    ],
+    "term_zh": "G 蛋白偶联受体（GPCR · 穿膜 7 次的细胞门铃）",
+    "term_en": "G-Protein-Coupled Receptor (GPCR · 7-Loop Cell Doorbell)",
+    "plain_zh": "镶嵌在细胞膜上、像丝带一样来回穿过细胞膜 7 次的接收蛋白大家族。2012 年诺贝尔化学奖表彰莱夫科维茨与科比尔卡揭示了它怎样把门外的激素、光线或气味信号传给门内的 G 蛋白。",
+    "plain_en": "A huge family of cell-surface proteins that weave 7 times across the oily cell membrane. The 2012 Nobel Prize in Chemistry honored Robert Lefkowitz and Brian Kobilka for revealing how GPCRs receive hormone, light, or scent signals outside a cell and wake up G proteins inside.",
+    "analogy_zh": "打个比方：细胞膜像一扇严实的房门，GPCR 就像装在门上的门铃——激素不用进门，轻轻一按就能通知屋里的 G 蛋白开始干活（提醒：门铃只是教学比喻，真实机制是蛋白质三维构象变化）。",
+    "analogy_en": "Think of a cell wall as a closed front door and a GPCR as the doorbell—a hormone never needs to walk inside to pass its message to a G protein (note: doorbell is an analogy; real signaling uses 3D protein shape changes).",
+    "related_ids": [
+      "glp1_receptor",
+      "conformational_change",
+      "cryo_em"
+    ]
+  },
+  {
+    "id": "glp1_receptor",
+    "cat": "chemistry",
+    "decade_ids": [
+      "chemistry-2012",
+      "chemistry-2017"
+    ],
+    "aliases_zh": [
+      "GLP-1R",
+      "GLP-1受体",
+      "肠道激素受体",
+      "5VAI"
+    ],
+    "aliases_en": [
+      "glp-1r",
+      "glp-1 receptor",
+      "5vai",
+      "gut hormone receptor"
+    ],
+    "term_zh": "GLP-1 受体（GLP-1R · 肠道信号接收器）",
+    "term_en": "GLP-1 Receptor (GLP-1R · Gut Hormone Sensor)",
+    "plain_zh": "GPCR 大家族里的一个重要成员，负责接收肠道分泌的 GLP-1 激素信号。2017 年科比尔卡参与合作团队借助冷冻电镜，解析出了活化 GLP-1R 与 G 蛋白复合物的实验三维分子结构模型（RCSB PDB 5VAI）。",
+    "plain_en": "One member of the GPCR family that senses the gut hormone GLP-1. In 2017, a team co-led by Brian Kobilka used cryo-EM to solve an experimental 3D molecular model of activated GLP-1R coupled to its G protein (RCSB PDB 5VAI).",
+    "analogy_zh": "打个比方：如果人体约 800 种 GPCR 是一整排分工不同的门铃，GLP-1R 就是专门听懂餐后肠道传话的那一只。",
+    "analogy_en": "If your body's 800 GPCRs are a row of specialized doorbells, GLP-1R is one tuned to listen for post-meal messages from the gut.",
+    "related_ids": [
+      "gpcr",
+      "conformational_change",
+      "cryo_em"
+    ]
+  },
+  {
+    "id": "conformational_change",
+    "cat": "chemistry",
+    "decade_ids": [
+      "chemistry-2012",
+      "chemistry-2024"
+    ],
+    "aliases_zh": [
+      "三维构象变化",
+      "构象变化",
+      "蛋白变形",
+      "立体形状变化"
+    ],
+    "aliases_en": [
+      "conformational change",
+      "3d shape change",
+      "protein shape shift"
+    ],
+    "term_zh": "蛋白质三维构象变化（分子靠变形传信号）",
+    "term_en": "Protein 3D Shape Change (Conformational Change)",
+    "plain_zh": "蛋白质分子在遇到特定信号分子后，自身折叠的立体几何结构在毫秒间发生微小但精准的扭转与开合。这就是 GPCR 不靠金属开关、也不必放激素进屋就能把消息传进细胞内部的真正物理机制。",
+    "plain_en": "A tiny, rapid shift in a protein's folded 3D geometry triggered when another molecule binds to it. This real shape change—not a rigid metal button—is how GPCRs send messages across the cell wall.",
+    "analogy_zh": "打个比方：就像把一只柔软的折纸手套轻轻一捏，另一头的开口立刻跟着张开，屋里的 G 蛋白马上就能稳稳卡进去接力。",
+    "analogy_en": "Like squeezing one end of a folded origami glove so the other end opens up, letting the G protein inside snap into place.",
+    "related_ids": [
+      "gpcr",
+      "glp1_receptor",
+      "cryo_em"
+    ]
   }
 ]
+

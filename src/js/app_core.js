@@ -1578,6 +1578,8 @@ const NOBEL_2026_BY_CAT = Object.fromEntries(NOBEL_2026.map(item => [item.catego
 const NOBEL_2025_BY_ID = Object.fromEntries(NOBEL_2025.map(item => [item.id, item]));
 const DEEP_READS_BY_ID = Object.fromEntries(DEEP_READS_48.map(item => [item.id, item]));
 const ATLAS_BY_ID = Object.fromEntries(ATLAS_60.map(item => [item.id, item]));
+const LANDMARK_CLASSICS_BY_ID = Object.fromEntries((LANDMARK_CLASSICS || []).map(item => [item.id, item]));
+const SUNDAY_BY_TOPIC_ID = Object.fromEntries(((SUNDAY_STORIES && SUNDAY_STORIES.stories) || []).map(item => [item.topicId, item]));
 const KB_BY_ID = Object.fromEntries(KB_DATA.map(item => [item.id, item]));
 const kbAgent = new NobelQuestAgent(KB_DATA, ATLAS_60);
 
@@ -1620,7 +1622,10 @@ function loadState() {
       const p = JSON.parse(raw35);
       if (p && typeof p === "object") {
         const merged = { ...base, ...p };
-        merged.lang = DEFAULT_LANG === "en" ? "en" : (p.lang === "en" ? "en" : "zh");
+        const pathStr = (window.location && window.location.pathname) || "";
+        if (/\/zh(\/|$)/.test(pathStr)) merged.lang = "zh";
+        else if (/\/en(\/|$)/.test(pathStr) || DEFAULT_LANG === "en") merged.lang = "en";
+        else merged.lang = p.lang === "en" ? "en" : "zh";
         if (!getWorldMeta(merged.world)) merged.world = "cosmic";
         if (!WEATHER_MODES.some(w => w.id === merged.weather)) merged.weather = "calm";
         if (!["2026", "2025", "classic"].includes(merged.labYear)) merged.labYear = "2026";
@@ -3256,6 +3261,8 @@ function renderBossRevealPanel(m, shouldShow) {
       </div>
     </div>
 
+    ${renderSundayBridgeCard(is2025 ? m.id : (m.deck === "classic" ? m.id : `${m.cat}-2026`), L)}
+
     <div class="errata-bar">
       <span>${esc(copy.errataLabel)}</span>
       <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
@@ -3543,7 +3550,356 @@ function renderAtlasSection() {
   }
 }
 
+function renderSundayBridgeCard(topicId, L) {
+  const story = SUNDAY_BY_TOPIC_ID[topicId];
+  if (!story) return "";
+  const zh = L === "zh";
+  const hasWechat = Boolean(story.wechatUrl);
+  const badgeHtml = PAOYAYA_BADGE_DATA_URL ? `
+    <div class="paoyaya-badge-wrap">
+      <img class="paoyaya-badge-img" src="${PAOYAYA_BADGE_DATA_URL}" alt="${zh ? "泡泡和芽芽" : "Paopao & Yaya"}" />
+      <span class="paoyaya-badge-credit">IP design by Vivi</span>
+    </div>
+  ` : "";
+  const metricsLine = story.metrics
+    ? (zh
+        ? `公众实测参考（截至 ${story.metrics.cutoffDate}）：${story.metrics.views.toLocaleString()} 阅读 · ${story.metrics.shares} 转发 · ${story.metrics.highlights} 划线`
+        : `Public readership (${story.metrics.cutoffDate}): ${story.metrics.views.toLocaleString()} views · ${story.metrics.shares} shares · ${story.metrics.highlights} highlights`)
+    : (zh ? `计划期号：${story.issueDate}（定稿发布后开放原文链接）` : `Scheduled issue: ${story.issueDate} (original Chinese essay link added after publication)`);
+
+  const displayTitleZh = story.publishStatus === "draft"
+    ? `${story.nobelLabelZh} · ${story.questionZh}`
+    : (story.titleZh || "").replace(/（拟定[^）]*）/g, "");
+
+  return `
+    <div class="sunday-bridge-card">
+      ${badgeHtml}
+      <div style="flex:1;min-width:0;">
+        <div class="sunday-card-meta">
+          <span class="eyebrow" style="color:var(--accent);">${zh ? "延伸深读 · 来自留一点好奇 · 周日科学探索" : "Further Reading · Stay Curious Sunday Science Dispatch"}</span>
+          <span>${esc(story.issueDate)}</span>
+        </div>
+        <div style="font-weight:700;font-size:14.5px;line-height:1.45;margin-top:4px;color:var(--ink);">${esc(zh ? displayTitleZh : story.titleEn)}</div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink-soft);margin-top:5px;">${esc(zh ? story.summaryZh : story.summaryEn)}</p>
+        <div style="font-size:11.5px;color:var(--ink-dim);margin-top:6px;">${esc(metricsLine)}</div>
+        ${hasWechat ? `
+          <div style="margin-top:8px;">
+            <a class="btn-ghost" href="${esc(story.wechatUrl)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:12px;text-decoration:none;">
+              ${zh ? "阅读公众号原文 ↗" : "Read Original Chinese Essay ↗"}
+            </a>
+          </div>
+        ` : (!zh ? `<div style="font-size:11.5px;color:var(--ink-dim);margin-top:6px;">Original Chinese essay published on Stay Curious</div>` : "")}
+      </div>
+    </div>
+  `;
+}
+
+function renderLandmarkClassicModal(item) {
+  const L = state.lang;
+  const zh = L === "zh";
+  const copy = t();
+  const body = document.getElementById("deepModalBody");
+  const laureateStr = zh ? `${item.laureates_zh}（${item.laureates}）` : item.laureates;
+  const diagramHtml = getPrincipleDiagramSvg(item.id, L);
+  const boundaries = zh ? item.boundaries_zh : item.boundaries_en;
+  const relatedChips = (item.related_kb || []).filter(k => KB_BY_ID[k]).map(k => {
+    const term = KB_BY_ID[k];
+    return `<button type="button" class="kb-chip" data-kb-term="${k}">${esc(zh ? term.term_zh : term.term_en)}</button>`;
+  }).join("");
+  const relatedTopicsHtml = (item.related_topics || []).filter(tid => ATLAS_BY_ID[tid]).map(tid => {
+    const rec = ATLAS_BY_ID[tid];
+    return `<button type="button" class="btn-ghost" style="padding:7px 12px;font-size:12px;" data-open-sunday-topic="${tid}">${rec.year} · ${esc(zh ? rec.title_zh : rec.title_en)} →</button>`;
+  }).join("");
+  const checksState = runtime.classicChecks || (runtime.classicChecks = {});
+
+  body.innerHTML = `
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow">${item.year} · ${esc(CAT_LABELS[item.cat][L])} · ${zh ? "诺奖经典拓展（独立于 2017–2026 十年 60 题主图谱）" : "Landmark Classics (Beyond the 2017–2026 60-Topic Atlas)"}</span>
+        <h3 id="deepModalTitle" style="font-family:var(--display-font);font-size:24px;line-height:1.28;margin-top:6px;">${esc(zh ? item.title_zh : item.title_en)}</h3>
+        <p style="font-size:13px;color:var(--ink-dim);margin-top:4px;">${esc(laureateStr)} · "${esc(item.citation_en)}"</p>
+      </div>
+      <button type="button" class="modal-close" id="btnCloseDeep" aria-label="Close">×</button>
+    </div>
+
+    <div class="safety-notice-box">
+      <strong>${zh ? "科学科普说明：" : "Science Education Notice: "}</strong>${esc(zh ? item.safety_notice_zh : item.safety_notice_en)}
+    </div>
+
+    ${diagramHtml}
+
+    <div class="reveal-steps" style="grid-template-columns:1fr;">
+      <div class="step-card">
+        <span class="eyebrow">${zh ? "直观比喻：门外按铃，门内传话" : "Intuitive Picture: Doorbell on the Cell Wall"}</span>
+        <p style="margin-top:6px;">${linkScienceTerms(zh ? item.metaphor_zh : item.metaphor_en, false)}</p>
+      </div>
+      <div class="step-card">
+        <span class="eyebrow">${esc(copy.deepPuzzle)}</span>
+        <p style="margin-top:6px;">${linkScienceTerms(zh ? item.puzzle_zh : item.puzzle_en, false)}</p>
+      </div>
+      <div class="step-card">
+        <span class="eyebrow">${esc(copy.deepBottleneck)}</span>
+        <p style="margin-top:6px;">${linkScienceTerms(zh ? item.bottleneck_zh : item.bottleneck_en, false)}</p>
+      </div>
+      <div class="step-card">
+        <span class="eyebrow">${esc(copy.deepBreakthrough)}</span>
+        <p style="margin-top:6px;">${linkScienceTerms(zh ? item.breakthrough_zh : item.breakthrough_en, false)}</p>
+      </div>
+    </div>
+
+    <div class="step-card" style="border-color:var(--accent);">
+      <span class="eyebrow" style="color:var(--accent);">${zh ? "四条必看科学边界（区分比喻、奖项与实验模型）" : "Four Key Scientific Boundaries (Metaphor vs. Measured Evidence)"}</span>
+      <ol class="boundary-list">
+        ${boundaries.map(b => `<li>${esc(b)}</li>`).join("")}
+      </ol>
+    </div>
+
+    <div>
+      <span class="eyebrow">${esc(copy.deepRelay)}</span>
+      <div class="relay-strip" style="grid-template-columns:repeat(3,1fr);margin-top:10px;">
+        ${item.relay.map(r => `
+          <div class="relay-node">
+            <div class="relay-year">${esc(r.year)}</div>
+            <div class="relay-what" style="margin-top:4px;">${esc(zh ? r.zh : r.en)}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <span class="eyebrow">${zh ? "3 道科学证据辨析题（练一练区分比喻与一手证据）" : "3 Science Evidence Checks (Separate Metaphors from Data)"}</span>
+      ${item.checks.map(chk => {
+        const picked = checksState[chk.id];
+        const answered = typeof picked === "number";
+        const opts = zh ? chk.options_zh : chk.options_en;
+        return `
+          <div class="check-card">
+            <div style="font-size:13.5px;font-weight:700;line-height:1.5;color:var(--ink);">${esc(zh ? chk.q_zh : chk.q_en)}</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              ${opts.map((opt, idx) => {
+                let cls = "";
+                if (answered) {
+                  if (idx === chk.answer) cls = "is-correct";
+                  else if (idx === picked) cls = "is-wrong";
+                }
+                return `<button type="button" class="check-opt-btn ${cls}" data-classic-id="${item.id}" data-classic-check-id="${chk.id}" data-classic-opt="${idx}">${String.fromCharCode(65 + idx)}. ${esc(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${answered ? `<div class="check-feedback">${esc(zh ? chk.explain_zh : chk.explain_en)}</div>` : ""}
+          </div>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="step-card">
+      <span class="eyebrow">${esc(copy.deepOpenQ)}</span>
+      <p style="margin-top:6px;color:var(--ink);font-weight:500;">${esc(zh ? item.open_question_zh : item.open_question_en)}</p>
+    </div>
+
+    ${relatedChips ? `
+      <div>
+        <span class="eyebrow">${esc(copy.deepRelatedKB)}</span>
+        <div class="kb-chip-row">${relatedChips}</div>
+      </div>
+    ` : ""}
+
+    ${relatedTopicsHtml ? `
+      <div>
+        <span class="eyebrow">${zh ? "站内横向串联阅读" : "Related Topics on Nobel Quest"}</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">${relatedTopicsHtml}</div>
+      </div>
+    ` : ""}
+
+    <div class="step-card">
+      <span class="eyebrow">${zh ? "一手原始科学文献" : "Primary Scientific Sources"}</span>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;font-size:12.5px;">
+        ${item.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">${esc(zh ? s.label_zh : s.label_en)} ↗</a>`).join("")}
+      </div>
+    </div>
+
+    ${renderSundayBridgeCard(item.id, L)}
+
+    <div class="errata-bar">
+      <button type="button" class="btn-primary" data-seed-proposal-cat="${item.cat}" data-seed-proposal-q="${esc(zh ? item.open_question_zh : item.open_question_en)}">${esc(copy.deepToProposal)}</button>
+      <a href="${esc(errataUrlFor(`${item.year} ${item.cat}`))}" target="_blank" rel="noopener" style="color:var(--ink-soft);text-decoration:underline;">${esc(copy.errataBtn)}</a>
+    </div>
+  `;
+
+  document.getElementById("deepModal").classList.add("open");
+}
+
+function renderSundayDispatchesSection() {
+  const hostGrid = document.getElementById("sundayGrid");
+  if (!hostGrid || !SUNDAY_STORIES) return;
+  const L = state.lang;
+  const zh = L === "zh";
+
+  document.getElementById("sundayEyebrow").textContent = zh
+    ? "诺奖经典拓展 × 周日科学探索档案"
+    : "LANDMARK CLASSICS × SUNDAY SCIENCE DISPATCHES";
+  document.getElementById("sundayTitle").textContent = zh
+    ? "从周日生活切口，走近诺贝尔奖一手科学"
+    : "Sunday Science Dispatches & Landmark Classics";
+  document.getElementById("sundaySub").textContent = zh
+    ? "这里收录 2017–2026 十年主图谱之外的经典诺奖拓展页，以及与「留一点好奇」周日科学专栏双向呼应的延伸阅读。主图谱仍严格保持 60/60 十年结构不变。"
+    : "Bridging Stay Curious weekly public science essays with open interactive labs and landmark Nobel stories beyond the core 2017–2026 60-topic archive.";
+
+  // Landmark Classics featured card (chemistry-2012)
+  const gpcr = LANDMARK_CLASSICS_BY_ID["chemistry-2012"];
+  const spotHost = document.getElementById("landmarkSpotlightHost");
+  if (spotHost && gpcr) {
+    const base = typeof SITE_ROOT_PREFIX === "string" ? SITE_ROOT_PREFIX : "";
+    const langDir = zh ? "zh" : "en";
+    const standaloneLinks = isLearnSiteContext() ? `
+          <a class="btn-ghost" href="${base}${langDir}/topic/chemistry-2012/" style="font-size:12px;text-decoration:none;">${zh ? "独立专题页 ↗" : "Standalone Page ↗"}</a>
+          <a class="btn-ghost" href="${base}${langDir}/sunday/" style="font-size:12px;text-decoration:none;">${zh ? "周日档案独立页 ↗" : "Sunday Dispatches Page ↗"}</a>
+    ` : "";
+    spotHost.innerHTML = `
+      <div class="landmark-spotlight">
+        <div style="flex:1;min-width:240px;">
+          <span class="eyebrow" style="color:var(--accent);">${zh ? "诺奖经典拓展 · 2012 诺贝尔化学奖（新上线）" : "LANDMARK CLASSICS · 2012 NOBEL PRIZE IN CHEMISTRY"}</span>
+          <h3>${esc(zh ? gpcr.title_zh : gpcr.title_en)}</h3>
+          <p style="font-size:13px;line-height:1.65;color:var(--ink-soft);margin-top:6px;">${esc(zh ? gpcr.metaphor_zh : gpcr.metaphor_en)}</p>
+          <p style="font-size:12px;color:var(--ink-dim);margin-top:6px;">${esc(zh ? gpcr.safety_notice_zh : gpcr.safety_notice_en)}</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn-primary" data-open-classic="chemistry-2012">${zh ? "打开 7 次跨膜原理图与 3 道辨析题 →" : "Open 7-Loop Diagram & 3 Evidence Checks →"}</button>
+          ${standaloneLinks}
+        </div>
+      </div>
+    `;
+  }
+
+  // Audited readership matrix banner (especially helpful for international reviewers on /en/)
+  const mat = SUNDAY_STORIES.publication && SUNDAY_STORIES.publication.auditedEducationMatrix;
+  const bannerHost = document.getElementById("sundayAuditBannerHost");
+  if (bannerHost && mat) {
+    const badgeHtml = PAOYAYA_BADGE_DATA_URL ? `
+      <div class="paoyaya-badge-wrap">
+        <img class="paoyaya-badge-img" src="${PAOYAYA_BADGE_DATA_URL}" alt="${zh ? "泡泡和芽芽" : "Paopao & Yaya"}" />
+        <span class="paoyaya-badge-credit">IP design by Vivi</span>
+      </div>
+    ` : "";
+    bannerHost.innerHTML = `
+      <div class="sunday-audit-banner">
+        <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:240px;">
+          ${badgeHtml}
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--ink);">${zh ? "「留一点好奇」周日科学探索公开传播实测（非课堂成绩宣称）" : "Stay Curious Public Science Matrix (Audited Readership · Not Classroom Gains)"}</div>
+            <div style="font-size:12px;color:var(--ink-soft);margin-top:3px;">${zh ? "所有数据源自 2026 年 12 月 25–31 日微信公众平台实测记录，仅反映公众阅读与转发反响。" : esc(mat.scopeNote)}</div>
+          </div>
+        </div>
+        <div class="sunday-audit-metrics">
+          <span><strong>${mat.totalArticles}</strong> <small style="color:var(--ink-soft);">${zh ? "篇科普" : "essays"}</small></span>
+          <span><strong>${mat.auditedViewsLowerBound.toLocaleString()}+</strong> <small style="color:var(--ink-soft);">${zh ? "实测阅读" : "views"}</small></span>
+          <span><strong>${mat.totalShares}</strong> <small style="color:var(--ink-soft);">${zh ? `转发 (${mat.overallShareRatePct}%)` : `shares (${mat.overallShareRatePct}%)`}</small></span>
+          <span><strong>${mat.totalHighlights}</strong> <small style="color:var(--ink-soft);">${zh ? "划线" : "highlights"}</small></span>
+        </div>
+      </div>
+    `;
+  }
+
+  hostGrid.innerHTML = (SUNDAY_STORIES.stories || []).map(st => {
+    const canOpenTopic = Boolean(
+      LANDMARK_CLASSICS_BY_ID[st.topicId] ||
+      ATLAS_BY_ID[st.topicId] ||
+      MISSIONS_2025.some(m => m.id === st.topicId) ||
+      MISSIONS.some(m => `${m.cat}-2026` === st.topicId)
+    );
+    const hasWechat = Boolean(st.wechatUrl);
+    const metricBadge = st.metrics
+      ? (zh
+          ? `${st.metrics.views.toLocaleString()} 阅读 · ${st.metrics.shares} 转发`
+          : `${st.metrics.views.toLocaleString()} views · ${st.metrics.shares} shares`)
+      : (zh ? "即将发布" : "Upcoming");
+    const displayTitleZh = st.publishStatus === "draft"
+      ? `${st.nobelLabelZh} · ${st.questionZh}`
+      : (st.titleZh || "").replace(/（拟定[^）]*）/g, "");
+
+    return `
+      <article class="sunday-card">
+        <div class="sunday-card-head">
+          <div>
+            <div class="sunday-card-meta">
+              <span class="tile-badge">${esc(zh ? st.nobelLabelZh : st.nobelLabelEn)}</span>
+              <span>${esc(st.issueDate)}</span>
+              <span>· ${esc(metricBadge)}</span>
+            </div>
+            <h3>${esc(zh ? displayTitleZh : st.titleEn)}</h3>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--accent);font-weight:600;">${zh ? "核心追问：" : "Core question: "}${esc(zh ? st.questionZh : st.questionEn)}</div>
+        <p style="font-size:13px;line-height:1.68;color:var(--ink-soft);">${esc(zh ? st.summaryZh : st.summaryEn)}</p>
+        <div style="font-size:12px;color:var(--ink-dim);">${zh ? "配套学习：" : "Paired learning: "}${esc(zh ? st.activityZh : (st.activityEn || st.activityZh))}</div>
+        ${!zh ? `<div style="font-size:11.5px;color:var(--ink-dim);">Original Chinese essay published on Stay Curious</div>` : ""}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:6px;">
+          ${canOpenTopic ? `
+            <button type="button" class="btn-primary" style="padding:7px 14px;font-size:12px;" data-open-sunday-topic="${esc(st.topicId)}">
+              ${zh ? "打开站内原理图 / 实验台 →" : "Open Diagram / Lab →"}
+            </button>
+          ` : `<span class="tile-badge" style="display:inline-flex;align-items:center;padding:6px 12px;opacity:0.88;">${zh ? "站内经典页筹备中" : "Classic page planned"}</span>`}
+          ${hasWechat ? `
+            <a class="btn-ghost" href="${esc(st.wechatUrl)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:7px 13px;font-size:12px;text-decoration:none;">
+              ${zh ? "阅读公众号原文 ↗" : "Original Chinese Essay ↗"}
+            </a>
+          ` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function jumpToTopicById(topicId) {
+  if (!topicId) return;
+  if (LANDMARK_CLASSICS_BY_ID[topicId]) {
+    openDeepReadModal(topicId);
+    return;
+  }
+  const m2025 = MISSIONS_2025.find(m => m.id === topicId);
+  if (m2025) {
+    state.labYear = "2025";
+    state.activeLab2025 = topicId;
+    runtime.peek2025[topicId] = true;
+    closeDeepReadModal();
+    if (state.view !== "explore") switchView("explore", false);
+    renderBossLab();
+    const el = document.getElementById("secLab");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const mClassic = MISSIONS_CLASSIC.find(m => m.id === topicId);
+  if (mClassic) {
+    state.labYear = "classic";
+    state.activeLabClassic = topicId;
+    runtime.peek2025[topicId] = true;
+    closeDeepReadModal();
+    if (state.view !== "explore") switchView("explore", false);
+    renderBossLab();
+    const el = document.getElementById("secLab");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const m2026 = MISSIONS.find(m => `${m.cat}-2026` === topicId || m.id === topicId);
+  if (m2026) {
+    state.labYear = "2026";
+    state.activeMission = m2026.id;
+    closeDeepReadModal();
+    if (state.view !== "explore") switchView("explore", false);
+    renderBossLab();
+    const el = document.getElementById("secLab");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  if (DEEP_READS_BY_ID[topicId]) {
+    openDeepReadModal(topicId);
+  }
+}
+
 function openDeepReadModal(id) {
+  if (LANDMARK_CLASSICS_BY_ID[id]) {
+    renderLandmarkClassicModal(LANDMARK_CLASSICS_BY_ID[id]);
+    return;
+  }
   const item = DEEP_READS_BY_ID[id];
   if (!item) return;
   const L = state.lang;
@@ -3616,6 +3972,8 @@ function openDeepReadModal(id) {
         <div class="kb-chip-row">${relatedChips}</div>
       </div>
     ` : ""}
+
+    ${renderSundayBridgeCard(item.id, L)}
 
     <div class="errata-bar">
       <button type="button" class="btn-primary" data-seed-proposal-cat="${item.cat}" data-seed-proposal-q="${esc(L === "zh" ? item.open_question_zh : item.open_question_en)}">${esc(copy.deepToProposal)}</button>
@@ -3703,6 +4061,7 @@ function renderPassportView() {
   `;
 
   renderPilotPulseCard();
+  renderLegacyRecordsCard();
 
   document.getElementById("relicKicker").textContent = copy.relicKicker;
   document.getElementById("relicTitle").textContent = copy.relicTitle;
@@ -4354,6 +4713,76 @@ function closeKBDrawer() {
   document.getElementById("kbBackdrop").classList.remove("open");
 }
 
+function isLearnSiteContext() {
+  try {
+    const p = window.location.pathname || "";
+    const h = window.location.hostname || "";
+    return /\/learn(\/|$)/.test(p) || /insight\.bliss\.hk/i.test(h);
+  } catch (e) {
+    return false;
+  }
+}
+
+function renderLegacyRecordsCard() {
+  const host = document.getElementById("legacyRecordsCard");
+  if (!host) return;
+  const L = state.lang;
+  const zh = L === "zh";
+  let v1 = null;
+  let craft = null;
+  try {
+    const rawV1 = localStorage.getItem("nq:v1");
+    if (rawV1) v1 = JSON.parse(rawV1);
+  } catch (e) {}
+  try {
+    const rawCraft = localStorage.getItem("nq:craft:v1");
+    if (rawCraft) craft = JSON.parse(rawCraft);
+  } catch (e) {}
+
+  const onLearn = isLearnSiteContext();
+  const hasLegacy = Boolean(v1 || craft);
+  if (!hasLegacy && !onLearn) {
+    host.style.display = "none";
+    host.innerHTML = "";
+    return;
+  }
+
+  const readCount = v1 && Array.isArray(v1.read) ? v1.read.length : 0;
+  const notesCount = v1 && Array.isArray(v1.notes) ? v1.notes.length : 0;
+  const qCount = v1 && Array.isArray(v1.questions) ? v1.questions.length : 0;
+  const base = typeof SITE_ROOT_PREFIX === "string" ? SITE_ROOT_PREFIX : "";
+  const langDir = zh ? "zh" : "en";
+
+  const summaryHtml = hasLegacy
+    ? `<p style="font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.65;">${
+        zh
+          ? `检测到你之前的本地学习记录已完整保留（未作改写）：已读 ${readCount} 条、笔记 ${notesCount} 条、提问 ${qCount} 条${craft ? "，并保留了合成台进度" : ""}。`
+          : `Your earlier local progress is preserved untouched: ${readCount} read entries, ${notesCount} notes, ${qCount} saved questions${craft ? ", plus your craft workspace state" : ""}.`
+      }</p>`
+    : `<p style="font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.65;">${
+        zh
+          ? "新版与正式站原有 151 个页面、学习记录及探索助手完全兼容，可随时进入经典版记录页、PDF 教师资源包与完整探索助手。"
+          : "All 151 earlier pages, saved browser records, printable PDF teacher packs, and the full Explorer Assistant remain directly accessible."
+      }</p>`;
+
+  const linksHtml = onLearn ? `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <a class="btn-ghost" href="${base}${langDir}/my/" style="font-size:12px;text-decoration:none;">${zh ? "打开经典版我的探索 ↗" : "Classic My Progress ↗"}</a>
+      <a class="btn-ghost" href="${base}explore/my.html" style="font-size:12px;text-decoration:none;">${zh ? "早期探索记录入口 ↗" : "Early Progress Entry ↗"}</a>
+      <a class="btn-ghost" href="${base}${langDir}/assistant/" style="font-size:12px;text-decoration:none;">${zh ? "完整站内探索助手 ↗" : "Full Explorer Assistant ↗"}</a>
+      <a class="btn-ghost" href="${base}${langDir}/program/teacher-pack/" style="font-size:12px;text-decoration:none;">${zh ? "PDF 教师与家庭资料 ↗" : "PDF Teacher Pack ↗"}</a>
+    </div>
+  ` : "";
+
+  host.style.display = "block";
+  host.innerHTML = `
+    <span class="eyebrow" style="color:var(--accent);">${zh ? "历史记录与原版入口兼容" : "Saved Progress & Earlier Routes"}</span>
+    <h3 style="font-family:var(--display-font);font-size:18px;margin-top:4px;">${zh ? "原有学习记录与探索工具保持完好" : "Earlier Learning Records & Tools Stay Intact"}</h3>
+    ${summaryHtml}
+    ${linksHtml}
+  `;
+}
+
 function renderKBDrawer() {
   const L = state.lang;
   const copy = t();
@@ -4367,6 +4796,24 @@ function renderKBDrawer() {
   document.getElementById("kbCatFilters").innerHTML = cats.map(([k, lbl]) =>
     `<button type="button" class="filter-chip ${runtime.kbCat === k ? "active" : ""}" style="padding:4px 10px;font-size:11px;" data-kb-cat="${k}">${esc(lbl)}</button>`
   ).join("");
+
+  const asstBridge = document.getElementById("kbAssistantBridge");
+  if (asstBridge) {
+    if (isLearnSiteContext()) {
+      const base = typeof SITE_ROOT_PREFIX === "string" ? SITE_ROOT_PREFIX : "";
+      const langDir = L === "zh" ? "zh" : "en";
+      asstBridge.style.display = "block";
+      asstBridge.innerHTML = `
+        <a class="btn-ghost" href="${base}${langDir}/assistant/" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 12px;font-size:12px;text-decoration:none;border-color:var(--accent);">
+          <span>${L === "zh" ? "前往正式站完整探索助手（7,136 条索引）" : "Open Full Explorer Assistant (7,136 indexed records)"}</span>
+          <span>↗</span>
+        </a>
+      `;
+    } else {
+      asstBridge.style.display = "none";
+      asstBridge.innerHTML = "";
+    }
+  }
 
   const msgHost = document.getElementById("kbMessages");
   if (!runtime.kbMessages.length) {
@@ -4475,6 +4922,7 @@ function renderAll() {
   renderBossLab();
   renderSparksSection();
   renderAtlasSection();
+  renderSundayDispatchesSection();
   if (state.view === "passport") renderPassportView();
   if (state.view === "scholars") renderScholarsView();
   if (state.view === "educators") renderEducatorsView();
@@ -5102,6 +5550,21 @@ function bindEvents() {
     const openDeep = e.target.closest("[data-open-deep]");
     if (openDeep) { openDeepReadModal(openDeep.dataset.openDeep); return; }
 
+    const openClassic = e.target.closest("[data-open-classic]");
+    if (openClassic) { openDeepReadModal(openClassic.dataset.openClassic); return; }
+
+    const openSundayTopic = e.target.closest("[data-open-sunday-topic]");
+    if (openSundayTopic) { jumpToTopicById(openSundayTopic.dataset.openSundayTopic); return; }
+
+    const classicCheckBtn = e.target.closest("[data-classic-check-id]");
+    if (classicCheckBtn) {
+      runtime.classicChecks = runtime.classicChecks || {};
+      runtime.classicChecks[classicCheckBtn.dataset.classicCheckId] = Number(classicCheckBtn.dataset.classicOpt);
+      const cid = classicCheckBtn.dataset.classicId;
+      if (LANDMARK_CLASSICS_BY_ID[cid]) renderLandmarkClassicModal(LANDMARK_CLASSICS_BY_ID[cid]);
+      return;
+    }
+
     const openQuick = e.target.closest("[data-open-quick]");
     if (openQuick) { openQuickAtlasModal(openQuick.dataset.openQuick); return; }
 
@@ -5267,24 +5730,38 @@ function bindEvents() {
 }
 
 // ============================================================================
-// URL DEEP-LINKING FOR CLASSROOM QR CODES (?pilot= & ?lab= & ?theme= & ?projector=1)
+// URL DEEP-LINKING (?pilot=, ?lab=, ?theme=, ?topic=, ?from=, ?issue=, ?view=)
+// Referral & topic parameters are strictly READ-ONLY (never mutate localStorage)
 // ============================================================================
 function applyUrlPilotParams() {
   try {
     const params = new URLSearchParams(window.location.search || "");
     if (!params.toString()) return;
+    let shouldPersist = false;
+
+    const from = params.get("from");
+    const issue = params.get("issue");
+    if (from || issue) {
+      runtime.referral = {
+        from: from ? from.trim().slice(0, 40) : "",
+        issue: issue ? issue.trim().slice(0, 24) : ""
+      };
+    }
 
     const pilot = params.get("pilot");
     if (pilot && pilot.trim()) {
       state.circleCode = pilot.trim().toUpperCase().slice(0, 18);
       state.pilotModeActive = true;
+      shouldPersist = true;
     }
     if (params.get("projector") === "1") {
       state.projectorMode = true;
+      shouldPersist = true;
     }
     const deck = params.get("deck");
     if (deck && ["2026", "2025", "classic"].includes(deck)) {
       state.labYear = deck;
+      shouldPersist = true;
     }
     const lab = params.get("lab");
     let scrollTarget = "";
@@ -5293,14 +5770,17 @@ function applyUrlPilotParams() {
         state.labYear = "2025";
         state.activeLab2025 = lab;
         scrollTarget = "secLab";
+        shouldPersist = true;
       } else if (MISSIONS_CLASSIC.some(m => m.id === lab)) {
         state.labYear = "classic";
         state.activeLabClassic = lab;
         scrollTarget = "secLab";
+        shouldPersist = true;
       } else if (MISSIONS.some(m => m.id === lab)) {
         state.labYear = "2026";
         state.activeMission = lab;
         scrollTarget = "secLab";
+        shouldPersist = true;
       }
     }
     const theme = params.get("theme");
@@ -5309,13 +5789,28 @@ function applyUrlPilotParams() {
       runtime.atlasStarOnly = false;
       if (!scrollTarget) scrollTarget = "secAtlas";
     }
-    const view = params.get("view");
-    if (view && ["explore", "passport", "scholars", "educators"].includes(view)) {
-      state.view = view;
+    const topic = params.get("topic");
+    if (topic && topic.trim()) {
+      runtime.pendingTopic = topic.trim().slice(0, 40);
     }
-    saveState();
+    const view = params.get("view");
+    if (view === "dispatches" || view === "sunday") {
+      if (!scrollTarget) scrollTarget = "secSundayDispatches";
+    } else if (view && ["explore", "passport", "scholars", "educators"].includes(view)) {
+      state.view = view;
+      shouldPersist = true;
+    }
 
-    if (scrollTarget && state.view === "explore") {
+    if (shouldPersist) {
+      saveState();
+    }
+
+    if (runtime.pendingTopic) {
+      const targetTopic = runtime.pendingTopic;
+      setTimeout(() => {
+        jumpToTopicById(targetTopic);
+      }, 140);
+    } else if (scrollTarget && state.view === "explore") {
       setTimeout(() => {
         const el = document.getElementById(scrollTarget);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });

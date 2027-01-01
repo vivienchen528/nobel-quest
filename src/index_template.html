@@ -230,6 +230,20 @@ __LAYOUT_CSS__
       <div class="atlas-grid" id="atlasGrid"></div>
       <div class="atlas-more-wrap" id="atlasMoreWrap"></div>
     </section>
+
+    <!-- ================= LANDMARK CLASSICS & SUNDAY SCIENCE DISPATCHES ================= -->
+    <section class="section-band" id="secSundayDispatches">
+      <div class="sec-header">
+        <div>
+          <span class="eyebrow" id="sundayEyebrow"></span>
+          <h2 class="sec-title" id="sundayTitle"></h2>
+          <p class="sec-sub" id="sundaySub"></p>
+        </div>
+      </div>
+      <div id="landmarkSpotlightHost"></div>
+      <div id="sundayAuditBannerHost"></div>
+      <div class="sunday-grid" id="sundayGrid"></div>
+    </section>
   </main>
 
   <!-- ======================================================================
@@ -272,6 +286,7 @@ __LAYOUT_CSS__
         </div>
 
         <div class="surface-card" id="pilotPulseCard"></div>
+        <div class="surface-card" id="legacyRecordsCard" style="display:none;"></div>
 
         <div class="surface-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -510,6 +525,7 @@ __LAYOUT_CSS__
 
     <div class="kb-drawer-body" id="kbDrawerBody">
       <div style="display:flex;gap:6px;flex-wrap:wrap;" id="kbCatFilters"></div>
+      <div id="kbAssistantBridge" style="display:none;"></div>
       <div id="kbMessages" style="display:flex;flex-direction:column;gap:10px;"></div>
       <div id="kbTermsList" style="display:flex;flex-direction:column;gap:10px;"></div>
     </div>
@@ -525,6 +541,7 @@ __LAYOUT_CSS__
 
 <script>
 const DEFAULT_LANG = "__DEFAULT_LANG__";
+const SITE_ROOT_PREFIX = "__SITE_ROOT_PREFIX__";
 const ATLAS_60 = __ATLAS_60_JSON__;
 const KB_DATA = __KB_96_JSON__;
 const NOBEL_2026 = __NOBEL_2026_JSON__;
@@ -532,6 +549,9 @@ const NOBEL_2025 = __NOBEL_2025_JSON__;
 const DEEP_READS_48 = __DEEP_READS_48_JSON__;
 const SPARKS_TIMELESS = __SPARKS_TIMELESS_JSON__;
 const SPARKS_TEACHERS = __SPARKS_TEACHERS_JSON__;
+const LANDMARK_CLASSICS = __LANDMARK_CLASSICS_JSON__;
+const SUNDAY_STORIES = __SUNDAY_STORIES_JSON__;
+const PAOYAYA_BADGE_DATA_URL = "__PAOYAYA_BADGE_DATA_URL__";
 
 // Runtime pilot & submission configuration (dedicated pilot inbox pre-wired; Worker URLs optional)
 window.NOBEL_QUEST_CONFIG = Object.assign({

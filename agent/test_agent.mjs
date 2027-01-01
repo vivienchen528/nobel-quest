@@ -11,12 +11,22 @@ const atlas = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/atlas_60.
 const agent = new NobelQuestAgent(kb, atlas);
 
 // 1. Knowledge base size & schema check
-assert.equal(kb.length, 96, `Expected 96 KB terms, got ${kb.length}`);
+assert.equal(kb.length, 99, `Expected 99 KB terms, got ${kb.length}`);
 for (const entry of kb) {
   assert.ok(entry.id && entry.term_zh && entry.term_en && entry.plain_zh && entry.plain_en && entry.analogy_zh && entry.analogy_en);
   assert.ok(!/[\u4e00-\u9fff]/.test(entry.term_en + entry.plain_en + entry.analogy_en), `CJK leaked into EN field of ${entry.id}`);
 }
-console.log("[PASS] 96-term bilingual KB schema & EN purity verified");
+console.log("[PASS] 99-term bilingual KB schema & EN purity verified");
+
+// 1b. GPCR Landmark Classics concept lookups (ZH & EN)
+const zhGpcr = agent.answer({ query: "GPCR 细胞门铃到底是什么？", lang: "zh", missionId: "chemistry" });
+assert.equal(zhGpcr.intent, "KB_CONCEPT");
+assert.equal(zhGpcr.citations[0].id, "gpcr");
+const enGpcr = agent.answer({ query: "What is a GPCR 7-loop cell doorbell?", lang: "en", missionId: "chemistry" });
+assert.equal(enGpcr.intent, "KB_CONCEPT");
+assert.equal(enGpcr.citations[0].id, "gpcr");
+assert.ok(!/[\u4e00-\u9fff]/.test(enGpcr.answer));
+console.log("[PASS] GPCR bilingual lookups verified (ZH & EN)");
 
 // 2. Chinese concept lookups (2026 + 2025 + decade archive + new deep-read terms)
 const zhNeu = agent.answer({ query: "中微子到底是什么？", lang: "zh", missionId: "physics" });
@@ -100,7 +110,7 @@ console.log("[PASS] v5.0 Classic Lab concepts verified (optical_tweezers ZH & tr
 // 8. Honest Out-of-Scope test (no hallucination!)
 const oos = agent.answer({ query: "我家烤面包机坏了怎么修？", lang: "zh", missionId: "physics" });
 assert.equal(oos.intent, "OUT_OF_SCOPE");
-assert.ok(oos.answer.includes("96"));
+assert.ok(oos.answer.includes("99"));
 const oosEn = agent.answer({ query: "How do I bake sourdough bread at home?", lang: "en", missionId: "physics" });
 assert.equal(oosEn.intent, "OUT_OF_SCOPE");
 assert.ok(!/[\u4e00-\u9fff]/.test(oosEn.answer));

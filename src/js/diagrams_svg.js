@@ -1210,7 +1210,66 @@ function getPrincipleDiagramSvg(key, lang) {
       <text x="572" y="156" text-anchor="middle" fill="#f0b956" stroke="none" font-size="10.5" font-weight="700">Cryo-EM</text>
     `,
     "图解：冷冻电镜（Cryo-EM）把含水分子瞬间冻成透明玻璃冰，再把上万张弱光剪影拼成原子级 3D 高清照片",
-    "Diagram: Cryo-EM flash-freezes watery molecules into smooth glass ice and blends thousands of faint shadows into crisp atomic 3D pictures")
+    "Diagram: Cryo-EM flash-freezes watery molecules into smooth glass ice and blends thousands of faint shadows into crisp atomic 3D pictures"),
+
+    "chemistry-2012": () => wrap(`
+      <!-- Top Step 1 -> 2 -> 3 guide -->
+      ${stepPill(26, 26, "1", zh ? "膜外信号靠近" : "Outside signal arrives", "#f0b956")}
+      ${stepPill(218, 26, "2", zh ? "7 次跨膜门铃变形" : "7-loop GPCR shifts shape", "#4ae8c6")}
+      ${stepPill(458, 26, "3", zh ? "唤醒门内 G 蛋白" : "G protein relays inside", "#38bdf8")}
+
+      <!-- Cell membrane wall band -->
+      <rect x="24" y="102" width="632" height="50" rx="8" fill="var(--accent-soft)" stroke="var(--border-strong)" stroke-width="1.4"/>
+      <line x1="24" y1="127" x2="656" y2="127" stroke="var(--border-card)" stroke-dasharray="5 4"/>
+      <text x="86" y="76" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10.5" font-weight="700">${zh ? "细胞外（房门外）" : "Outside cell"}</text>
+      <text x="86" y="131" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="11" font-weight="700">${zh ? "细胞膜房门" : "Cell membrane"}</text>
+      <text x="86" y="182" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10.5" font-weight="700">${zh ? "细胞内（房门内）" : "Inside cell"}</text>
+
+      <!-- Outside hormone signal docking into pocket -->
+      <rect x="230" y="48" width="96" height="24" rx="12" fill="#f0b956" fill-opacity="0.22" stroke="#f0b956" stroke-width="1.8"/>
+      <text x="278" y="64" text-anchor="middle" fill="#f0b956" stroke="none" font-size="10.5" font-weight="700">${zh ? "激素信号" : "Hormone"}</text>
+      <path d="M278 74 L278 88" stroke="#f0b956" stroke-width="2.4"/>
+      <polygon points="278,93 272,84 284,84" fill="#f0b956" stroke="none"/>
+
+      <!-- 7-pass transmembrane serpentine GPCR ribbon (exact 7 passes: N-terminus outside -> C-tail inside) -->
+      <path d="M164 82 Q180 82 180 96 L180 164 C180 174 208 174 208 164 L208 92 C208 82 236 82 236 92 L236 164 C236 174 264 174 264 164 L264 98 C264 90 292 90 292 98 L292 164 C292 174 320 174 320 164 L320 92 C320 82 348 82 348 92 L348 164 C348 178 360 188 374 192" stroke="#4ae8c6" stroke-width="3.4"/>
+      <!-- 7 cylinder bars highlighting the 7 transmembrane helices -->
+      <rect x="174" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="202" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="230" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="258" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="286" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="314" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="342" y="106" width="12" height="42" rx="5" fill="#f0b956" fill-opacity="0.32" stroke="#f0b956" stroke-width="1.8"/>
+      <text x="180" y="131" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="8.5" font-weight="700">1</text>
+      <text x="208" y="131" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="8.5" font-weight="700">2</text>
+      <text x="236" y="131" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="8.5" font-weight="700">3</text>
+      <text x="264" y="131" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="8.5" font-weight="700">4</text>
+      <text x="292" y="131" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="8.5" font-weight="700">5</text>
+      <text x="320" y="131" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="8.5" font-weight="700">6</text>
+      <text x="348" y="131" text-anchor="middle" fill="#f0b956" stroke="none" font-size="8.5" font-weight="700">7</text>
+
+      <!-- 3D conformational shift callout on helix 6-7 -->
+      <path d="M362 127 L398 127" stroke="#f0b956" stroke-width="2.2" stroke-dasharray="3 2"/>
+      <polygon points="404,127 394,122 394,132" fill="#f0b956" stroke="none"/>
+      <text x="414" y="84" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">${zh ? "GPCR 穿膜 7 次（1–7 螺旋）" : "7-pass GPCR (Helices 1–7)"}</text>
+      <text x="414" y="131" text-anchor="start" fill="#f0b956" stroke="none" font-size="11" font-weight="700">${zh ? "受激后发生三维构象变化" : "3D protein shape shifts"}</text>
+
+      <!-- Intracellular G-protein awakened & relaying signal -->
+      <rect x="374" y="176" width="108" height="38" rx="10" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2"/>
+      <text x="428" y="199" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">${zh ? "G 蛋白被唤醒" : "G protein ON"}</text>
+
+      <path d="M488 195 L518 195" stroke="#38bdf8" stroke-width="2.8"/>
+      <polygon points="524,195 513,189 513,201" fill="#38bdf8" stroke="none"/>
+
+      <rect x="528" y="176" width="128" height="38" rx="10" fill="var(--bg-solid)" stroke="#4ae8c6" stroke-width="1.8"/>
+      <text x="592" y="199" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">${zh ? "接力传话给细胞！" : "Message sent inside!"}</text>
+
+      <!-- Explicit scientific boundary footer inside canvas -->
+      <text x="340" y="248" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10.2">${zh ? "科学边界：「门铃」是教学比喻，真实机制是蛋白质三维构象变化 · 2012 诺奖表彰基础信号机制（非发明减重药）" : "Boundary: 'Doorbell' is an analogy—real signaling uses 3D protein shape changes · 2012 Prize = basic mechanism"}</text>
+    `,
+    "图解：激素无需穿过细胞膜，只要与穿膜 7 次的 GPCR 受体结合，受体就通过三维构象变化唤醒细胞内的 G 蛋白接力传话（2012 诺贝尔化学奖）",
+    "Diagram: A hormone stays outside the cell membrane, shifting the 3D shape of a 7-loop GPCR so the G protein inside relays the message (2012 Nobel Prize in Chemistry)")
   };
 
   // Clean 3-step visual strip for Humanities / Economics / Peace dossiers
