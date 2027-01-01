@@ -11,14 +11,14 @@ const atlas = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/atlas_60.
 const agent = new NobelQuestAgent(kb, atlas);
 
 // 1. Knowledge base size & schema check
-assert.equal(kb.length, 99, `Expected 99 KB terms, got ${kb.length}`);
+assert.equal(kb.length, 105, `Expected 105 KB terms, got ${kb.length}`);
 for (const entry of kb) {
   assert.ok(entry.id && entry.term_zh && entry.term_en && entry.plain_zh && entry.plain_en && entry.analogy_zh && entry.analogy_en);
   assert.ok(!/[\u4e00-\u9fff]/.test(entry.term_en + entry.plain_en + entry.analogy_en), `CJK leaked into EN field of ${entry.id}`);
 }
-console.log("[PASS] 99-term bilingual KB schema & EN purity verified");
+console.log("[PASS] 105-term bilingual KB schema & EN purity verified");
 
-// 1b. GPCR Landmark Classics concept lookups (ZH & EN)
+// 1b. Landmark Classics concept lookups (GPCR, Nuclear Fission, iPSC — ZH & EN)
 const zhGpcr = agent.answer({ query: "GPCR 细胞门铃到底是什么？", lang: "zh", missionId: "chemistry" });
 assert.equal(zhGpcr.intent, "KB_CONCEPT");
 assert.equal(zhGpcr.citations[0].id, "gpcr");
@@ -26,7 +26,14 @@ const enGpcr = agent.answer({ query: "What is a GPCR 7-loop cell doorbell?", lan
 assert.equal(enGpcr.intent, "KB_CONCEPT");
 assert.equal(enGpcr.citations[0].id, "gpcr");
 assert.ok(!/[\u4e00-\u9fff]/.test(enGpcr.answer));
-console.log("[PASS] GPCR bilingual lookups verified (ZH & EN)");
+const zhFission = agent.answer({ query: "铀-235 核裂变和质量亏损是怎么回事？", lang: "zh", missionId: "chemistry" });
+assert.equal(zhFission.intent, "KB_CONCEPT");
+assert.ok(["nuclear_fission", "mass_defect"].includes(zhFission.citations[0].id));
+const enYamanaka = agent.answer({ query: "How do Yamanaka factors reset a mature cell into an iPSC?", lang: "en", missionId: "medicine" });
+assert.equal(enYamanaka.intent, "KB_CONCEPT");
+assert.ok(["yamanaka_factors", "ipsc_reprogramming"].includes(enYamanaka.citations[0].id));
+assert.ok(!/[\u4e00-\u9fff]/.test(enYamanaka.answer));
+console.log("[PASS] Landmark Classics bilingual lookups verified (GPCR, Fission, Yamanaka iPSC)");
 
 // 2. Chinese concept lookups (2026 + 2025 + decade archive + new deep-read terms)
 const zhNeu = agent.answer({ query: "中微子到底是什么？", lang: "zh", missionId: "physics" });
@@ -110,7 +117,7 @@ console.log("[PASS] v5.0 Classic Lab concepts verified (optical_tweezers ZH & tr
 // 8. Honest Out-of-Scope test (no hallucination!)
 const oos = agent.answer({ query: "我家烤面包机坏了怎么修？", lang: "zh", missionId: "physics" });
 assert.equal(oos.intent, "OUT_OF_SCOPE");
-assert.ok(oos.answer.includes("99"));
+assert.ok(oos.answer.includes("105"));
 const oosEn = agent.answer({ query: "How do I bake sourdough bread at home?", lang: "en", missionId: "physics" });
 assert.equal(oosEn.intent, "OUT_OF_SCOPE");
 assert.ok(!/[\u4e00-\u9fff]/.test(oosEn.answer));

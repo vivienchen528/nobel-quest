@@ -48,6 +48,12 @@
     }
     .hero-card h1{font-size:clamp(22px,4.5vw,32px);line-height:1.28;margin-top:8px;letter-spacing:-.01em;}
     .laureate-line{font-size:13.5px;color:var(--ink-dim);margin-top:8px;}
+    .lab-cta-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:14px 18px;border-radius:16px;margin-bottom:16px;
+      background:linear-gradient(135deg,rgba(74,232,198,.13),rgba(56,189,248,.10));
+      border:1px solid var(--border-strong);
+    }
     .safety-box{
       padding:13px 16px;border-radius:14px;margin-bottom:16px;
       background:rgba(240,185,86,.10);border:1px solid rgba(240,185,86,.45);
@@ -136,7 +142,7 @@
     .dispatch-q{font-size:13px;font-weight:600;color:var(--amber);line-height:1.55;}
     .dispatch-sum{font-size:13.5px;color:var(--ink-soft);line-height:1.66;}
     .dispatch-act{font-size:12.5px;color:var(--ink-dim);line-height:1.5;}
-    .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;}
+    .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px;}
     .footer-note{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
     @media (max-width:720px){
       .relay-grid,.dispatch-grid{grid-template-columns:1fr;}
@@ -165,74 +171,110 @@
       <p class="laureate-line">Robert J. Lefkowitz &amp; Brian K. Kobilka · "for studies of G-protein-coupled receptors"</p>
     </section>
 
+    
+
     <section class="safety-box" role="note">
       <strong>Science Education Notice: </strong>This page explains basic cell-signaling science only. It does not offer weight-loss advice, medical diagnosis, or medication guidance. We respect body diversity and reject weight stigma.
     </section>
 
     <section class="diagram-card">
-      <svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="2012 GPCR 7-pass transmembrane diagram">
-  <rect x="0.5" y="0.5" width="679" height="267" rx="12" fill="#081427" stroke="rgba(130,176,255,.26)"/>
-  <circle cx="26" cy="26" r="10" fill="#f0b956" fill-opacity="0.2" stroke="#f0b956" stroke-width="1.5"/><text x="26" y="30" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11" font-weight="700">1</text><text x="42" y="30" text-anchor="start" fill="#f0b956" stroke="none" font-size="11.5" font-weight="700">Outside signal arrives</text>
-  <circle cx="218" cy="26" r="10" fill="#4ae8c6" fill-opacity="0.2" stroke="#4ae8c6" stroke-width="1.5"/><text x="218" y="30" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">2</text><text x="234" y="30" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">7-loop GPCR shifts shape</text>
-  <circle cx="458" cy="26" r="10" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/><text x="458" y="30" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11" font-weight="700">3</text><text x="474" y="30" text-anchor="start" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">G protein relays inside</text>
-  <rect x="24" y="102" width="632" height="50" rx="8" fill="rgba(74,232,198,.08)" stroke="rgba(130,176,255,.38)" stroke-width="1.4"/>
-  <line x1="24" y1="127" x2="656" y2="127" stroke="rgba(130,176,255,.24)" stroke-dasharray="5 4"/>
-  <text x="86" y="76" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.5" font-weight="700">Outside cell</text>
-  <text x="86" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="11" font-weight="700">Cell membrane</text>
-  <text x="86" y="182" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.5" font-weight="700">Inside cell</text>
-  <rect x="230" y="48" width="96" height="24" rx="12" fill="#f0b956" fill-opacity="0.22" stroke="#f0b956" stroke-width="1.8"/>
-  <text x="278" y="64" text-anchor="middle" fill="#f0b956" stroke="none" font-size="10.5" font-weight="700">Hormone</text>
-  <path d="M278 74 L278 88" stroke="#f0b956" stroke-width="2.4"/>
-  <polygon points="278,93 272,84 284,84" fill="#f0b956" stroke="none"/>
-  <path d="M164 82 Q180 82 180 96 L180 164 C180 174 208 174 208 164 L208 92 C208 82 236 82 236 92 L236 164 C236 174 264 174 264 164 L264 98 C264 90 292 90 292 98 L292 164 C292 174 320 174 320 164 L320 92 C320 82 348 82 348 92 L348 164 C348 178 360 188 374 192" stroke="#4ae8c6" stroke-width="3.4"/>
-  <rect x="174" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="202" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="230" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="258" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="286" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="314" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="342" y="106" width="12" height="42" rx="5" fill="#f0b956" fill-opacity="0.32" stroke="#f0b956" stroke-width="1.8"/>
-  <text x="180" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">1</text>
-  <text x="208" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">2</text>
-  <text x="236" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">3</text>
-  <text x="264" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">4</text>
-  <text x="292" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">5</text>
-  <text x="320" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">6</text>
-  <text x="348" y="131" text-anchor="middle" fill="#f0b956" stroke="none" font-size="8.5" font-weight="700">7</text>
-  <path d="M362 127 L398 127" stroke="#f0b956" stroke-width="2.2" stroke-dasharray="3 2"/>
-  <polygon points="404,127 394,122 394,132" fill="#f0b956" stroke="none"/>
-  <text x="414" y="84" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">7-pass GPCR (Helices 1–7)</text>
-  <text x="414" y="131" text-anchor="start" fill="#f0b956" stroke="none" font-size="11" font-weight="700">3D protein shape shifts</text>
-  <rect x="374" y="176" width="108" height="38" rx="10" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2"/>
-  <text x="428" y="199" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">G protein ON</text>
-  <path d="M488 195 L518 195" stroke="#38bdf8" stroke-width="2.8"/>
-  <polygon points="524,195 513,189 513,201" fill="#38bdf8" stroke="none"/>
-  <rect x="528" y="176" width="128" height="38" rx="10" fill="#081427" stroke="#4ae8c6" stroke-width="1.8"/>
-  <text x="592" y="199" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">Message sent inside!</text>
-  <text x="340" y="248" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.2">Boundary: &#x27;Doorbell&#x27; is an analogy—real signaling uses 3D protein shape changes · 2012 Prize = basic mechanism</text>
-</svg>
+      
+    <div class="diagram-frame">
+      <svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="color:#edf4ff;">
+        <rect x="0.5" y="0.5" width="679" height="267" rx="12" fill="#081427" fill-opacity="0.62" stroke="rgba(130,176,255,.26)"/>
+        
+      <!-- Top Step 1 -> 2 -> 3 guide -->
+      
+    <circle cx="26" cy="26" r="10" fill="#f0b956" fill-opacity="0.2" stroke="#f0b956" stroke-width="1.5"/>
+    <text x="26" y="30" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11" font-weight="700">1</text>
+    <text x="42" y="30" text-anchor="start" fill="#f0b956" stroke="none" font-size="11.5" font-weight="700">Outside signal arrives</text>
+  
+      
+    <circle cx="218" cy="26" r="10" fill="#4ae8c6" fill-opacity="0.2" stroke="#4ae8c6" stroke-width="1.5"/>
+    <text x="218" y="30" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">2</text>
+    <text x="234" y="30" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">7-loop GPCR shifts shape</text>
+  
+      
+    <circle cx="458" cy="26" r="10" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="458" y="30" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11" font-weight="700">3</text>
+    <text x="474" y="30" text-anchor="start" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">G protein relays inside</text>
+  
+
+      <!-- Cell membrane wall band -->
+      <rect x="24" y="102" width="632" height="50" rx="8" fill="rgba(74,232,198,.10)" stroke="rgba(130,176,255,.42)" stroke-width="1.4"/>
+      <line x1="24" y1="127" x2="656" y2="127" stroke="rgba(130,176,255,.26)" stroke-dasharray="5 4"/>
+      <text x="86" y="76" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.5" font-weight="700">Outside cell</text>
+      <text x="86" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="11" font-weight="700">Cell membrane</text>
+      <text x="86" y="182" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.5" font-weight="700">Inside cell</text>
+
+      <!-- Outside hormone signal docking into pocket -->
+      <rect x="230" y="48" width="96" height="24" rx="12" fill="#f0b956" fill-opacity="0.22" stroke="#f0b956" stroke-width="1.8"/>
+      <text x="278" y="64" text-anchor="middle" fill="#f0b956" stroke="none" font-size="10.5" font-weight="700">Hormone</text>
+      <path d="M278 74 L278 88" stroke="#f0b956" stroke-width="2.4"/>
+      <polygon points="278,93 272,84 284,84" fill="#f0b956" stroke="none"/>
+
+      <!-- 7-pass transmembrane serpentine GPCR ribbon (exact 7 passes: N-terminus outside -> C-tail inside) -->
+      <path d="M164 82 Q180 82 180 96 L180 164 C180 174 208 174 208 164 L208 92 C208 82 236 82 236 92 L236 164 C236 174 264 174 264 164 L264 98 C264 90 292 90 292 98 L292 164 C292 174 320 174 320 164 L320 92 C320 82 348 82 348 92 L348 164 C348 178 360 188 374 192" stroke="#4ae8c6" stroke-width="3.4"/>
+      <!-- 7 cylinder bars highlighting the 7 transmembrane helices -->
+      <rect x="174" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="202" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="230" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="258" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="286" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="314" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="342" y="106" width="12" height="42" rx="5" fill="#f0b956" fill-opacity="0.32" stroke="#f0b956" stroke-width="1.8"/>
+      <text x="180" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">1</text>
+      <text x="208" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">2</text>
+      <text x="236" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">3</text>
+      <text x="264" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">4</text>
+      <text x="292" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">5</text>
+      <text x="320" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">6</text>
+      <text x="348" y="131" text-anchor="middle" fill="#f0b956" stroke="none" font-size="8.5" font-weight="700">7</text>
+
+      <!-- 3D conformational shift callout on helix 6-7 -->
+      <path d="M362 127 L398 127" stroke="#f0b956" stroke-width="2.2" stroke-dasharray="3 2"/>
+      <polygon points="404,127 394,122 394,132" fill="#f0b956" stroke="none"/>
+      <text x="414" y="84" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">7-pass GPCR (Helices 1–7)</text>
+      <text x="414" y="131" text-anchor="start" fill="#f0b956" stroke="none" font-size="11" font-weight="700">3D protein shape shifts</text>
+
+      <!-- Intracellular G-protein awakened & relaying signal -->
+      <rect x="374" y="176" width="108" height="38" rx="10" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2"/>
+      <text x="428" y="199" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">G protein ON</text>
+
+      <path d="M488 195 L518 195" stroke="#38bdf8" stroke-width="2.8"/>
+      <polygon points="524,195 513,189 513,201" fill="#38bdf8" stroke="none"/>
+
+      <rect x="528" y="176" width="128" height="38" rx="10" fill="#081427" stroke="#4ae8c6" stroke-width="1.8"/>
+      <text x="592" y="199" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">Message sent inside!</text>
+
+      <!-- Explicit scientific boundary footer inside canvas -->
+      <text x="340" y="248" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.2">Boundary: 'Doorbell' is an analogy—real signaling uses 3D protein shape changes · 2012 Prize = basic mechanism</text>
+    
+      </svg>
       <div class="diagram-caption">Diagram: A hormone stays outside the cell membrane, shifting the 3D shape of a 7-loop GPCR so the G protein inside relays the message (2012 Nobel Prize in Chemistry)</div>
+    </div>
+  
     </section>
 
     <section class="grid-cards">
       <article class="card">
-        <span class="eyebrow">Intuitive Picture: Doorbell on the Cell Wall</span>
-        <h2>Cell Wall Door + 7-Loop Cell Doorbell + G-Protein Relay</h2>
+        <span class="eyebrow">Intuitive Mental Model</span>
+        <h2>Build Intuition First—Then Check the Boundaries</h2>
         <p>Picture a cell wall as a closed front door. A G-protein-coupled receptor (GPCR) weaves 7 times across that wall like a cell doorbell. When a hormone or scent molecule presses it from outside, a G protein inside wakes up and passes the message along.</p>
       </article>
       <article class="card">
-        <span class="eyebrow">The Puzzle</span>
-        <h2>How Do Signals Cross a Sealed Cell Membrane?</h2>
+        <span class="eyebrow">The Scientific Puzzle</span>
+        <h2>Why Was This Question So Puzzling?</h2>
         <p>After a meal, hormones travel outside your cells, yet the inside of every cell sits behind a sealed oily membrane. If the hormone cannot walk through the wall, how does the cell hear messages about fullness, heartbeat, light, or scent?</p>
       </article>
       <article class="card">
         <span class="eyebrow">Why It Was Hard</span>
-        <h2>Scarce Membrane Receptors That Collapse Once Removed</h2>
+        <h2>The Experimental Bottleneck</h2>
         <p>In the 1960s, scientists knew hormones changed how cells act, yet nobody could find the receiver on the cell wall. These receptors are tiny, scarce, and collapse as soon as you pull them out of the oily membrane, making 3D imaging seem almost impossible.</p>
       </article>
       <article class="card">
         <span class="eyebrow">The Nobel Breakthrough</span>
-        <h2>From Radioactive Tagging and Gene Decoding to 3D Structures & 2017 Cryo-EM</h2>
+        <h2>How Scientists Proved It</h2>
         <p>Robert Lefkowitz attached harmless radioactive tags to hormones and followed them straight to the hidden receptors on the cell surface. Brian Kobilka then decoded the receptor&#x27;s gene and spotted a stunning family trait: just like the light sensor in our eyes, it weaves 7 times across the cell membrane. In 2011, Kobilka&#x27;s team captured a 3D crystal snapshot of the receptor right at the moment it hands a signal to its G protein, earning both scientists the 2012 Nobel Prize in Chemistry. In 2017, Kobilka co-authored a cryo-EM 3D structure of the activated GLP-1 receptor bound to its G protein (RCSB PDB 5VAI), connecting basic receptor biology to modern metabolic signaling research.</p>
       </article>
       <article class="card accent-card">
@@ -250,17 +292,14 @@
         <div class="check-stack"><div class="check-card" id="chk-gpcr-q1"><div class="check-q">Check 1 (Metaphor vs. Reality): We call a GPCR a &#x27;7-loop cell doorbell.&#x27; In a real cell membrane, what actually happens when a hormone binds outside?</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="gpcr-q1" data-opt-idx="0" data-ans-idx="1">A. The hormone drills a hole through the membrane and walks inside itself</button><button type="button" class="check-btn" data-check-group="gpcr-q1" data-opt-idx="1" data-ans-idx="1">B. The receptor protein bends into a new 3D shape across the wall, waking up the G protein inside</button><button type="button" class="check-btn" data-check-group="gpcr-q1" data-opt-idx="2" data-ans-idx="1">C. A tiny rigid mechanical button clicks shut inside the membrane</button></div><div class="check-fb" data-fb-for="gpcr-q1">Spot on! &#x27;Doorbell&#x27; is just an analogy. The hormone stays outside while its binding shifts the GPCR protein&#x27;s 3D shape across the wall, waking up the G protein inside.</div></div><div class="check-card" id="chk-gpcr-q2"><div class="check-q">Check 2 (What the Prize Awarded): What did Robert Lefkowitz and Brian Kobilka actually win the 2012 Nobel Prize in Chemistry for?</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="gpcr-q2" data-opt-idx="0" data-ans-idx="1">A. For inventing an oral weight-loss medicine</button><button type="button" class="check-btn" data-check-group="gpcr-q2" data-opt-idx="1" data-ans-idx="1">B. For uncovering how G-protein-coupled receptors sense signals outside cells and pass them across the membrane</button><button type="button" class="check-btn" data-check-group="gpcr-q2" data-opt-idx="2" data-ans-idx="1">C. For proving appetite depends only on willpower</button></div><div class="check-fb" data-fb-for="gpcr-q2">Exactly right! The 2012 Chemistry Prize honored basic research into how the GPCR family receives cell signals—a foundation later used across vision, scent, heart, and metabolism research.</div></div><div class="check-card" id="chk-gpcr-q3"><div class="check-q">Check 3 (Reading 3D Models): When you view the 2017 3D cryo-EM structure of activated GLP-1R with a G protein (PDB 5VAI), which description is scientifically accurate?</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="gpcr-q3" data-opt-idx="0" data-ans-idx="1">A. It is a live color photograph taken directly inside a living human stomach</button><button type="button" class="check-btn" data-check-group="gpcr-q3" data-opt-idx="1" data-ans-idx="1">B. It is an experimentally solved 3D molecular model built by cryo-EM under lab conditions with cross-species components</button><button type="button" class="check-btn" data-check-group="gpcr-q3" data-opt-idx="2" data-ans-idx="1">C. It is pure cartoon artwork made with no lab data at all</button></div><div class="check-fb" data-fb-for="gpcr-q3">Sharp scientific reading! PDB 5VAI is built from real cryo-EM experimental data, yet it is a lab-solved 3D model with engineered conditions—not a live photo inside a person.</div></div></div>
       </article>
       <article class="card">
-        <span class="eyebrow">Open Question for Curious Minds</span>
+        <span class="eyebrow">Open Question for Independent Thinkers</span>
         <p style="color:var(--ink);font-weight:500;margin-top:6px;">Humans have roughly 800 different GPCRs guiding sight, smell, heartbeat, mood, and metabolism. If the same receptor sits in several organs, how can scientists wake up only one signal without accidentally ringing others?</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
           <a class="btn-primary" href="../../?view=passport">Draft Your Science Inquiry →</a>
-          <a class="btn-ghost" href="mailto:2684840998@qq.com?subject=%5BAnonymous%20Science%20Question%20%7C%202012%20Chemistry%20GPCR%5D&amp;body=My%20science%20question%3A%0A%0AWhat%20detail%20sparked%20my%20curiosity%3A%0A%0A%28Please%20do%20not%20include%20your%20name%2C%20school%2C%20contact%20info%2C%20or%20any%20personal%20health%20details.%29">Send an Anonymous Science Question ↗</a>
+          <a class="btn-ghost" href="mailto:2684840998@qq.com?subject=%5BAnonymous%20Science%20Question%20%7C%202012%20Nobel%20Prize%20in%20Chemistry%5D&amp;body=My%20science%20question%3A%0A%0AWhat%20detail%20sparked%20my%20curiosity%3A%0A%0A%28Please%20do%20not%20include%20your%20name%2C%20school%2C%20contact%20info%2C%20or%20any%20personal%20health%20details.%29">Send an Anonymous Science Question ↗</a>
         </div>
         <p style="font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.55;">For independent thinkers: no login needed—share pure science questions only, without your name, school, or any personal health details.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
-          <a class="btn-ghost" href="../../topic/medicine-2021/">Compare: 2021 Medicine Prize (Heat & Touch Channels) →</a>
-          <a class="btn-ghost" href="../../topic/chemistry-2017/">Method Note: 2017 Chemistry Prize (Cryo-EM) →</a>
-        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);"><a class="btn-ghost" href="../../topic/medicine-2021/">Related: 2021 Medicine Prize (Heat &amp; Touch Channels) →</a><a class="btn-ghost" href="../../topic/chemistry-2017/">Related: 2017 Chemistry Prize (Cryo-EM Method Note) →</a></div>
       </article>
       <article class="card">
         <span class="eyebrow">Primary Scientific Sources</span>
@@ -278,7 +317,8 @@
             <span class="eyebrow">Further Reading · Stay Curious Sunday Science Dispatch</span>
             <div style="font-weight:700;font-size:15px;color:var(--ink);margin-top:4px;line-height:1.45;">How Cells Hear Hormone Signals: From the 2012 Nobel Prize in Chemistry to Modern Metabolic Science</div>
             <p style="font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.65;">Connecting everyday questions about appetite with the 2012 Nobel Prize in Chemistry on G-protein-coupled receptors (GPCRs) and the 2017 Cryo-EM GLP-1R complex structure (PDB 5VAI), separating cellular signaling evidence from willpower myths and commercial hype.</p>
-            <div style="font-size:12px;color:var(--ink-dim);margin-top:8px;">Original Chinese essay published on Stay Curious (link added after publication)</div>
+            
+            <div style="font-size:12px;color:var(--ink-dim);margin-top:8px;">Original Chinese essay published on Stay Curious</div>
           </div>
         </section>
         

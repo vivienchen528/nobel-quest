@@ -48,6 +48,12 @@
     }
     .hero-card h1{font-size:clamp(22px,4.5vw,32px);line-height:1.28;margin-top:8px;letter-spacing:-.01em;}
     .laureate-line{font-size:13.5px;color:var(--ink-dim);margin-top:8px;}
+    .lab-cta-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:14px 18px;border-radius:16px;margin-bottom:16px;
+      background:linear-gradient(135deg,rgba(74,232,198,.13),rgba(56,189,248,.10));
+      border:1px solid var(--border-strong);
+    }
     .safety-box{
       padding:13px 16px;border-radius:14px;margin-bottom:16px;
       background:rgba(240,185,86,.10);border:1px solid rgba(240,185,86,.45);
@@ -136,7 +142,7 @@
     .dispatch-q{font-size:13px;font-weight:600;color:var(--amber);line-height:1.55;}
     .dispatch-sum{font-size:13.5px;color:var(--ink-soft);line-height:1.66;}
     .dispatch-act{font-size:12.5px;color:var(--ink-dim);line-height:1.5;}
-    .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;}
+    .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px;}
     .footer-note{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
     @media (max-width:720px){
       .relay-grid,.dispatch-grid{grid-template-columns:1fr;}
@@ -163,7 +169,7 @@
       <span class="eyebrow">Stay Curious × Nobel Quest · Bilingual Public Science Dispatches</span>
       <h1>Sunday Science Dispatches</h1>
       <p style="font-size:14px;color:var(--ink-soft);margin-top:8px;line-height:1.7;">
-        Each weekly Stay Curious essay translates primary Nobel literature for everyday readers, then pairs directly with open, ad-free, login-free interactive diagrams and labs on Nobel Quest—allowing international reviewers to inspect the full public-reach-to-OER loop without requiring WeChat.
+        Each weekly Stay Curious essay translates primary Nobel literature for everyday and independent readers, then pairs directly with open, ad-free, login-free interactive diagrams and labs on Nobel Quest—allowing international reviewers to inspect the full public-reach-to-OER loop without requiring WeChat.
       </p>
     </section>
 
@@ -218,14 +224,14 @@
           <h2>20-Year Nuclear Contracts for AI: How the 1944 Nobel Chemistry Story Powers Modern Compute</h2>
           <div class="dispatch-q">Core question: Why does a gummy-sized nuclear fuel pellet hold energy comparable to a ton of coal, and how did four scientists uncover nuclear fission together?</div>
           <p class="dispatch-sum">Linking AI data center nuclear power agreements with the 1938 discovery of nuclear fission, highlighting collaborative verification by Hahn, Strassmann, Meitner, and Frisch, and honoring physicist Lise Meitner. Recorded 1,152 views, 19 shares (1.65%), and 6 highlights as of Dec 30, 2026.</p>
-          <div class="dispatch-act">Paired learning: Nuclear fission history &amp; civilian energy diagram (planned)</div>
+          <div class="dispatch-act">Paired learning: Nuclear fission liquid-drop diagram, collaboration history &amp; 3 evidence-check questions</div>
           <div style="font-size:11.5px;color:var(--ink-dim);">Original Chinese essay published on Stay Curious (WeChat public science column)</div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--ink-dim);">
             <span>Primary sources:</span>
             <a href="https://data.nobelprize.org/resource/laureate/202" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--sky);text-decoration:none;">data.nobelprize.org ↗</a>
           </div>
           <div class="dispatch-actions">
-            <span class="badge" style="opacity:.82;">Classic page planned</span>
+            <a class="btn-primary" href="../topic/chemistry-1944/">Open Interactive Lab / Diagram →</a>
             <a class="btn-ghost" href="https://mp.weixin.qq.com/s/jKzwVtSLbEebES5-i8DomQ" target="_blank" rel="noopener">Original Chinese Essay ↗</a>
           </div>
         </article>
@@ -293,6 +299,55 @@
           </div>
         </article>
         
+    </section>
+
+    <section class="hero-card" style="margin-top:22px;">
+      <span class="eyebrow">Landmark Classics Collection (Beyond the 2017–2026 60-Topic Atlas)</span>
+      <div class="dispatch-grid" style="margin-top:14px;">
+        
+        <article class="dispatch-card">
+          <div class="dispatch-meta">
+            <span class="badge">2012 · Nobel Prize in Chemistry</span>
+            <span>Landmark Classic</span>
+          </div>
+          <h2>How Do Cells Hear Hormone Signals?</h2>
+          <p class="dispatch-sum">Picture a cell wall as a closed front door. A G-protein-coupled receptor (GPCR) weaves 7 times across that wall like a cell doorbell. When a hormone or scent molecule presses it from outside, a G protein inside wakes up and passes the message along.</p>
+          <div class="dispatch-actions">
+            <a class="btn-primary" href="../topic/chemistry-2012/">Open Diagram & Evidence Checks →</a>
+          </div>
+        </article>
+        
+        <article class="dispatch-card">
+          <div class="dispatch-meta">
+            <span class="badge">1944 · Nobel Prize in Chemistry</span>
+            <span>Landmark Classic</span>
+          </div>
+          <h2>How Did Four Scientists Uncover Nuclear Fission—and Why Does One Tiny Pellet Match a Ton of Coal?</h2>
+          <p class="dispatch-sum">Picture a heavy uranium-235 nucleus as an overstretched water drop. One slow neutron nudges it into a wobbling dumbbell that snaps in two. A tiny sliver of mass disappears in the split—and multiplied by c² in E = mc², it releases vast energy.</p>
+          <div class="dispatch-actions">
+            <a class="btn-primary" href="../topic/chemistry-1944/">Open Diagram & Evidence Checks →</a>
+          </div>
+        </article>
+        
+        <article class="dispatch-card">
+          <div class="dispatch-meta">
+            <span class="badge">2012 · Nobel Prize in Physiology or Medicine</span>
+            <span>Landmark Classic</span>
+          </div>
+          <h2>Can a Mature Cell Really Rewind Its Biological Clock Back to the Start?</h2>
+          <p class="dispatch-sum">Textbooks once pictured cell development as a marble rolling down branching valleys—once a cell became skin or gut, there was no going back. John Gurdon showed the full DNA instruction manual is never erased, and Shinya Yamanaka found just 4 molecular switches (Yamanaka factors) that rewind a mature cell back to a versatile stem-cell state (iPSC).</p>
+          <div class="dispatch-actions">
+            <a class="btn-primary" href="../topic/medicine-2012/">Open Diagram & Evidence Checks →</a>
+          </div>
+        </article>
+        
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+        <span class="eyebrow">Upgraded Flagship Core-Atlas Deep Pages</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <a class="btn-ghost" href="../topic/physics-2025/">2025 Physics: Quantum Tunneling →</a><a class="btn-ghost" href="../topic/medicine-2021/">2021 Medicine: TRPV1 &amp; Touch →</a><a class="btn-ghost" href="../topic/chemistry-2024/">2024 Chemistry: AlphaFold &amp; Wet Labs →</a>
+        </div>
+      </div>
     </section>
 
     <footer class="footer-note">

@@ -48,6 +48,12 @@
     }
     .hero-card h1{font-size:clamp(22px,4.5vw,32px);line-height:1.28;margin-top:8px;letter-spacing:-.01em;}
     .laureate-line{font-size:13.5px;color:var(--ink-dim);margin-top:8px;}
+    .lab-cta-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:14px 18px;border-radius:16px;margin-bottom:16px;
+      background:linear-gradient(135deg,rgba(74,232,198,.13),rgba(56,189,248,.10));
+      border:1px solid var(--border-strong);
+    }
     .safety-box{
       padding:13px 16px;border-radius:14px;margin-bottom:16px;
       background:rgba(240,185,86,.10);border:1px solid rgba(240,185,86,.45);
@@ -136,7 +142,7 @@
     .dispatch-q{font-size:13px;font-weight:600;color:var(--amber);line-height:1.55;}
     .dispatch-sum{font-size:13.5px;color:var(--ink-soft);line-height:1.66;}
     .dispatch-act{font-size:12.5px;color:var(--ink-dim);line-height:1.5;}
-    .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;}
+    .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px;}
     .footer-note{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
     @media (max-width:720px){
       .relay-grid,.dispatch-grid{grid-template-columns:1fr;}
@@ -154,7 +160,7 @@
       </a>
       <nav class="nav-links" aria-label="页面导航">
         <a class="pill-link" href="../">← 返回主站</a>
-        <a class="pill-link" href="../topic/chemistry-2012/">2012 化学奖 GPCR 页</a>
+        <a class="pill-link" href="../topic/chemistry-2012/">2012 化学奖 GPCR</a>
         <a class="pill-link active" href="../../en/sunday/" lang="en">English</a>
       </nav>
     </header>
@@ -218,14 +224,14 @@
           <h2>亚马逊签下20年核电合同，1944年的诺奖如何喂饱AI？</h2>
           <div class="dispatch-q">核心追问：一颗软糖大小的核燃料芯块，能量为何能抵得上一吨标准煤？</div>
           <p class="dispatch-sum">打通 AI 算力巨头 20 年核电长单与 1938 年核裂变发现史，还原哈恩、施特拉斯曼、迈特纳与弗里施的跨国科研协作，并致敬女性物理学家莉泽·迈特纳。</p>
-          <div class="dispatch-act">配套学习：核裂变协作史与和平民用能源原理图（规划中）</div>
+          <div class="dispatch-act">配套学习：核裂变液滴模型原理图、跨国协作史与 3 道科学辨析题</div>
           
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--ink-dim);">
             <span>一手来源：</span>
             <a href="https://data.nobelprize.org/resource/laureate/202" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--sky);text-decoration:none;">data.nobelprize.org ↗</a>
           </div>
           <div class="dispatch-actions">
-            <span class="badge" style="opacity:.82;">站内经典页筹备中</span>
+            <a class="btn-primary" href="../topic/chemistry-1944/">进入站内原理图 / 实验页 →</a>
             <a class="btn-ghost" href="https://mp.weixin.qq.com/s/jKzwVtSLbEebES5-i8DomQ" target="_blank" rel="noopener">阅读公众号原文 ↗</a>
           </div>
         </article>
@@ -293,6 +299,55 @@
           </div>
         </article>
         
+    </section>
+
+    <section class="hero-card" style="margin-top:22px;">
+      <span class="eyebrow">诺奖经典拓展专区（独立于 2017–2026 十年 60 题主图谱）</span>
+      <div class="dispatch-grid" style="margin-top:14px;">
+        
+        <article class="dispatch-card">
+          <div class="dispatch-meta">
+            <span class="badge">2012 · 化学奖</span>
+            <span>诺奖经典拓展</span>
+          </div>
+          <h2>为什么细胞能听见激素的信号？</h2>
+          <p class="dispatch-sum">细胞膜像一扇严实的房门；穿膜 7 次的 G 蛋白偶联受体（GPCR）像装在门上的「细胞门铃」；当门外的激素或气味分子按响它，门内的 G 蛋白立刻接力把消息传遍细胞内部。</p>
+          <div class="dispatch-actions">
+            <a class="btn-primary" href="../topic/chemistry-2012/">进入经典原理图与辨析题 →</a>
+          </div>
+        </article>
+        
+        <article class="dispatch-card">
+          <div class="dispatch-meta">
+            <span class="badge">1944 · 化学奖</span>
+            <span>诺奖经典拓展</span>
+          </div>
+          <h2>一颗软糖大小的核燃料芯块，能量为何抵得上一吨煤？</h2>
+          <p class="dispatch-sum">把重原子核（铀-235）想象成一颗拉紧到极限的液滴：一颗慢速中子轻轻撞上去，液滴抖动成哑铃状并啪地裂成两半；裂开前后总质量悄悄少了极小一丁点，按爱因斯坦质能方程 E = mc² 放大后，就释放出惊人的能量。</p>
+          <div class="dispatch-actions">
+            <a class="btn-primary" href="../topic/chemistry-1944/">进入经典原理图与辨析题 →</a>
+          </div>
+        </article>
+        
+        <article class="dispatch-card">
+          <div class="dispatch-meta">
+            <span class="badge">2012 · 生理学或医学奖</span>
+            <span>诺奖经典拓展</span>
+          </div>
+          <h2>已经长定型的成熟细胞，真的能把时间拨回起点吗？</h2>
+          <p class="dispatch-sum">过去教科书把细胞成长比作「小球沿着分叉山坡滚进山谷」——一旦变成皮肤或肠道细胞就回不去了。约翰·格登证明细胞核里的整本「生命图纸」其实没删；山中伸弥更进一步，只用 4 把分子开关（山中因子）就把成熟细胞重新送回山顶，变回能分化成多种细胞的诱导多能干细胞（iPSC）。</p>
+          <div class="dispatch-actions">
+            <a class="btn-primary" href="../topic/medicine-2012/">进入经典原理图与辨析题 →</a>
+          </div>
+        </article>
+        
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+        <span class="eyebrow">已升级的十年主图谱重点深链页</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <a class="btn-ghost" href="../topic/physics-2025/">2025 物理：超导宏观量子隧穿 →</a><a class="btn-ghost" href="../topic/medicine-2021/">2021 医学：辣椒热痛 TRPV1 与触觉 →</a><a class="btn-ghost" href="../topic/chemistry-2024/">2024 化学：AlphaFold 与湿实验边界 →</a>
+        </div>
+      </div>
     </section>
 
     <footer class="footer-note">

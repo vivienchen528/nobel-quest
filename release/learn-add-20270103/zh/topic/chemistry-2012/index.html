@@ -48,6 +48,12 @@
     }
     .hero-card h1{font-size:clamp(22px,4.5vw,32px);line-height:1.28;margin-top:8px;letter-spacing:-.01em;}
     .laureate-line{font-size:13.5px;color:var(--ink-dim);margin-top:8px;}
+    .lab-cta-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:14px 18px;border-radius:16px;margin-bottom:16px;
+      background:linear-gradient(135deg,rgba(74,232,198,.13),rgba(56,189,248,.10));
+      border:1px solid var(--border-strong);
+    }
     .safety-box{
       padding:13px 16px;border-radius:14px;margin-bottom:16px;
       background:rgba(240,185,86,.10);border:1px solid rgba(240,185,86,.45);
@@ -136,7 +142,7 @@
     .dispatch-q{font-size:13px;font-weight:600;color:var(--amber);line-height:1.55;}
     .dispatch-sum{font-size:13.5px;color:var(--ink-soft);line-height:1.66;}
     .dispatch-act{font-size:12.5px;color:var(--ink-dim);line-height:1.5;}
-    .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;}
+    .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px;}
     .footer-note{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
     @media (max-width:720px){
       .relay-grid,.dispatch-grid{grid-template-columns:1fr;}
@@ -165,84 +171,120 @@
       <p class="laureate-line">罗伯特·莱夫科维茨、布莱恩·科比尔卡（Robert J. Lefkowitz &amp; Brian K. Kobilka） · "for studies of G-protein-coupled receptors"</p>
     </section>
 
+    
+
     <section class="safety-box" role="note">
       <strong>科学科普说明：</strong>本页仅作细胞信号基础科普，不提供减重指导、医疗诊断或用药建议；尊重身体差异，反对体重污名。
     </section>
 
     <section class="diagram-card">
-      <svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="2012 GPCR 7次跨膜原理图">
-  <rect x="0.5" y="0.5" width="679" height="267" rx="12" fill="#081427" stroke="rgba(130,176,255,.26)"/>
-  <circle cx="26" cy="26" r="10" fill="#f0b956" fill-opacity="0.2" stroke="#f0b956" stroke-width="1.5"/><text x="26" y="30" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11" font-weight="700">1</text><text x="42" y="30" text-anchor="start" fill="#f0b956" stroke="none" font-size="11.5" font-weight="700">膜外信号靠近</text>
-  <circle cx="218" cy="26" r="10" fill="#4ae8c6" fill-opacity="0.2" stroke="#4ae8c6" stroke-width="1.5"/><text x="218" y="30" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">2</text><text x="234" y="30" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">7 次跨膜门铃变形</text>
-  <circle cx="458" cy="26" r="10" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/><text x="458" y="30" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11" font-weight="700">3</text><text x="474" y="30" text-anchor="start" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">唤醒门内 G 蛋白</text>
-  <rect x="24" y="102" width="632" height="50" rx="8" fill="rgba(74,232,198,.08)" stroke="rgba(130,176,255,.38)" stroke-width="1.4"/>
-  <line x1="24" y1="127" x2="656" y2="127" stroke="rgba(130,176,255,.24)" stroke-dasharray="5 4"/>
-  <text x="86" y="76" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.5" font-weight="700">细胞外（房门外）</text>
-  <text x="86" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="11" font-weight="700">细胞膜房门</text>
-  <text x="86" y="182" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.5" font-weight="700">细胞内（房门内）</text>
-  <rect x="230" y="48" width="96" height="24" rx="12" fill="#f0b956" fill-opacity="0.22" stroke="#f0b956" stroke-width="1.8"/>
-  <text x="278" y="64" text-anchor="middle" fill="#f0b956" stroke="none" font-size="10.5" font-weight="700">激素信号</text>
-  <path d="M278 74 L278 88" stroke="#f0b956" stroke-width="2.4"/>
-  <polygon points="278,93 272,84 284,84" fill="#f0b956" stroke="none"/>
-  <path d="M164 82 Q180 82 180 96 L180 164 C180 174 208 174 208 164 L208 92 C208 82 236 82 236 92 L236 164 C236 174 264 174 264 164 L264 98 C264 90 292 90 292 98 L292 164 C292 174 320 174 320 164 L320 92 C320 82 348 82 348 92 L348 164 C348 178 360 188 374 192" stroke="#4ae8c6" stroke-width="3.4"/>
-  <rect x="174" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="202" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="230" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="258" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="286" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="314" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
-  <rect x="342" y="106" width="12" height="42" rx="5" fill="#f0b956" fill-opacity="0.32" stroke="#f0b956" stroke-width="1.8"/>
-  <text x="180" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">1</text>
-  <text x="208" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">2</text>
-  <text x="236" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">3</text>
-  <text x="264" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">4</text>
-  <text x="292" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">5</text>
-  <text x="320" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">6</text>
-  <text x="348" y="131" text-anchor="middle" fill="#f0b956" stroke="none" font-size="8.5" font-weight="700">7</text>
-  <path d="M362 127 L398 127" stroke="#f0b956" stroke-width="2.2" stroke-dasharray="3 2"/>
-  <polygon points="404,127 394,122 394,132" fill="#f0b956" stroke="none"/>
-  <text x="414" y="84" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">GPCR 穿膜 7 次（1–7 螺旋）</text>
-  <text x="414" y="131" text-anchor="start" fill="#f0b956" stroke="none" font-size="11" font-weight="700">受激后发生三维构象变化</text>
-  <rect x="374" y="176" width="108" height="38" rx="10" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2"/>
-  <text x="428" y="199" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">G 蛋白被唤醒</text>
-  <path d="M488 195 L518 195" stroke="#38bdf8" stroke-width="2.8"/>
-  <polygon points="524,195 513,189 513,201" fill="#38bdf8" stroke="none"/>
-  <rect x="528" y="176" width="128" height="38" rx="10" fill="#081427" stroke="#4ae8c6" stroke-width="1.8"/>
-  <text x="592" y="199" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">接力传话给细胞！</text>
-  <text x="340" y="248" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.2">科学边界：「门铃」是教学比喻，真实机制是蛋白质三维构象变化 · 2012 诺奖表彰基础信号机制（非发明减重药）</text>
-</svg>
+      
+    <div class="diagram-frame">
+      <svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="color:#edf4ff;">
+        <rect x="0.5" y="0.5" width="679" height="267" rx="12" fill="#081427" fill-opacity="0.62" stroke="rgba(130,176,255,.26)"/>
+        
+      <!-- Top Step 1 -> 2 -> 3 guide -->
+      
+    <circle cx="26" cy="26" r="10" fill="#f0b956" fill-opacity="0.2" stroke="#f0b956" stroke-width="1.5"/>
+    <text x="26" y="30" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11" font-weight="700">1</text>
+    <text x="42" y="30" text-anchor="start" fill="#f0b956" stroke="none" font-size="11.5" font-weight="700">膜外信号靠近</text>
+  
+      
+    <circle cx="218" cy="26" r="10" fill="#4ae8c6" fill-opacity="0.2" stroke="#4ae8c6" stroke-width="1.5"/>
+    <text x="218" y="30" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">2</text>
+    <text x="234" y="30" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">7 次跨膜门铃变形</text>
+  
+      
+    <circle cx="458" cy="26" r="10" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="458" y="30" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11" font-weight="700">3</text>
+    <text x="474" y="30" text-anchor="start" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">唤醒门内 G 蛋白</text>
+  
+
+      <!-- Cell membrane wall band -->
+      <rect x="24" y="102" width="632" height="50" rx="8" fill="rgba(74,232,198,.10)" stroke="rgba(130,176,255,.42)" stroke-width="1.4"/>
+      <line x1="24" y1="127" x2="656" y2="127" stroke="rgba(130,176,255,.26)" stroke-dasharray="5 4"/>
+      <text x="86" y="76" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.5" font-weight="700">细胞外（房门外）</text>
+      <text x="86" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="11" font-weight="700">细胞膜房门</text>
+      <text x="86" y="182" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.5" font-weight="700">细胞内（房门内）</text>
+
+      <!-- Outside hormone signal docking into pocket -->
+      <rect x="230" y="48" width="96" height="24" rx="12" fill="#f0b956" fill-opacity="0.22" stroke="#f0b956" stroke-width="1.8"/>
+      <text x="278" y="64" text-anchor="middle" fill="#f0b956" stroke="none" font-size="10.5" font-weight="700">激素信号</text>
+      <path d="M278 74 L278 88" stroke="#f0b956" stroke-width="2.4"/>
+      <polygon points="278,93 272,84 284,84" fill="#f0b956" stroke="none"/>
+
+      <!-- 7-pass transmembrane serpentine GPCR ribbon (exact 7 passes: N-terminus outside -> C-tail inside) -->
+      <path d="M164 82 Q180 82 180 96 L180 164 C180 174 208 174 208 164 L208 92 C208 82 236 82 236 92 L236 164 C236 174 264 174 264 164 L264 98 C264 90 292 90 292 98 L292 164 C292 174 320 174 320 164 L320 92 C320 82 348 82 348 92 L348 164 C348 178 360 188 374 192" stroke="#4ae8c6" stroke-width="3.4"/>
+      <!-- 7 cylinder bars highlighting the 7 transmembrane helices -->
+      <rect x="174" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="202" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="230" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="258" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="286" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="314" y="106" width="12" height="42" rx="5" fill="#4ae8c6" fill-opacity="0.32" stroke="#4ae8c6" stroke-width="1.6"/>
+      <rect x="342" y="106" width="12" height="42" rx="5" fill="#f0b956" fill-opacity="0.32" stroke="#f0b956" stroke-width="1.8"/>
+      <text x="180" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">1</text>
+      <text x="208" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">2</text>
+      <text x="236" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">3</text>
+      <text x="264" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">4</text>
+      <text x="292" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">5</text>
+      <text x="320" y="131" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="8.5" font-weight="700">6</text>
+      <text x="348" y="131" text-anchor="middle" fill="#f0b956" stroke="none" font-size="8.5" font-weight="700">7</text>
+
+      <!-- 3D conformational shift callout on helix 6-7 -->
+      <path d="M362 127 L398 127" stroke="#f0b956" stroke-width="2.2" stroke-dasharray="3 2"/>
+      <polygon points="404,127 394,122 394,132" fill="#f0b956" stroke="none"/>
+      <text x="414" y="84" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">GPCR 穿膜 7 次（1–7 螺旋）</text>
+      <text x="414" y="131" text-anchor="start" fill="#f0b956" stroke="none" font-size="11" font-weight="700">受激后发生三维构象变化</text>
+
+      <!-- Intracellular G-protein awakened & relaying signal -->
+      <rect x="374" y="176" width="108" height="38" rx="10" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2"/>
+      <text x="428" y="199" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">G 蛋白被唤醒</text>
+
+      <path d="M488 195 L518 195" stroke="#38bdf8" stroke-width="2.8"/>
+      <polygon points="524,195 513,189 513,201" fill="#38bdf8" stroke="none"/>
+
+      <rect x="528" y="176" width="128" height="38" rx="10" fill="#081427" stroke="#4ae8c6" stroke-width="1.8"/>
+      <text x="592" y="199" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">接力传话给细胞！</text>
+
+      <!-- Explicit scientific boundary footer inside canvas -->
+      <text x="340" y="248" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.2">科学边界：「门铃」是教学比喻，真实机制是蛋白质三维构象变化 · 2012 诺奖表彰基础信号机制（非发明减重药）</text>
+    
+      </svg>
       <div class="diagram-caption">图解：激素无需穿过细胞膜，只要与穿膜 7 次的 GPCR 受体结合，受体就通过三维构象变化唤醒细胞内的 G 蛋白接力传话（2012 诺贝尔化学奖）</div>
+    </div>
+  
     </section>
 
     <section class="grid-cards">
       <article class="card">
-        <span class="eyebrow">直观比喻：门外按铃，门内传话</span>
-        <h2>细胞膜房门 + 7 次跨膜“细胞门铃” + G 蛋白接力</h2>
+        <span class="eyebrow">直观模型与比喻</span>
+        <h2>先建立直觉，再核对边界</h2>
         <p>细胞膜像一扇严实的房门；穿膜 7 次的 G 蛋白偶联受体（GPCR）像装在门上的「细胞门铃」；当门外的激素或气味分子按响它，门内的 G 蛋白立刻接力把消息传遍细胞内部。</p>
       </article>
       <article class="card">
-        <span class="eyebrow">核心谜题</span>
-        <h2>激素进不去细胞膜，信号怎么传进屋里？</h2>
+        <span class="eyebrow">核心科学谜题</span>
+        <h2>为什么这件事当年让人想不通？</h2>
         <p>吃完饭后，肠胃和血液里的激素在细胞外面流动，可真正负责做出反应的细胞内部却被一层油性的细胞膜严严实实包住。激素进不去门，细胞究竟怎么「听见」外面传来的饱腹、心跳、光线和气味信号？</p>
       </article>
       <article class="card">
-        <span class="eyebrow">当年最大的难题</span>
-        <h2>藏在油性膜里、一提纯就塌掉的微小受体</h2>
+        <span class="eyebrow">当年最大的难点</span>
+        <h2>真正卡住实验的瓶颈在哪里</h2>
         <p>20 世纪 60 年代，科学家早就知道肾上腺素等激素能改变细胞行为，却一直找不到细胞膜上的接收器。这类受体藏在细胞膜里、数量极少，一离开油性膜就会塌掉，根本没法像普通蛋白那样轻易提纯或拍出 3D 照片。</p>
       </article>
       <article class="card">
         <span class="eyebrow">诺奖关键突破</span>
-        <h2>从同位素追踪、基因破译，到 3D 结构与 2017 冷冻电镜桥梁</h2>
+        <h2>科学家如何拿到决定性证据</h2>
         <p>罗伯特·莱夫科维茨先用放射性同位素给激素贴上「荧光追踪标签」，顺藤摸瓜在细胞膜上揪出了这批神秘受体；布莱恩·科比尔卡加入后，先破译出编码受体的基因，惊奇地发现它们与眼睛里感光的视紫红质一样，都像一条丝带在细胞膜里来回穿过 7 次。2011 年，科比尔卡团队终于拍到了受体被激素按响、正把信号交给 G 蛋白那一瞬间的 3D 晶体结构，两人于 2012 年共获诺贝尔化学奖。2017 年，科比尔卡团队又借助冷冻电镜技术（2017 诺贝尔化学奖），合作解析出活化状态下的 GLP-1R 与 G 蛋白复合物 3D 结构（RCSB PDB 5VAI），为现代代谢信号研究架起关键结构桥梁。</p>
       </article>
       <article class="card accent-card">
-        <span class="eyebrow">四条必看科学边界（区分比喻、奖项与实验模型）</span>
+        <span class="eyebrow">四条必看科学边界（区分比喻、实验证据与常见误区）</span>
         <ol class="boundary-list">
           <li>比喻与实测边界：「房门、门铃和钥匙」只是帮助理解的教学比喻；真实细胞里没有硬邦邦的金属按钮，信号传递靠的是蛋白质三维构象（立体形状）在毫秒间的精准变化。</li><li>奖项归属边界：2012 年诺贝尔化学奖奖励的是 GPCR 这一庞大家族的基础信号接收机制发现，而不是发明减重药物。</li><li>分子模型边界：2017 年发表的活化 GLP-1R 与 G 蛋白复合物结构（RCSB PDB 5VAI / PubMed 28538729）是在实验条件下、含跨物种组分解析出的「实验解析三维分子结构模型」，不是从活人身体里直接拍出来的原位照片。</li><li>生理复杂性边界：人的饥饿、饱腹与食欲由肠道激素、大脑神经、睡眠节律、心理压力与生活环境共同调节，不能简单归结为「关掉胃」或「单靠意志力」。</li>
         </ol>
       </article>
       <article class="card">
-        <span class="eyebrow">跨世纪科研接力</span>
+        <span class="eyebrow">跨年代科研接力</span>
         <div class="relay-grid"><div class="relay-node"><div class="relay-year">1968–1986</div><div class="relay-text">莱夫科维茨用同位素追踪锁住细胞膜受体；科比尔卡破译基因，发现「7 次跨膜」家族共性。</div></div><div class="relay-node"><div class="relay-year">2011–2012</div><div class="relay-text">科比尔卡团队拍到受体激活 G 蛋白瞬间的 3D 晶体结构；两人获 2012 年诺贝尔化学奖。</div></div><div class="relay-node"><div class="relay-year">2017–2024</div><div class="relay-text">结合冷冻电镜（2017 化学奖）解析活化 GLP-1R 复合物实验结构模型（PDB 5VAI）；2024 拉斯克临床医学奖表彰多团队 GLP-1 接力研究。</div></div></div>
       </article>
       <article class="card">
@@ -250,17 +292,14 @@
         <div class="check-stack"><div class="check-card" id="chk-gpcr-q1"><div class="check-q">辨析 1（比喻 vs 实测）：我们常把 GPCR 比喻成「7 次跨膜的细胞门铃」，但在真实细胞膜上，门外激素结合后究竟发生了什么？</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="gpcr-q1" data-opt-idx="0" data-ans-idx="1">A. 激素像钻头一样把细胞膜打出一个洞，自己钻进细胞里传话</button><button type="button" class="check-btn" data-check-group="gpcr-q1" data-opt-idx="1" data-ans-idx="1">B. 受体蛋白质自身发生三维构象（立体形状）变化，从而唤醒门内的 G 蛋白接力传递信号</button><button type="button" class="check-btn" data-check-group="gpcr-q1" data-opt-idx="2" data-ans-idx="1">C. 细胞膜上真的装有一个刚性金属小开关，按下去就会发出电流响声</button></div><div class="check-fb" data-fb-for="gpcr-q1">正确！「门铃」只是直观比喻。激素并不需要穿墙进入细胞，而是与受体外侧结合，引发受体蛋白质三维立体形状重排，把信号隔墙交给门内的 G 蛋白。</div></div><div class="check-card" id="chk-gpcr-q2"><div class="check-q">辨析 2（看清奖项归属）：罗伯特·莱夫科维茨与布莱恩·科比尔卡获得 2012 年诺贝尔化学奖的真正原因是什么？</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="gpcr-q2" data-opt-idx="0" data-ans-idx="1">A. 因为发明了一款针对减重的口服药物</button><button type="button" class="check-btn" data-check-group="gpcr-q2" data-opt-idx="1" data-ans-idx="1">B. 因为揭示了 G 蛋白偶联受体（GPCR）接收并跨膜传递细胞信号的基础机制与关键结构</button><button type="button" class="check-btn" data-check-group="gpcr-q2" data-opt-idx="2" data-ans-idx="1">C. 因为首次证明人的食欲完全只由大脑意志力决定</button></div><div class="check-fb" data-fb-for="gpcr-q2">准确！2012 年诺贝尔化学奖表彰的是 GPCR 家族的基础信号机制研究；它像一张底层地图，后来帮助全球多个研究团队逐步看清视觉、嗅觉、心跳与代谢相关的各类受体。</div></div><div class="check-card" id="chk-gpcr-q3"><div class="check-q">辨析 3（科学读图素养）：在科研资料里看到 2017 年发表的活化 GLP-1R 复合物 3D 图（PDB 5VAI）时，下面哪种说法最严谨？</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="gpcr-q3" data-opt-idx="0" data-ans-idx="1">A. 它是用显微镜在活人胃里直接拍出来的高清彩照</button><button type="button" class="check-btn" data-check-group="gpcr-q3" data-opt-idx="1" data-ans-idx="1">B. 它是实验条件下、含跨物种组分通过冷冻电镜解析出来的三维分子结构模型</button><button type="button" class="check-btn" data-check-group="gpcr-q3" data-opt-idx="2" data-ans-idx="1">C. 它是画家凭想象随手画出来的卡通示意图，没有任何实验数据支撑</button></div><div class="check-fb" data-fb-for="gpcr-q3">非常严谨！PDB 5VAI 是基于真实冷冻电镜实验数据算出的三维分子结构模型，既不是凭空想象，也不是人体原位实拍——标注清楚实验条件与模型属性，是科学证据素养的关键一步。</div></div></div>
       </article>
       <article class="card">
-        <span class="eyebrow">留给探索者的开放问题</span>
+        <span class="eyebrow">留给独立思考者的开放问题</span>
         <p style="color:var(--ink);font-weight:500;margin-top:6px;">人体里有大约 800 种不同的 GPCR 受体，各自负责视觉、嗅觉、心跳、情绪和代谢。如果同一个受体在不同器官里都被按响，科学家要怎样才能让新药只唤醒想要的那一条信号、不误触旁边的铃声？</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
           <a class="btn-primary" href="../../?view=passport">带问题去主站写科学猜想 →</a>
-          <a class="btn-ghost" href="mailto:2684840998@qq.com?subject=%E3%80%90%E5%8C%BF%E5%90%8D%E7%A7%91%E5%AD%A6%E8%BF%BD%E9%97%AE%EF%BD%9C2012%20%E5%8C%96%E5%AD%A6%E5%A5%96%20GPCR%E3%80%91&amp;body=%E6%88%91%E7%9A%84%E7%A7%91%E5%AD%A6%E8%BF%BD%E9%97%AE%EF%BC%9A%0A%0A%E8%AE%A9%E6%88%91%E5%A5%BD%E5%A5%87%E7%9A%84%E7%BB%86%E8%8A%82%E6%88%96%E5%81%87%E8%AE%BE%EF%BC%9A%0A%0A%EF%BC%88%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E5%A7%93%E5%90%8D%E3%80%81%E5%AD%A6%E6%A0%A1%E3%80%81%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E6%88%96%E4%BB%BB%E4%BD%95%E4%B8%AA%E4%BA%BA%E8%BA%AB%E4%BD%93/%E5%81%A5%E5%BA%B7%E4%BF%A1%E6%81%AF%EF%BC%89">匿名投稿「本周探索者一问」↗</a>
+          <a class="btn-ghost" href="mailto:2684840998@qq.com?subject=%E3%80%90%E5%8C%BF%E5%90%8D%E7%A7%91%E5%AD%A6%E8%BF%BD%E9%97%AE%EF%BD%9C2012%20%E5%8C%96%E5%AD%A6%E5%A5%96%E3%80%91&amp;body=%E6%88%91%E7%9A%84%E7%A7%91%E5%AD%A6%E8%BF%BD%E9%97%AE%EF%BC%9A%0A%0A%E8%AE%A9%E6%88%91%E5%A5%BD%E5%A5%87%E7%9A%84%E7%BB%86%E8%8A%82%E6%88%96%E5%81%87%E8%AE%BE%EF%BC%9A%0A%0A%EF%BC%88%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E5%A7%93%E5%90%8D%E3%80%81%E5%AD%A6%E6%A0%A1%E3%80%81%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E6%88%96%E4%BB%BB%E4%BD%95%E4%B8%AA%E4%BA%BA%E8%BA%AB%E4%BD%93/%E5%81%A5%E5%BA%B7%E4%BF%A1%E6%81%AF%EF%BC%89">匿名投稿「本周探索者一问」↗</a>
         </div>
         <p style="font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.55;">面向独立思考者：免登录提交纯科学问题，请勿填写姓名、学校或任何个人身体/健康信息；精选匿名问题有机会进入「本周探索者一问」。</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
-          <a class="btn-ghost" href="../../topic/medicine-2021/">对比延伸：2021 医学奖（温度与触觉离子通道）→</a>
-          <a class="btn-ghost" href="../../topic/chemistry-2017/">方法旁注：2017 化学奖（冷冻电镜）→</a>
-        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);"><a class="btn-ghost" href="../../topic/medicine-2021/">关联延伸：2021 医学奖（温度与触觉离子通道） →</a><a class="btn-ghost" href="../../topic/chemistry-2017/">关联延伸：2017 化学奖（冷冻电镜方法旁注） →</a></div>
       </article>
       <article class="card">
         <span class="eyebrow">一手原始科学文献</span>
@@ -278,7 +317,8 @@
             <span class="eyebrow">延伸深读 · 来自留一点好奇 · 周日科学探索</span>
             <div style="font-weight:700;font-size:15px;color:var(--ink);margin-top:4px;line-height:1.45;">2012 诺贝尔化学奖 · 吃完饭以后，身体究竟是怎么知道自己已经饱了？</div>
             <p style="font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.65;">从餐桌上的食欲体验切入 2012 年诺贝尔化学奖 GPCR 细胞信号机制与 2017 年冷冻电镜结构突破，厘清基础科研、临床证据与身体尊重的边界。</p>
-            <div style="font-size:12px;color:var(--ink-dim);margin-top:8px;">计划期号：2027-01-03（公开发布后补充微信原文链接）</div>
+            
+            <div style="font-size:12px;color:var(--ink-dim);margin-top:8px;">对应期号：2027-01-03（公开发布链接核验后开放直达）</div>
           </div>
         </section>
         

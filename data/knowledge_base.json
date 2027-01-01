@@ -3075,6 +3075,194 @@
       "glp1_receptor",
       "cryo_em"
     ]
+  },
+  {
+    "id": "nuclear_fission",
+    "cat": "chemistry",
+    "mission_id": null,
+    "decade_ids": [
+      "chemistry-1944"
+    ],
+    "aliases_zh": [
+      "核裂变",
+      "铀-235",
+      "铀裂变",
+      "裂变",
+      "核燃料芯块"
+    ],
+    "aliases_en": [
+      "nuclear fission",
+      "uranium-235",
+      "fission",
+      "liquid drop model"
+    ],
+    "term_zh": "核裂变（重原子核一分为二）",
+    "term_en": "Nuclear Fission",
+    "plain_zh": "当一颗慢速中子撞进铀-235 这类很重的原子核时，原子核像晃动过度的水滴一样分裂成两个较轻的原子核，同时放出更多中子和巨大的核结合能。",
+    "plain_en": "When a slow neutron hits a heavy nucleus like uranium-235, the nucleus wobbles like an overstretched water drop and splits into two lighter nuclei, releasing huge nuclear energy and extra neutrons.",
+    "analogy_zh": "打个比方：就像把一颗拉到极限的大水珠轻轻碰一下，它啪地弹开成两颗小水珠，还把原本憋在里面的势能一下子弹了出来。",
+    "analogy_en": "Like gently poking an overfilled water drop until it snaps apart into two smaller drops, releasing all the stored tension at once.",
+    "related_ids": [
+      "mass_defect",
+      "lise_meitner"
+    ]
+  },
+  {
+    "id": "mass_defect",
+    "cat": "physics",
+    "mission_id": null,
+    "decade_ids": [
+      "chemistry-1944"
+    ],
+    "aliases_zh": [
+      "质量亏损",
+      "质能方程",
+      "E=mc2",
+      "核结合能"
+    ],
+    "aliases_en": [
+      "mass defect",
+      "e=mc2",
+      "binding energy",
+      "mass-energy"
+    ],
+    "term_zh": "质量亏损（消失的一丁点质量变成巨大能量）",
+    "term_en": "Mass Defect (E = mc²)",
+    "plain_zh": "把铀核裂开后的所有碎片重新称重，会发现总质量比裂开前悄悄少了不到千分之一。这丁点「少掉的质量」没有凭空消失，而是按 E = mc² 乘以光速平方，换成了惊人的能量。",
+    "plain_en": "Weigh every piece after uranium splits and you find slightly less than 0.1% of the original mass is missing. That tiny sliver didn't vanish—via E = mc², multiplying by the speed of light squared turns it into huge energy.",
+    "analogy_zh": "打个比方：像把一笔极小的外币按「九亿亿倍」的超高汇率换算，哪怕只换 0.001 克，也能换出惊人的能量账单。",
+    "analogy_en": "Like exchanging a tiny speck of mass at a colossal conversion rate (c²)—even a microscopic difference yields enormous energy.",
+    "related_ids": [
+      "nuclear_fission",
+      "lise_meitner"
+    ]
+  },
+  {
+    "id": "lise_meitner",
+    "cat": "chemistry",
+    "mission_id": null,
+    "decade_ids": [
+      "chemistry-1944"
+    ],
+    "aliases_zh": [
+      "莉泽·迈特纳",
+      "迈特纳",
+      "109号元素",
+      "䥑",
+      "奥托·弗里施"
+    ],
+    "aliases_en": [
+      "lise meitner",
+      "meitnerium",
+      "otto frisch",
+      "element 109"
+    ],
+    "term_zh": "莉泽·迈特纳（破解核裂变物理机制的奠基者）",
+    "term_en": "Lise Meitner (Co-Discoverer of Fission Physics)",
+    "plain_zh": "奥地利裔物理学家。1938 年流亡瑞典期间，她与侄子弗里施共同解开了哈恩与施特拉斯曼在柏林测出钡的物理谜团，首次算出核裂变释放能量。虽未获 1944 年诺奖，但 109 号元素「䥑（Meitnerium）」以她命名。",
+    "plain_en": "Austrian-born physicist who, while exiled in Sweden in 1938, worked with her nephew Otto Frisch to explain Hahn and Strassmann's barium result and calculate fission energy. Though omitted from the 1944 Nobel Prize, element 109 (Meitnerium) honors her.",
+    "analogy_zh": "打个比方：柏林实验室拿到了关键的「化学证物」，而迈特纳在雪地里拼出了整起物理大案的「核心推理」。",
+    "analogy_en": "While the Berlin lab uncovered the crucial chemical clue, Meitner solved the physical mystery explaining why the nucleus split.",
+    "related_ids": [
+      "nuclear_fission",
+      "mass_defect"
+    ]
+  },
+  {
+    "id": "ipsc_reprogramming",
+    "cat": "medicine",
+    "mission_id": null,
+    "decade_ids": [
+      "medicine-2012"
+    ],
+    "aliases_zh": [
+      "诱导多能干细胞",
+      "iPSC",
+      "细胞重编程",
+      "多能干细胞"
+    ],
+    "aliases_en": [
+      "ipsc",
+      "induced pluripotent stem cell",
+      "cell reprogramming",
+      "pluripotent"
+    ],
+    "term_zh": "诱导多能干细胞（iPSC · 成熟细胞重启）",
+    "term_en": "Induced Pluripotent Stem Cell (iPSC)",
+    "plain_zh": "把已经定型的皮肤或血液细胞，用特定分子开关重新拨回类似早期胚胎的状态，使它再次拥有分化成心肌、神经或视网膜等多种细胞的能力；目前广泛用于实验室疾病研究与药物筛选。",
+    "plain_en": "A mature cell (like a skin or blood cell) reset using specific molecular switches so it can once again turn into heart, nerve, or retinal cells—widely used today for lab disease models and drug testing.",
+    "analogy_zh": "打个比方：像把已经折成纸鹤的纸小心展平回一张白纸，重新折成纸船或纸飞机——纸张本身（DNA）没换，只是重设了折痕。",
+    "analogy_en": "Like carefully unfolding a paper crane back into a flat sheet so you can fold it into a boat or star—the paper (DNA) stays the same, only the folds reset.",
+    "related_ids": [
+      "yamanaka_factors",
+      "crispr"
+    ]
+  },
+  {
+    "id": "yamanaka_factors",
+    "cat": "medicine",
+    "mission_id": null,
+    "decade_ids": [
+      "medicine-2012"
+    ],
+    "aliases_zh": [
+      "山中因子",
+      "Oct4",
+      "Sox2",
+      "Klf4",
+      "c-Myc",
+      "转录因子"
+    ],
+    "aliases_en": [
+      "yamanaka factors",
+      "oct4",
+      "sox2",
+      "klf4",
+      "c-myc",
+      "transcription factor"
+    ],
+    "term_zh": "山中因子（唤醒成熟细胞的 4 把分子开关）",
+    "term_en": "Yamanaka Factors (4 Reprogramming Switches)",
+    "plain_zh": "山中伸弥团队从 24 个候选基因里通过逐一排除法找到的 4 个核心转录因子（Oct4、Sox2、Klf4、c-Myc），它们像基因说明书上的总开关，能把成熟细胞重新调回多能状态。",
+    "plain_en": "Four key transcription factors (Oct4, Sox2, Klf4, c-Myc) found by Shinya Yamanaka's team through step-by-step elimination from 24 genes; together they act like master switches that reset a mature cell.",
+    "analogy_zh": "打个比方：面对一面有几万个按钮的控制台，科学家耐心地用排除法找出了只需要同时按下的 4 颗重启键。",
+    "analogy_en": "Out of tens of thousands of buttons on a cell's control panel, systematic testing revealed the exact 4 reset switches needed together.",
+    "related_ids": [
+      "ipsc_reprogramming",
+      "gpcr"
+    ]
+  },
+  {
+    "id": "alphafold_plddt",
+    "cat": "chemistry",
+    "mission_id": null,
+    "decade_ids": [
+      "chemistry-2024",
+      "chemistry-2017"
+    ],
+    "aliases_zh": [
+      "AlphaFold",
+      "pLDDT",
+      "蛋白折叠",
+      "蛋白预测",
+      "湿实验"
+    ],
+    "aliases_en": [
+      "alphafold",
+      "plddt",
+      "protein folding",
+      "protein prediction",
+      "wet lab"
+    ],
+    "term_zh": "AlphaFold 与置信度（AI 预测为何仍需湿实验验证）",
+    "term_en": "AlphaFold & Confidence Score (pLDDT)",
+    "plain_zh": "AlphaFold 能根据氨基酸文字序列在几分钟内预测蛋白质的 3D 立体形状，并给每个位置打出 0–100 的置信度分数（pLDDT）；但它画的是静态高概率猜想，真实药物研发仍需冷冻电镜与湿实验验证。",
+    "plain_en": "AlphaFold predicts a protein's 3D shape from its amino-acid sequence in minutes and scores its own confidence (pLDDT, 0–100) at every spot—yet real drug work still needs cryo-EM and wet-lab testing to verify how it actually behaves in cells.",
+    "analogy_zh": "打个比方：AlphaFold 像超厉害的建筑草图 AI，几分钟画出 95% 靠谱的结构蓝图，但盖大楼前工程师还是得进工地实测承重和材料。",
+    "analogy_en": "Like a brilliant blueprint AI that sketches a 95%-accurate building plan in minutes—engineers still inspect real steel and concrete before people move in.",
+    "related_ids": [
+      "cryo_em",
+      "gpcr"
+    ]
   }
 ]
-

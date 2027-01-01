@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-31",
+  "publication": {
+    "nameZh": "留一点好奇",
+    "nameEn": "Stay Curious",
+    "wechatOriginalId": "gh_890e1702d056",
+    "auditedEducationMatrix": {
+      "totalArticles": 26,
+      "auditedViewsLowerBound": 36485,
+      "totalShares": 593,
+      "overallShareRatePct": 1.63,
+      "totalHighlights": 45,
+      "scopeNote": "Public readership and engagement metrics audited from WeChat MP backend screenshots (Dec 25 to Dec 31, 2026); does not represent formal classroom learning gains."
+    }
+  },
+  "stories": [
+    {
+      "issueDate": "2027-01-03",
+      "topicId": "chemistry-2012",
+      "category": "landmark-classics",
+      "nobelLabelZh": "2012 诺贝尔化学奖",
+      "nobelLabelEn": "2012 Nobel Prize in Chemistry",
+      "titleZh": "一个靶点卖出7000亿，口服减重药来了：管不住嘴真怪意志力吗？（拟定，发前终核）",
+      "titleEn": "How Cells Hear Hormone Signals: From the 2012 Nobel Prize in Chemistry to Modern Metabolic Science",
+      "questionZh": "吃完饭以后，身体究竟是怎么知道自己已经饱了？",
+      "questionEn": "After a meal, how do cells actually receive and relay signals of satiety?",
+      "summaryZh": "从餐桌上的食欲体验切入 2012 年诺贝尔化学奖 GPCR 细胞信号机制与 2017 年冷冻电镜结构突破，厘清基础科研、临床证据与身体尊重的边界。",
+      "summaryEn": "Connecting everyday questions about appetite with the 2012 Nobel Prize in Chemistry on G-protein-coupled receptors (GPCRs) and the 2017 Cryo-EM GLP-1R complex structure (PDB 5VAI), separating cellular signaling evidence from willpower myths and commercial hype.",
+      "wechatUrl": null,
+      "publicLandingUrl": null,
+      "proposedPublicLandingUrl": "https://insight.bliss.hk/learn/zh/topic/chemistry-2012/?from=wechat_sun&issue=20270103",
+      "activityZh": "7次跨膜细胞门铃分步原理图与科学辨析思考题",
+      "activityEn": "7-loop cell doorbell step-by-step diagram & 3 evidence-check questions",
+      "contentType": "principle+question",
+      "metrics": null,
+      "primarySources": [
+        "https://www.nobelprize.org/prizes/chemistry/2012/summary/",
+        "https://www.rcsb.org/structure/5VAI",
+        "https://pubmed.ncbi.nlm.nih.gov/28538729/"
+      ],
+      "verification": {
+        "status": "pending",
+        "verifiedAt": null,
+        "wechatIOS": null,
+        "wechatAndroid": null
+      },
+      "publishStatus": "draft"
+    },
+    {
+      "issueDate": "2026-12-27",
+      "topicId": "chemistry-1944",
+      "category": "landmark-classics",
+      "nobelLabelZh": "1944 诺贝尔化学奖",
+      "nobelLabelEn": "1944 Nobel Prize in Chemistry",
+      "titleZh": "亚马逊签下20年核电合同，1944年的诺奖如何喂饱AI？",
+      "titleEn": "20-Year Nuclear Contracts for AI: How the 1944 Nobel Chemistry Story Powers Modern Compute",
+      "questionZh": "一颗软糖大小的核燃料芯块，能量为何能抵得上一吨标准煤？",
+      "questionEn": "Why does a gummy-sized nuclear fuel pellet hold energy comparable to a ton of coal, and how did four scientists uncover nuclear fission together?",
+      "summaryZh": "打通 AI 算力巨头 20 年核电长单与 1938 年核裂变发现史，还原哈恩、施特拉斯曼、迈特纳与弗里施的跨国科研协作，并致敬女性物理学家莉泽·迈特纳。",
+      "summaryEn": "Linking AI data center nuclear power agreements with the 1938 discovery of nuclear fission, highlighting collaborative verification by Hahn, Strassmann, Meitner, and Frisch, and honoring physicist Lise Meitner. Recorded 1,152 views, 19 shares (1.65%), and 6 highlights as of Dec 30, 2026.",
+      "wechatUrl": "https://mp.weixin.qq.com/s/jKzwVtSLbEebES5-i8DomQ",
+      "publicLandingUrl": null,
+      "proposedPublicLandingUrl": "https://insight.bliss.hk/learn/zh/topic/chemistry-1944/?from=wechat_sun&issue=20261227",
+      "activityZh": "核裂变液滴模型原理图、跨国协作史与 3 道科学辨析题",
+      "activityEn": "Nuclear fission liquid-drop diagram, collaboration history & 3 evidence-check questions",
+      "contentType": "principle+question",
+      "metrics": {
+        "views": 1152,
+        "likes": 16,
+        "shares": 19,
+        "favorites": 8,
+        "comments": 3,
+        "highlights": 6,
+        "cutoffDate": "2026-12-30"
+      },
+      "primarySources": [
+        "https://data.nobelprize.org/resource/laureate/202"
+      ],
+      "verification": {
+        "status": "wechat_verified_site_pending",
+        "verifiedAt": "2026-12-30",
+        "wechatIOS": null,
+        "wechatAndroid": null
+      },
+      "publishStatus": "published_wechat_only"
+    },
+    {
+      "issueDate": "2026-12-20",
+      "topicId": "physics-2025",
+      "category": "atlas-2017-2026",
+      "nobelLabelZh": "2025 诺贝尔物理学奖",
+      "nobelLabelEn": "2025 Nobel Prize in Physics",
+      "titleZh": "银行悄悄换锁、谷歌暴涨9000亿：拿诺奖的量子芯片，正在改写什么？",
+      "titleEn": "Macroscopic Quantum Tunneling and Quantum Chips: Separating Metaphors from Experimental Evidence",
+      "questionZh": "科学家怎么证明电路真的发生了量子隧穿，而不是桌子被旁边的噪声晃了一下？",
+      "questionEn": "How did physicists prove macroscopic quantum tunneling in a circuit rather than stray electromagnetic noise?",
+      "summaryZh": "用白瓷碗与玻璃珠建立直觉，同时严格划清教学比喻与 1985 年约瑟夫森结电压实测、铜粉滤波排噪的科学边界，并给出识别伪科学量子商品的实用标尺。",
+      "summaryEn": "Using a formula-free two-panel framework to separate an intuitive bowl-and-marble metaphor from the actual 1985 Physical Review Letters voltage measurements and copper-powder noise filtering behind the 2025 Nobel Prize in Physics. Grew organically to 6,397 views, 89 shares, 41 likes, 9 comments, and 7 highlights by Dec 31, 2026.",
+      "wechatUrl": null,
+      "publicLandingUrl": "https://insight.bliss.hk/learn/zh/topic/physics-2025/?from=wechat_sun&issue=20261220",
+      "activityZh": "超导约瑟夫森结穿墙实验台与三步原理图",
+      "activityEn": "Superconducting Josephson junction lab & 3-step visual diagram",
+      "contentType": "interactive+diagram",
+      "metrics": {
+        "views": 6397,
+        "likes": 41,
+        "shares": 89,
+        "favorites": 17,
+        "comments": 9,
+        "highlights": 7,
+        "cutoffDate": "2026-12-31"
+      },
+      "primarySources": [
+        "https://www.nobelprize.org/prizes/physics/2025/summary/"
+      ],
+      "verification": {
+        "status": "wechat_url_pending",
+        "verifiedAt": null,
+        "wechatIOS": null,
+        "wechatAndroid": null
+      },
+      "publishStatus": "published_wechat_url_pending"
+    },
+    {
+      "issueDate": "2026-12-13",
+      "topicId": "chemistry-2026",
+      "category": "atlas-2017-2026",
+      "nobelLabelZh": "2001/2021/2026 诺贝尔化学奖",
+      "nobelLabelEn": "2001 / 2021 / 2026 Nobel Prizes in Chemistry",
+      "titleZh": "剥开一颗橘子，刚看懂的诺贝尔奖断片了",
+      "titleEn": "Peeling an Orange: Molecular Chirality, Cognitive Ease, and 25 Years of Chemistry Breakthroughs",
+      "questionZh": "成分完全相同的两种分子，为什么一个闻起来像橘子、另一个像松木？",
+      "questionEn": "Why do two mirror-image molecules with identical chemical formulas smell like orange versus pine?",
+      "summaryZh": "用 3 秒双手叠放体感实验讲清分子手性与鼻腔受体机制，串联 25 年三届诺贝尔化学奖，并反思 AI 速成科普制造的认知放松伪懂。",
+      "summaryEn": "Using a three-second hand-matching activity to explain molecular chirality and olfactory receptors across three Nobel Chemistry milestones, while contrasting fluent AI summaries against genuine scientific comprehension. Recorded 1,201 views and 58 shares (4.83% share rate) as of Dec 25, 2026.",
+      "wechatUrl": null,
+      "publicLandingUrl": "https://insight.bliss.hk/learn/zh/topic/chemistry-2026/?from=wechat_sun&issue=20261213",
+      "activityZh": "3D 手性与 Soai 自催化实验台",
+      "activityEn": "3D chirality & Soai autocatalysis interactive lab",
+      "contentType": "interactive+diagram",
+      "metrics": {
+        "views": 1201,
+        "likes": 15,
+        "shares": 58,
+        "favorites": 37,
+        "comments": 5,
+        "highlights": 0,
+        "cutoffDate": "2026-12-25"
+      },
+      "primarySources": [
+        "https://www.nobelprize.org/prizes/chemistry/2021/summary/"
+      ],
+      "verification": {
+        "status": "wechat_url_pending",
+        "verifiedAt": null,
+        "wechatIOS": null,
+        "wechatAndroid": null
+      },
+      "publishStatus": "published_wechat_url_pending"
+    },
+    {
+      "issueDate": "2026-11-26",
+      "topicId": "physics-2026",
+      "category": "atlas-2017-2026",
+      "nobelLabelZh": "2026 物理主题",
+      "nobelLabelEn": "2026 Physics Topic",
+      "titleZh": "南极冰下闪了一下，为什么惊动了多地天文台？",
+      "titleEn": "A Flash Beneath Antarctic Ice: How Neutrino Observatories Turn Ice into a Telescope",
+      "questionZh": "厚厚的南极冰层，为什么能变成一台捕捉宇宙幽灵粒子的望远镜？",
+      "questionEn": "How can a cubic kilometer of Antarctic ice function as a telescope for cosmic neutrinos?",
+      "summaryZh": "创号初期科学探索原型，从南极冰立方切伦科夫闪光切入，打破“望远镜只能看可见光”的直觉定式。",
+      "summaryEn": "An early editorial prototype introducing Cherenkov radiation and the IceCube Neutrino Observatory in Antarctica, paired with Nobel Quest's interactive light-cone simulation.",
+      "wechatUrl": null,
+      "publicLandingUrl": "https://insight.bliss.hk/learn/zh/topic/physics-2026/?from=wechat_sun&issue=20261126",
+      "activityZh": "切伦科夫光锥互动模拟实验台",
+      "activityEn": "Antarctic IceCube light-cone interactive lab",
+      "contentType": "interactive+diagram",
+      "metrics": {
+        "views": 8,
+        "likes": 2,
+        "shares": 1,
+        "favorites": 2,
+        "comments": 1,
+        "highlights": 0,
+        "cutoffDate": "2026-12-25"
+      },
+      "primarySources": [
+        "https://icecube.wisc.edu/"
+      ],
+      "verification": {
+        "status": "wechat_url_pending",
+        "verifiedAt": null,
+        "wechatIOS": null,
+        "wechatAndroid": null
+      },
+      "publishStatus": "published_wechat_url_pending"
+    }
+  ]
+}

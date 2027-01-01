@@ -1269,7 +1269,101 @@ function getPrincipleDiagramSvg(key, lang) {
       <text x="340" y="248" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10.2">${zh ? "科学边界：「门铃」是教学比喻，真实机制是蛋白质三维构象变化 · 2012 诺奖表彰基础信号机制（非发明减重药）" : "Boundary: 'Doorbell' is an analogy—real signaling uses 3D protein shape changes · 2012 Prize = basic mechanism"}</text>
     `,
     "图解：激素无需穿过细胞膜，只要与穿膜 7 次的 GPCR 受体结合，受体就通过三维构象变化唤醒细胞内的 G 蛋白接力传话（2012 诺贝尔化学奖）",
-    "Diagram: A hormone stays outside the cell membrane, shifting the 3D shape of a 7-loop GPCR so the G protein inside relays the message (2012 Nobel Prize in Chemistry)")
+    "Diagram: A hormone stays outside the cell membrane, shifting the 3D shape of a 7-loop GPCR so the G protein inside relays the message (2012 Nobel Prize in Chemistry)"),
+
+    "chemistry-1944": () => wrap(`
+      ${stepPill(24, 26, "1", zh ? "慢速中子撞击铀-235" : "Slow neutron hits U-235", "#38bdf8")}
+      ${stepPill(232, 26, "2", zh ? "液滴拉长成哑铃裂开" : "Liquid-drop split", "#f0b956")}
+      ${stepPill(446, 26, "3", zh ? "质量亏损释放 ~200 MeV" : "Mass defect → ~200 MeV", "#4ae8c6")}
+
+      <!-- Panel 1: Slow neutron approaching U-235 -->
+      <rect x="18" y="48" width="194" height="176" rx="10" fill="var(--surface)" stroke="var(--border-card)"/>
+      <circle cx="52" cy="134" r="9" fill="#38bdf8"/>
+      <text x="52" y="114" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="10.5" font-weight="700">${zh ? "慢中子" : "Neutron"}</text>
+      <path d="M66 134 L100 134" stroke="#38bdf8" stroke-width="2.6"/>
+      <polygon points="106,134 95,128 95,140" fill="#38bdf8" stroke="none"/>
+      <circle cx="152" cy="134" r="34" fill="#f0b956" fill-opacity="0.2" stroke="#f0b956" stroke-width="2.2"/>
+      <text x="152" y="131" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="13" font-weight="700">U-235</text>
+      <text x="152" y="148" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10">${zh ? "重原子核" : "Heavy nucleus"}</text>
+      <text x="115" y="206" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10.5">${zh ? "吸收中子后变得不稳定" : "Becomes unstable on capture"}</text>
+
+      <!-- Panel 2: Stretched dumbbell (Meitner & Frisch liquid-drop model) -->
+      <rect x="226" y="48" width="204" height="176" rx="10" fill="var(--surface)" stroke="#f0b956" stroke-width="1.6"/>
+      <path d="M262 114 C282 96 306 116 328 116 C350 116 374 96 394 114 C408 128 408 144 394 156 C374 174 350 154 328 154 C306 154 282 174 262 156 C248 144 248 128 262 114 Z" fill="#f0b956" fill-opacity="0.22" stroke="#f0b956" stroke-width="2.4"/>
+      <text x="290" y="139" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="12" font-weight="700">+</text>
+      <text x="366" y="139" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="12" font-weight="700">+</text>
+      <path d="M306 135 L296 135 M350 135 L360 135" stroke="#f87171" stroke-width="2.2"/>
+      <text x="328" y="88" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11" font-weight="700">${zh ? "质子静电斥力扯裂液滴" : "Proton repulsion snaps drop"}</text>
+      <text x="328" y="192" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="10.5">${zh ? "迈特纳 & 弗里施物理解析" : "Meitner & Frisch physics"}</text>
+      <text x="328" y="210" text-anchor="middle" fill="var(--ink-dim)" stroke="none" font-size="10">${zh ? "1939《自然》命名 fission" : "Named 'fission' (Nature 1939)"}</text>
+
+      <!-- Panel 3: Barium + Krypton + Energy E = mc^2 -->
+      <rect x="444" y="48" width="218" height="176" rx="10" fill="var(--accent-soft)" stroke="#4ae8c6" stroke-width="1.8"/>
+      <circle cx="504" cy="108" r="24" fill="#4ae8c6" fill-opacity="0.25" stroke="#4ae8c6" stroke-width="2"/>
+      <text x="504" y="106" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="12" font-weight="700">${zh ? "钡 Ba" : "Ba"}</text>
+      <text x="504" y="121" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="9">${zh ? "哈恩测出" : "Lab clue"}</text>
+      <circle cx="504" cy="166" r="20" fill="#38bdf8" fill-opacity="0.24" stroke="#38bdf8" stroke-width="2"/>
+      <text x="504" y="170" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="11.5" font-weight="700">${zh ? "氪 Kr" : "Kr"}</text>
+
+      <rect x="546" y="88" width="102" height="62" rx="10" fill="var(--bg-solid)" stroke="#f0b956" stroke-width="1.8"/>
+      <text x="597" y="114" text-anchor="middle" fill="#f0b956" stroke="none" font-size="14" font-weight="700">E = mc²</text>
+      <text x="597" y="135" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">~200 MeV</text>
+      <text x="597" y="176" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10">${zh ? "+ 2~3 个中子" : "+ 2–3 neutrons"}</text>
+      <text x="553" y="208" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="10.2">${zh ? "比化学燃烧高百万倍量级" : "~1,000,000× denser than coal"}</text>
+
+      <text x="340" y="248" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10.2">${zh ? "科学边界：液滴模型是直观比喻 · 1944 诺奖授哈恩，迈特纳与弗里施给出物理裂变算式（109 号元素「䥑」致敬迈特纳）" : "Boundary: Liquid drop is a model · Hahn won 1944 Nobel; Meitner & Frisch solved fission physics (Element 109 honors Meitner)"}</text>
+    `,
+    "图解：慢中子击中铀-235 核使其拉长裂成钡与氪，极微小质量亏损经 E = mc² 放大释放约 200 MeV 能量（1944 诺贝尔化学奖）",
+    "Diagram: A slow neutron splits uranium-235 into barium and krypton; a tiny mass defect converts via E = mc² into ~200 MeV of energy (1944 Nobel Prize in Chemistry)"),
+
+    "medicine-2012": () => wrap(`
+      ${stepPill(24, 26, "1", zh ? "已定型的成熟细胞" : "Mature body cell", "#f0b956")}
+      ${stepPill(218, 26, "2", zh ? "4 把山中因子重启开关" : "4 Yamanaka reset switches", "#4ae8c6")}
+      ${stepPill(458, 26, "3", zh ? "回到多能起点 (iPSC)" : "Pluripotent iPSC state", "#38bdf8")}
+
+      <!-- Left: Mature skin cell in valley -->
+      <rect x="18" y="48" width="182" height="174" rx="10" fill="var(--surface)" stroke="var(--border-card)"/>
+      <ellipse cx="109" cy="122" rx="54" ry="26" fill="#f0b956" fill-opacity="0.18" stroke="#f0b956" stroke-width="2"/>
+      <circle cx="109" cy="122" r="12" fill="#f0b956" fill-opacity="0.45" stroke="#f0b956" stroke-width="1.6"/>
+      <text x="109" y="168" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="11.5" font-weight="700">${zh ? "成熟皮肤细胞" : "Mature skin cell"}</text>
+      <text x="109" y="186" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10">${zh ? "DNA 蓝图仍在，只是" : "Full DNA intact—most"}</text>
+      <text x="109" y="202" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10">${zh ? "其他基因被贴上封条" : "other genes locked off"}</text>
+
+      <!-- Middle: 4 Yamanaka transcription factors -->
+      <rect x="214" y="48" width="218" height="174" rx="10" fill="var(--accent-soft)" stroke="#4ae8c6" stroke-width="1.8"/>
+      <text x="323" y="74" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">${zh ? "从 24 候选基因逐一排除锁定 4 因子" : "Eliminated 24 down to 4 switches"}</text>
+      <rect x="234" y="88" width="80" height="28" rx="8" fill="var(--bg-solid)" stroke="#4ae8c6" stroke-width="1.5"/>
+      <text x="274" y="106" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">Oct4</text>
+      <rect x="332" y="88" width="80" height="28" rx="8" fill="var(--bg-solid)" stroke="#4ae8c6" stroke-width="1.5"/>
+      <text x="372" y="106" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">Sox2</text>
+      <rect x="234" y="126" width="80" height="28" rx="8" fill="var(--bg-solid)" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="274" y="144" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">Klf4</text>
+      <rect x="332" y="126" width="80" height="28" rx="8" fill="var(--bg-solid)" stroke="#f0b956" stroke-width="1.5"/>
+      <text x="372" y="144" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11.5" font-weight="700">c-Myc</text>
+      <path d="M242 184 L398 184" stroke="#4ae8c6" stroke-width="2.6"/>
+      <polygon points="406,184 394,178 394,190" fill="#4ae8c6" stroke="none"/>
+      <text x="323" y="206" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="10.5">${zh ? "重设基因开关（不改 DNA 字母）" : "Resets gene locks (same DNA)"}</text>
+
+      <!-- Right: Versatile iPSC branching to lab disease models -->
+      <rect x="446" y="48" width="216" height="174" rx="10" fill="var(--surface)" stroke="#38bdf8" stroke-width="1.6"/>
+      <circle cx="512" cy="112" r="28" fill="#38bdf8" fill-opacity="0.24" stroke="#38bdf8" stroke-width="2.2"/>
+      <text x="512" y="110" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="12.5" font-weight="700">iPSC</text>
+      <text x="512" y="125" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="9">${zh ? "多能状态" : "Pluripotent"}</text>
+
+      <path d="M542 100 L574 84 M544 114 L574 114 M542 128 L574 146" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="578" y="72" width="72" height="22" rx="6" fill="var(--bg-solid)" stroke="var(--border-card)"/>
+      <text x="614" y="87" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="10">${zh ? "心肌模型" : "Heart lab"}</text>
+      <rect x="578" y="103" width="72" height="22" rx="6" fill="var(--bg-solid)" stroke="var(--border-card)"/>
+      <text x="614" y="118" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="10">${zh ? "神经模型" : "Nerve lab"}</text>
+      <rect x="578" y="134" width="72" height="22" rx="6" fill="var(--bg-solid)" stroke="var(--border-card)"/>
+      <text x="614" y="149" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="10">${zh ? "视网膜研究" : "Retina trial"}</text>
+      <text x="554" y="186" text-anchor="middle" fill="var(--ink)" stroke="none" font-size="10.5">${zh ? "主要用于体外疾病建模与药筛" : "Powers lab models & early trials"}</text>
+      <text x="554" y="204" text-anchor="middle" fill="#f0b956" stroke="none" font-size="10">${zh ? "≠ 商业「一针逆龄抗衰」" : "≠ Unproven anti-aging shots"}</text>
+
+      <text x="340" y="248" text-anchor="middle" fill="var(--ink-soft)" stroke="none" font-size="10.2">${zh ? "科学边界：重编程改变细胞基因开关而非「返老还童」 · 商业未获批干细胞抗衰宣传不符合 2012 诺奖科学证据" : "Boundary: Resets lab cell switches—not whole-body anti-aging · Check regulatory approval before trusting stem-cell ads"}</text>
+    `,
+    "图解：约翰·格登证明成熟细胞保有全套遗传蓝图；山中伸弥找到 4 个转录因子将成熟皮肤细胞重编程为诱导多能干细胞 iPSC（2012 诺贝尔生理学或医学奖）",
+    "Diagram: Gurdon proved mature cells keep the full DNA manual; Yamanaka found 4 switches (Oct4, Sox2, Klf4, c-Myc) to rewind mature cells into iPSCs (2012 Nobel Prize in Medicine)")
   };
 
   // Clean 3-step visual strip for Humanities / Economics / Peace dossiers

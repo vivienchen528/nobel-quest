@@ -8,9 +8,9 @@ import worker from "./worker_bundle.mjs";
   const body = await res.json();
   assert.equal(body.ok, true);
   assert.equal(body.version, "6.0");
-  assert.equal(body.glossaryEntries, 99);
+  assert.equal(body.glossaryEntries, 105);
   assert.equal(body.decadePuzzles, 60);
-  console.log("[PASS] GET /api/health -> 200 OK (v6.0, 99 terms, 60 puzzles)");
+  console.log("[PASS] GET /api/health -> 200 OK (v6.0, 105 terms, 60 puzzles)");
 }
 
 // 2. OPTIONS CORS preflight

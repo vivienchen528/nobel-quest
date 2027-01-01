@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>已经长定型的成熟细胞，真的能把时间拨回起点吗？ — 诺贝尔探索</title>
+  <style>
+    :root{
+      --bg:#071122;--bg-soft:#0d1b34;--surface:rgba(15,31,58,.86);--surface-2:rgba(11,24,46,.92);
+      --border:rgba(130,176,255,.22);--border-strong:rgba(74,232,198,.44);
+      --ink:#edf4ff;--ink-soft:#b8cae6;--ink-dim:#89a2c7;
+      --accent:#4ae8c6;--amber:#f0b956;--sky:#38bdf8;--danger:#f87171;
+      --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Segoe UI",Roboto,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%;}
+    body{
+      min-height:100vh;line-height:1.68;overflow-x:hidden;
+      background:
+        radial-gradient(900px 420px at 14% -8%,rgba(56,189,248,.16),transparent 62%),
+        radial-gradient(760px 460px at 88% 4%,rgba(74,232,198,.13),transparent 60%),
+        linear-gradient(180deg,#060f1e 0%,#09162c 55%,#071122 100%);
+    }
+    a{color:var(--accent);}
+    .shell{max-width:920px;margin:0 auto;padding:18px 16px 56px;}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:12px 16px;border-radius:16px;background:rgba(9,20,39,.84);
+      border:1px solid var(--border);backdrop-filter:blur(10px);margin-bottom:20px;
+    }
+    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;}
+    .brand-svg{width:28px;height:28px;color:#edf4ff;flex-shrink:0;}
+    .nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .pill-link{
+      display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+      border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--ink-soft);
+      font-size:12.5px;font-weight:600;text-decoration:none;transition:border-color .16s,color .16s;
+    }
+    .pill-link:hover{border-color:var(--accent);color:var(--ink);}
+    .pill-link.active{border-color:var(--accent);color:var(--accent);background:rgba(74,232,198,.1);}
+    .eyebrow{
+      display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+      text-transform:uppercase;color:var(--accent);
+    }
+    .hero-card{
+      padding:22px 20px;border-radius:18px;background:var(--surface);
+      border:1px solid var(--border);margin-bottom:16px;
+    }
+    .hero-card h1{font-size:clamp(22px,4.5vw,32px);line-height:1.28;margin-top:8px;letter-spacing:-.01em;}
+    .laureate-line{font-size:13.5px;color:var(--ink-dim);margin-top:8px;}
+    .lab-cta-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:14px 18px;border-radius:16px;margin-bottom:16px;
+      background:linear-gradient(135deg,rgba(74,232,198,.13),rgba(56,189,248,.10));
+      border:1px solid var(--border-strong);
+    }
+    .safety-box{
+      padding:13px 16px;border-radius:14px;margin-bottom:16px;
+      background:rgba(240,185,86,.10);border:1px solid rgba(240,185,86,.45);
+      color:#f9e3b0;font-size:13.5px;line-height:1.62;
+    }
+    .safety-box strong{color:#ffd57a;}
+    .diagram-card{
+      padding:14px;border-radius:18px;background:var(--surface-2);
+      border:1px solid var(--border-strong);margin-bottom:18px;
+    }
+    .diagram-card svg{display:block;width:100%;height:auto;}
+    .diagram-caption{font-size:12.5px;color:var(--ink-soft);margin-top:10px;line-height:1.58;padding:0 4px;}
+    .grid-cards{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:18px;}
+    .card{
+      padding:18px 18px;border-radius:16px;background:var(--surface);
+      border:1px solid var(--border);
+    }
+    .card h2{font-size:16.5px;line-height:1.35;margin-top:4px;margin-bottom:8px;color:var(--ink);}
+    .card p{font-size:14px;color:var(--ink-soft);line-height:1.72;}
+    .card.accent-card{border-color:var(--border-strong);background:linear-gradient(180deg,rgba(14,34,62,.94),rgba(10,24,46,.92));}
+    .boundary-list{margin:10px 0 0 20px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--ink-soft);line-height:1.66;}
+    .relay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;}
+    .relay-node{padding:12px 13px;border-radius:12px;background:rgba(7,17,34,.66);border:1px solid var(--border);}
+    .relay-year{font-size:12px;font-weight:700;color:var(--amber);}
+    .relay-text{font-size:12.8px;color:var(--ink-soft);margin-top:4px;line-height:1.55;}
+    .check-stack{display:flex;flex-direction:column;gap:12px;margin-top:10px;}
+    .check-card{padding:15px 16px;border-radius:14px;background:rgba(7,17,34,.66);border:1px solid var(--border);}
+    .check-q{font-size:14px;font-weight:700;color:var(--ink);line-height:1.55;margin-bottom:10px;}
+    .check-opts{display:flex;flex-direction:column;gap:7px;}
+    .check-btn{
+      text-align:left;width:100%;padding:10px 13px;border-radius:11px;cursor:pointer;
+      background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--ink);
+      font-family:var(--sans);font-size:13.5px;line-height:1.5;transition:border-color .15s,background .15s;
+    }
+    .check-btn:hover{border-color:var(--accent);background:rgba(74,232,198,.08);}
+    .check-btn.is-correct{border-color:#4ae8c6;background:rgba(74,232,198,.18);color:#e9fff9;font-weight:600;}
+    .check-btn.is-wrong{border-color:#f87171;background:rgba(248,113,113,.16);color:#ffe4e4;}
+    .check-fb{
+      margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.6;
+      background:rgba(74,232,198,.10);border:1px solid rgba(74,232,198,.32);color:#d7fff6;display:none;
+    }
+    .check-fb.show{display:block;}
+    .source-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+    .source-list a{font-size:13px;text-decoration:none;color:var(--accent);line-height:1.5;word-break:break-word;}
+    .source-list a:hover{text-decoration:underline;}
+    .bridge-card{
+      display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:16px;
+      background:rgba(13,27,52,.92);border:1px solid var(--border-strong);margin-top:18px;
+    }
+    .paoyaya-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;width:54px;}
+    .paoyaya-img{width:36px;height:36px;border-radius:50%;display:block;border:1px solid rgba(74,232,198,.4);background:#fff;}
+    .paoyaya-credit{font-size:9px;color:var(--ink-dim);text-align:center;line-height:1.2;white-space:nowrap;}
+    .btn-primary{
+      display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;
+      background:var(--accent);color:#061322;font-weight:700;font-size:13px;text-decoration:none;border:none;cursor:pointer;
+    }
+    .btn-ghost{
+      display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+      background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--ink);
+      font-weight:600;font-size:13px;text-decoration:none;
+    }
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+    .audit-banner{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--border-strong);margin-bottom:18px;
+    }
+    .audit-metrics{display:flex;gap:10px;flex-wrap:wrap;}
+    .metric-pill{
+      padding:8px 12px;border-radius:12px;background:rgba(7,17,34,.72);border:1px solid var(--border);
+      display:flex;flex-direction:column;min-width:96px;
+    }
+    .metric-pill strong{font-size:17px;color:var(--accent);line-height:1.2;}
+    .metric-pill span{font-size:11px;color:var(--ink-dim);margin-top:2px;}
+    .dispatch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+    .dispatch-card{
+      display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;
+      background:var(--surface);border:1px solid var(--border);
+    }
+    .dispatch-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-dim);}
+    .badge{
+      display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+      background:rgba(74,232,198,.12);border:1px solid rgba(74,232,198,.32);color:var(--accent);
+      font-size:11px;font-weight:700;
+    }
+    .dispatch-card h2{font-size:16.5px;line-height:1.38;color:var(--ink);}
+    .dispatch-q{font-size:13px;font-weight:600;color:var(--amber);line-height:1.55;}
+    .dispatch-sum{font-size:13.5px;color:var(--ink-soft);line-height:1.66;}
+    .dispatch-act{font-size:12.5px;color:var(--ink-dim);line-height:1.5;}
+    .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px;}
+    .footer-note{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    @media (max-width:720px){
+      .relay-grid,.dispatch-grid{grid-template-columns:1fr;}
+      .shell{padding:12px 12px 44px;}
+      .hero-card,.card,.bridge-card,.audit-banner,.dispatch-card{padding:15px 14px;}
+    }
+    </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="../../">
+        <svg class="brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-label="Nobel Quest Q1-1"><path d="M 157.91 185.76 A 85.50 85.50 0 1 1 187.28 155.34 L 175.38 142.49 A 69.00 69.00 0 1 0 144.65 174.31 Z" fill="currentColor"/><path d="M 135.59 161.50 A 53.50 53.50 0 1 1 162.26 133.88 L 149.86 125.74 A 39.00 39.00 0 1 0 127.02 149.39 Z" fill="currentColor"/><polygon points="111.56,111.61 175.38,153.50 155.65,173.92" fill="currentColor"/><polygon points="175.38,153.50 204.72,201.57 155.65,173.92" fill="#4ae8c6"/></svg>
+        <span>诺贝尔探索</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a class="pill-link" href="../../">← 返回主站</a>
+        <a class="pill-link" href="../../sunday/">周日科学探索档案</a>
+        <a class="pill-link active" href="../../../en/topic/medicine-2012/" lang="en">English</a>
+      </nav>
+    </header>
+
+    <section class="hero-card">
+      <span class="eyebrow">2012 诺贝尔生理学或医学奖 · 诺奖经典拓展（独立于 2017–2026 十年 60 题主图谱）</span>
+      <h1>已经长定型的成熟细胞，真的能把时间拨回起点吗？</h1>
+      <p class="laureate-line">约翰·格登、山中伸弥（Sir John B. Gurdon &amp; Shinya Yamanaka） · "for the discovery that mature cells can be reprogrammed to become pluripotent"</p>
+    </section>
+
+    
+
+    <section class="safety-box" role="note">
+      <strong>科学科普说明：</strong>本页仅作细胞重编程基础生命科学科普，不提供医疗诊断、抗衰建议或任何干细胞诊所推荐；面对未经批准的商业「干细胞抗衰」宣传，请务必以国家药监与正规医学指南为准。
+    </section>
+
+    <section class="diagram-card">
+      
+    <div class="diagram-frame">
+      <svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="color:#edf4ff;">
+        <rect x="0.5" y="0.5" width="679" height="267" rx="12" fill="#081427" fill-opacity="0.62" stroke="rgba(130,176,255,.26)"/>
+        
+      
+    <circle cx="24" cy="26" r="10" fill="#f0b956" fill-opacity="0.2" stroke="#f0b956" stroke-width="1.5"/>
+    <text x="24" y="30" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11" font-weight="700">1</text>
+    <text x="40" y="30" text-anchor="start" fill="#f0b956" stroke="none" font-size="11.5" font-weight="700">已定型的成熟细胞</text>
+  
+      
+    <circle cx="218" cy="26" r="10" fill="#4ae8c6" fill-opacity="0.2" stroke="#4ae8c6" stroke-width="1.5"/>
+    <text x="218" y="30" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">2</text>
+    <text x="234" y="30" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">4 把山中因子重启开关</text>
+  
+      
+    <circle cx="458" cy="26" r="10" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="458" y="30" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11" font-weight="700">3</text>
+    <text x="474" y="30" text-anchor="start" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">回到多能起点 (iPSC)</text>
+  
+
+      <!-- Left: Mature skin cell in valley -->
+      <rect x="18" y="48" width="182" height="174" rx="10" fill="rgba(15,31,58,.86)" stroke="rgba(130,176,255,.26)"/>
+      <ellipse cx="109" cy="122" rx="54" ry="26" fill="#f0b956" fill-opacity="0.18" stroke="#f0b956" stroke-width="2"/>
+      <circle cx="109" cy="122" r="12" fill="#f0b956" fill-opacity="0.45" stroke="#f0b956" stroke-width="1.6"/>
+      <text x="109" y="168" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="11.5" font-weight="700">成熟皮肤细胞</text>
+      <text x="109" y="186" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10">DNA 蓝图仍在，只是</text>
+      <text x="109" y="202" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10">其他基因被贴上封条</text>
+
+      <!-- Middle: 4 Yamanaka transcription factors -->
+      <rect x="214" y="48" width="218" height="174" rx="10" fill="rgba(74,232,198,.10)" stroke="#4ae8c6" stroke-width="1.8"/>
+      <text x="323" y="74" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">从 24 候选基因逐一排除锁定 4 因子</text>
+      <rect x="234" y="88" width="80" height="28" rx="8" fill="#081427" stroke="#4ae8c6" stroke-width="1.5"/>
+      <text x="274" y="106" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">Oct4</text>
+      <rect x="332" y="88" width="80" height="28" rx="8" fill="#081427" stroke="#4ae8c6" stroke-width="1.5"/>
+      <text x="372" y="106" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">Sox2</text>
+      <rect x="234" y="126" width="80" height="28" rx="8" fill="#081427" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="274" y="144" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="11.5" font-weight="700">Klf4</text>
+      <rect x="332" y="126" width="80" height="28" rx="8" fill="#081427" stroke="#f0b956" stroke-width="1.5"/>
+      <text x="372" y="144" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11.5" font-weight="700">c-Myc</text>
+      <path d="M242 184 L398 184" stroke="#4ae8c6" stroke-width="2.6"/>
+      <polygon points="406,184 394,178 394,190" fill="#4ae8c6" stroke="none"/>
+      <text x="323" y="206" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="10.5">重设基因开关（不改 DNA 字母）</text>
+
+      <!-- Right: Versatile iPSC branching to lab disease models -->
+      <rect x="446" y="48" width="216" height="174" rx="10" fill="rgba(15,31,58,.86)" stroke="#38bdf8" stroke-width="1.6"/>
+      <circle cx="512" cy="112" r="28" fill="#38bdf8" fill-opacity="0.24" stroke="#38bdf8" stroke-width="2.2"/>
+      <text x="512" y="110" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="12.5" font-weight="700">iPSC</text>
+      <text x="512" y="125" text-anchor="middle" fill="#38bdf8" stroke="none" font-size="9">多能状态</text>
+
+      <path d="M542 100 L574 84 M544 114 L574 114 M542 128 L574 146" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="578" y="72" width="72" height="22" rx="6" fill="#081427" stroke="rgba(130,176,255,.26)"/>
+      <text x="614" y="87" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="10">心肌模型</text>
+      <rect x="578" y="103" width="72" height="22" rx="6" fill="#081427" stroke="rgba(130,176,255,.26)"/>
+      <text x="614" y="118" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="10">神经模型</text>
+      <rect x="578" y="134" width="72" height="22" rx="6" fill="#081427" stroke="rgba(130,176,255,.26)"/>
+      <text x="614" y="149" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="10">视网膜研究</text>
+      <text x="554" y="186" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="10.5">主要用于体外疾病建模与药筛</text>
+      <text x="554" y="204" text-anchor="middle" fill="#f0b956" stroke="none" font-size="10">≠ 商业「一针逆龄抗衰」</text>
+
+      <text x="340" y="248" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10.2">科学边界：重编程改变细胞基因开关而非「返老还童」 · 商业未获批干细胞抗衰宣传不符合 2012 诺奖科学证据</text>
+    
+      </svg>
+      <div class="diagram-caption">图解：约翰·格登证明成熟细胞保有全套遗传蓝图；山中伸弥找到 4 个转录因子将成熟皮肤细胞重编程为诱导多能干细胞 iPSC（2012 诺贝尔生理学或医学奖）</div>
+    </div>
+  
+    </section>
+
+    <section class="grid-cards">
+      <article class="card">
+        <span class="eyebrow">直观模型与比喻</span>
+        <h2>先建立直觉，再核对边界</h2>
+        <p>过去教科书把细胞成长比作「小球沿着分叉山坡滚进山谷」——一旦变成皮肤或肠道细胞就回不去了。约翰·格登证明细胞核里的整本「生命图纸」其实没删；山中伸弥更进一步，只用 4 把分子开关（山中因子）就把成熟细胞重新送回山顶，变回能分化成多种细胞的诱导多能干细胞（iPSC）。</p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">核心科学谜题</span>
+        <h2>为什么这件事当年让人想不通？</h2>
+        <p>人体的皮肤细胞、心肌细胞和神经元都携带着完全相同的一套 DNA，却干着截然不同的工作。一个成熟定型的细胞，到底是把用不着的基因「撕掉销毁了」，还是仅仅给它们贴上了「暂停封条」？</p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">当年最大的难点</span>
+        <h2>真正卡住实验的瓶颈在哪里</h2>
+        <p>20 世纪 50 年代，绝大多数生物学家坚信细胞分化是一条单行道。哪怕格登在 1962 年用青蛙肠道细胞核克隆出了健康蝌蚪，很多人仍怀疑哺乳动物和人类细胞里藏着成千上万个调控基因，根本找不到一套简单的「重启配方」。</p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">诺奖关键突破</span>
+        <h2>科学家如何拿到决定性证据</h2>
+        <p>1962 年，约翰·格登把成熟青蛙肠道细胞的细胞核移入去核卵细胞，成功培育出完整蝌蚪，证明成熟细胞仍保有全套发育蓝图。40 多年后，山中伸弥团队先筛选出 24 个在胚胎干细胞中活跃的候选基因，再用「逐一删减排除法」反复对照，最终在 2006 年（小鼠）与 2007 年（人类）惊人地发现：只需 4 个转录因子（Oct4、Sox2、Klf4、c-Myc）就能把成熟皮肤成纤维细胞重编程为诱导多能干细胞（iPSC），两人于 2012 年共获诺贝尔生理学或医学奖。</p>
+      </article>
+      <article class="card accent-card">
+        <span class="eyebrow">四条必看科学边界（区分比喻、实验证据与常见误区）</span>
+        <ol class="boundary-list">
+          <li>比喻与实测边界：「把时间拨回起点」是形象比喻；真实细胞重编程改变的是基因表达调控与表观遗传标记，并不是让整个人「返老还童」。</li><li>临床进展边界：目前 iPSC 最成熟的应用是在实验室培养皿里建立疾病模型和做药物安全性筛选；极少数针对特定眼疾或帕金森病的临床研究仍处在严谨分期试验阶段，并非普及疗法。</li><li>安全与风险边界：重编程涉及高增殖潜力，若未彻底分化或缺乏严格质控，存在成瘤等生物安全风险，因此各国药监机构对干细胞临床试验实行极高门槛审批。</li><li>反伪科学辨伪标尺：任何声称「打一针诺奖干细胞就能全面抗衰、包治百病」的商业医美或未经药监批准的诊所项目，都与 2012 年诺贝尔奖的严谨科学背道而驰。</li>
+        </ol>
+      </article>
+      <article class="card">
+        <span class="eyebrow">跨年代科研接力</span>
+        <div class="relay-grid"><div class="relay-node"><div class="relay-year">1962</div><div class="relay-text">约翰·格登用青蛙肠道细胞核培育出健康蝌蚪，打破「细胞分化不可逆」旧教条。</div></div><div class="relay-node"><div class="relay-year">2006–2007</div><div class="relay-text">山中伸弥团队从 24 个候选基因中筛出 4 个核心转录因子，成功造出小鼠与人类 iPSC。</div></div><div class="relay-node"><div class="relay-year">2012–2026</div><div class="relay-text">两人获 2012 诺贝尔医学奖；iPSC 广泛用于体外疾病建模、药物筛选与谨慎推进的早期眼科/神经临床试验。</div></div></div>
+      </article>
+      <article class="card">
+        <span class="eyebrow">3 道科学证据辨析题（点选即时看解析，不收集任何个人数据）</span>
+        <div class="check-stack"><div class="check-card" id="chk-ipsc-q1"><div class="check-q">辨析 1（实验逻辑）：山中伸弥团队是怎么在数万个基因里锁定那 4 个重编程因子的？</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="ipsc-q1" data-opt-idx="0" data-ans-idx="1">A. 凭直觉随便抽了 4 个名字最好听的基因一次成功</button><button type="button" class="check-btn" data-check-group="ipsc-q1" data-opt-idx="1" data-ans-idx="1">B. 先筛选出 24 个在干细胞中活跃的候选基因，再逐一剔除对照测试，找出缺一不可的最小组合（4 个转录因子）</button><button type="button" class="check-btn" data-check-group="ipsc-q1" data-opt-idx="2" data-ans-idx="1">C. 把整套人类 DNA 全部删掉后重新手写了一段新密码</button></div><div class="check-fb" data-fb-for="ipsc-q1">准确！山中团队用「24 减 1」的扎实对照排除法，像逐个拧下电闸一样测出哪几个开关真正不可或缺，最终锁定了 Oct4、Sox2、Klf4、c-Myc 这 4 个因子。</div></div><div class="check-card" id="chk-ipsc-q2"><div class="check-q">辨析 2（证据与营销辨伪）：如果你在网上看到广告宣称「引进 2012 诺奖重编程技术，打一针干细胞立刻全身抗衰逆龄」，最科学的判断是：</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="ipsc-q2" data-opt-idx="0" data-ans-idx="1">A. 因为提到了诺贝尔奖名字，所以一定是已经获批的安全疗法</button><button type="button" class="check-btn" data-check-group="ipsc-q2" data-opt-idx="1" data-ans-idx="1">B. 这是借诺奖名义夸大宣传：iPSC 目前主要用于体外疾病研究与极少数受严格监管的早期特定临床试验，绝非成熟的全民「抗衰针」</button><button type="button" class="check-btn" data-check-group="ipsc-q2" data-opt-idx="2" data-ans-idx="1">C. 说明格登和山中伸弥当年拿奖就是为了卖医美抗衰针</button></div><div class="check-fb" data-fb-for="ipsc-q2">非常清醒！借真实诺奖名词包装未经临床获批的商业「抗衰」项目，是最常见的伪科学套路之一；查药监审批号和同行评议临床分期数据，就能一眼识破。</div></div><div class="check-card" id="chk-ipsc-q3"><div class="check-q">辨析 3（基因开关机制）：格登 1962 年的青蛙实验最核心地证明了什么？</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="ipsc-q3" data-opt-idx="0" data-ans-idx="0">A. 成熟肠道细胞的细胞核里依然保存着发育成一整只完整动物所需的全套遗传蓝图</button><button type="button" class="check-btn" data-check-group="ipsc-q3" data-opt-idx="1" data-ans-idx="0">B. 青蛙的肠道细胞和其他器官用的是完全不同的 DNA 字母</button><button type="button" class="check-btn" data-check-group="ipsc-q3" data-opt-idx="2" data-ans-idx="0">C. 只有动物细胞里才有 DNA，植物细胞里没有</button></div><div class="check-fb" data-fb-for="ipsc-q3">正确！成熟细胞并没有丢弃其他器官的基因，只是把不需要的基因关掉了；只要放入合适环境或给定关键分子开关，沉睡的蓝图就能被重新唤醒。</div></div></div>
+      </article>
+      <article class="card">
+        <span class="eyebrow">留给独立思考者的开放问题</span>
+        <p style="color:var(--ink);font-weight:500;margin-top:6px;">既然重编程只改动基因开关而不改动 DNA 序列，科学家要怎样在培养皿里确认「重启」后的细胞既保留了修复能力，又绝对不会失控乱长？</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <a class="btn-primary" href="../../?view=passport">带问题去主站写科学猜想 →</a>
+          <a class="btn-ghost" href="mailto:2684840998@qq.com?subject=%E3%80%90%E5%8C%BF%E5%90%8D%E7%A7%91%E5%AD%A6%E8%BF%BD%E9%97%AE%EF%BD%9C2012%20%E7%94%9F%E7%90%86%E5%AD%A6%E6%88%96%E5%8C%BB%E5%AD%A6%E5%A5%96%E3%80%91&amp;body=%E6%88%91%E7%9A%84%E7%A7%91%E5%AD%A6%E8%BF%BD%E9%97%AE%EF%BC%9A%0A%0A%E8%AE%A9%E6%88%91%E5%A5%BD%E5%A5%87%E7%9A%84%E7%BB%86%E8%8A%82%E6%88%96%E5%81%87%E8%AE%BE%EF%BC%9A%0A%0A%EF%BC%88%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E5%A7%93%E5%90%8D%E3%80%81%E5%AD%A6%E6%A0%A1%E3%80%81%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E6%88%96%E4%BB%BB%E4%BD%95%E4%B8%AA%E4%BA%BA%E8%BA%AB%E4%BD%93/%E5%81%A5%E5%BA%B7%E4%BF%A1%E6%81%AF%EF%BC%89">匿名投稿「本周探索者一问」↗</a>
+        </div>
+        <p style="font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.55;">面向独立思考者：免登录提交纯科学问题，请勿填写姓名、学校或任何个人身体/健康信息；精选匿名问题有机会进入「本周探索者一问」。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);"><a class="btn-ghost" href="../../topic/chemistry-2012/">关联延伸：2012 化学奖（GPCR 细胞门铃） →</a><a class="btn-ghost" href="../../topic/medicine-2023/">关联延伸：2023 医学奖（mRNA 修饰突破） →</a></div>
+      </article>
+      <article class="card">
+        <span class="eyebrow">一手原始科学文献</span>
+        <ul class="source-list"><li><a href="https://www.nobelprize.org/prizes/medicine/2012/press-release/" target="_blank" rel="noopener">2012 年诺贝尔生理学或医学奖官方公报（NobelPrize.org） ↗</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/16904174/" target="_blank" rel="noopener">2006 年山中伸弥与高桥和利《Cell》开创性论文（PubMed 16904174） ↗</a></li><li><a href="https://www.nobelprize.org/prizes/medicine/2012/gurdon/lecture/" target="_blank" rel="noopener">1962 年约翰·格登青蛙核移植经典研究（Nobel 讲座档案） ↗</a></li><li><a href="https://www.closerlookatstemcells.org/stem-cells-medicine/nine-things-to-know-about-stem-cell-treatments/" target="_blank" rel="noopener">国际干细胞研究学会（ISSCR）公众辨伪指南：识别未经证实的干细胞疗法 ↗</a></li></ul>
+      </article>
+    </section>
+
+    
+
+    <footer class="footer-note">
+      <span>诺贝尔探索 · 免费开放科学教育公益项目</span>
+      <span>零广告 · 免登录 · 仅作基础科学科普</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Strictly READ-ONLY referral query parser (zero browser storage writes)
+      try {
+        var p = new URLSearchParams(window.location.search || "");
+        window.__NQ_REFERRAL__ = {
+          from: (p.get("from") || "").slice(0, 40),
+          issue: (p.get("issue") || "").slice(0, 24)
+        };
+      } catch (e) {}
+
+      document.addEventListener("click", function (ev) {
+        var btn = ev.target.closest("[data-check-group]");
+        if (!btn) return;
+        var grp = btn.getAttribute("data-check-group");
+        var picked = Number(btn.getAttribute("data-opt-idx"));
+        var ans = Number(btn.getAttribute("data-ans-idx"));
+        var groupBtns = document.querySelectorAll('[data-check-group="' + grp + '"]');
+        groupBtns.forEach(function (b) {
+          var idx = Number(b.getAttribute("data-opt-idx"));
+          b.classList.remove("is-correct", "is-wrong");
+          if (idx === ans) b.classList.add("is-correct");
+          else if (idx === picked) b.classList.add("is-wrong");
+        });
+        var fb = document.querySelector('[data-fb-for="' + grp + '"]');
+        if (fb) fb.classList.add("show");
+      });
+    })();
+  </script>
+</body>
+</html>

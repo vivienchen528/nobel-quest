@@ -3744,8 +3744,9 @@ function renderSundayDispatchesSection() {
     ? "这里收录 2017–2026 十年主图谱之外的经典诺奖拓展页，以及与「留一点好奇」周日科学专栏双向呼应的延伸阅读。主图谱仍严格保持 60/60 十年结构不变。"
     : "Bridging Stay Curious weekly public science essays with open interactive labs and landmark Nobel stories beyond the core 2017–2026 60-topic archive.";
 
-  // Landmark Classics featured card (chemistry-2012)
+  // Landmark Classics featured shelf (chemistry-2012 primary + chemistry-1944 & medicine-2012)
   const gpcr = LANDMARK_CLASSICS_BY_ID["chemistry-2012"];
+  const otherClassics = (LANDMARK_CLASSICS || []).filter(c => c.id !== "chemistry-2012");
   const spotHost = document.getElementById("landmarkSpotlightHost");
   if (spotHost && gpcr) {
     const base = typeof SITE_ROOT_PREFIX === "string" ? SITE_ROOT_PREFIX : "";
@@ -3754,10 +3755,28 @@ function renderSundayDispatchesSection() {
           <a class="btn-ghost" href="${base}${langDir}/topic/chemistry-2012/" style="font-size:12px;text-decoration:none;">${zh ? "独立专题页 ↗" : "Standalone Page ↗"}</a>
           <a class="btn-ghost" href="${base}${langDir}/sunday/" style="font-size:12px;text-decoration:none;">${zh ? "周日档案独立页 ↗" : "Sunday Dispatches Page ↗"}</a>
     ` : "";
+    const moreClassicsHtml = otherClassics.length ? `
+      <div class="sunday-grid" style="margin-top:12px;">
+        ${otherClassics.map(item => `
+          <div class="sunday-card" style="padding:16px 18px;">
+            <div class="sunday-card-meta">
+              <span class="tile-badge">${item.year} · ${esc(CAT_LABELS[item.cat][L])}</span>
+              <span>${zh ? "诺奖经典拓展" : "Landmark Classic"}</span>
+            </div>
+            <h3>${esc(zh ? item.title_zh : item.title_en)}</h3>
+            <p style="font-size:12.5px;line-height:1.65;color:var(--ink-soft);">${esc(zh ? item.metaphor_zh : item.metaphor_en)}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:6px;">
+              <button type="button" class="btn-primary" style="padding:7px 14px;font-size:12px;" data-open-classic="${esc(item.id)}">${zh ? "打开原理图与 3 道辨析题 →" : "Open Diagram & 3 Checks →"}</button>
+              ${isLearnSiteContext() ? `<a class="btn-ghost" href="${base}${langDir}/topic/${esc(item.id)}/" style="font-size:12px;padding:6px 12px;text-decoration:none;">${zh ? "独立专题页 ↗" : "Standalone Page ↗"}</a>` : ""}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    ` : "";
     spotHost.innerHTML = `
       <div class="landmark-spotlight">
         <div style="flex:1;min-width:240px;">
-          <span class="eyebrow" style="color:var(--accent);">${zh ? "诺奖经典拓展 · 2012 诺贝尔化学奖（新上线）" : "LANDMARK CLASSICS · 2012 NOBEL PRIZE IN CHEMISTRY"}</span>
+          <span class="eyebrow" style="color:var(--accent);">${zh ? "诺奖经典拓展 · 2012 诺贝尔化学奖（首期联动）" : "LANDMARK CLASSICS · 2012 NOBEL PRIZE IN CHEMISTRY"}</span>
           <h3>${esc(zh ? gpcr.title_zh : gpcr.title_en)}</h3>
           <p style="font-size:13px;line-height:1.65;color:var(--ink-soft);margin-top:6px;">${esc(zh ? gpcr.metaphor_zh : gpcr.metaphor_en)}</p>
           <p style="font-size:12px;color:var(--ink-dim);margin-top:6px;">${esc(zh ? gpcr.safety_notice_zh : gpcr.safety_notice_en)}</p>
@@ -3767,6 +3786,7 @@ function renderSundayDispatchesSection() {
           ${standaloneLinks}
         </div>
       </div>
+      ${moreClassicsHtml}
     `;
   }
 

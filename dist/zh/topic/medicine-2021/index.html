@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>辣椒其实不烫嘴，为什么大脑觉得「着火了」？ — 诺贝尔探索</title>
+  <style>
+    :root{
+      --bg:#071122;--bg-soft:#0d1b34;--surface:rgba(15,31,58,.86);--surface-2:rgba(11,24,46,.92);
+      --border:rgba(130,176,255,.22);--border-strong:rgba(74,232,198,.44);
+      --ink:#edf4ff;--ink-soft:#b8cae6;--ink-dim:#89a2c7;
+      --accent:#4ae8c6;--amber:#f0b956;--sky:#38bdf8;--danger:#f87171;
+      --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Segoe UI",Roboto,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%;}
+    body{
+      min-height:100vh;line-height:1.68;overflow-x:hidden;
+      background:
+        radial-gradient(900px 420px at 14% -8%,rgba(56,189,248,.16),transparent 62%),
+        radial-gradient(760px 460px at 88% 4%,rgba(74,232,198,.13),transparent 60%),
+        linear-gradient(180deg,#060f1e 0%,#09162c 55%,#071122 100%);
+    }
+    a{color:var(--accent);}
+    .shell{max-width:920px;margin:0 auto;padding:18px 16px 56px;}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:12px 16px;border-radius:16px;background:rgba(9,20,39,.84);
+      border:1px solid var(--border);backdrop-filter:blur(10px);margin-bottom:20px;
+    }
+    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;}
+    .brand-svg{width:28px;height:28px;color:#edf4ff;flex-shrink:0;}
+    .nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .pill-link{
+      display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+      border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--ink-soft);
+      font-size:12.5px;font-weight:600;text-decoration:none;transition:border-color .16s,color .16s;
+    }
+    .pill-link:hover{border-color:var(--accent);color:var(--ink);}
+    .pill-link.active{border-color:var(--accent);color:var(--accent);background:rgba(74,232,198,.1);}
+    .eyebrow{
+      display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+      text-transform:uppercase;color:var(--accent);
+    }
+    .hero-card{
+      padding:22px 20px;border-radius:18px;background:var(--surface);
+      border:1px solid var(--border);margin-bottom:16px;
+    }
+    .hero-card h1{font-size:clamp(22px,4.5vw,32px);line-height:1.28;margin-top:8px;letter-spacing:-.01em;}
+    .laureate-line{font-size:13.5px;color:var(--ink-dim);margin-top:8px;}
+    .lab-cta-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:14px 18px;border-radius:16px;margin-bottom:16px;
+      background:linear-gradient(135deg,rgba(74,232,198,.13),rgba(56,189,248,.10));
+      border:1px solid var(--border-strong);
+    }
+    .safety-box{
+      padding:13px 16px;border-radius:14px;margin-bottom:16px;
+      background:rgba(240,185,86,.10);border:1px solid rgba(240,185,86,.45);
+      color:#f9e3b0;font-size:13.5px;line-height:1.62;
+    }
+    .safety-box strong{color:#ffd57a;}
+    .diagram-card{
+      padding:14px;border-radius:18px;background:var(--surface-2);
+      border:1px solid var(--border-strong);margin-bottom:18px;
+    }
+    .diagram-card svg{display:block;width:100%;height:auto;}
+    .diagram-caption{font-size:12.5px;color:var(--ink-soft);margin-top:10px;line-height:1.58;padding:0 4px;}
+    .grid-cards{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:18px;}
+    .card{
+      padding:18px 18px;border-radius:16px;background:var(--surface);
+      border:1px solid var(--border);
+    }
+    .card h2{font-size:16.5px;line-height:1.35;margin-top:4px;margin-bottom:8px;color:var(--ink);}
+    .card p{font-size:14px;color:var(--ink-soft);line-height:1.72;}
+    .card.accent-card{border-color:var(--border-strong);background:linear-gradient(180deg,rgba(14,34,62,.94),rgba(10,24,46,.92));}
+    .boundary-list{margin:10px 0 0 20px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--ink-soft);line-height:1.66;}
+    .relay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;}
+    .relay-node{padding:12px 13px;border-radius:12px;background:rgba(7,17,34,.66);border:1px solid var(--border);}
+    .relay-year{font-size:12px;font-weight:700;color:var(--amber);}
+    .relay-text{font-size:12.8px;color:var(--ink-soft);margin-top:4px;line-height:1.55;}
+    .check-stack{display:flex;flex-direction:column;gap:12px;margin-top:10px;}
+    .check-card{padding:15px 16px;border-radius:14px;background:rgba(7,17,34,.66);border:1px solid var(--border);}
+    .check-q{font-size:14px;font-weight:700;color:var(--ink);line-height:1.55;margin-bottom:10px;}
+    .check-opts{display:flex;flex-direction:column;gap:7px;}
+    .check-btn{
+      text-align:left;width:100%;padding:10px 13px;border-radius:11px;cursor:pointer;
+      background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--ink);
+      font-family:var(--sans);font-size:13.5px;line-height:1.5;transition:border-color .15s,background .15s;
+    }
+    .check-btn:hover{border-color:var(--accent);background:rgba(74,232,198,.08);}
+    .check-btn.is-correct{border-color:#4ae8c6;background:rgba(74,232,198,.18);color:#e9fff9;font-weight:600;}
+    .check-btn.is-wrong{border-color:#f87171;background:rgba(248,113,113,.16);color:#ffe4e4;}
+    .check-fb{
+      margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.6;
+      background:rgba(74,232,198,.10);border:1px solid rgba(74,232,198,.32);color:#d7fff6;display:none;
+    }
+    .check-fb.show{display:block;}
+    .source-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+    .source-list a{font-size:13px;text-decoration:none;color:var(--accent);line-height:1.5;word-break:break-word;}
+    .source-list a:hover{text-decoration:underline;}
+    .bridge-card{
+      display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:16px;
+      background:rgba(13,27,52,.92);border:1px solid var(--border-strong);margin-top:18px;
+    }
+    .paoyaya-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;width:54px;}
+    .paoyaya-img{width:36px;height:36px;border-radius:50%;display:block;border:1px solid rgba(74,232,198,.4);background:#fff;}
+    .paoyaya-credit{font-size:9px;color:var(--ink-dim);text-align:center;line-height:1.2;white-space:nowrap;}
+    .btn-primary{
+      display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;
+      background:var(--accent);color:#061322;font-weight:700;font-size:13px;text-decoration:none;border:none;cursor:pointer;
+    }
+    .btn-ghost{
+      display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+      background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--ink);
+      font-weight:600;font-size:13px;text-decoration:none;
+    }
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+    .audit-banner{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--border-strong);margin-bottom:18px;
+    }
+    .audit-metrics{display:flex;gap:10px;flex-wrap:wrap;}
+    .metric-pill{
+      padding:8px 12px;border-radius:12px;background:rgba(7,17,34,.72);border:1px solid var(--border);
+      display:flex;flex-direction:column;min-width:96px;
+    }
+    .metric-pill strong{font-size:17px;color:var(--accent);line-height:1.2;}
+    .metric-pill span{font-size:11px;color:var(--ink-dim);margin-top:2px;}
+    .dispatch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+    .dispatch-card{
+      display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;
+      background:var(--surface);border:1px solid var(--border);
+    }
+    .dispatch-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-dim);}
+    .badge{
+      display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+      background:rgba(74,232,198,.12);border:1px solid rgba(74,232,198,.32);color:var(--accent);
+      font-size:11px;font-weight:700;
+    }
+    .dispatch-card h2{font-size:16.5px;line-height:1.38;color:var(--ink);}
+    .dispatch-q{font-size:13px;font-weight:600;color:var(--amber);line-height:1.55;}
+    .dispatch-sum{font-size:13.5px;color:var(--ink-soft);line-height:1.66;}
+    .dispatch-act{font-size:12.5px;color:var(--ink-dim);line-height:1.5;}
+    .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px;}
+    .footer-note{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    @media (max-width:720px){
+      .relay-grid,.dispatch-grid{grid-template-columns:1fr;}
+      .shell{padding:12px 12px 44px;}
+      .hero-card,.card,.bridge-card,.audit-banner,.dispatch-card{padding:15px 14px;}
+    }
+    </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="../../">
+        <svg class="brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-label="Nobel Quest Q1-1"><path d="M 157.91 185.76 A 85.50 85.50 0 1 1 187.28 155.34 L 175.38 142.49 A 69.00 69.00 0 1 0 144.65 174.31 Z" fill="currentColor"/><path d="M 135.59 161.50 A 53.50 53.50 0 1 1 162.26 133.88 L 149.86 125.74 A 39.00 39.00 0 1 0 127.02 149.39 Z" fill="currentColor"/><polygon points="111.56,111.61 175.38,153.50 155.65,173.92" fill="currentColor"/><polygon points="175.38,153.50 204.72,201.57 155.65,173.92" fill="#4ae8c6"/></svg>
+        <span>诺贝尔探索</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a class="pill-link" href="../../">← 返回主站</a>
+        <a class="pill-link" href="../../sunday/">周日科学探索档案</a>
+        <a class="pill-link active" href="../../../en/topic/medicine-2021/" lang="en">English</a>
+      </nav>
+    </header>
+
+    <section class="hero-card">
+      <span class="eyebrow">2021 诺贝尔生理学或医学奖 · 十年主图谱旗舰深读</span>
+      <h1>辣椒其实不烫嘴，为什么大脑觉得「着火了」？</h1>
+      <p class="laureate-line">大卫·朱利叶斯、阿登·帕塔普蒂安（David Julius &amp; Ardem Patapoutian） · "for their discoveries of receptors for temperature and touch"</p>
+    </section>
+
+    
+        <section class="lab-cta-bar">
+          <div>
+            <span class="eyebrow">动手验证原理</span>
+            <div style="font-size:13.5px;color:var(--ink);font-weight:600;margin-top:3px;">先看下方分步图解，或直接打开主站对应互动实验仪亲手调参数检验规律</div>
+          </div>
+          <a class="btn-primary" href="../../?lab=medicine-2021">启动 2021 辣椒热痛 TRPV1 与触觉 PIEZO2 实验仪 →</a>
+        </section>
+        
+
+    <section class="safety-box" role="note">
+      <strong>科学科普说明：</strong>本页仅作温度与触觉感知的基础生命科学科普，不提供医疗诊断或止痛用药建议。
+    </section>
+
+    <section class="diagram-card">
+      
+    <div class="diagram-frame">
+      <svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="color:#edf4ff;">
+        <rect x="0.5" y="0.5" width="679" height="267" rx="12" fill="#081427" fill-opacity="0.62" stroke="rgba(130,176,255,.26)"/>
+        
+      <!-- Left: TRPV1 Heat & Chili key -->
+      <rect x="18" y="18" width="314" height="232" rx="10" fill="rgba(15,31,58,.86)" stroke="#f0b956" stroke-width="1.6"/>
+      
+    <circle cx="36" cy="40" r="10" fill="#f0b956" fill-opacity="0.2" stroke="#f0b956" stroke-width="1.5"/>
+    <text x="36" y="44" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11" font-weight="700">1</text>
+    <text x="52" y="44" text-anchor="start" fill="#f0b956" stroke="none" font-size="11.5" font-weight="700">吃辣椒为什么觉得「烫」？</text>
+  
+
+      <!-- Cell membrane -->
+      <rect x="34" y="124" width="282" height="26" rx="5" fill="rgba(74,232,198,.10)" stroke="rgba(130,176,255,.26)"/>
+      <!-- TRPV1 channel walls -->
+      <rect x="128" y="96" width="30" height="82" rx="8" fill="#4ae8c6"/>
+      <rect x="192" y="96" width="30" height="82" rx="8" fill="#4ae8c6"/>
+      <!-- Chili key -->
+      <circle cx="106" cy="96" r="18" fill="#f87171" fill-opacity="0.24" stroke="#f87171" stroke-width="2"/>
+      <text x="106" y="100" text-anchor="middle" fill="#f87171" stroke="none" font-size="10.5" font-weight="700">辣椒</text>
+      <!-- Ions rushing through -->
+      <path d="M175 74 L175 194" stroke="#f0b956" stroke-width="3" stroke-dasharray="5 3"/>
+      <polygon points="175,200 169,188 181,188" fill="#f0b956" stroke="none"/>
+      <text x="175" y="70" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11" font-weight="700">TRPV1 (&gt;43°C)</text>
+      <text x="175" y="220" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="11">辣椒素当「假钥匙」撬开热警报门</text>
+      <text x="175" y="238" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10">不烫也能骗大脑喊热！</text>
+
+      <!-- Right: PIEZO2 Mechanical Touch Umbrella -->
+      <rect x="348" y="18" width="314" height="232" rx="10" fill="rgba(74,232,198,.10)" stroke="#4ae8c6" stroke-width="1.6"/>
+      
+    <circle cx="366" cy="40" r="10" fill="#4ae8c6" fill-opacity="0.2" stroke="#4ae8c6" stroke-width="1.5"/>
+    <text x="366" y="44" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">2</text>
+    <text x="382" y="44" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">指尖轻轻一碰怎么变成电？</text>
+  
+
+      <rect x="364" y="124" width="282" height="26" rx="5" fill="#081427" stroke="rgba(130,176,255,.26)"/>
+      <!-- Push arrow from fingertip -->
+      <path d="M505 64 L505 104" stroke="#f0b956" stroke-width="3.2"/>
+      <polygon points="505,110 498,98 512,98" fill="#f0b956" stroke="none"/>
+      <text x="562" y="88" fill="#f0b956" stroke="none" font-size="11" font-weight="700">指尖一压 ↓</text>
+
+      <!-- Flattening umbrella blades -->
+      <path d="M428 118 Q464 142 486 132" stroke="#4ae8c6" stroke-width="7"/>
+      <path d="M582 118 Q546 142 524 132" stroke="#4ae8c6" stroke-width="7"/>
+      <path d="M505 138 L505 194" stroke="#4ae8c6" stroke-width="3" stroke-dasharray="5 3"/>
+      <polygon points="505,200 499,188 511,188" fill="#4ae8c6" stroke="none"/>
+
+      <text x="505" y="220" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="11">PIEZO2 纳米小伞被压平 → 弹开离子孔</text>
+      <text x="505" y="238" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10">正电荷涌入，瞬间给大脑发触觉电报</text>
+    
+      </svg>
+      <div class="diagram-caption">图解：左为热痛离子门 TRPV1——超过 43°C 或遇到辣椒素都会开门报「烫」；右为触觉纳米小伞 PIEZO2——一按变平就弹开小孔发触觉电信号</div>
+    </div>
+  
+    </section>
+
+    <section class="grid-cards">
+      <article class="card">
+        <span class="eyebrow">直观模型与比喻</span>
+        <h2>先建立直觉，再核对边界</h2>
+        <p>和 2012 化学奖的 GPCR「门铃接力」不同，感受高温和触碰靠的是细胞膜上直接开合的「带电闸门（离子通道）」：TRPV1 是一扇超过约 43°C 就自动弹开的温控闸门，而辣椒里的辣椒素刚好能直接别开同一扇门，瞬间涌入电流骗过大脑以为「着火了」；PIEZO2 则是被手指按压拉扯就弹开的机械触觉闸门。</p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">核心科学谜题</span>
+        <h2>为什么这件事当年让人想不通？</h2>
+        <p>冰镇的辣椒酱明明只有 4°C，为什么咬下去嘴里却火辣辣地发烫？而闭上眼睛时，你又是怎么一瞬间知道自己手指碰到了杯子、脚掌正踩在地面上？</p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">当年最大的难点</span>
+        <h2>真正卡住实验的瓶颈在哪里</h2>
+        <p>人们早就知道神经靠电信号向大脑报信，却一直找不到把「温度高低」和「物理按压」翻译成电信号的那颗具体分子开关——神经细胞里有数以万计的基因，要大海捞针找出一扇能直接响应辣椒或针尖轻戳的蛋白质闸门极其困难。</p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">诺奖关键突破</span>
+        <h2>科学家如何拿到决定性证据</h2>
+        <p>1997 年，大卫·朱利叶斯团队从痛觉神经提取数百万条 DNA 片段，逐批放进原本不怕辣的细胞里滴加辣椒素，终于揪出遇辣椒素或 &gt;43°C 高温就会打开的离子通道 TRPV1（随后两团队各自独立发现了遇冷和薄荷醇打开的 TRPM8）。2010 年，阿登·帕塔普蒂安团队用玻璃微针逐个轻戳细胞并逐一沉默 72 个候选基因，直到戳第 72 个基因时细胞彻底失去触觉电信号，由此发现机械力敏感通道 PIEZO1 与 PIEZO2，两人共获 2021 年诺贝尔生理学或医学奖。</p>
+      </article>
+      <article class="card accent-card">
+        <span class="eyebrow">四条必看科学边界（区分比喻、实验证据与常见误区）</span>
+        <ol class="boundary-list">
+          <li>离子通道 vs GPCR 关键对比：TRPV1 / PIEZO2 是「直接开闸放离子」的离子通道（毫秒级极速放电），而 2012 化学奖 GPCR 是「门外按铃触发门内 G 蛋白多步接力」，两者是细胞感知世界的两大互补机制。</li><li>感觉与物理伤害边界：吃辣时嘴里温度并没有真的升到烫伤程度，辣椒素激活的是同一条神经报警通路；但过量高浓度辣椒素仍会引发黏膜局部炎症与胃肠不适，不能误以为「完全无刺激」。</li><li>实验排查逻辑：帕塔普蒂安团队连续测到第 72 个候选基因才沉默出结果——科研突破常靠极有耐心的对照排除，而不是灵光一现。</li><li>科普边界：本页仅科普温度与触觉受体的基础神经生物学机制，不提供疼痛用药或诊疗建议。</li>
+        </ol>
+      </article>
+      <article class="card">
+        <span class="eyebrow">跨年代科研接力</span>
+        <div class="relay-grid"><div class="relay-node"><div class="relay-year">1997</div><div class="relay-text">朱利叶斯团队用辣椒素作分子探针，首次克隆出热敏离子通道 TRPV1。</div></div><div class="relay-node"><div class="relay-year">2002–2010</div><div class="relay-text">两团队各自发现冷敏通道 TRPM8（薄荷凉感）；帕塔普蒂安在第 72 号候选基因锁定触觉通道 PIEZO1/2。</div></div><div class="relay-node"><div class="relay-year">2021–2026</div><div class="relay-text">两人获 2021 诺贝尔医学奖；TRPV1 与 PIEZO 研究推动慢性疼痛与本体感觉医学新方向。</div></div></div>
+      </article>
+      <article class="card">
+        <span class="eyebrow">3 道科学证据辨析题（点选即时看解析，不收集任何个人数据）</span>
+        <div class="check-stack"><div class="check-card" id="chk-m2021-q1"><div class="check-q">辨析 1（对比 2012 化学奖 GPCR）：TRPV1 热敏受体与 GPCR 激素受体最核心的工作方式差异是什么？</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="m2021-q1" data-opt-idx="0" data-ans-idx="0">A. TRPV1 是直接开合让带电离子涌入的离子通道闸门，反应极快；GPCR 则是靠构象变化唤醒门内 G 蛋白接力传话</button><button type="button" class="check-btn" data-check-group="m2021-q1" data-opt-idx="1" data-ans-idx="0">B. TRPV1 只存在于植物里，GPCR 只存在于动物里</button><button type="button" class="check-btn" data-check-group="m2021-q1" data-opt-idx="2" data-ans-idx="0">C. 两者都不在细胞膜上，而是在空气里漂浮</button></div><div class="check-fb" data-fb-for="m2021-q1">非常透彻！神经遇到烫伤或针刺需要毫秒级逃生反应，所以用直接开闸的离子通道；激素和代谢调节则需要多级放大与精细调控，所以广泛采用 GPCR 接力。</div></div><div class="check-card" id="chk-m2021-q2"><div class="check-q">辨析 2（为什么冰辣椒酱也辣嘴）：刚从冰箱拿出来的辣椒酱只有 4°C，为什么大脑还是觉得「烫」？</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="m2021-q2" data-opt-idx="0" data-ans-idx="1">A. 辣椒素瞬间把口腔里的水加热到了 100°C</button><button type="button" class="check-btn" data-check-group="m2021-q2" data-opt-idx="1" data-ans-idx="1">B. 辣椒素分子能直接结合并打开原本负责报警 &gt;43°C 高温的 TRPV1 离子通道，向大脑发出同样的热痛电信号</button><button type="button" class="check-btn" data-check-group="m2021-q2" data-opt-idx="2" data-ans-idx="1">C. 因为冰箱里的温度计坏了</button></div><div class="check-fb" data-fb-for="m2021-q2">准确！大脑看不见嘴里到底有没有火，它只读神经传上来的 TRPV1 报警电脉冲——辣椒素巧妙地「按响」了高温同一条警报线。</div></div><div class="check-card" id="chk-m2021-q3"><div class="check-q">辨析 3（本体感觉）：除了皮肤摸到物体的触觉，PIEZO2 通道还承担哪项让你闭眼也能摸到自己鼻尖的能力？</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="m2021-q3" data-opt-idx="0" data-ans-idx="0">A. 本体感觉（感知肌肉拉伸与关节位置，闭眼也知道手脚在哪里）</button><button type="button" class="check-btn" data-check-group="m2021-q3" data-opt-idx="1" data-ans-idx="0">B. 直接看穿墙壁的 X 光视力</button><button type="button" class="check-btn" data-check-group="m2021-q3" data-opt-idx="2" data-ans-idx="0">C. 听懂超声波语言的能力</button></div><div class="check-fb" data-fb-for="m2021-q3">正确！PIEZO2 分布在皮肤、肌肉与关节里，实时汇报肢体位置与平衡，是人类站立、行走和闭眼摸鼻尖的幕后功臣。</div></div></div>
+      </article>
+      <article class="card">
+        <span class="eyebrow">留给独立思考者的开放问题</span>
+        <p style="color:var(--ink);font-weight:500;margin-top:6px;">吃辣后喝冰水为什么只能缓解两秒，而喝牛奶反而更管用？顺着辣椒素的分子结构（亲油还是亲水），你能自己推导出原因吗？</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <a class="btn-primary" href="../../?view=passport">带问题去主站写科学猜想 →</a>
+          <a class="btn-ghost" href="mailto:2684840998@qq.com?subject=%E3%80%90%E5%8C%BF%E5%90%8D%E7%A7%91%E5%AD%A6%E8%BF%BD%E9%97%AE%EF%BD%9C2021%20%E7%94%9F%E7%90%86%E5%AD%A6%E6%88%96%E5%8C%BB%E5%AD%A6%E5%A5%96%E3%80%91&amp;body=%E6%88%91%E7%9A%84%E7%A7%91%E5%AD%A6%E8%BF%BD%E9%97%AE%EF%BC%9A%0A%0A%E8%AE%A9%E6%88%91%E5%A5%BD%E5%A5%87%E7%9A%84%E7%BB%86%E8%8A%82%E6%88%96%E5%81%87%E8%AE%BE%EF%BC%9A%0A%0A%EF%BC%88%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E5%A7%93%E5%90%8D%E3%80%81%E5%AD%A6%E6%A0%A1%E3%80%81%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E6%88%96%E4%BB%BB%E4%BD%95%E4%B8%AA%E4%BA%BA%E8%BA%AB%E4%BD%93/%E5%81%A5%E5%BA%B7%E4%BF%A1%E6%81%AF%EF%BC%89">匿名投稿「本周探索者一问」↗</a>
+        </div>
+        <p style="font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.55;">面向独立思考者：免登录提交纯科学问题，请勿填写姓名、学校或任何个人身体/健康信息；精选匿名问题有机会进入「本周探索者一问」。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);"><a class="btn-ghost" href="../../topic/chemistry-2012/">关联延伸：2012 化学奖（GPCR 细胞门铃） →</a><a class="btn-ghost" href="../../topic/chemistry-2017/">关联延伸：2017 化学奖（冷冻电镜方法旁注） →</a></div>
+      </article>
+      <article class="card">
+        <span class="eyebrow">一手原始科学文献</span>
+        <ul class="source-list"><li><a href="https://www.nobelprize.org/prizes/medicine/2021/press-release/" target="_blank" rel="noopener">2021 年诺贝尔生理学或医学奖官方新闻公报（NobelPrize.org） ↗</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/9349813/" target="_blank" rel="noopener">1997 年 Caterina &amp; Julius《自然》TRPV1 发现论文（PubMed 9349813） ↗</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/20813920/" target="_blank" rel="noopener">2010 年 Coste &amp; Patapoutian《科学》PIEZO 通道发现论文（PubMed 20813920） ↗</a></li></ul>
+      </article>
+    </section>
+
+    
+
+    <footer class="footer-note">
+      <span>诺贝尔探索 · 免费开放科学教育公益项目</span>
+      <span>零广告 · 免登录 · 仅作基础科学科普</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Strictly READ-ONLY referral query parser (zero browser storage writes)
+      try {
+        var p = new URLSearchParams(window.location.search || "");
+        window.__NQ_REFERRAL__ = {
+          from: (p.get("from") || "").slice(0, 40),
+          issue: (p.get("issue") || "").slice(0, 24)
+        };
+      } catch (e) {}
+
+      document.addEventListener("click", function (ev) {
+        var btn = ev.target.closest("[data-check-group]");
+        if (!btn) return;
+        var grp = btn.getAttribute("data-check-group");
+        var picked = Number(btn.getAttribute("data-opt-idx"));
+        var ans = Number(btn.getAttribute("data-ans-idx"));
+        var groupBtns = document.querySelectorAll('[data-check-group="' + grp + '"]');
+        groupBtns.forEach(function (b) {
+          var idx = Number(b.getAttribute("data-opt-idx"));
+          b.classList.remove("is-correct", "is-wrong");
+          if (idx === ans) b.classList.add("is-correct");
+          else if (idx === picked) b.classList.add("is-wrong");
+        });
+        var fb = document.querySelector('[data-fb-for="' + grp + '"]');
+        if (fb) fb.classList.add("show");
+      });
+    })();
+  </script>
+</body>
+</html>

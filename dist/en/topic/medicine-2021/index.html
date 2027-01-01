@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Chili Peppers Aren&#x27;t Hot—Why Does Your Brain Think Your Mouth Is on Fire? — Nobel Quest</title>
+  <style>
+    :root{
+      --bg:#071122;--bg-soft:#0d1b34;--surface:rgba(15,31,58,.86);--surface-2:rgba(11,24,46,.92);
+      --border:rgba(130,176,255,.22);--border-strong:rgba(74,232,198,.44);
+      --ink:#edf4ff;--ink-soft:#b8cae6;--ink-dim:#89a2c7;
+      --accent:#4ae8c6;--amber:#f0b956;--sky:#38bdf8;--danger:#f87171;
+      --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Segoe UI",Roboto,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%;}
+    body{
+      min-height:100vh;line-height:1.68;overflow-x:hidden;
+      background:
+        radial-gradient(900px 420px at 14% -8%,rgba(56,189,248,.16),transparent 62%),
+        radial-gradient(760px 460px at 88% 4%,rgba(74,232,198,.13),transparent 60%),
+        linear-gradient(180deg,#060f1e 0%,#09162c 55%,#071122 100%);
+    }
+    a{color:var(--accent);}
+    .shell{max-width:920px;margin:0 auto;padding:18px 16px 56px;}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:12px 16px;border-radius:16px;background:rgba(9,20,39,.84);
+      border:1px solid var(--border);backdrop-filter:blur(10px);margin-bottom:20px;
+    }
+    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;}
+    .brand-svg{width:28px;height:28px;color:#edf4ff;flex-shrink:0;}
+    .nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .pill-link{
+      display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+      border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--ink-soft);
+      font-size:12.5px;font-weight:600;text-decoration:none;transition:border-color .16s,color .16s;
+    }
+    .pill-link:hover{border-color:var(--accent);color:var(--ink);}
+    .pill-link.active{border-color:var(--accent);color:var(--accent);background:rgba(74,232,198,.1);}
+    .eyebrow{
+      display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+      text-transform:uppercase;color:var(--accent);
+    }
+    .hero-card{
+      padding:22px 20px;border-radius:18px;background:var(--surface);
+      border:1px solid var(--border);margin-bottom:16px;
+    }
+    .hero-card h1{font-size:clamp(22px,4.5vw,32px);line-height:1.28;margin-top:8px;letter-spacing:-.01em;}
+    .laureate-line{font-size:13.5px;color:var(--ink-dim);margin-top:8px;}
+    .lab-cta-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:14px 18px;border-radius:16px;margin-bottom:16px;
+      background:linear-gradient(135deg,rgba(74,232,198,.13),rgba(56,189,248,.10));
+      border:1px solid var(--border-strong);
+    }
+    .safety-box{
+      padding:13px 16px;border-radius:14px;margin-bottom:16px;
+      background:rgba(240,185,86,.10);border:1px solid rgba(240,185,86,.45);
+      color:#f9e3b0;font-size:13.5px;line-height:1.62;
+    }
+    .safety-box strong{color:#ffd57a;}
+    .diagram-card{
+      padding:14px;border-radius:18px;background:var(--surface-2);
+      border:1px solid var(--border-strong);margin-bottom:18px;
+    }
+    .diagram-card svg{display:block;width:100%;height:auto;}
+    .diagram-caption{font-size:12.5px;color:var(--ink-soft);margin-top:10px;line-height:1.58;padding:0 4px;}
+    .grid-cards{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:18px;}
+    .card{
+      padding:18px 18px;border-radius:16px;background:var(--surface);
+      border:1px solid var(--border);
+    }
+    .card h2{font-size:16.5px;line-height:1.35;margin-top:4px;margin-bottom:8px;color:var(--ink);}
+    .card p{font-size:14px;color:var(--ink-soft);line-height:1.72;}
+    .card.accent-card{border-color:var(--border-strong);background:linear-gradient(180deg,rgba(14,34,62,.94),rgba(10,24,46,.92));}
+    .boundary-list{margin:10px 0 0 20px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--ink-soft);line-height:1.66;}
+    .relay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;}
+    .relay-node{padding:12px 13px;border-radius:12px;background:rgba(7,17,34,.66);border:1px solid var(--border);}
+    .relay-year{font-size:12px;font-weight:700;color:var(--amber);}
+    .relay-text{font-size:12.8px;color:var(--ink-soft);margin-top:4px;line-height:1.55;}
+    .check-stack{display:flex;flex-direction:column;gap:12px;margin-top:10px;}
+    .check-card{padding:15px 16px;border-radius:14px;background:rgba(7,17,34,.66);border:1px solid var(--border);}
+    .check-q{font-size:14px;font-weight:700;color:var(--ink);line-height:1.55;margin-bottom:10px;}
+    .check-opts{display:flex;flex-direction:column;gap:7px;}
+    .check-btn{
+      text-align:left;width:100%;padding:10px 13px;border-radius:11px;cursor:pointer;
+      background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--ink);
+      font-family:var(--sans);font-size:13.5px;line-height:1.5;transition:border-color .15s,background .15s;
+    }
+    .check-btn:hover{border-color:var(--accent);background:rgba(74,232,198,.08);}
+    .check-btn.is-correct{border-color:#4ae8c6;background:rgba(74,232,198,.18);color:#e9fff9;font-weight:600;}
+    .check-btn.is-wrong{border-color:#f87171;background:rgba(248,113,113,.16);color:#ffe4e4;}
+    .check-fb{
+      margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.6;
+      background:rgba(74,232,198,.10);border:1px solid rgba(74,232,198,.32);color:#d7fff6;display:none;
+    }
+    .check-fb.show{display:block;}
+    .source-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+    .source-list a{font-size:13px;text-decoration:none;color:var(--accent);line-height:1.5;word-break:break-word;}
+    .source-list a:hover{text-decoration:underline;}
+    .bridge-card{
+      display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:16px;
+      background:rgba(13,27,52,.92);border:1px solid var(--border-strong);margin-top:18px;
+    }
+    .paoyaya-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;width:54px;}
+    .paoyaya-img{width:36px;height:36px;border-radius:50%;display:block;border:1px solid rgba(74,232,198,.4);background:#fff;}
+    .paoyaya-credit{font-size:9px;color:var(--ink-dim);text-align:center;line-height:1.2;white-space:nowrap;}
+    .btn-primary{
+      display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;
+      background:var(--accent);color:#061322;font-weight:700;font-size:13px;text-decoration:none;border:none;cursor:pointer;
+    }
+    .btn-ghost{
+      display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+      background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--ink);
+      font-weight:600;font-size:13px;text-decoration:none;
+    }
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+    .audit-banner{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--border-strong);margin-bottom:18px;
+    }
+    .audit-metrics{display:flex;gap:10px;flex-wrap:wrap;}
+    .metric-pill{
+      padding:8px 12px;border-radius:12px;background:rgba(7,17,34,.72);border:1px solid var(--border);
+      display:flex;flex-direction:column;min-width:96px;
+    }
+    .metric-pill strong{font-size:17px;color:var(--accent);line-height:1.2;}
+    .metric-pill span{font-size:11px;color:var(--ink-dim);margin-top:2px;}
+    .dispatch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+    .dispatch-card{
+      display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;
+      background:var(--surface);border:1px solid var(--border);
+    }
+    .dispatch-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-dim);}
+    .badge{
+      display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+      background:rgba(74,232,198,.12);border:1px solid rgba(74,232,198,.32);color:var(--accent);
+      font-size:11px;font-weight:700;
+    }
+    .dispatch-card h2{font-size:16.5px;line-height:1.38;color:var(--ink);}
+    .dispatch-q{font-size:13px;font-weight:600;color:var(--amber);line-height:1.55;}
+    .dispatch-sum{font-size:13.5px;color:var(--ink-soft);line-height:1.66;}
+    .dispatch-act{font-size:12.5px;color:var(--ink-dim);line-height:1.5;}
+    .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px;}
+    .footer-note{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    @media (max-width:720px){
+      .relay-grid,.dispatch-grid{grid-template-columns:1fr;}
+      .shell{padding:12px 12px 44px;}
+      .hero-card,.card,.bridge-card,.audit-banner,.dispatch-card{padding:15px 14px;}
+    }
+    </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="../../">
+        <svg class="brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-label="Nobel Quest Q1-1"><path d="M 157.91 185.76 A 85.50 85.50 0 1 1 187.28 155.34 L 175.38 142.49 A 69.00 69.00 0 1 0 144.65 174.31 Z" fill="currentColor"/><path d="M 135.59 161.50 A 53.50 53.50 0 1 1 162.26 133.88 L 149.86 125.74 A 39.00 39.00 0 1 0 127.02 149.39 Z" fill="currentColor"/><polygon points="111.56,111.61 175.38,153.50 155.65,173.92" fill="currentColor"/><polygon points="175.38,153.50 204.72,201.57 155.65,173.92" fill="#4ae8c6"/></svg>
+        <span>Nobel Quest</span>
+      </a>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a class="pill-link" href="../../">← Main Archive</a>
+        <a class="pill-link" href="../../sunday/">Sunday Dispatches</a>
+        <a class="pill-link active" href="../../../zh/topic/medicine-2021/" lang="zh-CN">中文</a>
+      </nav>
+    </header>
+
+    <section class="hero-card">
+      <span class="eyebrow">2021 Nobel Prize in Physiology or Medicine · 2017–2026 Core Atlas Deep Dive</span>
+      <h1>Chili Peppers Aren&#x27;t Hot—Why Does Your Brain Think Your Mouth Is on Fire?</h1>
+      <p class="laureate-line">David Julius &amp; Ardem Patapoutian · "for their discoveries of receptors for temperature and touch"</p>
+    </section>
+
+    
+        <section class="lab-cta-bar">
+          <div>
+            <span class="eyebrow">Hands-On Interactive Simulation</span>
+            <div style="font-size:13.5px;color:var(--ink);font-weight:600;margin-top:3px;">Explore the diagram below, or jump straight into the live interactive lab instrument</div>
+          </div>
+          <a class="btn-primary" href="../../?lab=medicine-2021">Launch the 2021 TRPV1 Heat &amp; PIEZO2 Touch Lab →</a>
+        </section>
+        
+
+    <section class="safety-box" role="note">
+      <strong>Science Education Notice: </strong>This page explains basic sensory neuroscience only and does not provide medical diagnosis or pain-treatment advice.
+    </section>
+
+    <section class="diagram-card">
+      
+    <div class="diagram-frame">
+      <svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="color:#edf4ff;">
+        <rect x="0.5" y="0.5" width="679" height="267" rx="12" fill="#081427" fill-opacity="0.62" stroke="rgba(130,176,255,.26)"/>
+        
+      <!-- Left: TRPV1 Heat & Chili key -->
+      <rect x="18" y="18" width="314" height="232" rx="10" fill="rgba(15,31,58,.86)" stroke="#f0b956" stroke-width="1.6"/>
+      
+    <circle cx="36" cy="40" r="10" fill="#f0b956" fill-opacity="0.2" stroke="#f0b956" stroke-width="1.5"/>
+    <text x="36" y="44" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11" font-weight="700">1</text>
+    <text x="52" y="44" text-anchor="start" fill="#f0b956" stroke="none" font-size="11.5" font-weight="700">Why chili feels HOT</text>
+  
+
+      <!-- Cell membrane -->
+      <rect x="34" y="124" width="282" height="26" rx="5" fill="rgba(74,232,198,.10)" stroke="rgba(130,176,255,.26)"/>
+      <!-- TRPV1 channel walls -->
+      <rect x="128" y="96" width="30" height="82" rx="8" fill="#4ae8c6"/>
+      <rect x="192" y="96" width="30" height="82" rx="8" fill="#4ae8c6"/>
+      <!-- Chili key -->
+      <circle cx="106" cy="96" r="18" fill="#f87171" fill-opacity="0.24" stroke="#f87171" stroke-width="2"/>
+      <text x="106" y="100" text-anchor="middle" fill="#f87171" stroke="none" font-size="10.5" font-weight="700">Chili</text>
+      <!-- Ions rushing through -->
+      <path d="M175 74 L175 194" stroke="#f0b956" stroke-width="3" stroke-dasharray="5 3"/>
+      <polygon points="175,200 169,188 181,188" fill="#f0b956" stroke="none"/>
+      <text x="175" y="70" text-anchor="middle" fill="#f0b956" stroke="none" font-size="11" font-weight="700">TRPV1 (&gt;43°C)</text>
+      <text x="175" y="220" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="11">Chili is a spare key to the heat gate</text>
+      <text x="175" y="238" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10">Tricks your brain into feeling heat!</text>
+
+      <!-- Right: PIEZO2 Mechanical Touch Umbrella -->
+      <rect x="348" y="18" width="314" height="232" rx="10" fill="rgba(74,232,198,.10)" stroke="#4ae8c6" stroke-width="1.6"/>
+      
+    <circle cx="366" cy="40" r="10" fill="#4ae8c6" fill-opacity="0.2" stroke="#4ae8c6" stroke-width="1.5"/>
+    <text x="366" y="44" text-anchor="middle" fill="#4ae8c6" stroke="none" font-size="11" font-weight="700">2</text>
+    <text x="382" y="44" text-anchor="start" fill="#4ae8c6" stroke="none" font-size="11.5" font-weight="700">How a light touch makes a spark</text>
+  
+
+      <rect x="364" y="124" width="282" height="26" rx="5" fill="#081427" stroke="rgba(130,176,255,.26)"/>
+      <!-- Push arrow from fingertip -->
+      <path d="M505 64 L505 104" stroke="#f0b956" stroke-width="3.2"/>
+      <polygon points="505,110 498,98 512,98" fill="#f0b956" stroke="none"/>
+      <text x="562" y="88" fill="#f0b956" stroke="none" font-size="11" font-weight="700">Finger push ↓</text>
+
+      <!-- Flattening umbrella blades -->
+      <path d="M428 118 Q464 142 486 132" stroke="#4ae8c6" stroke-width="7"/>
+      <path d="M582 118 Q546 142 524 132" stroke="#4ae8c6" stroke-width="7"/>
+      <path d="M505 138 L505 194" stroke="#4ae8c6" stroke-width="3" stroke-dasharray="5 3"/>
+      <polygon points="505,200 499,188 511,188" fill="#4ae8c6" stroke="none"/>
+
+      <text x="505" y="220" text-anchor="middle" fill="#edf4ff" stroke="none" font-size="11">PIEZO2 nano-dome flattens → pore opens</text>
+      <text x="505" y="238" text-anchor="middle" fill="#b8cae6" stroke="none" font-size="10">Ions rush in and fire a touch signal!</text>
+    
+      </svg>
+      <div class="diagram-caption">Diagram: Left — TRPV1 opens for both real heat (>43°C) and chili; Right — pressing skin flattens the PIEZO2 dome to let touch ions rush in</div>
+    </div>
+  
+    </section>
+
+    <section class="grid-cards">
+      <article class="card">
+        <span class="eyebrow">Intuitive Mental Model</span>
+        <h2>Build Intuition First—Then Check the Boundaries</h2>
+        <p>Unlike a 2012 GPCR &#x27;doorbell relay,&#x27; sensing heat and touch uses direct electrical gates (ion channels) built into nerve membranes. TRPV1 swings open above ~43°C—and capsaicin in chili peppers tricks the exact same gate open, flooding nerves with an alarm signal. PIEZO2 springs open when physical pressure stretches the membrane.</p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">The Scientific Puzzle</span>
+        <h2>Why Was This Question So Puzzling?</h2>
+        <p>Chilled chili sauce can be 4°C cold, yet one bite makes your mouth feel burning hot. And with your eyes closed, how do your nerves instantly translate physical pressure into the feeling of touch?</p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Why It Was Hard</span>
+        <h2>The Experimental Bottleneck</h2>
+        <p>Scientists knew nerves send electrical pulses to the brain, yet nobody could pinpoint the exact molecular switches converting heat or gentle pressure into electricity among tens of thousands of nerve genes.</p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">The Nobel Breakthrough</span>
+        <h2>How Scientists Proved It</h2>
+        <p>In 1997, David Julius&#x27;s team screened millions of nerve DNA fragments in chili-insensitive cells until one gene made cells fire in response to capsaicin—and also to painful heat above 43°C (TRPV1). In 2010, Ardem Patapoutian&#x27;s lab poked cells with a microscopic pipette while silencing 72 candidate genes one by one; knocking out candidate #72 erased the touch signal, revealing PIEZO1 and PIEZO2. Both scientists won the 2021 Nobel Prize in Medicine.</p>
+      </article>
+      <article class="card accent-card">
+        <span class="eyebrow">Four Mandatory Scientific Boundaries (Metaphor vs. Measured Evidence)</span>
+        <ol class="boundary-list">
+          <li>Ion channel vs. GPCR: TRPV1 and PIEZO2 are fast electrical ion-channel gates opening directly in milliseconds, whereas 2012 GPCRs relay signals via intracellular G proteins—two complementary sensing systems.</li><li>Sensation vs. burn: Capsaicin fools the heat alarm without raising mouth temperature to boiling, though concentrated chili extract can still irritate sensitive skin and stomach lining.</li><li>Patience in real science: Patapoutian&#x27;s team tested 71 negative candidates before candidate #72 revealed PIEZO—systematic elimination matters as much as inspiration.</li><li>Scope boundary: Basic sensory neuroscience education only, not medical or pain-medication advice.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Scientific Relay Timeline</span>
+        <div class="relay-grid"><div class="relay-node"><div class="relay-year">1997</div><div class="relay-text">David Julius uses capsaicin as a probe to discover the heat-activated ion channel TRPV1.</div></div><div class="relay-node"><div class="relay-year">2002–2010</div><div class="relay-text">Both labs uncover cold sensor TRPM8; Patapoutian silences 72 candidates to identify pressure channels PIEZO1 &amp; PIEZO2.</div></div><div class="relay-node"><div class="relay-year">2021–2026</div><div class="relay-text">Julius &amp; Patapoutian win the 2021 Nobel Prize; their work guides new non-addictive pain and sensory research.</div></div></div>
+      </article>
+      <article class="card">
+        <span class="eyebrow">3 Science Evidence Checks (Click to Verify — Zero Personal Data Collected)</span>
+        <div class="check-stack"><div class="check-card" id="chk-m2021-q1"><div class="check-q">Check 1 (Comparing with 2012 GPCRs): What is the main difference between how TRPV1 senses heat and how a GPCR senses hormones?</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="m2021-q1" data-opt-idx="0" data-ans-idx="0">A. TRPV1 is an ion channel that opens directly to let charged ions rush in rapidly, whereas a GPCR shifts shape to wake up an intracellular G-protein relay</button><button type="button" class="check-btn" data-check-group="m2021-q1" data-opt-idx="1" data-ans-idx="0">B. TRPV1 exists only in plants while GPCR exists only in animals</button><button type="button" class="check-btn" data-check-group="m2021-q1" data-opt-idx="2" data-ans-idx="0">C. Neither receptor sits in cell membranes</button></div><div class="check-fb" data-fb-for="m2021-q1">Crystal clear! Escaping burning heat needs millisecond electrical reflexes via ion channels, while hormone signaling uses GPCR cascades for layered amplification and fine control.</div></div><div class="check-card" id="chk-m2021-q2"><div class="check-q">Check 2 (Cold Chili Puzzle): Why does 4°C chilled chili sauce still make your brain feel burning heat?</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="m2021-q2" data-opt-idx="0" data-ans-idx="1">A. Capsaicin physically boils saliva to 100°C</button><button type="button" class="check-btn" data-check-group="m2021-q2" data-opt-idx="1" data-ans-idx="1">B. Capsaicin chemically opens the exact same TRPV1 channel normally triggered by &gt;43°C heat, sending the same alarm signal to the brain</button><button type="button" class="check-btn" data-check-group="m2021-q2" data-opt-idx="2" data-ans-idx="1">C. Because refrigerator thermometers are inaccurate</button></div><div class="check-fb" data-fb-for="m2021-q2">Exactly! Your brain only reads incoming nerve pulses from TRPV1—capsaicin triggers the exact same electrical wire as painful heat.</div></div><div class="check-card" id="chk-m2021-q3"><div class="check-q">Check 3 (Hidden Sixth Sense): Besides feeling textures on your skin, what hidden sense depends directly on PIEZO2?</div><div class="check-opts"><button type="button" class="check-btn" data-check-group="m2021-q3" data-opt-idx="0" data-ans-idx="0">A. Proprioception (sensing muscle stretch and joint position so you know where your limbs are even with eyes closed)</button><button type="button" class="check-btn" data-check-group="m2021-q3" data-opt-idx="1" data-ans-idx="0">B. X-ray vision through walls</button><button type="button" class="check-btn" data-check-group="m2021-q3" data-opt-idx="2" data-ans-idx="0">C. Hearing ultrasonic radio broadcasts</button></div><div class="check-fb" data-fb-for="m2021-q3">Spot on! PIEZO2 sensors in muscles and joints tell your brain where your limbs are at every moment—enabling balance, walking, and touching your nose in the dark.</div></div></div>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Open Question for Independent Thinkers</span>
+        <p style="color:var(--ink);font-weight:500;margin-top:6px;">Why does cold water calm chili burn for only two seconds while milk works much better? Looking at whether capsaicin dissolves in fat or water, can you deduce why?</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <a class="btn-primary" href="../../?view=passport">Draft Your Science Inquiry →</a>
+          <a class="btn-ghost" href="mailto:2684840998@qq.com?subject=%5BAnonymous%20Science%20Question%20%7C%202021%20Nobel%20Prize%20in%20Physiology%20or%20Medicine%5D&amp;body=My%20science%20question%3A%0A%0AWhat%20detail%20sparked%20my%20curiosity%3A%0A%0A%28Please%20do%20not%20include%20your%20name%2C%20school%2C%20contact%20info%2C%20or%20any%20personal%20health%20details.%29">Send an Anonymous Science Question ↗</a>
+        </div>
+        <p style="font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.55;">For independent thinkers: no login needed—share pure science questions only, without your name, school, or any personal health details.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);"><a class="btn-ghost" href="../../topic/chemistry-2012/">Related: 2012 Chemistry Prize (GPCR Cell Doorbell) →</a><a class="btn-ghost" href="../../topic/chemistry-2017/">Related: 2017 Chemistry Prize (Cryo-EM Method Note) →</a></div>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Primary Scientific Sources</span>
+        <ul class="source-list"><li><a href="https://www.nobelprize.org/prizes/medicine/2021/press-release/" target="_blank" rel="noopener">2021 Nobel Prize in Physiology or Medicine Official Press Release ↗</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/9349813/" target="_blank" rel="noopener">Caterina et al. (1997), Nature: The Capsaicin Receptor TRPV1 (PubMed 9349813) ↗</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/20813920/" target="_blank" rel="noopener">Coste et al. (2010), Science: Piezo1 and Piezo2 Channels (PubMed 20813920) ↗</a></li></ul>
+      </article>
+    </section>
+
+    
+
+    <footer class="footer-note">
+      <span>Nobel Quest · Free Open Science Education Initiative</span>
+      <span>No ads · No login · Basic science education only</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Strictly READ-ONLY referral query parser (zero browser storage writes)
+      try {
+        var p = new URLSearchParams(window.location.search || "");
+        window.__NQ_REFERRAL__ = {
+          from: (p.get("from") || "").slice(0, 40),
+          issue: (p.get("issue") || "").slice(0, 24)
+        };
+      } catch (e) {}
+
+      document.addEventListener("click", function (ev) {
+        var btn = ev.target.closest("[data-check-group]");
+        if (!btn) return;
+        var grp = btn.getAttribute("data-check-group");
+        var picked = Number(btn.getAttribute("data-opt-idx"));
+        var ans = Number(btn.getAttribute("data-ans-idx"));
+        var groupBtns = document.querySelectorAll('[data-check-group="' + grp + '"]');
+        groupBtns.forEach(function (b) {
+          var idx = Number(b.getAttribute("data-opt-idx"));
+          b.classList.remove("is-correct", "is-wrong");
+          if (idx === ans) b.classList.add("is-correct");
+          else if (idx === picked) b.classList.add("is-wrong");
+        });
+        var fb = document.querySelector('[data-fb-for="' + grp + '"]');
+        if (fb) fb.classList.add("show");
+      });
+    })();
+  </script>
+</body>
+</html>

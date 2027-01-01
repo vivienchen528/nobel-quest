@@ -1,0 +1,78 @@
+# Nobel Quest · 诺贝尔探索
+
+> A free, ad-free and independent bilingual learning site for ages 12 and up. 诺贝尔探索提供 2017–2026 年六个领域的双语课程，可直接阅读，无需注册。
+
+Base URL: https://insight.bliss.hk/learn/
+
+Course pages identify the award and link to source material. Some figures and case studies are teaching examples. Learning records are stored in the reader's browser. The scholar programme invites volunteer participation and lets readers review a draft before opening their email app.
+
+## Start here
+
+- [Homepage · 中文](https://insight.bliss.hk/learn/zh/)
+- [Homepage · English](https://insight.bliss.hk/learn/en/)
+- [Atlas of 60 topics · 中文](https://insight.bliss.hk/learn/zh/atlas/)
+- [Atlas of 60 topics · English](https://insight.bliss.hk/learn/en/atlas/)
+- [Read about the Nobel Prize · 中文](https://insight.bliss.hk/learn/zh/nobel/)
+- [Read about the Nobel Prize · English](https://insight.bliss.hk/learn/en/nobel/)
+
+## 2026 close readings
+
+- [化学 · 分子的左右偏向，怎样越变越大？](https://insight.bliss.hk/learn/zh/topic/chemistry-2026/)
+- [Chemistry · How can a tiny difference between mirror images grow?](https://insight.bliss.hk/learn/en/topic/chemistry-2026/)
+- [经济科学 · 小周家今天要换冰箱吗？](https://insight.bliss.hk/learn/zh/topic/economics-2026/)
+- [Economic Sciences · Should the Zhous buy a fridge today?](https://insight.bliss.hk/learn/en/topic/economics-2026/)
+- [文学 · 安妮·卡森：一张照片能说多少？](https://insight.bliss.hk/learn/zh/topic/literature-2026/)
+- [Literature · Anne Carson: What can a photo tell us?](https://insight.bliss.hk/learn/en/topic/literature-2026/)
+- [生理学或医学 · 一束光，怎样改变神经元的放电？](https://insight.bliss.hk/learn/zh/topic/medicine-2026/)
+- [Physiology or Medicine · How can a flash of light make a neuron fire?](https://insight.bliss.hk/learn/en/topic/medicine-2026/)
+- [和平 · 纳维·皮莱：从证言到判决](https://insight.bliss.hk/learn/zh/topic/peace-2026/)
+- [Peace · Navi Pillay: From testimony to verdict](https://insight.bliss.hk/learn/en/topic/peace-2026/)
+- [物理 · 南极的冰，为什么能变成望远镜？](https://insight.bliss.hk/learn/zh/topic/physics-2026/)
+- [Physics · Why can Antarctic ice become a telescope?](https://insight.bliss.hk/learn/en/topic/physics-2026/)
+
+## 2026 award announcements
+
+- [Physics · Royal Swedish Academy of Sciences](https://www.kva.se/en/news/the-nobel-prize-in-physics-2026/)
+- [Chemistry · Royal Swedish Academy of Sciences](https://www.kva.se/en/news/the-nobel-prize-in-chemistry-2026/)
+- [Physiology or Medicine · Karolinska Institutet](https://news.ki.se/the-nobel-prize-to-the-pioneers-of-optogenetics-peter-hegemann-georg-nagel-and-karl-deisseroth)
+- [Literature · Swedish Academy](https://www.svenskaakademien.se/nobelpriset/2026)
+- [Peace · Norwegian Nobel Committee](https://www.nobelpeaceprize.org/press/press-releases/nobel-peace-prize-for-2026)
+- [Economic Sciences · Royal Swedish Academy of Sciences](https://www.kva.se/en/news/the-prize-in-economic-sciences-2026/)
+
+## Long-form readings
+
+- [How does a string of letters become a tool for life? · 中文](https://insight.bliss.hk/learn/zh/story/chemistry-2024/)
+- [How does a string of letters become a tool for life? · English](https://insight.bliss.hk/learn/en/story/chemistry-2024/)
+- [Whose work disappeared from the records? · 中文](https://insight.bliss.hk/learn/zh/story/economics-2023/)
+- [Whose work disappeared from the records? · English](https://insight.bliss.hk/learn/en/story/economics-2023/)
+- [Han Kang: How words bring a person into view · 中文](https://insight.bliss.hk/learn/zh/story/literature-2024/)
+- [Han Kang: How words bring a person into view · English](https://insight.bliss.hk/learn/en/story/literature-2024/)
+- [How does a message become a protein that protects us? · 中文](https://insight.bliss.hk/learn/zh/story/medicine-2023/)
+- [How does a message become a protein that protects us? · English](https://insight.bliss.hk/learn/en/story/medicine-2023/)
+- [Why must there never be another nuclear blast? · 中文](https://insight.bliss.hk/learn/zh/story/peace-2024/)
+- [Why must there never be another nuclear blast? · English](https://insight.bliss.hk/learn/en/story/peace-2024/)
+- [Why is it so hard to photograph an electron? · 中文](https://insight.bliss.hk/learn/zh/story/physics-2023/)
+- [Why is it so hard to photograph an electron? · English](https://insight.bliss.hk/learn/en/story/physics-2023/)
+
+## Teaching and scholar participation
+
+- [Teacher co-build pack · 中文](https://insight.bliss.hk/learn/zh/program/teacher-pack/)
+- [Teacher co-build pack · English](https://insight.bliss.hk/learn/en/program/teacher-pack/)
+- [For scholars and laureates · 中文](https://insight.bliss.hk/learn/zh/scholars/)
+- [For scholars and laureates · English](https://insight.bliss.hk/learn/en/scholars/)
+- [Project, editorial method and credits · 中文](https://insight.bliss.hk/learn/zh/about/)
+- [Project, editorial method and credits · English](https://insight.bliss.hk/learn/en/about/)
+
+## Optional
+
+- [Sitemap](https://insight.bliss.hk/learn/sitemap.xml)
+## Landmark Classics & Sunday Science Dispatches (Beyond the 2017–2026 60-Topic Atlas)
+
+- [Sunday Science Dispatches · 中文](https://insight.bliss.hk/learn/zh/sunday/)
+- [Sunday Science Dispatches · English (International Reviewer View)](https://insight.bliss.hk/learn/en/sunday/)
+- [2012 Chemistry · GPCR Cell Signals · 中文](https://insight.bliss.hk/learn/zh/topic/chemistry-2012/)
+- [2012 Chemistry · How Do Cells Hear Hormone Signals? · English](https://insight.bliss.hk/learn/en/topic/chemistry-2012/)
+- [1944 Chemistry · Nuclear Fission & Lise Meitner · 中文](https://insight.bliss.hk/learn/zh/topic/chemistry-1944/)
+- [1944 Chemistry · Nuclear Fission Collaboration · English](https://insight.bliss.hk/learn/en/topic/chemistry-1944/)
+- [2012 Medicine · Cellular Reprogramming (iPSC) · 中文](https://insight.bliss.hk/learn/zh/topic/medicine-2012/)
+- [2012 Medicine · Can a Mature Cell Rewind Its Clock? · English](https://insight.bliss.hk/learn/en/topic/medicine-2012/)

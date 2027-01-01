@@ -148,5 +148,283 @@
         "url": "https://laskerfoundation.org/winners/glp-1-based-therapy-for-obesity/"
       }
     ]
+  },
+  {
+    "id": "chemistry-1944",
+    "year": 1944,
+    "cat": "chemistry",
+    "collection": "landmark-classics",
+    "title_zh": "一颗软糖大小的核燃料芯块，能量为何抵得上一吨煤？",
+    "title_en": "How Did Four Scientists Uncover Nuclear Fission—and Why Does One Tiny Pellet Match a Ton of Coal?",
+    "laureates_zh": "奥托·哈恩（并致敬关键合作者弗里茨·施特拉斯曼、莉泽·迈特纳、奥托·弗里施）",
+    "laureates": "Otto Hahn (with essential co-discoverers Fritz Strassmann, Lise Meitner & Otto Frisch)",
+    "citation_en": "for his discovery of the fission of heavy nuclei",
+    "metaphor_zh": "把重原子核（铀-235）想象成一颗拉紧到极限的液滴：一颗慢速中子轻轻撞上去，液滴抖动成哑铃状并啪地裂成两半；裂开前后总质量悄悄少了极小一丁点，按爱因斯坦质能方程 E = mc² 放大后，就释放出惊人的能量。",
+    "metaphor_en": "Picture a heavy uranium-235 nucleus as an overstretched water drop. One slow neutron nudges it into a wobbling dumbbell that snaps in two. A tiny sliver of mass disappears in the split—and multiplied by c² in E = mc², it releases vast energy.",
+    "puzzle_zh": "1938 年底，化学家哈恩和施特拉斯曼用中子轰击最重的天然元素铀，本以为会拼出更重的新元素，结果在试管里反复检出的竟然是原子序数只有铀一半多一点的轻元素「钡」。这就像拿弹珠去撞保龄球，保龄球怎么会凭空变成两颗网球？",
+    "puzzle_en": "In late 1938, chemists Otto Hahn and Fritz Strassmann shot neutrons at uranium expecting an even heavier element. Instead, careful chemistry kept finding barium—an element barely half as heavy. How could nudging a bowling ball split it into two smaller balls?",
+    "bottleneck_zh": "当时物理学界普遍认为原子核极其坚固，一颗低能慢中子根本不可能把铀核劈成两半；而且关键理论物理学家莉泽·迈特纳因纳粹迫害被迫流亡瑞典，四人只能靠跨国书信在柏林与斯德哥尔摩之间反复核对化学实测与物理算式。",
+    "bottleneck_en": "Physicists thought atomic nuclei were far too tough for one slow neutron to split. Worse, theoretical physicist Lise Meitner had been forced to flee Nazi Germany to Sweden, so the team had to cross-check Berlin lab results and Stockholm math by international letters.",
+    "breakthrough_zh": "哈恩与施特拉斯曼顶住怀疑，用严密的放射化学分离铁证排除了所有杂质可能，证明产物确确实实是钡；收到来信的莉泽·迈特纳与侄子奥托·弗里施在 1938 年圣诞雪地散步时，借用玻尔的「液滴模型」算出铀核内部质子静电排斥力如何克服表面张力把核扯裂，并首次算出每次裂变约释放 200 MeV 能量，弗里施将这一过程命名为「裂变（fission）」。1944 年诺贝尔化学奖仅授予哈恩一人，但科学史与 109 号元素「䥑（Meitnerium）」永久铭记了迈特纳的奠基贡献。",
+    "breakthrough_en": "Hahn and Strassmann ran airtight radiochemical checks proving the product truly was barium. Reading Hahn's letter during a snowy walk in Sweden, Lise Meitner and her nephew Otto Frisch used Bohr's liquid-drop model to calculate how electric repulsion splits the nucleus and releases roughly 200 MeV per split—coining the term 'fission.' Although the 1944 Nobel Prize went to Hahn alone, science history—and element 109, Meitnerium—permanently honors Meitner's breakthrough.",
+    "relay": [
+      {
+        "year": "1938.12",
+        "zh": "哈恩与施特拉斯曼在柏林测出铀被中子轰击后出现钡，致信流亡瑞典的迈特纳求证物理解释。",
+        "en": "Hahn and Strassmann detect barium from neutron-hit uranium in Berlin and write to exiled Lise Meitner for the physics."
+      },
+      {
+        "year": "1939.01",
+        "zh": "迈特纳与弗里施在雪地算出液滴分裂与质能亏损（~200 MeV），发表《自然》里程碑论文并命名 fission。",
+        "en": "Meitner and Frisch solve the liquid-drop split and mass-energy balance (~200 MeV), publishing the landmark Nature note."
+      },
+      {
+        "year": "1944–2026",
+        "zh": "1944 年诺贝尔化学奖颁给哈恩；核裂变支撑全球低碳基荷发电与新一代 AI 数据中心长周期能源讨论。",
+        "en": "Hahn receives the 1944 Chemistry Prize; controlled nuclear fission later powers low-carbon grids and modern compute."
+      }
+    ],
+    "boundaries_zh": [
+      "比喻与实测边界：「液滴抖动裂开」是帮助直觉理解的模型（玻尔液滴模型），真实原子核受强核力与量子壳层效应共同支配。",
+      "科学史客观边界：1944 年诺贝尔化学奖正式获奖者为奥托·哈恩一人，但核裂变的发现建立在哈恩、施特拉斯曼的化学实测与迈特纳、弗里施的物理解析缺一不可的跨国协作之上；1997 年国际纯化学与应用化学联合会将 109 号元素正式命名为「䥑（Meitnerium）」以致敬迈特纳。",
+      "能量来源边界：化学燃烧（烧煤/汽油）只重排电子化学键，而核裂变改变的是原子核结合能与微小质量亏损（E = mc²），两者相差百万倍量级，不能混为一谈。",
+      "民用与工程边界：本页仅科普核裂变基础物理机制与科学协作史；现实民用核电站涉及严格的慢化剂控制、多重安全壳与乏燃料长期处置工程，不等于核武器，也绝非「零成本零挑战」的神奇电源。"
+    ],
+    "boundaries_en": [
+      "Model vs. reality: The 'wobbling liquid drop' is a powerful teaching model (Bohr's liquid-drop model); real nuclei also follow quantum shell rules and the strong nuclear force.",
+      "Fair credit in science history: Otto Hahn was the sole official 1944 Nobel laureate, yet the discovery required both Hahn & Strassmann's lab chemistry and Meitner & Frisch's physics breakthrough. Element 109 (Meitnerium) honors Lise Meitner.",
+      "Chemical vs. nuclear energy: Burning coal rearranges outer electrons; nuclear fission changes nuclear binding energy and converts a tiny mass loss via E = mc², yielding roughly a million times more energy per gram.",
+      "Engineering reality: Civilian nuclear reactors rely on strict control rods, containment, and long-term waste engineering—completely distinct from weapons, and never a zero-challenge miracle source."
+    ],
+    "safety_notice_zh": "本页仅作核裂变基础物理与科学协作史科普，聚焦和平民用科学原理与历史证据，不涉及武器技术细节或投资建议。",
+    "safety_notice_en": "This page explains basic nuclear fission physics and the history of scientific collaboration only. It focuses on peaceful science and verified primary history, with no weapons blueprints or financial advice.",
+    "open_question_zh": "为什么现代大型 AI 算力中心既需要低碳能源，又极度依赖全天候稳定供电？如果未来要比较核电、风光储能与地热，你会优先查哪三项一手工程数据？",
+    "open_question_en": "Why do large AI data centers demand both low-carbon electricity and 24/7 reliability? If you compared nuclear, wind/solar storage, and geothermal power, which three real engineering metrics would you check first?",
+    "checks": [
+      {
+        "id": "fission-q1",
+        "q_zh": "辨析 1（能量量级）：一颗软糖大小的铀燃料芯块能量为何远超同重量煤炭？最准确的科学原因是：",
+        "q_en": "Check 1 (Why So Much Energy?): Why does a gummy-sized nuclear fuel pellet hold vastly more energy than the same weight of coal?",
+        "options_zh": [
+          "因为铀块在炉子里烧得比煤炭温度高一百万倍",
+          "因为核裂变释放的是原子核内部结合能与微小质量亏损（E = mc²），而烧煤只重排原子外层电子键",
+          "因为核燃料芯块里面提前压缩了大量普通天然气"
+        ],
+        "options_en": [
+          "Because uranium simply burns a million times hotter in oxygen",
+          "Because fission taps nuclear binding energy and tiny mass loss (E = mc²), whereas burning coal only rearranges outer electron bonds",
+          "Because compressed natural gas is sealed inside each pellet"
+        ],
+        "answer": 1,
+        "explain_zh": "准确！化学燃烧只改变外层电子键，每次反应释放几个电子伏特；而铀-235 裂变改变原子核结构并伴随质量亏损，单次释放约 2 亿电子伏特（~200 MeV），相差数千万倍。",
+        "explain_en": "Exact! Burning coal changes outer electron bonds (~a few eV per reaction), while splitting uranium-235 taps nuclear binding energy (~200 MeV per split)—tens of millions of times larger."
+      },
+      {
+        "id": "fission-q2",
+        "q_zh": "辨析 2（科研协作史）：关于 1938–1939 年核裂变的发现与 1944 年诺贝尔化学奖，哪种表述最尊重历史证据？",
+        "q_en": "Check 2 (Science History): Which statement accurately reflects both the 1938–1939 discovery of fission and the 1944 Nobel Prize?",
+        "options_zh": [
+          "哈恩一个人既做完化学分离又独立完成了液滴分裂理论计算",
+          "哈恩与施特拉斯曼测出钡产物，迈特纳与弗里施给出液滴裂变与质能计算；1944 年诺奖仅颁给哈恩一人，后世以 109 号元素「䥑」致敬迈特纳",
+          "核裂变是在 2020 年代为了给 AI 供电才刚刚被发明的"
+        ],
+        "options_en": [
+          "Otto Hahn did both the lab separation and the liquid-drop physics calculation completely alone",
+          "Hahn & Strassmann proved barium chemically while Meitner & Frisch solved the fission physics and energy math; the 1944 prize went to Hahn alone, and element 109 honors Meitner",
+          "Nuclear fission was first invented in the 2020s for AI servers"
+        ],
+        "answer": 1,
+        "explain_zh": "非常严谨！既不虚构「迈特纳拿过诺奖」，也不抹杀她和施特拉斯曼、弗里施的关键贡献——把奖项记录和真实科研协作都讲清楚，才是科学史的诚实态度。",
+        "explain_en": "Sharp historical rigor! Stating both the official prize record and the indispensable teamwork of Hahn, Strassmann, Meitner, and Frisch respects the actual archive."
+      },
+      {
+        "id": "fission-q3",
+        "q_zh": "辨析 3（区分概念边界）：为什么核电站不会像原子弹那样发生核爆炸？",
+        "q_en": "Check 3 (Civilian vs. Weapons Boundary): Why can't a commercial nuclear power reactor explode like a nuclear bomb?",
+        "options_zh": [
+          "因为民用核燃料铀-235 富集度很低（通常 3%–5%），且结构上依赖慢化剂与控制棒维持受控稳态链式反应",
+          "因为核电站里根本不使用任何核裂变反应",
+          "因为原子弹和核电站用的是完全一样的富集度与起爆结构"
+        ],
+        "options_en": [
+          "Because civilian reactor fuel uses low uranium-235 enrichment (typically 3%–5%) and relies on moderators and control rods for a steady reaction",
+          "Because nuclear power plants do not use nuclear fission at all",
+          "Because bombs and power plants use identical fuel enrichment and triggering"
+        ],
+        "answer": 0,
+        "explain_zh": "正确！民用低浓缩燃料在物理条件上就不可能形成武器级瞬发超临界爆炸；不过民用核电仍需要极高标准的冷却安全设计与乏燃料管理。",
+        "explain_en": "Correct! Low-enriched civilian fuel cannot undergo a bomb-type detonation, though civilian plants still require rigorous cooling safety systems and long-term waste stewardship."
+      }
+    ],
+    "related_kb": [
+      "nuclear_fission",
+      "mass_defect",
+      "lise_meitner"
+    ],
+    "related_topics": [
+      "peace-2024",
+      "physics-2023"
+    ],
+    "sources": [
+      {
+        "label_zh": "1944 年诺贝尔化学奖官方档案（Otto Hahn · NobelPrize.org）",
+        "label_en": "1944 Nobel Prize in Chemistry Official Archive (Otto Hahn · NobelPrize.org)",
+        "url": "https://www.nobelprize.org/prizes/chemistry/1944/summary/"
+      },
+      {
+        "label_zh": "诺贝尔奖开放数据实体：奥托·哈恩（data.nobelprize.org）",
+        "label_en": "Nobel Prize Linked Data Record: Otto Hahn (data.nobelprize.org)",
+        "url": "https://data.nobelprize.org/resource/laureate/202"
+      },
+      {
+        "label_zh": "1939 年迈特纳与弗里施《自然》经典论文（Disintegration of Uranium by Neutrons）",
+        "label_en": "Meitner & Frisch (1939), Nature: Disintegration of Uranium by Neutrons",
+        "url": "https://www.nature.com/articles/143239a0"
+      },
+      {
+        "label_zh": "国际原子能机构（IAEA）核裂变基础科普",
+        "label_en": "IAEA: What Is Nuclear Energy? The Science of Nuclear Power",
+        "url": "https://www.iaea.org/newscenter/news/what-is-nuclear-energy-the-science-of-nuclear-power"
+      }
+    ]
+  },
+  {
+    "id": "medicine-2012",
+    "year": 2012,
+    "cat": "medicine",
+    "collection": "landmark-classics",
+    "title_zh": "已经长定型的成熟细胞，真的能把时间拨回起点吗？",
+    "title_en": "Can a Mature Cell Really Rewind Its Biological Clock Back to the Start?",
+    "laureates_zh": "约翰·格登、山中伸弥",
+    "laureates": "Sir John B. Gurdon & Shinya Yamanaka",
+    "citation_en": "for the discovery that mature cells can be reprogrammed to become pluripotent",
+    "metaphor_zh": "过去教科书把细胞成长比作「小球沿着分叉山坡滚进山谷」——一旦变成皮肤或肠道细胞就回不去了。约翰·格登证明细胞核里的整本「生命图纸」其实没删；山中伸弥更进一步，只用 4 把分子开关（山中因子）就把成熟细胞重新送回山顶，变回能分化成多种细胞的诱导多能干细胞（iPSC）。",
+    "metaphor_en": "Textbooks once pictured cell development as a marble rolling down branching valleys—once a cell became skin or gut, there was no going back. John Gurdon showed the full DNA instruction manual is never erased, and Shinya Yamanaka found just 4 molecular switches (Yamanaka factors) that rewind a mature cell back to a versatile stem-cell state (iPSC).",
+    "puzzle_zh": "人体的皮肤细胞、心肌细胞和神经元都携带着完全相同的一套 DNA，却干着截然不同的工作。一个成熟定型的细胞，到底是把用不着的基因「撕掉销毁了」，还是仅仅给它们贴上了「暂停封条」？",
+    "puzzle_en": "Your skin cells, heart cells, and brain neurons all share the same DNA, yet behave completely differently. When a cell matures, does it permanently shred the unused pages of its DNA—or simply put bookmarks and locks on them?",
+    "bottleneck_zh": "20 世纪 50 年代，绝大多数生物学家坚信细胞分化是一条单行道。哪怕格登在 1962 年用青蛙肠道细胞核克隆出了健康蝌蚪，很多人仍怀疑哺乳动物和人类细胞里藏着成千上万个调控基因，根本找不到一套简单的「重启配方」。",
+    "bottleneck_en": "In the 1950s, most biologists believed cell specialization was a strict one-way street. Even after Gurdon grew healthy tadpoles from frog gut cell nuclei in 1962, scientists doubted anyone could find a simple recipe among thousands of human genes to reset a mature mammalian cell.",
+    "breakthrough_zh": "1962 年，约翰·格登把成熟青蛙肠道细胞的细胞核移入去核卵细胞，成功培育出完整蝌蚪，证明成熟细胞仍保有全套发育蓝图。40 多年后，山中伸弥团队先筛选出 24 个在胚胎干细胞中活跃的候选基因，再用「逐一删减排除法」反复对照，最终在 2006 年（小鼠）与 2007 年（人类）惊人地发现：只需 4 个转录因子（Oct4、Sox2、Klf4、c-Myc）就能把成熟皮肤成纤维细胞重编程为诱导多能干细胞（iPSC），两人于 2012 年共获诺贝尔生理学或医学奖。",
+    "breakthrough_en": "In 1962, John Gurdon replaced a frog egg's nucleus with one from a mature gut cell and grew a normal tadpole—proving the full blueprint survives. Decades later, Shinya Yamanaka's lab narrowed 24 active stem-cell genes down by systematic elimination, showing in 2006 (mice) and 2007 (human cells) that just 4 transcription factors (Oct4, Sox2, Klf4, c-Myc) rewind mature skin cells into induced pluripotent stem cells (iPSCs), earning both scientists the 2012 Nobel Prize.",
+    "relay": [
+      {
+        "year": "1962",
+        "zh": "约翰·格登用青蛙肠道细胞核培育出健康蝌蚪，打破「细胞分化不可逆」旧教条。",
+        "en": "John Gurdon grows healthy tadpoles from mature frog gut nuclei, overturning the one-way dogma."
+      },
+      {
+        "year": "2006–2007",
+        "zh": "山中伸弥团队从 24 个候选基因中筛出 4 个核心转录因子，成功造出小鼠与人类 iPSC。",
+        "en": "Shinya Yamanaka narrows 24 candidates down to 4 core factors, creating mouse and human iPSCs."
+      },
+      {
+        "year": "2012–2026",
+        "zh": "两人获 2012 诺贝尔医学奖；iPSC 广泛用于体外疾病建模、药物筛选与谨慎推进的早期眼科/神经临床试验。",
+        "en": "Gurdon & Yamanaka win the 2012 Nobel Prize; iPSCs power lab disease models and cautious early retinal/neural trials."
+      }
+    ],
+    "boundaries_zh": [
+      "比喻与实测边界：「把时间拨回起点」是形象比喻；真实细胞重编程改变的是基因表达调控与表观遗传标记，并不是让整个人「返老还童」。",
+      "临床进展边界：目前 iPSC 最成熟的应用是在实验室培养皿里建立疾病模型和做药物安全性筛选；极少数针对特定眼疾或帕金森病的临床研究仍处在严谨分期试验阶段，并非普及疗法。",
+      "安全与风险边界：重编程涉及高增殖潜力，若未彻底分化或缺乏严格质控，存在成瘤等生物安全风险，因此各国药监机构对干细胞临床试验实行极高门槛审批。",
+      "反伪科学辨伪标尺：任何声称「打一针诺奖干细胞就能全面抗衰、包治百病」的商业医美或未经药监批准的诊所项目，都与 2012 年诺贝尔奖的严谨科学背道而驰。"
+    ],
+    "boundaries_en": [
+      "Metaphor vs. reality: 'Rewinding the clock' refers to resetting gene-expression switches inside lab cells—not turning back aging across a whole human body.",
+      "Where clinical science actually stands: Today iPSCs are most widely used in lab dishes to study diseases and test drug safety; human clinical trials (such as specific retinal conditions) remain small, carefully monitored studies.",
+      "Biological safety limits: Because pluripotent cells divide rapidly, incomplete control carries tumor risks—which is why regulators require strict multi-phase safety trials.",
+      "Anti-pseudoscience ruler: Commercial clinics advertising 'Nobel stem-cell anti-aging shots' or cure-all infusions without regulatory approval contradict the rigorous science behind the 2012 Prize."
+    ],
+    "safety_notice_zh": "本页仅作细胞重编程基础生命科学科普，不提供医疗诊断、抗衰建议或任何干细胞诊所推荐；面对未经批准的商业「干细胞抗衰」宣传，请务必以国家药监与正规医学指南为准。",
+    "safety_notice_en": "This page explains basic cell-reprogramming biology only. It does not offer medical advice or endorse any commercial stem-cell clinic; always check regulatory approval and peer-reviewed evidence.",
+    "open_question_zh": "既然重编程只改动基因开关而不改动 DNA 序列，科学家要怎样在培养皿里确认「重启」后的细胞既保留了修复能力，又绝对不会失控乱长？",
+    "open_question_en": "Since reprogramming resets gene switches without rewriting DNA letters, how can scientists verify in the lab that reset cells will grow into the exact needed tissue without dividing out of control?",
+    "checks": [
+      {
+        "id": "ipsc-q1",
+        "q_zh": "辨析 1（实验逻辑）：山中伸弥团队是怎么在数万个基因里锁定那 4 个重编程因子的？",
+        "q_en": "Check 1 (Experimental Design): How did Shinya Yamanaka's lab pinpoint the exact 4 reprogramming factors out of tens of thousands of genes?",
+        "options_zh": [
+          "凭直觉随便抽了 4 个名字最好听的基因一次成功",
+          "先筛选出 24 个在干细胞中活跃的候选基因，再逐一剔除对照测试，找出缺一不可的最小组合（4 个转录因子）",
+          "把整套人类 DNA 全部删掉后重新手写了一段新密码"
+        ],
+        "options_en": [
+          "By guessing 4 random genes on the very first try",
+          "By starting with 24 candidate stem-cell genes and systematically removing one at a time until finding the essential 4-factor core",
+          "By deleting the entire genome and typing brand-new DNA"
+        ],
+        "answer": 1,
+        "explain_zh": "准确！山中团队用「24 减 1」的扎实对照排除法，像逐个拧下电闸一样测出哪几个开关真正不可或缺，最终锁定了 Oct4、Sox2、Klf4、c-Myc 这 4 个因子。",
+        "explain_en": "Spot on! Removing 1 factor at a time from a 24-gene pool showed exactly which 4 switches (Oct4, Sox2, Klf4, c-Myc) were essential—a textbook example of controlled elimination."
+      },
+      {
+        "id": "ipsc-q2",
+        "q_zh": "辨析 2（证据与营销辨伪）：如果你在网上看到广告宣称「引进 2012 诺奖重编程技术，打一针干细胞立刻全身抗衰逆龄」，最科学的判断是：",
+        "q_en": "Check 2 (Spotting Pseudoscience): If an ad claims '2012 Nobel cell reprogramming shots reverse whole-body aging in one visit,' what is the most scientific response?",
+        "options_zh": [
+          "因为提到了诺贝尔奖名字，所以一定是已经获批的安全疗法",
+          "这是借诺奖名义夸大宣传：iPSC 目前主要用于体外疾病研究与极少数受严格监管的早期特定临床试验，绝非成熟的全民「抗衰针」",
+          "说明格登和山中伸弥当年拿奖就是为了卖医美抗衰针"
+        ],
+        "options_en": [
+          "It mentions a Nobel Prize, so it must already be a proven safe therapy",
+          "Red flag for hype: iPSCs are mainly lab research tools plus tightly regulated early trials for specific diseases—never a proven whole-body 'anti-aging shot'",
+          "It proves Gurdon and Yamanaka won the prize for cosmetic clinics"
+        ],
+        "answer": 1,
+        "explain_zh": "非常清醒！借真实诺奖名词包装未经临床获批的商业「抗衰」项目，是最常见的伪科学套路之一；查药监审批号和同行评议临床分期数据，就能一眼识破。",
+        "explain_en": "Sharp critical thinking! Borrowing real Nobel science to sell unproven commercial 'anti-aging' shots is a classic red flag—always check official regulatory approval and clinical trial phases."
+      },
+      {
+        "id": "ipsc-q3",
+        "q_zh": "辨析 3（基因开关机制）：格登 1962 年的青蛙实验最核心地证明了什么？",
+        "q_en": "Check 3 (Core Evidence): What did John Gurdon's 1962 frog experiment fundamentally prove?",
+        "options_zh": [
+          "成熟肠道细胞的细胞核里依然保存着发育成一整只完整动物所需的全套遗传蓝图",
+          "青蛙的肠道细胞和其他器官用的是完全不同的 DNA 字母",
+          "只有动物细胞里才有 DNA，植物细胞里没有"
+        ],
+        "options_en": [
+          "The nucleus of a mature specialized gut cell still contains the full genetic blueprint to build a complete organism",
+          "Frog gut cells carry totally different DNA letters from other frog organs",
+          "Only animals have DNA while plants do not"
+        ],
+        "answer": 0,
+        "explain_zh": "正确！成熟细胞并没有丢弃其他器官的基因，只是把不需要的基因关掉了；只要放入合适环境或给定关键分子开关，沉睡的蓝图就能被重新唤醒。",
+        "explain_en": "Correct! Specialized cells do not discard unused genes—they simply silence them, meaning the complete blueprint can still be reactivated."
+      }
+    ],
+    "related_kb": [
+      "ipsc_reprogramming",
+      "yamanaka_factors",
+      "crispr"
+    ],
+    "related_topics": [
+      "chemistry-2012",
+      "medicine-2023"
+    ],
+    "sources": [
+      {
+        "label_zh": "2012 年诺贝尔生理学或医学奖官方公报（NobelPrize.org）",
+        "label_en": "2012 Nobel Prize in Physiology or Medicine Official Press Release",
+        "url": "https://www.nobelprize.org/prizes/medicine/2012/press-release/"
+      },
+      {
+        "label_zh": "2006 年山中伸弥与高桥和利《Cell》开创性论文（PubMed 16904174）",
+        "label_en": "Takahashi & Yamanaka (2006), Cell: Induction of Pluripotent Stem Cells (PubMed 16904174)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16904174/"
+      },
+      {
+        "label_zh": "1962 年约翰·格登青蛙核移植经典研究（Nobel 讲座档案）",
+        "label_en": "Sir John B. Gurdon Nobel Lecture Archive (NobelPrize.org)",
+        "url": "https://www.nobelprize.org/prizes/medicine/2012/gurdon/lecture/"
+      },
+      {
+        "label_zh": "国际干细胞研究学会（ISSCR）公众辨伪指南：识别未经证实的干细胞疗法",
+        "label_en": "ISSCR A Closer Look at Stem Cells: Nine Things to Know About Unproven Treatments",
+        "url": "https://www.closerlookatstemcells.org/stem-cells-medicine/nine-things-to-know-about-stem-cell-treatments/"
+      }
+    ]
   }
 ]
